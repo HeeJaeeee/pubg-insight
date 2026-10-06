@@ -1,0 +1,59 @@
+[
+  {
+    "_D": "2026-01-02T00:00:01Z",
+    "_T": "LogPlayerAttack",
+    "common": { "isGame": 1.0 },
+    "attackId": 100001,
+    "fireWeaponStackCount": 1,
+    "attacker": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 98,
+      "location": { "x": 100, "y": 200, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "attackType": "Weapon",
+    "weapon": {
+      "itemId": "Item_Weapon_M416_C",
+      "stackCount": 1,
+      "category": "Weapon",
+      "subCategory": "Rifle",
+      "attachedItems": [
+        "Item_Attach_Weapon_Upper_ACOG_01_C",
+        "Item_Attach_Weapon_Muzzle_Suppressor_Large_C"
+      ]
+    },
+    "vehicle": null
+  },
+  {
+    "_D": "2026-01-02T00:00:08Z",
+    "_T": "LogPlayerAttack",
+    "common": { "isGame": 1.5 },
+    "attackId": 100002,
+    "fireWeaponStackCount": 1,
+    "attacker": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 90,
+      "location": { "x": 110, "y": 210, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "attackType": "Weapon",
+    "weapon": {
+      "itemId": "Item_Weapon_SCAR-L_C",
+      "stackCount": 1,
+      "category": "Weapon",
+      "subCategory": "Rifle",
+      "attachedItems": []
+    },
+    "vehicle": null
+  }
+]

@@ -1,0 +1,456 @@
+{
+  "accessed_date": "2026-09-24",
+  "items": {
+    "Item_Weapon_ACE32_C": {
+      "bytes": 58716,
+      "local_path": "/assets/weapons/rich/ace32.webp",
+      "sha256": "4abdafca640a3fd1eeda6ede512bcd447ebbbc71eaa91cc7e6fc12df5eef5c26",
+      "slug": "ace32",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-ace32.webp"
+    },
+    "Item_Weapon_AK47_C": {
+      "bytes": 60818,
+      "local_path": "/assets/weapons/rich/akm.webp",
+      "sha256": "7a9ba04e49aedb2e6f5ddc6b2b58f8a3a74b76a94cfdf57ad221322dea132f6c",
+      "slug": "akm",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-akm.webp"
+    },
+    "Item_Weapon_AUG_C": {
+      "bytes": 55206,
+      "local_path": "/assets/weapons/rich/aug_a3.webp",
+      "sha256": "c2000d08d5cbbc44be996436401714737eeb6013ecf77898a8d9118554808a32",
+      "slug": "aug_a3",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-aug_a3.webp"
+    },
+    "Item_Weapon_AWM_C": {
+      "bytes": 48544,
+      "local_path": "/assets/weapons/rich/awm.webp",
+      "sha256": "1c3653c85a50d8b75e97a213ec70029abd3331e9298087b0e5b2cf04618fa062",
+      "slug": "awm",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-awm.webp"
+    },
+    "Item_Weapon_Berreta686_C": {
+      "bytes": 45248,
+      "local_path": "/assets/weapons/rich/s686.webp",
+      "sha256": "313b97358c56220d472f54894bbffe636b5813c70a98fd2170c2f8f78de8d484",
+      "slug": "s686",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-s686.webp"
+    },
+    "Item_Weapon_BerylM762_C": {
+      "bytes": 60284,
+      "local_path": "/assets/weapons/rich/beryl_m762.webp",
+      "sha256": "6aaf168375b2a2455bbdf1355ce07576be726381cdc823dbb95f02a7a1571567",
+      "slug": "beryl_m762",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-beryl_m762.webp"
+    },
+    "Item_Weapon_BluezoneGrenade_C": {
+      "bytes": 34148,
+      "local_path": "/assets/weapons/rich/bz_grenade.webp",
+      "sha256": "bacb4130c98a94a41f1cdea1163625aeb3f40b78f7c55c89114337a34367a7c4",
+      "slug": "bz_grenade",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-bz_grenade.webp"
+    },
+    "Item_Weapon_C4_C": {
+      "bytes": 31918,
+      "local_path": "/assets/weapons/rich/c4.webp",
+      "sha256": "2668da60c72385b3b489471323b1f82cbd570a8b3dd9b731a8bfdac548e60a78",
+      "slug": "c4",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-c4.webp"
+    },
+    "Item_Weapon_Cowbar_C": {
+      "bytes": 39134,
+      "local_path": "/assets/weapons/rich/crowbar.webp",
+      "sha256": "3840c69aa8c10f08a3cf99d96bd123e52ba0a148bc55156e1c619ac764e9264e",
+      "slug": "crowbar",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-crowbar.webp"
+    },
+    "Item_Weapon_Crossbow_C": {
+      "bytes": 59228,
+      "local_path": "/assets/weapons/rich/crossbow.webp",
+      "sha256": "731c70297a8f86d6591784c9f27f6aae46a444df5567e5b2f80778787ed1bf04",
+      "slug": "crossbow",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-crossbow.webp"
+    },
+    "Item_Weapon_DP12_C": {
+      "bytes": 60884,
+      "local_path": "/assets/weapons/rich/dbs.webp",
+      "sha256": "f73744e4375e5f787d74b41a5e2a1fe61092b4f2e13934c780ce75bd09d8f4eb",
+      "slug": "dbs",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-dbs.webp"
+    },
+    "Item_Weapon_DesertEagle_C": {
+      "bytes": 36804,
+      "local_path": "/assets/weapons/rich/deagle.webp",
+      "sha256": "20782c449104d5915e3c43bfced0f6ce797fc46b996de88c512af185c7cf3076",
+      "slug": "deagle",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-deagle.webp"
+    },
+    "Item_Weapon_Dragunov_C": {
+      "bytes": 52716,
+      "local_path": "/assets/weapons/rich/dragunov.webp",
+      "sha256": "2c9d13576ac47d007e9ad775a52a6ac3747c88c1e214392dfff49f5d0da49e48",
+      "slug": "dragunov",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-dragunov.webp"
+    },
+    "Item_Weapon_FAMASG2_C": {
+      "bytes": 58428,
+      "local_path": "/assets/weapons/rich/famas_g2.webp",
+      "sha256": "5f334a9945bd2d6062d0039f99982711e3f0beae593f7c2b63ebda7803421517",
+      "slug": "famas_g2",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-famas_g2.webp"
+    },
+    "Item_Weapon_FNFal_C": {
+      "bytes": 48418,
+      "local_path": "/assets/weapons/rich/slr.webp",
+      "sha256": "2588bbdc4639f355097503c11bca05febf8e7850601263911843bac04c1bd68a",
+      "slug": "slr",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-slr.webp"
+    },
+    "Item_Weapon_FlashBang_C": {
+      "bytes": 38850,
+      "local_path": "/assets/weapons/rich/stun_grenade.webp",
+      "sha256": "e68cd956b3b29f9b2774064a3c0532ecd9068906707cb4dc6d61da6e9e1f0062",
+      "slug": "stun_grenade",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-stun_grenade.webp"
+    },
+    "Item_Weapon_G18_C": {
+      "bytes": 41212,
+      "local_path": "/assets/weapons/rich/p18c.webp",
+      "sha256": "989c767f1fefe282f80873b064b0a844b79c3ea742a68bfa1abb5d8c695dd436",
+      "slug": "p18c",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-p18c.webp"
+    },
+    "Item_Weapon_G36C_C": {
+      "bytes": 65038,
+      "local_path": "/assets/weapons/rich/g36c.webp",
+      "sha256": "032b74c44d640a5af8a465b156f197b162538dce216782c8eddb1a23e22b6ad5",
+      "slug": "g36c",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-g36c.webp"
+    },
+    "Item_Weapon_Grenade_C": {
+      "bytes": 39282,
+      "local_path": "/assets/weapons/rich/frag_grenade.webp",
+      "sha256": "232d5c7e64f30780a6212330192ad17b57eecc1fa9287f016a57b3aa89c6b303",
+      "slug": "frag_grenade",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-frag_grenade.webp"
+    },
+    "Item_Weapon_Groza_C": {
+      "bytes": 64282,
+      "local_path": "/assets/weapons/rich/groza.webp",
+      "sha256": "726ab105ac3eaa6ffc28dbe759e007093f31db9ee39afe553960f1af1e9dc157",
+      "slug": "groza",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-groza.webp"
+    },
+    "Item_Weapon_HK416_C": {
+      "bytes": 64986,
+      "local_path": "/assets/weapons/rich/m416.webp",
+      "sha256": "38f95c8502ca3b12cb7fe500645bacd56c3eafbde8c1fe9a202e401338c51865",
+      "slug": "m416",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-m416.webp"
+    },
+    "Item_Weapon_JS9_C": {
+      "bytes": 56582,
+      "local_path": "/assets/weapons/rich/js9.webp",
+      "sha256": "89aa137107cf8c2512afe7599ecb517f81b9ab828ce6c74154a92e9be71ba83e",
+      "slug": "js9",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-js9.webp"
+    },
+    "Item_Weapon_K2_C": {
+      "bytes": 55050,
+      "local_path": "/assets/weapons/rich/k2.webp",
+      "sha256": "a4de06c36d3d9deb0888a7ef584555249979fa28812f02c389ace172cb601e5a",
+      "slug": "k2",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-k2.webp"
+    },
+    "Item_Weapon_Kar98k_C": {
+      "bytes": 46782,
+      "local_path": "/assets/weapons/rich/kar98k.webp",
+      "sha256": "7df2efa720a89a835de4d3cd9365e847aa7b4d26a28c93f816071ea2511a5cbf",
+      "slug": "kar98k",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-kar98k.webp"
+    },
+    "Item_Weapon_L6_C": {
+      "bytes": 59930,
+      "local_path": "/assets/weapons/rich/lynx_amr.webp",
+      "sha256": "3586cea58ddd77a2160a2782f87cd270f568e29e80dd047cc29d7ddc58c6da93",
+      "slug": "lynx_amr",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-lynx_amr.webp"
+    },
+    "Item_Weapon_M16A4_C": {
+      "bytes": 58204,
+      "local_path": "/assets/weapons/rich/m16a4.webp",
+      "sha256": "f06c15528696bd53f5c636de745390c17f3471b28ec88af4370a54b935df76cc",
+      "slug": "m16a4",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-m16a4.webp"
+    },
+    "Item_Weapon_M249_C": {
+      "bytes": 61048,
+      "local_path": "/assets/weapons/rich/m249.webp",
+      "sha256": "c01dd80d6c08924a1fbb8da5093925963451c54f81b4f53f8cc98388af9b4fa7",
+      "slug": "m249",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-m249.webp"
+    },
+    "Item_Weapon_M24_C": {
+      "bytes": 44960,
+      "local_path": "/assets/weapons/rich/m24.webp",
+      "sha256": "4244435577449c83c9d6b4afeb61c07c165e07bbfe6738ff697c545401c491fe",
+      "slug": "m24",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-m24.webp"
+    },
+    "Item_Weapon_M79_C": {
+      "bytes": 29926,
+      "local_path": "/assets/weapons/rich/m79.webp",
+      "sha256": "27226b8393c805e825dfa3ef046a4e28bff10dc41c4c6d73c951d34b82deb93a",
+      "slug": "m79",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-m79.webp"
+    },
+    "Item_Weapon_M9_C": {
+      "bytes": 43170,
+      "local_path": "/assets/weapons/rich/p92.webp",
+      "sha256": "8291894fb39ba3f0ae52202cf0d8f5fe6ddefe55e960c5977baac85a6390fa55",
+      "slug": "p92",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-p92.webp"
+    },
+    "Item_Weapon_MG3_C": {
+      "bytes": 54436,
+      "local_path": "/assets/weapons/rich/mg3.webp",
+      "sha256": "e4963470d4b8bd71c0c295166a8d5ab5446084c951aaf7fa7dd6dbe5c4f76665",
+      "slug": "mg3",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-mg3.webp"
+    },
+    "Item_Weapon_MP5K_C": {
+      "bytes": 52496,
+      "local_path": "/assets/weapons/rich/mp5k.webp",
+      "sha256": "a5fb052e6b6d1c707c940abc6fd4b01755d31e6a878e6d66bb8274e597a48783",
+      "slug": "mp5k",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-mp5k.webp"
+    },
+    "Item_Weapon_MP9_C": {
+      "bytes": 49372,
+      "local_path": "/assets/weapons/rich/mp9.webp",
+      "sha256": "990649e5a4f6f8ff1435e5e9e54b4d7e255dde485fe13b86ae31319dea5a6e28",
+      "slug": "mp9",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-mp9.webp"
+    },
+    "Item_Weapon_Machete_C": {
+      "bytes": 46036,
+      "local_path": "/assets/weapons/rich/machete.webp",
+      "sha256": "ac9a4b9a2f01c74c6838b9f636cae8cee846b382bfd54bcc6dc74b5def8dbe86",
+      "slug": "machete",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-machete.webp"
+    },
+    "Item_Weapon_Mini14_C": {
+      "bytes": 51416,
+      "local_path": "/assets/weapons/rich/mini14.webp",
+      "sha256": "b7e3d462e7a488dd0dcb3c851e8a248ce648514e481d285fe58039e1dc586c4d",
+      "slug": "mini14",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-mini14.webp"
+    },
+    "Item_Weapon_Mk12_C": {
+      "bytes": 68570,
+      "local_path": "/assets/weapons/rich/mk12.webp",
+      "sha256": "59daf7aef12e8e8f61195528091ef4fd1f5ee3820e79d86656ce3b63b2112f73",
+      "slug": "mk12",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-mk12.webp"
+    },
+    "Item_Weapon_Mk14_C": {
+      "bytes": 62494,
+      "local_path": "/assets/weapons/rich/mk14.webp",
+      "sha256": "3011f6de80f3d3c460bd2b36dd0913f136b62ff18991a4235b5d43fcbbe9a9ac",
+      "slug": "mk14",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-mk14.webp"
+    },
+    "Item_Weapon_Mk47Mutant_C": {
+      "bytes": 66228,
+      "local_path": "/assets/weapons/rich/mk47_mutant.webp",
+      "sha256": "549218cdf1aab7c5d4ab755fd96b406e3c98079e6d32d5db89e7dd78d3c4d387",
+      "slug": "mk47_mutant",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-mk47_mutant.webp"
+    },
+    "Item_Weapon_Molotov_C": {
+      "bytes": 38146,
+      "local_path": "/assets/weapons/rich/molotov_cocktail.webp",
+      "sha256": "c874ec02819280a50f22d0600d900758e6530a91cb12274e145bc38ff84e3884",
+      "slug": "molotov_cocktail",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-molotov_cocktail.webp"
+    },
+    "Item_Weapon_Mortar_C": {
+      "bytes": 41178,
+      "local_path": "/assets/weapons/rich/mortar.webp",
+      "sha256": "8a8f6ce17cc742f65199bdef161f34bfe6c16267d45533f5187478611add2593",
+      "slug": "mortar",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-mortar.webp"
+    },
+    "Item_Weapon_NagantM1895_C": {
+      "bytes": 42924,
+      "local_path": "/assets/weapons/rich/r1895.webp",
+      "sha256": "5d4d47ab982ae54c8a1a18ea42f9db4dd59ca9e97a69b9d9492b655c890022b1",
+      "slug": "r1895",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-r1895.webp"
+    },
+    "Item_Weapon_OriginS12_C": {
+      "bytes": 68052,
+      "local_path": "/assets/weapons/rich/o12.webp",
+      "sha256": "ee25e9db76dcaf862ea73b5ead376d68ca9d9fbb13fb650c09333e5bf2e3fa7c",
+      "slug": "o12",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-o12.webp"
+    },
+    "Item_Weapon_P90_C": {
+      "bytes": 52872,
+      "local_path": "/assets/weapons/rich/p90.webp",
+      "sha256": "e0851d5a70d104b018b18c489556a108359c35538cfbbab59a195c5cbec12019",
+      "slug": "p90",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-p90.webp"
+    },
+    "Item_Weapon_Pan_C": {
+      "bytes": 45608,
+      "local_path": "/assets/weapons/rich/pan.webp",
+      "sha256": "6b79f57f18b825ee34ea95789c7dbb288f7cef85cc1429f936f34b9558cc8732",
+      "slug": "pan",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-pan.webp"
+    },
+    "Item_Weapon_PanzerFaust100M_C": {
+      "bytes": 40690,
+      "local_path": "/assets/weapons/rich/panzerfaust.webp",
+      "sha256": "b906c37114b37c87436cce1cd47ac1ce41c0d97c83daab3bd082d3669a7adff4",
+      "slug": "panzerfaust",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-panzerfaust.webp"
+    },
+    "Item_Weapon_Pickaxe_C": {
+      "bytes": 43732,
+      "local_path": "/assets/weapons/rich/pickaxe.webp",
+      "sha256": "02ebfec0c742bfd0ca503ca2ce64e05ca948cd45a6058c736ebfef40bca0e896",
+      "slug": "pickaxe",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-pickaxe.webp"
+    },
+    "Item_Weapon_QBZ95_C": {
+      "bytes": 63194,
+      "local_path": "/assets/weapons/rich/qbz95.webp",
+      "sha256": "aa6176984a4524f89e80c16472ce1e46ede18870d5307290822a095a8a9eda2e",
+      "slug": "qbz95",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-qbz95.webp"
+    },
+    "Item_Weapon_RPD_C": {
+      "bytes": 62990,
+      "local_path": "/assets/weapons/rich/rpd.webp",
+      "sha256": "6169ae12b7267d6e07ce14cf4979bfbce6b8456a74c546a667926f427a865e39",
+      "slug": "rpd",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/img-weapons-rpd.webp"
+    },
+    "Item_Weapon_SCAR-L_C": {
+      "bytes": 62370,
+      "local_path": "/assets/weapons/rich/scar-l.webp",
+      "sha256": "a22d87a634993bccdaa8d2b6576f01da9147fa406c2bf94ae2a53b9439e46e5f",
+      "slug": "scar-l",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-scar-l.webp"
+    },
+    "Item_Weapon_SKS_C": {
+      "bytes": 56320,
+      "local_path": "/assets/weapons/rich/sks.webp",
+      "sha256": "d6105cc787197b5eb782e4c3c87fb39c8f02d40c6fb8364b0f9fd66deaaf3268",
+      "slug": "sks",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-sks.webp"
+    },
+    "Item_Weapon_Saiga12_C": {
+      "bytes": 55484,
+      "local_path": "/assets/weapons/rich/s12k.webp",
+      "sha256": "da5468c9a7f450b0bbbc54dcd943feb01dedfb4791249a56a35dd51d6903a96a",
+      "slug": "s12k",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-s12k.webp"
+    },
+    "Item_Weapon_Sawnoff_C": {
+      "bytes": 44818,
+      "local_path": "/assets/weapons/rich/sawed_off.webp",
+      "sha256": "9c07e7e6e2e454ca172d66f9be7492cc423b33d274f0f82f87c2687a8b97c1c6",
+      "slug": "sawed_off",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-sawed_off.webp"
+    },
+    "Item_Weapon_Sickle_C": {
+      "bytes": 40918,
+      "local_path": "/assets/weapons/rich/sickle.webp",
+      "sha256": "d08cede2099fb0d137d2b2f2692e1803a31a7d9a535a9c06b10a2cd348248d35",
+      "slug": "sickle",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-sickle.webp"
+    },
+    "Item_Weapon_SmokeBomb_C": {
+      "bytes": 36936,
+      "local_path": "/assets/weapons/rich/smoke_grenade.webp",
+      "sha256": "806c272a62e98f8fc93c5bed30207a5a40a8e2414ddb4de3e42ff1df16e96250",
+      "slug": "smoke_grenade",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-smoke_grenade.webp"
+    },
+    "Item_Weapon_StickyGrenade_C": {
+      "bytes": 43312,
+      "local_path": "/assets/weapons/rich/sticky_bomb.webp",
+      "sha256": "5886162839fc4e33cac8361567f27cec655348a8fbafef23440fa5268c821c82",
+      "slug": "sticky_bomb",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-sticky_bomb.webp"
+    },
+    "Item_Weapon_StunGun_C": {
+      "bytes": 70620,
+      "local_path": "/assets/weapons/rich/stun_gun.webp",
+      "sha256": "7166cd4edc391d517aab0c031956a74008425c037ba78dde58532dea87a4b2ec",
+      "slug": "stun_gun",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-stun_gun.webp"
+    },
+    "Item_Weapon_Thompson_C": {
+      "bytes": 58598,
+      "local_path": "/assets/weapons/rich/tommy_gun.webp",
+      "sha256": "7062cd1ae34f46df6282dfe6db84118f916cf4abe95a2ca6db7bc4d01a04ad23",
+      "slug": "tommy_gun",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-tommy_gun.webp"
+    },
+    "Item_Weapon_UMP_C": {
+      "bytes": 64156,
+      "local_path": "/assets/weapons/rich/ump45.webp",
+      "sha256": "2c88b2a423bf540d47bced7e7146a5e3772ac124ba770eaa81cc84d1d64c632b",
+      "slug": "ump45",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-ump45.webp"
+    },
+    "Item_Weapon_UZI_C": {
+      "bytes": 46140,
+      "local_path": "/assets/weapons/rich/micro_uzi.webp",
+      "sha256": "088530247da475115728d1964411269f65695bdc9dfb9b44f1ea210f098d1a0f",
+      "slug": "micro_uzi",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-micro_uzi.webp"
+    },
+    "Item_Weapon_VSS_C": {
+      "bytes": 67460,
+      "local_path": "/assets/weapons/rich/vss.webp",
+      "sha256": "6336e7059b7dff3853a63d372dcaa47abb8309b4e846d9ebb7851c1334cb8961",
+      "slug": "vss",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-vss.webp"
+    },
+    "Item_Weapon_Vector_C": {
+      "bytes": 65022,
+      "local_path": "/assets/weapons/rich/vector.webp",
+      "sha256": "3d28ff48c2d2a009f0cbd293dfbf68f3cf8c6149ae55fdebe364ef106b82d7aa",
+      "slug": "vector",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-vector.webp"
+    },
+    "Item_Weapon_Win1894_C": {
+      "bytes": 52218,
+      "local_path": "/assets/weapons/rich/win94.webp",
+      "sha256": "71becd2419b41f1919c31ceae86cdf769ef2256adaad494998939a0490c35c63",
+      "slug": "win94",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-win94.webp"
+    },
+    "Item_Weapon_Winchester_C": {
+      "bytes": 49928,
+      "local_path": "/assets/weapons/rich/s1897.webp",
+      "sha256": "dd11dc8ff18a88b0afad196cd1ba5e78f3a30284b43a9c307819f536d50a414d",
+      "slug": "s1897",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-s1897.webp"
+    },
+    "Item_Weapon_vz61Skorpion_C": {
+      "bytes": 47294,
+      "local_path": "/assets/weapons/rich/skorpion.webp",
+      "sha256": "be7f03c99f7395cddb45370959d46acf883de26f4d35f566c4c793ec59144f82",
+      "slug": "skorpion",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/viewer/img-weapons-skorpion.webp"
+    }
+  },
+  "runtime_hotlinking": false,
+  "schema_version": 1,
+  "source": "PUBG official game-info weapon catalog / wstatic-prod.pubg.com"
+}

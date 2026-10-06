@@ -1,0 +1,161 @@
+.screen {
+  display: grid;
+  align-content: center;
+  min-height: calc(100dvh - 64px);
+  padding: var(--v2-s12) var(--v2-gutter);
+}
+/* progress on the left, time-left panel in the empty space on the right (stacked on mobile) */
+.layout {
+  display: grid;
+  gap: var(--v2-s8);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .layout[data-eta] {
+    grid-template-columns: minmax(0, 560px) minmax(260px, 1fr);
+    gap: var(--v2-s12);
+  }
+}
+.copy {
+  display: grid;
+  gap: var(--v2-s4);
+  width: min(560px, 100%);
+}
+.count {
+  margin: 0;
+  font-size: 14px;
+  color: var(--v2-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.slow {
+  margin: 0;
+  font-size: 14px;
+  color: var(--v2-signal-hot);
+}
+.eta {
+  padding: var(--v2-s6) var(--v2-s8);
+  background: var(--v2-steel-1);
+  box-shadow: inset 3px 0 0 var(--v2-signal), 0 0 0 1px var(--v2-edge);
+}
+.eta p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--v2-ink-2);
+}
+.etaTime {
+  display: inline-block;
+  margin-top: var(--v2-s2);
+  font-family: var(--v2-font-display);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--v2-signal);
+  font-variant-numeric: tabular-nums;
+}
+.title {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.lead {
+  margin: 0;
+  font-size: 16px;
+  color: var(--v2-ink-2);
+}
+.bar {
+  height: 4px;
+  background: var(--v2-steel-2);
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--v2-signal);
+  transition: width 300ms var(--v2-ease-out);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--v2-s2) var(--v2-s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--v2-s2);
+  font-size: 14px;
+  color: var(--v2-ink-3);
+}
+.steps li[data-done] {
+  color: var(--v2-ink);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--v2-steel-3);
+}
+.steps li[data-done] .dot {
+  background: var(--v2-live);
+}
+.steps li[data-failed] {
+  color: var(--v2-danger);
+}
+.steps li[data-failed] .dot {
+  background: var(--v2-danger);
+}
+.analysis {
+  display: grid;
+  gap: var(--v2-s2);
+  padding: var(--v2-s4);
+  background: var(--v2-steel-1);
+  box-shadow: inset 2px 0 0 var(--v2-signal);
+}
+.eta {
+  margin: 0;
+  font-size: 15px;
+  color: var(--v2-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.eta strong {
+  color: var(--v2-ink);
+  font-weight: 700;
+}
+.eta span {
+  color: var(--v2-ink-3);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v2-s3);
+}
+.hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--v2-ink-3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar span {
+    transition: none;
+  }
+}
+
+/* stalled analysis: the countdown panel turns into a choice (open what is ready / keep waiting) */
+.eta[data-stalled] {
+  display: grid;
+  gap: var(--v2-s4);
+  box-shadow: inset 3px 0 0 var(--v2-danger), 0 0 0 1px var(--v2-edge);
+}
+.eta[data-stalled] .etaTime {
+  font-size: clamp(22px, 2.4vw, 30px);
+}
+.eta p.stalledBody {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--v2-ink-3);
+}

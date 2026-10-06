@@ -1,0 +1,34 @@
+{
+  "schema": "pubg-insight.v2.platform-icons/1",
+  "source": "https://pubg.com/ko/main",
+  "accessed_at": "2026-09-27",
+  "runtime_hotlinking": false,
+  "icons": {
+    "steam": {
+      "source_icon": "steam",
+      "local_path": "/assets/v2/platforms/steam.svg",
+      "bytes": 1073,
+      "sha256": "f6ea18616c9bda03a5cd1464b27ff9fd1322a4c51c0b8d7800cc0bb075a8cb9b"
+    },
+    "xbox": {
+      "source_icon": "xbox",
+      "local_path": "/assets/v2/platforms/xbox.svg",
+      "bytes": 1157,
+      "sha256": "e89854cceed3e9c90414ebfefcf6c25aa8365cd38674f120d426885d22b32b4c"
+    },
+    "psn": {
+      "source_icon": "playstation",
+      "local_path": "/assets/v2/platforms/psn.svg",
+      "bytes": 1619,
+      "sha256": "c8a2a3570e4c1168d5175eb398eebdc85de12b213e670b5a98173792a6acd420"
+    },
+    "kakao": {
+      "source_icon": "KakaoTalk symbol",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/KakaoTalk_logo.svg",
+      "source_sha256": "d0dd63fc11500ada543779a73bc3d13290795da7f73b387b6ea5fe304f244d99",
+      "local_path": "/assets/v2/platforms/kakao.svg",
+      "bytes": 1601,
+      "sha256": "0d368c964c17e5e37ed487edc61043feaa4c31294651f8781205511a8e61bb5d"
+    }
+  }
+}

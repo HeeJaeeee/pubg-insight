@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-09-27",
+  "policy": "Exact HIGH/CRITICAL runtime-image fingerprints only. New, stale, changed, fixable, or secret findings fail.",
+  "evidence": ".agent/evidence/2026-09-20-phase12-p12-06-theme-hotfix-security-review.md",
+  "base_os_reason": "Trivy reports no fixed version for this exact Debian runtime finding. Fresh runtime/removal review retained only the pinned base-image set that cannot be safely removed without breaking Essential/pre-dependency or pinned-runtime boundaries. Any target, version, package-set, status, severity, or fixed-version drift requires fresh review and fails the gate.",
+  "image_targets": {
+    "pubg-insight-web:dev": "pubg-insight-web:dev (debian 12.15)",
+    "pubg-insight-backend:dev": "pubg-insight-backend:dev (debian 12.15)",
+    "pubg-insight-web:p9-candidate-local": "pubg-insight-web:p9-candidate-local (debian 12.15)",
+    "pubg-insight-backend:p9-candidate-local": "pubg-insight-backend:p9-candidate-local (debian 12.15)",
+    "pubg-insight-web:f8e7ab1f75715c19e6ba86908499ab91dc63be80": "pubg-insight-web:f8e7ab1f75715c19e6ba86908499ab91dc63be80 (debian 12.15)",
+    "pubg-insight-backend:f8e7ab1f75715c19e6ba86908499ab91dc63be80": "pubg-insight-backend:f8e7ab1f75715c19e6ba86908499ab91dc63be80 (debian 12.15)",
+    "pubg-insight-web:792bf2909fd4cb6cc13187198be10131dede7a75": "pubg-insight-web:792bf2909fd4cb6cc13187198be10131dede7a75 (debian 12.15)",
+    "pubg-insight-backend:792bf2909fd4cb6cc13187198be10131dede7a75": "pubg-insight-backend:792bf2909fd4cb6cc13187198be10131dede7a75 (debian 12.15)",
+    "pubg-insight-web:c0f31302cf675d8ea7d72d3cf72282dba95bad01": "pubg-insight-web:c0f31302cf675d8ea7d72d3cf72282dba95bad01 (debian 12.15)",
+    "pubg-insight-backend:c0f31302cf675d8ea7d72d3cf72282dba95bad01": "pubg-insight-backend:c0f31302cf675d8ea7d72d3cf72282dba95bad01 (debian 12.15)",
+    "pubg-insight-web:2064b66111582827a099a572fb150cc64ecaf870": "pubg-insight-web:2064b66111582827a099a572fb150cc64ecaf870 (debian 12.15)",
+    "pubg-insight-backend:2064b66111582827a099a572fb150cc64ecaf870": "pubg-insight-backend:2064b66111582827a099a572fb150cc64ecaf870 (debian 12.15)",
+    "pubg-insight-web:cea06c1a57ac1bd1d8510d7c0e8ebc384e485b92": "pubg-insight-web:cea06c1a57ac1bd1d8510d7c0e8ebc384e485b92 (debian 12.15)",
+    "pubg-insight-backend:cea06c1a57ac1bd1d8510d7c0e8ebc384e485b92": "pubg-insight-backend:cea06c1a57ac1bd1d8510d7c0e8ebc384e485b92 (debian 12.15)",
+    "pubg-insight-web:3a803822ea6a33615d88df134a72f4ea55bd8b97": "pubg-insight-web:3a803822ea6a33615d88df134a72f4ea55bd8b97 (debian 12.15)",
+    "pubg-insight-backend:3a803822ea6a33615d88df134a72f4ea55bd8b97": "pubg-insight-backend:3a803822ea6a33615d88df134a72f4ea55bd8b97 (debian 12.15)",
+    "pubg-insight-web:d262fc977238abba45974bbacfafe2f6275611d4": "pubg-insight-web:d262fc977238abba45974bbacfafe2f6275611d4 (debian 12.15)",
+    "pubg-insight-backend:d262fc977238abba45974bbacfafe2f6275611d4": "pubg-insight-backend:d262fc977238abba45974bbacfafe2f6275611d4 (debian 12.15)",
+    "pubg-insight-web:dd0f7ed372c37cd808f0ead878df0fe145092c65": "pubg-insight-web:dd0f7ed372c37cd808f0ead878df0fe145092c65 (debian 12.15)",
+    "pubg-insight-backend:dd0f7ed372c37cd808f0ead878df0fe145092c65": "pubg-insight-backend:dd0f7ed372c37cd808f0ead878df0fe145092c65 (debian 12.15)",
+    "pubg-insight-web:ac14733c7b9174012f7885fd0687560f298b888c": "pubg-insight-web:ac14733c7b9174012f7885fd0687560f298b888c (debian 12.15)",
+    "pubg-insight-backend:ac14733c7b9174012f7885fd0687560f298b888c": "pubg-insight-backend:ac14733c7b9174012f7885fd0687560f298b888c (debian 12.15)",
+    "pubg-insight-web:b4b5bcf3d9132890c04978c81ed6eef1dd69a974": "pubg-insight-web:b4b5bcf3d9132890c04978c81ed6eef1dd69a974 (debian 12.15)",
+    "pubg-insight-backend:b4b5bcf3d9132890c04978c81ed6eef1dd69a974": "pubg-insight-backend:b4b5bcf3d9132890c04978c81ed6eef1dd69a974 (debian 12.15)",
+    "pubg-insight-web:24197c998cf2f3508c3c131908cf6ab37a429f0b": "pubg-insight-web:24197c998cf2f3508c3c131908cf6ab37a429f0b (debian 12.15)",
+    "pubg-insight-backend:24197c998cf2f3508c3c131908cf6ab37a429f0b": "pubg-insight-backend:24197c998cf2f3508c3c131908cf6ab37a429f0b (debian 12.15)",
+    "pubg-insight-web:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe": "pubg-insight-web:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe (debian 12.15)",
+    "pubg-insight-backend:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe": "pubg-insight-backend:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe (debian 12.15)",
+    "pubg-insight-web:ac715866a837a069bfa447d05999715660fe9815": "pubg-insight-web:ac715866a837a069bfa447d05999715660fe9815 (debian 12.15)",
+    "pubg-insight-backend:ac715866a837a069bfa447d05999715660fe9815": "pubg-insight-backend:ac715866a837a069bfa447d05999715660fe9815 (debian 12.15)",
+    "pubg-insight-web:3c337b68bc361bd69f89ae0b5e8cc3d494292d68": "pubg-insight-web:3c337b68bc361bd69f89ae0b5e8cc3d494292d68 (debian 12.15)",
+    "pubg-insight-backend:3c337b68bc361bd69f89ae0b5e8cc3d494292d68": "pubg-insight-backend:3c337b68bc361bd69f89ae0b5e8cc3d494292d68 (debian 12.15)",
+    "pubg-insight-web:461f79807b93d3a3bb5a908df35a46e397c130d6": "pubg-insight-web:461f79807b93d3a3bb5a908df35a46e397c130d6 (debian 12.15)",
+    "pubg-insight-backend:461f79807b93d3a3bb5a908df35a46e397c130d6": "pubg-insight-backend:461f79807b93d3a3bb5a908df35a46e397c130d6 (debian 12.15)",
+    "pubg-insight-web:2e92dc7bb90013cd5385c04843e91ec732d31bbb": "pubg-insight-web:2e92dc7bb90013cd5385c04843e91ec732d31bbb (debian 12.15)",
+    "pubg-insight-backend:2e92dc7bb90013cd5385c04843e91ec732d31bbb": "pubg-insight-backend:2e92dc7bb90013cd5385c04843e91ec732d31bbb (debian 12.15)"
+  },
+  "image_artifact_ids": {
+    "pubg-insight-web:dev": "sha256:dae218eadc42a778957ccecb6c28c92153cfb617e81a2389a62992c7ca4f057c",
+    "pubg-insight-backend:dev": "sha256:5ef95e69e0c7adff5f8fb58dbb9f560c81821aedbe9d7e848c1f835f6d0ef5bc",
+    "pubg-insight-web:p9-candidate-local": "sha256:3fcf6c1008c0d7c1234240905a4c8571cd22984ec0a460b64e0c813eae90563f",
+    "pubg-insight-backend:p9-candidate-local": "sha256:db3dd9e2d3a9a9fafc405dd652dd335dcf585ef0f4c2f961cfd7673ff86654e8",
+    "pubg-insight-web:f8e7ab1f75715c19e6ba86908499ab91dc63be80": "sha256:77ebcaf60042b029a0f9f860fd39a07af700ef2660a4c554f1a6fa1fcb0a3d9f",
+    "pubg-insight-backend:f8e7ab1f75715c19e6ba86908499ab91dc63be80": "sha256:2124c2e24ed6c1c3c4457e6339205d746c26682bb20b796090479bb1c4bd4cf1",
+    "pubg-insight-web:792bf2909fd4cb6cc13187198be10131dede7a75": "sha256:ba80c2efd0eaf2377f37dc6e8f08d693a662963a8f278fbf0669884362091dc0",
+    "pubg-insight-backend:792bf2909fd4cb6cc13187198be10131dede7a75": "sha256:6c5279ae8d28d2aa2b590c1c55eeeb537e7a1a48b5503f885271fead01c0ac0d",
+    "pubg-insight-web:c0f31302cf675d8ea7d72d3cf72282dba95bad01": "sha256:e8549fa8e21cf4618f32c8bf9ede24ed278e16aecbc4b58d5c590d572d471362",
+    "pubg-insight-backend:c0f31302cf675d8ea7d72d3cf72282dba95bad01": "sha256:647f7dd66e4742318b2e3b2585cc26923744836db570bfb6479dff3084bedc6f",
+    "pubg-insight-web:2064b66111582827a099a572fb150cc64ecaf870": "sha256:a0eb99bf527d27e08d6bf939919e4e4d0f7d8c8ea8bb27407535a321e57bdb7e",
+    "pubg-insight-backend:2064b66111582827a099a572fb150cc64ecaf870": "sha256:ece4e5167ad189b14993afda83a91a03b382ba41f1aa9495f291c37711ca8535",
+    "pubg-insight-web:cea06c1a57ac1bd1d8510d7c0e8ebc384e485b92": "sha256:483efe0a18920912d0d4b8f5487d11bf3017cd1b783cae8d1334e3d65257e484",
+    "pubg-insight-backend:cea06c1a57ac1bd1d8510d7c0e8ebc384e485b92": "sha256:f2f8103418be011a36558c14337ba4d65f45a2a7686969ff47b76b0f9cbbbc71",
+    "pubg-insight-web:3a803822ea6a33615d88df134a72f4ea55bd8b97": "sha256:8b37fb9d2b4384efe7b7a676cc12de03d6078354f167a0735d29b7dfb0417d1c",
+    "pubg-insight-backend:3a803822ea6a33615d88df134a72f4ea55bd8b97": "sha256:0de74fe95bf8c44ac1c49ef8ac2f33075807ee69e5d575214ca0e8a406bc554a",
+    "pubg-insight-web:d262fc977238abba45974bbacfafe2f6275611d4": "sha256:ba1e8d4b84233134e73eae1d092ae9bcc047966274c57ab82a22e6938e261377",
+    "pubg-insight-backend:d262fc977238abba45974bbacfafe2f6275611d4": "sha256:93212fae0ca028c9a71cab8038f4f3ee1cea027be445420eecfe50f5c5e26e19",
+    "pubg-insight-web:dd0f7ed372c37cd808f0ead878df0fe145092c65": "sha256:7566b8d7c21ae594a5b913fa78b9a3a980081fd5402901f93d6084b368543578",
+    "pubg-insight-backend:dd0f7ed372c37cd808f0ead878df0fe145092c65": "sha256:875d0a9ca81db8658d9d9e63a69708ca7050c2b04f4331f26c1f8b26de70e5b3",
+    "pubg-insight-web:ac14733c7b9174012f7885fd0687560f298b888c": "sha256:e13d7cce747811c7f5377f033bd54502ddd0b6c8802eb7863add552a7e1c643a",
+    "pubg-insight-backend:ac14733c7b9174012f7885fd0687560f298b888c": "sha256:05d8c6492aaec1f5e2c2c98b5a83d586bed7bc5c64b86118968d67f00ce457a4",
+    "pubg-insight-web:b4b5bcf3d9132890c04978c81ed6eef1dd69a974": "sha256:297842b9bc1c919ce90167f2d6633674bbb58d548c62515478458bcbf0cd65f8",
+    "pubg-insight-backend:b4b5bcf3d9132890c04978c81ed6eef1dd69a974": "sha256:2b8eff3d2a4ff232c31b7f6e619885bd19532bfe8fcdc5d30828833921e69497",
+    "pubg-insight-web:24197c998cf2f3508c3c131908cf6ab37a429f0b": "sha256:bf05244f4c55e905a533cee8b634acb61c099566c84197cc4d90c3301a4af21b",
+    "pubg-insight-backend:24197c998cf2f3508c3c131908cf6ab37a429f0b": "sha256:c7e1b25f0e6eb8d3f4460f9d6b7a4e6203d1064d858d72bfbc8b7b4b5848da82",
+    "pubg-insight-web:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe": "sha256:b13eab92b55c64f7ca8af7ea5d83c6ebdfef690f483119e5e78f53ba734d728a",
+    "pubg-insight-backend:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe": "sha256:dcac0b232fefefe7b82f75a2817d56ce7a06da0b1b781d39494648e279de627e",
+    "pubg-insight-web:ac715866a837a069bfa447d05999715660fe9815": "sha256:1766d50da460ac16875b211ff8b8bc5e3680560e4b4e7503f4d0b7bd18ca7ba6",
+    "pubg-insight-backend:ac715866a837a069bfa447d05999715660fe9815": "sha256:b8cd985d15cbf65bbafa1d51838fc27bcff5169bcd0b3604d0148fddf3971a2e",
+    "pubg-insight-web:3c337b68bc361bd69f89ae0b5e8cc3d494292d68": "sha256:f731fb94780226a33a76bdf311d71748743ede35a467616497702dfe52c9f8fd",
+    "pubg-insight-backend:3c337b68bc361bd69f89ae0b5e8cc3d494292d68": "sha256:47f603b5c6c6459ee62a53afd126e2e0ea8529ea15b09a71bb4229945e2078d0",
+    "pubg-insight-web:461f79807b93d3a3bb5a908df35a46e397c130d6": "sha256:ecf9e067af5fff16333a6b55b761dd07661fed32d5c49cdb8d1b0af594c554cb",
+    "pubg-insight-backend:461f79807b93d3a3bb5a908df35a46e397c130d6": "sha256:3818741bab2b59c3e79c1c951bb7033b70e8d04bbfbdbc8467cda8e78a953a7b",
+    "pubg-insight-web:2e92dc7bb90013cd5385c04843e91ec732d31bbb": "sha256:cd40dbe2182ca33bb4912610cab6ee428c9f549e3138291e90fd760ecb864e7d",
+    "pubg-insight-backend:2e92dc7bb90013cd5385c04843e91ec732d31bbb": "sha256:b31a2bca958568695e9c4f1f0dc65fd5bc7aa60b9e7cc809615553a34d3aaeef"
+  },
+  "os_exceptions": [
+    {
+      "vulnerability_id": "CVE-2023-45853",
+      "installed_version": "1:1.2.13.dfsg-1",
+      "fixed_version": "",
+      "severity": "CRITICAL",
+      "status": "will_not_fix",
+      "packages": [
+        "zlib1g"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2025-69720",
+      "installed_version": "6.4-4",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "libtinfo6",
+        "ncurses-base",
+        "ncurses-bin"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-13221",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version": "",
+      "severity": "CRITICAL",
+      "status": "affected",
+      "packages": [
+        "perl-base"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-16742",
+      "installed_version": "252.39-1~deb12u2",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "packages": [
+        "libsystemd0",
+        "libudev1"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-41992",
+      "installed_version": "1.12-1",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "packages": [
+        "gzip"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-42496",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version": "",
+      "severity": "CRITICAL",
+      "status": "fix_deferred",
+      "packages": [
+        "perl-base"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-42497",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "packages": [
+        "perl-base"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-48962",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "perl-base"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-53613",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "bsdutils"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-53613",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "libblkid1",
+        "libmount1",
+        "libsmartcols1",
+        "libuuid1",
+        "mount",
+        "util-linux",
+        "util-linux-extra"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-54369",
+      "installed_version": "2.3.1-3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "packages": [
+        "libacl1"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-57432",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "perl-base"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-57433",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "perl-base"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-76642",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "bsdutils"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-76642",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "libblkid1",
+        "libmount1",
+        "libsmartcols1",
+        "libuuid1",
+        "mount",
+        "util-linux",
+        "util-linux-extra"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-78408",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "bsdutils"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-78408",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "libblkid1",
+        "libmount1",
+        "libsmartcols1",
+        "libuuid1",
+        "mount",
+        "util-linux",
+        "util-linux-extra"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-78409",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "bsdutils"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-78409",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "libblkid1",
+        "libmount1",
+        "libsmartcols1",
+        "libuuid1",
+        "mount",
+        "util-linux",
+        "util-linux-extra"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-78410",
+      "installed_version": "1:2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "bsdutils"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-78410",
+      "installed_version": "2.38.1-5+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "affected",
+      "packages": [
+        "libblkid1",
+        "libmount1",
+        "libsmartcols1",
+        "libuuid1",
+        "mount",
+        "util-linux",
+        "util-linux-extra"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-8376",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version": "",
+      "severity": "CRITICAL",
+      "status": "affected",
+      "packages": [
+        "perl-base"
+      ]
+    },
+    {
+      "vulnerability_id": "CVE-2026-9538",
+      "installed_version": "5.36.0-7+deb12u3",
+      "fixed_version": "",
+      "severity": "HIGH",
+      "status": "fix_deferred",
+      "packages": [
+        "perl-base"
+      ]
+    }
+  ],
+  "metadata_exceptions": [
+    {
+      "image": "pubg-insight-backend:dev",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the final backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:dev",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the final backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:p9-candidate-local",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the final backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:p9-candidate-local",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the final backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:f8e7ab1f75715c19e6ba86908499ab91dc63be80",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:f8e7ab1f75715c19e6ba86908499ab91dc63be80",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:792bf2909fd4cb6cc13187198be10131dede7a75",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact ARM64 rollback backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:792bf2909fd4cb6cc13187198be10131dede7a75",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact ARM64 rollback backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:c0f31302cf675d8ea7d72d3cf72282dba95bad01",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact final ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:c0f31302cf675d8ea7d72d3cf72282dba95bad01",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact final ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:2064b66111582827a099a572fb150cc64ecaf870",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P12 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:2064b66111582827a099a572fb150cc64ecaf870",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P12 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:cea06c1a57ac1bd1d8510d7c0e8ebc384e485b92",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P12 rerelease ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:cea06c1a57ac1bd1d8510d7c0e8ebc384e485b92",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P12 rerelease ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:3a803822ea6a33615d88df134a72f4ea55bd8b97",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P12 theme-hotfix ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:3a803822ea6a33615d88df134a72f4ea55bd8b97",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P12 theme-hotfix ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:d262fc977238abba45974bbacfafe2f6275611d4",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P13 hotfix ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:d262fc977238abba45974bbacfafe2f6275611d4",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P13 hotfix ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:dd0f7ed372c37cd808f0ead878df0fe145092c65",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P14 maintenance ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:dd0f7ed372c37cd808f0ead878df0fe145092c65",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P14 maintenance ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:ac14733c7b9174012f7885fd0687560f298b888c",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P15A Kakao release ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:ac14733c7b9174012f7885fd0687560f298b888c",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P15A Kakao release ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:b4b5bcf3d9132890c04978c81ed6eef1dd69a974",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P15P performance release ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:b4b5bcf3d9132890c04978c81ed6eef1dd69a974",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P15P performance release ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:24197c998cf2f3508c3c131908cf6ab37a429f0b",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P17 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:24197c998cf2f3508c3c131908cf6ab37a429f0b",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P17 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact c643 P17 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact c643 P17 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:ac715866a837a069bfa447d05999715660fe9815",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact ac715 P17 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:ac715866a837a069bfa447d05999715660fe9815",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact ac715 P17 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:3c337b68bc361bd69f89ae0b5e8cc3d494292d68",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P19 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:3c337b68bc361bd69f89ae0b5e8cc3d494292d68",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P19 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:461f79807b93d3a3bb5a908df35a46e397c130d6",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P21 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:461f79807b93d3a3bb5a908df35a46e397c130d6",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P21 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:2e92dc7bb90013cd5385c04843e91ec732d31bbb",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "CVE-2025-47273",
+      "installed_version": "70.3.0",
+      "fixed_version": "78.1.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "setuptools"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports setuptools, but a fresh importlib.metadata probe in the exact P30 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    },
+    {
+      "image": "pubg-insight-backend:2e92dc7bb90013cd5385c04843e91ec732d31bbb",
+      "class": "lang-pkgs",
+      "target": "Python",
+      "vulnerability_id": "GHSA-6v7p-g79w-8964",
+      "installed_version": "1.1.2",
+      "fixed_version": "1.2.1",
+      "severity": "HIGH",
+      "status": "fixed",
+      "packages": [
+        "msgpack"
+      ],
+      "disposition": "scanner-metadata-not-runtime",
+      "reason": "Trivy base-image language metadata reports msgpack, but a fresh importlib.metadata probe in the exact P30 ARM64 backend runtime reports it absent. Any metadata/runtime drift fails re-evaluation."
+    }
+  ],
+  "image_evidence": {
+    "pubg-insight-web:d262fc977238abba45974bbacfafe2f6275611d4": ".agent/evidence/2026-09-21-phase13-p13-04H-hotfix-security-review.md",
+    "pubg-insight-backend:d262fc977238abba45974bbacfafe2f6275611d4": ".agent/evidence/2026-09-21-phase13-p13-04H-hotfix-security-review.md",
+    "pubg-insight-web:dd0f7ed372c37cd808f0ead878df0fe145092c65": ".agent/evidence/2026-09-21-phase14-p14-06-security-review.md",
+    "pubg-insight-backend:dd0f7ed372c37cd808f0ead878df0fe145092c65": ".agent/evidence/2026-09-21-phase14-p14-06-security-review.md",
+    "pubg-insight-web:ac14733c7b9174012f7885fd0687560f298b888c": ".agent/evidence/2026-09-22-phase15a-p15a-06-security-review.md",
+    "pubg-insight-backend:ac14733c7b9174012f7885fd0687560f298b888c": ".agent/evidence/2026-09-22-phase15a-p15a-06-security-review.md",
+    "pubg-insight-web:b4b5bcf3d9132890c04978c81ed6eef1dd69a974": ".agent/evidence/2026-09-22-phase15p-p15p-07-security-review.md",
+    "pubg-insight-backend:b4b5bcf3d9132890c04978c81ed6eef1dd69a974": ".agent/evidence/2026-09-22-phase15p-p15p-07-security-review.md",
+    "pubg-insight-web:24197c998cf2f3508c3c131908cf6ab37a429f0b": ".agent/evidence/2026-09-22-phase17-p17-02-security-review.md",
+    "pubg-insight-backend:24197c998cf2f3508c3c131908cf6ab37a429f0b": ".agent/evidence/2026-09-22-phase17-p17-02-security-review.md",
+    "pubg-insight-web:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe": ".agent/evidence/2026-09-23-phase17-p17-02-security-review-c643.md",
+    "pubg-insight-backend:c64360e9abb267cecb0cceb124b6e4dfa42f2fbe": ".agent/evidence/2026-09-23-phase17-p17-02-security-review-c643.md",
+    "pubg-insight-web:ac715866a837a069bfa447d05999715660fe9815": ".agent/evidence/2026-09-23-phase17-p17-02-security-review-ac715.md",
+    "pubg-insight-backend:ac715866a837a069bfa447d05999715660fe9815": ".agent/evidence/2026-09-23-phase17-p17-02-security-review-ac715.md",
+    "pubg-insight-web:3c337b68bc361bd69f89ae0b5e8cc3d494292d68": ".agent/evidence/2026-09-24-phase19-p19-01-artifacts-security.md",
+    "pubg-insight-backend:3c337b68bc361bd69f89ae0b5e8cc3d494292d68": ".agent/evidence/2026-09-24-phase19-p19-01-artifacts-security.md",
+    "pubg-insight-web:461f79807b93d3a3bb5a908df35a46e397c130d6": ".agent/evidence/2026-09-25-phase21-p21-01-artifacts-security.md",
+    "pubg-insight-backend:461f79807b93d3a3bb5a908df35a46e397c130d6": ".agent/evidence/2026-09-25-phase21-p21-01-artifacts-security.md",
+    "pubg-insight-web:2e92dc7bb90013cd5385c04843e91ec732d31bbb": ".agent/evidence/2026-09-27-phase30-p30-02-immutable-candidate-artifacts.md",
+    "pubg-insight-backend:2e92dc7bb90013cd5385c04843e91ec732d31bbb": ".agent/evidence/2026-09-27-phase30-p30-02-immutable-candidate-artifacts.md"
+  }
+}

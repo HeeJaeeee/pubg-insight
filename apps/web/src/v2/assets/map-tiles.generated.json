@@ -1,0 +1,94 @@
+{
+  "source_commit": "32b13b51128b8d8909ae5e77f3b833e01230b24d",
+  "tileSize": 256,
+  "maps": {
+    "Camp_Jackal": {
+      "dir": "Camp_Jackal",
+      "maxZoom": 4,
+      "oid": "525d29d5215bce9e1031f22d91fc256d6e24aa4264f1ee17ffeec9e169275201",
+      "source": "Assets/Maps/Camp_Jackal_Main_No_Text_High_Res.png",
+      "files": 341,
+      "bytes": 1833684
+    },
+    "Deston": {
+      "dir": "Deston",
+      "maxZoom": 5,
+      "oid": "4294dafd871b20d3885e46352b9e2329244544debd54bb4c8c5c74ea092bc1b4",
+      "source": "Assets/Maps/Deston_Main_No_Text_High_Res.png",
+      "files": 1365,
+      "bytes": 9125418
+    },
+    "Erangel": {
+      "dir": "Erangel",
+      "maxZoom": 5,
+      "oid": "95cfc674988affbf880ac8786ff8db9a104d11069adc3b214ba3490f7822ae42",
+      "source": "Assets/Maps/Erangel_Main_No_Text_High_Res.png",
+      "files": 1365,
+      "bytes": 11198928
+    },
+    "Haven": {
+      "dir": "Haven",
+      "maxZoom": 4,
+      "oid": "cf82799c89056ccf3d12ae3436124ffb387a53f8c7f805e559464b236dd0a79d",
+      "source": "Assets/Maps/Haven_Main_No_Text_High_Res.png",
+      "files": 341,
+      "bytes": 2444748
+    },
+    "Karakin": {
+      "dir": "Karakin",
+      "maxZoom": 4,
+      "oid": "30d0795ef0c0d0bb7e8cc9ba6218f6065406125b0a62afb07e6cbec895d94596",
+      "source": "Assets/Maps/Karakin_Main_No_Text_High_Res.png",
+      "files": 341,
+      "bytes": 2965584
+    },
+    "Miramar": {
+      "dir": "Miramar",
+      "maxZoom": 5,
+      "oid": "335f6bf00cf4f828d401fc17cc0373704fcdcd94a38bd809c3f7d74d626c14c9",
+      "source": "Assets/Maps/Miramar_Main_No_Text_High_Res.png",
+      "files": 1365,
+      "bytes": 15550396
+    },
+    "Paramo": {
+      "dir": "Paramo",
+      "maxZoom": 4,
+      "oid": "ea3366e5ddfa5f4acbf188b25488d503b3ae383c037056c1e01841560933d207",
+      "source": "Assets/Maps/Paramo_Main_No_Text_High_Res.png",
+      "files": 341,
+      "bytes": 2508862
+    },
+    "Rondo": {
+      "dir": "Rondo",
+      "maxZoom": 5,
+      "oid": "f40fbd366ee47d7433b042ff622d55fc3db4c4bea5fe40d1b151bd1025849491",
+      "source": "Assets/Maps/Rondo_Main_No_Text_High_Res.png",
+      "files": 1365,
+      "bytes": 17238600
+    },
+    "Sanhok": {
+      "dir": "Sanhok",
+      "maxZoom": 4,
+      "oid": "a714cf7f6168f2817d23e0f2aa076ae414303ab4176e95195feffd2ad7820d0f",
+      "source": "Assets/Maps/Sanhok_Main_No_Text_High_Res.png",
+      "files": 341,
+      "bytes": 2357552
+    },
+    "Taego": {
+      "dir": "Taego",
+      "maxZoom": 5,
+      "oid": "8519a6cfba6b1c1d8e3430596ace440557a3472db807ebae7f4a039696f852d0",
+      "source": "Assets/Maps/Taego_Main_No_Text_High_Res.png",
+      "files": 1365,
+      "bytes": 11327632
+    },
+    "Vikendi": {
+      "dir": "Vikendi",
+      "maxZoom": 5,
+      "oid": "e9b0e2d611f615d71a3d68b021de8d5350c4f596080f38915377f5e9feaefd9c",
+      "source": "Assets/Maps/Vikendi_Main_No_Text_High_Res.png",
+      "files": 1365,
+      "bytes": 12705194
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "data": {
+    "type": "match",
+    "id": "00000000-0000-0000-0000-000000000001",
+    "attributes": {
+      "createdAt": "2026-01-02T00:00:00Z",
+      "duration": 1200,
+      "gameMode": "squad-fpp",
+      "mapName": "Erangel_Main",
+      "isCustomMatch": false,
+      "isEventMatch": false,
+      "matchType": "official",
+      "seasonState": "progress",
+      "shardId": "steam",
+      "stats": null,
+      "titleId": "steam"
+    },
+    "relationships": {
+      "rosters": {
+        "data": [
+          { "type": "roster", "id": "00000000-0000-0000-0000-000000000101" }
+        ]
+      },
+      "participants": {
+        "data": [
+          { "type": "participant", "id": "00000000-0000-0000-0000-000000000201" }
+        ]
+      },
+      "assets": {
+        "data": [
+          { "type": "asset", "id": "00000000-0000-0000-0000-000000000301" }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "type": "roster",
+      "id": "00000000-0000-0000-0000-000000000101",
+      "attributes": {
+        "shardId": "steam",
+        "stats": { "rank": 3, "teamId": 7 }
+      },
+      "relationships": {
+        "participants": {
+          "data": [
+            { "type": "participant", "id": "00000000-0000-0000-0000-000000000201" }
+          ]
+        },
+        "team": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "participant",
+      "id": "00000000-0000-0000-0000-000000000201",
+      "attributes": {
+        "actor": "",
+        "shardId": "steam",
+        "stats": {
+          "DBNOs": 1,
+          "assists": 0,
+          "boosts": 2,
+          "damageDealt": 240.5,
+          "deathType": "byplayer",
+          "headshotKills": 1,
+          "heals": 3,
+          "killPlace": 4,
+          "killStreaks": 1,
+          "kills": 2,
+          "longestKill": 55.3,
+          "name": "WiskyNINJA",
+          "playerId": "account.0000000000000001",
+          "revives": 0,
+          "rideDistance": 100.2,
+          "roadKills": 0,
+          "swimDistance": 12.5,
+          "teamKills": 0,
+          "timeSurvived": 1150.4,
+          "vehicleDestroys": 0,
+          "walkDistance": 2200.7,
+          "weaponsAcquired": 3,
+          "winPlace": 3
+        }
+      }
+    },
+    {
+      "type": "asset",
+      "id": "00000000-0000-0000-0000-000000000301",
+      "attributes": {
+        "URL": "https://telemetry-cdn.pubg.com/steam/2026/01/02/0/0/00000000-0000-0000-0000-000000000001-telemetry.json",
+        "createdAt": "2026-01-02T00:20:00Z",
+        "description": "",
+        "name": "telemetry"
+      }
+    }
+  ],
+  "links": {},
+  "meta": {}
+}

@@ -1,0 +1,63 @@
+/* button on top, "최근 갱신 …" underneath (never beside it) */
+.root {
+  display: inline-grid;
+  justify-items: start;
+  gap: 6px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v2-s2);
+  min-height: 44px;
+  padding: 0 var(--v2-s4);
+  border: 0;
+  background: var(--v2-signal);
+  color: var(--v2-signal-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.button:hover:not(:disabled) {
+  background: var(--v2-signal-hot);
+}
+.button:focus-visible {
+  outline: 2px solid var(--v2-ink);
+  outline-offset: 3px;
+}
+.button:disabled {
+  cursor: not-allowed;
+  background: var(--v2-steel-3);
+  color: var(--v2-ink-2);
+}
+/* progress ring, shown only while a refresh is running */
+.icon {
+  display: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+.button[data-busy] .icon {
+  display: inline-block;
+  /* bounded: covers the 60 s the page watches a refresh (70 x 0.9 s) */
+  animation: v2-refresh-spin 900ms linear 0s 70;
+}
+@keyframes v2-refresh-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button[data-busy] .icon {
+    animation: none;
+  }
+}
+.note {
+  font-size: 13px;
+  color: var(--v2-ink-3);
+  white-space: normal;
+}

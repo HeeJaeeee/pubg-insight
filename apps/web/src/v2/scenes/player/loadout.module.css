@@ -1,0 +1,678 @@
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--v2-s5);
+  padding: var(--v2-s10) var(--v2-gutter) var(--v2-s12);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--v2-s4);
+}
+.title {
+  margin: var(--v2-s2) 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.context {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--v2-signal);
+  box-shadow: inset 0 0 0 1px rgb(242 194 48 / 40%);
+}
+
+/* ------------------------------------------------------------ bench layout */
+/* Fixed bench geometry: switching weapon/attachment never changes the height
+   of anything between the nameplate and the film strip. */
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-rows: 600px;
+  gap: 2px;
+  background: var(--v2-edge);
+}
+
+.stage {
+  min-height: 0;
+  height: 100%;
+}
+
+.nameplate {
+  display: flex;
+  align-items: baseline;
+  gap: var(--v2-s2) var(--v2-s5);
+  min-height: clamp(48px, 5.4vw, 88px);
+  margin-top: var(--v2-s2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* light sweep masked to the weapon's own alpha: it only lights the weapon */
+.sweepMask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.sweepBand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  opacity: 0;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 244 214 / 30%) 42%, rgb(255 250 235 / 58%) 50%, rgb(255 244 214 / 30%) 58%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+/* in-frame bay for slots without a mount point (canted sight, unknown slots, icon-only weapons) */
+.bay {
+  position: absolute;
+  left: var(--v2-s5);
+  bottom: var(--v2-s5);
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v2-s4);
+  max-width: calc(100% - 40px);
+}
+.baySlot {
+  display: grid;
+  gap: 6px;
+}
+
+/* tour/demo highlight */
+.bench[data-focus="metrics"] .metrics,
+.bench[data-focus="detail"] .detail {
+  box-shadow: inset 0 0 0 1px var(--v2-signal), 0 0 0 4px rgb(242 194 48 / 14%);
+  transition: box-shadow var(--v2-dur-select);
+}
+.bench[data-focus="slots"] .chipChoices {
+  box-shadow: 0 0 0 1px var(--v2-signal), 0 0 18px rgb(242 194 48 / 30%);
+}
+.weaponClass {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--v2-ink-3);
+}
+.weaponName {
+  font-family: var(--v2-font-display);
+  font-size: clamp(48px, 5.4vw, 88px);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  color: var(--v2-ink);
+}
+
+.renderBox {
+  position: absolute;
+  inset: 24px 3%;
+  margin: auto;
+  aspect-ratio: 1600 / 1096;
+  max-height: calc(100% - 48px);
+  max-width: 94%;
+}
+.renderInner {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.render {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 30px rgb(0 0 0 / 55%)) brightness(1.12) contrast(1.06);
+  user-select: none;
+  pointer-events: none;
+}
+.render[data-kind="icon"] {
+  padding: 18%;
+  filter: drop-shadow(0 20px 20px rgb(0 0 0 / 55%));
+}
+.unknownObject {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--v2-s2);
+  height: 100%;
+  color: var(--v2-ink-3);
+  text-align: center;
+}
+.unknownObject span {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--v2-ink-2);
+}
+.unknownObject small {
+  font-size: 13px;
+}
+
+.leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.leaders polyline {
+  fill: none;
+  stroke: rgb(236 234 228 / 30%);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  transition: stroke var(--v2-dur-select);
+}
+.leaders polyline[data-active="true"] {
+  stroke: var(--v2-signal);
+  stroke-dasharray: none;
+}
+
+.anchor {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
+  background: var(--v2-canvas);
+  box-shadow: 0 0 0 2px rgb(236 234 228 / 70%), 0 0 0 6px rgb(0 0 0 / 35%);
+  transform: rotate(45deg);
+  pointer-events: none;
+  transition: background-color var(--v2-dur-select), box-shadow var(--v2-dur-select);
+}
+.anchor[data-active="true"] {
+  background: var(--v2-signal);
+  box-shadow: 0 0 0 2px var(--v2-signal), 0 0 0 7px rgb(242 194 48 / 22%);
+}
+
+.chip {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  translate: -50% 0;
+}
+.chip[data-edge="top"] {
+  top: 0;
+}
+.chip[data-edge="bottom"] {
+  bottom: 0;
+}
+.chipSlot {
+  padding: 0 5px;
+  background: rgb(6 8 9 / 60%);
+  border-radius: var(--v2-radius-1);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--v2-ink-3);
+}
+.chipChoices {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: rgb(6 8 9 / 78%);
+  box-shadow: 0 0 0 1px var(--v2-edge-strong);
+  backdrop-filter: blur(6px);
+}
+.chipTop {
+  max-width: 180px;
+  overflow: hidden;
+  padding: 1px 6px;
+  font-size: 12px;
+  color: var(--v2-ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* a plate under the caption: it stays readable over the gun and any leader line */
+  background: rgb(6 8 9 / 72%);
+  border-radius: var(--v2-radius-1);
+}
+.chipTop em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--v2-ink);
+}
+
+/* attachment renders are dark objects: each sits on its own small lit plate */
+.choice {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle at 50% 38%, rgb(255 240 210 / 22%), rgb(255 240 210 / 5%) 60%, transparent 75%), var(--v2-steel-2);
+  cursor: pointer;
+  transition: background-color var(--v2-dur-hover), box-shadow var(--v2-dur-hover);
+}
+.choice:hover {
+  box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
+}
+.choice[aria-pressed="true"] {
+  background: radial-gradient(circle at 50% 38%, rgb(255 226 150 / 35%), rgb(242 194 48 / 10%) 60%, transparent 80%), var(--v2-steel-3);
+  box-shadow: inset 0 0 0 1px var(--v2-signal);
+}
+.attIcon {
+  object-fit: contain;
+  filter: brightness(1.7) contrast(1.05) drop-shadow(0 2px 3px rgb(0 0 0 / 60%));
+}
+.attIconUnknown {
+  display: grid;
+  place-items: center;
+  color: var(--v2-ink-2);
+}
+.attIconUnknown svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ------------------------------------------------------------ readout */
+.readout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--v2-steel-1);
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0;
+  background: var(--v2-edge);
+}
+.metric {
+  display: grid;
+  gap: 6px;
+  padding: var(--v2-s3) var(--v2-s4);
+  background: var(--v2-steel-1);
+}
+.metric dt {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--v2-ink-3);
+}
+.metric dd {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.metric[data-tone="signal"] dd {
+  color: var(--v2-signal);
+}
+.metric small {
+  margin-left: 4px;
+  font-family: var(--v2-font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--v2-ink-3);
+}
+
+/* sized so a selected part's whole analysis fits without scrolling (checked at 1440/1280/1024) */
+.detail {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--v2-s4);
+  box-shadow: inset 0 1px 0 var(--v2-edge);
+}
+.detail[data-empty="true"] {
+  display: grid;
+  align-content: center;
+}
+.hint {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--v2-ink-3);
+}
+.detailBody {
+  display: grid;
+  gap: var(--v2-s3);
+}
+.detailHead {
+  display: flex;
+  align-items: center;
+  gap: var(--v2-s4);
+}
+.detailHead img,
+.detailHead .attIconUnknown {
+  box-sizing: content-box;
+  padding: 10px;
+  background: radial-gradient(circle at 50% 38%, rgb(255 240 210 / 24%), transparent 70%), var(--v2-steel-2);
+  box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
+}
+.detailName {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.detailStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0;
+  background: var(--v2-edge);
+}
+.detailStats .metric {
+  padding: var(--v2-s2) var(--v2-s3);
+}
+.detailStats .metric dd {
+  font-size: 24px;
+}
+.delta {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v2-ink-2);
+}
+.delta[data-direction="up"] {
+  color: var(--v2-signal);
+}
+.caveat {
+  margin: 0;
+  font-size: 12px;
+  color: var(--v2-ink-3);
+}
+
+/* ------------------------------------------------------------ narrow-screen slot rail */
+.rail {
+  display: none;
+}
+
+.bench[data-stage-only="true"],
+.bench[data-stage-only="true"][data-compact="true"] {
+  grid-template-rows: 520px;
+}
+.bench[data-stage-only="true"] .readout {
+  display: none;
+}
+
+/* ------------------------------------------------------------ compact bench (Home demo) */
+.bench[data-compact="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 440px 196px;
+}
+.bench[data-compact="true"] .readout {
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: 1fr;
+}
+.bench[data-compact="true"] .metric {
+  padding: var(--v2-s3) var(--v2-s4);
+}
+.bench[data-compact="true"] .metric dd {
+  font-size: 30px;
+}
+.bench[data-compact="true"] .detail {
+  box-shadow: inset 1px 0 0 var(--v2-edge);
+  overflow: hidden;
+}
+.bench[data-compact="true"] .detailBody {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--v2-s4);
+  row-gap: var(--v2-s2);
+}
+.bench[data-compact="true"] .detailHead {
+  grid-row: span 3;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 120px;
+}
+.bench[data-compact="true"] .detailName {
+  font-size: 14px;
+}
+.bench[data-compact="true"] .detailStats {
+  grid-template-columns: repeat(4, 1fr);
+}
+.bench[data-compact="true"] .detailStats .metric dd {
+  font-size: 22px;
+}
+.bench[data-compact="true"] .delta,
+.bench[data-compact="true"] .caveat {
+  font-size: 12px;
+}
+.bench[data-compact="true"] .choice {
+  width: 44px;
+  height: 44px;
+}
+
+/* ------------------------------------------------------------ film strip */
+.strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(212px, 1fr);
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--v2-steel-3) transparent;
+  background: var(--v2-edge);
+}
+.film {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "img img" "name use";
+  align-items: end;
+  gap: 6px var(--v2-s2);
+  min-height: 156px;
+  padding: var(--v2-s3);
+  border: 0;
+  background: var(--v2-steel-1);
+  color: var(--v2-ink-2);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: background-color var(--v2-dur-hover), color var(--v2-dur-hover), box-shadow var(--v2-dur-select) var(--v2-ease-out);
+}
+.film:hover {
+  background: var(--v2-steel-2);
+  color: var(--v2-ink);
+}
+.film[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--v2-steel-2), var(--v2-steel-3));
+  color: var(--v2-ink);
+  box-shadow: inset 0 -2px 0 var(--v2-signal);
+}
+.filmImage {
+  grid-area: img;
+  display: block;
+  height: 104px;
+  overflow: hidden;
+}
+/* contain + 1.2x: a height-limited render (~152px wide in the ~188px box) grows to ~182px, still
+   inside horizontally; only its transparent top/bottom margin is cropped. Never cover + big zoom
+   (that cut stocks and barrels off). Narrow tiles are width-limited, so they stay at 1x. */
+.filmImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+  scale: 1.2;
+  filter: brightness(0.95);
+  transition: scale 260ms var(--v2-ease-out), filter var(--v2-dur-hover);
+}
+.film:hover .filmImage img {
+  scale: 1.24;
+  filter: brightness(1.15);
+}
+.film[aria-pressed="true"] .filmImage img {
+  filter: brightness(1.2);
+}
+.filmName {
+  grid-area: name;
+  overflow: hidden;
+  font-family: var(--v2-font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.filmUse {
+  grid-area: use;
+  font-size: 12px;
+  color: var(--v2-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------ utility row */
+.utility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--v2-s4);
+}
+.utility ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v2-s2) var(--v2-s5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.utility li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v2-s2);
+  font-size: 13px;
+  color: var(--v2-ink-2);
+}
+.utility li img {
+  object-fit: contain;
+  filter: brightness(1.35) drop-shadow(0 2px 3px rgb(0 0 0 / 60%));
+}
+.utility li[data-unknown="true"] {
+  color: var(--v2-ink-3);
+}
+.utility li em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--v2-ink);
+}
+.utilUnknown {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--v2-ink-3);
+}
+.filmImage[data-kind="icon"] img {
+  object-fit: contain;
+  scale: 1;
+}
+.film:hover .filmImage[data-kind="icon"] img {
+  scale: 1.04;
+}
+.filmImage svg {
+  display: block;
+  margin: 2px auto 0;
+  color: var(--v2-ink-3);
+}
+.film[data-unknown="true"] .filmName {
+  font-family: var(--v2-font-ui);
+  font-size: 14px;
+  text-transform: none;
+}
+
+@media (max-width: 1100px) {
+  .bench {
+    grid-template-columns: 1fr;
+    grid-template-rows: 520px 380px;
+  }
+  .metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .detailStats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .bench,
+  .bench[data-compact="true"] {
+    grid-template-rows: auto;
+  }
+  .stage {
+    height: auto;
+    aspect-ratio: 1 / 0.82;
+  }
+  .weaponName {
+    font-size: 44px;
+  }
+  /* chips collapse into the rail on narrow screens; the render is cropped tighter */
+  .chip,
+  .leaders,
+  .anchor,
+  .bay {
+    display: none;
+  }
+  .renderBox {
+    inset: -14% -16% -10%;
+    max-width: none;
+    max-height: none;
+  }
+  .rail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--v2-s4);
+    padding: var(--v2-s4);
+    background: var(--v2-canvas);
+  }
+  .readout,
+  .bench[data-compact="true"] .readout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(220px, auto);
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metric dd {
+    font-size: 30px;
+  }
+  .bench[data-compact="true"] .detailBody {
+    grid-template-columns: 1fr;
+  }
+  .bench[data-compact="true"] .detailHead {
+    flex-direction: row;
+    max-width: none;
+  }
+  .bench[data-compact="true"] .detailStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .strip {
+    grid-auto-columns: 168px;
+  }
+  .filmImage img,
+  .film:hover .filmImage img {
+    scale: 1;
+  }
+}
+
+/* parts (leader lines, anchor dots, chips, bay, rail) usually arrive after the weapon: fade them in
+   together instead of popping in; keyed per weapon so every weapon change fades again */
+.partsIn {
+  animation: v2-parts-in 520ms var(--v2-ease-out) both;
+}
+@keyframes v2-parts-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partsIn {
+    animation: none;
+  }
+}

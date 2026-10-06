@@ -1,0 +1,10 @@
+{
+  "data": {
+    "type": "season",
+    "id": "division.bro.official.pc-2018-01",
+    "attributes": {
+      "isOffseason": false,
+      "isCurrentSeason": true
+    }
+  }
+}

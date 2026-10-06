@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "current_task_id": "v2-i18n-display-followup",
+  "current_step_id": "display-release",
+  "tasks": [
+    {
+      "id": "v2-i18n-recovery",
+      "title": "Restore localized v2 pages and deploy verified fix",
+      "status": "done",
+      "steps": [
+        {
+          "id": "investigate",
+          "title": "Map architecture and reproduce production failures",
+          "status": "done"
+        },
+        {
+          "id": "fix",
+          "title": "Add regression coverage and fix localization at source",
+          "status": "done"
+        },
+        {
+          "id": "verify",
+          "title": "Run applicable gates and production browser route checks",
+          "status": "done"
+        },
+        {
+          "id": "release",
+          "title": "Create single commit and deploy with rollback protection",
+          "status": "done"
+        },
+        {
+          "id": "live-verify",
+          "title": "Verify live routes and persist final evidence",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "v2-i18n-display-followup",
+      "title": "Fix remaining English account and numeric display gaps",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "display-reproduce",
+          "title": "Reproduce authenticated account labels and numeric spacing",
+          "status": "done"
+        },
+        {
+          "id": "display-fix",
+          "title": "Add regressions and repair display boundaries",
+          "status": "done"
+        },
+        {
+          "id": "display-verify",
+          "title": "Verify source and ARM64 candidate rendering",
+          "status": "done"
+        },
+        {
+          "id": "display-release",
+          "title": "Create one additional commit and deploy web safely",
+          "status": "in_progress"
+        },
+        {
+          "id": "display-live-verify",
+          "title": "Verify live and persist final evidence",
+          "status": "pending"
+        }
+      ]
+    }
+  ]
+}

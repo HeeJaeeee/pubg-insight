@@ -1,0 +1,355 @@
+.scene {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "insignia identity stats"
+    "insignia modes modes";
+  column-gap: var(--v2-s10);
+  row-gap: var(--v2-s6);
+  align-items: end;
+  padding: var(--v2-s10) var(--v2-gutter) var(--v2-s8);
+}
+
+.insigniaStage {
+  grid-area: insignia;
+  align-self: stretch;
+  min-height: 300px;
+  clip-path: polygon(0 0, calc(100% - var(--v2-chamfer)) 0, 100% var(--v2-chamfer), 100% 100%, 0 100%);
+}
+.insigniaWrap {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--v2-s6);
+}
+.insignia {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 70%)) drop-shadow(0 0 40px rgb(255 226 160 / 12%));
+}
+/* Crystal/Survivor come from a ~170px official screen crop: keep near native size, soften the card edge. */
+.insignia[src*="/news-art/"] {
+  max-width: 180px;
+  border-radius: var(--v2-radius-2);
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  box-shadow: none;
+}
+.insignia[data-ranked="false"] {
+  opacity: 0.35;
+  filter: grayscale(1) drop-shadow(0 18px 30px rgb(0 0 0 / 70%));
+}
+.insigniaText {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-family: var(--v2-font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--v2-signal);
+  text-shadow: 0 0 40px rgb(242 194 48 / 25%);
+}
+.insigniaText small {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--v2-ink-3);
+}
+
+.identity {
+  grid-area: identity;
+  display: grid;
+  gap: var(--v2-s3);
+  min-width: 0;
+  align-self: center;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--v2-s4);
+}
+
+/* Collection status: text colour carries the state (yellow still arriving, green complete, red failed). */
+.sync {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.sync p {
+  margin: 0;
+  color: var(--v2-ink-3);
+}
+.sync .syncHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.sync[data-tone="loading"] .syncHead {
+  color: var(--v2-signal-hot);
+}
+.sync[data-tone="done"] .syncHead {
+  color: var(--v2-live);
+}
+.sync[data-tone="failed"] .syncHead {
+  color: var(--v2-danger);
+}
+.syncSpinner {
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid rgb(255 217 90 / 28%);
+  border-top-color: var(--v2-signal-hot);
+  border-radius: 50%;
+  /* bounded like the polling it reflects (~3 min), never a decorative loop */
+  animation: v2-sync-spin 800ms linear 0s 240;
+}
+@keyframes v2-sync-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .syncSpinner {
+    animation-duration: 2400ms;
+  }
+}
+.name {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 64px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.name[data-size="mid"] {
+  font-size: clamp(30px, 3.3vw, 52px);
+}
+.name[data-size="long"] {
+  font-size: clamp(26px, 2.6vw, 40px);
+}
+.rankLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--v2-s4);
+  margin: 0;
+}
+.rankTier {
+  font-family: var(--v2-font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--v2-signal);
+}
+.rankBest {
+  font-size: 14px;
+  color: var(--v2-ink-3);
+}
+.rankNone {
+  font-size: 15px;
+  color: var(--v2-ink-3);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  /* the refresh block is taller (button + "최근 갱신" under it); siblings keep their own height */
+  align-items: flex-start;
+  gap: var(--v2-s2);
+  margin-top: var(--v2-s2);
+}
+.actions > * {
+  white-space: nowrap;
+}
+
+.stats {
+  grid-area: stats;
+  display: grid;
+  gap: var(--v2-s5);
+  justify-items: end;
+  margin: 0;
+  text-align: right;
+}
+.stats dt {
+  font-family: var(--v2-font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v2-ink-3);
+}
+.stats dd {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-weight: 700;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+}
+.hero dd {
+  font-size: clamp(72px, 8vw, 128px);
+  letter-spacing: -0.01em;
+  color: var(--v2-ink);
+}
+.unit {
+  margin-left: 6px;
+  font-family: var(--v2-font-ui);
+  font-size: 0.26em;
+  font-weight: 700;
+  color: var(--v2-ink-3);
+  letter-spacing: 0;
+}
+.support {
+  display: flex;
+  gap: var(--v2-s8);
+}
+.support > div {
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+}
+.support dd {
+  font-size: 34px;
+  color: var(--v2-ink);
+}
+.sample {
+  margin: 0;
+  font-size: 13px;
+  color: var(--v2-ink-3);
+}
+.empty {
+  grid-area: stats;
+  margin: 0;
+  color: var(--v2-ink-3);
+}
+
+.modes {
+  grid-area: modes;
+  min-width: 0;
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: inset 0 -1px 0 var(--v2-edge);
+}
+.mode {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "source rounds" "name name";
+  justify-content: space-between;
+  column-gap: var(--v2-s4);
+  row-gap: 2px;
+  min-width: 132px;
+  min-height: 60px;
+  padding: var(--v2-s2) var(--v2-s4);
+  border: 0;
+  background: transparent;
+  color: var(--v2-ink-2);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: background-color var(--v2-dur-hover), color var(--v2-dur-hover), box-shadow var(--v2-dur-select) var(--v2-ease-out);
+}
+.mode:hover:not(:disabled) {
+  background: var(--v2-steel-1);
+  color: var(--v2-ink);
+}
+.mode[aria-pressed="true"] {
+  background: linear-gradient(180deg, transparent, rgb(242 194 48 / 7%));
+  color: var(--v2-ink);
+  box-shadow: inset 0 -2px 0 var(--v2-signal);
+}
+.mode:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+.modeSource {
+  grid-area: source;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--v2-ink-3);
+}
+.mode[aria-pressed="true"] .modeSource {
+  color: var(--v2-signal);
+}
+.modeRounds {
+  grid-area: rounds;
+  font-size: 11px;
+  color: var(--v2-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.modeName {
+  grid-area: name;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .scene {
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-areas:
+      "insignia identity"
+      "stats stats"
+      "modes modes";
+  }
+  .insigniaStage {
+    min-height: 200px;
+  }
+  .stats {
+    justify-items: start;
+    text-align: left;
+  }
+  .support > div {
+    justify-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .scene {
+    grid-template-columns: 112px minmax(0, 1fr);
+    column-gap: var(--v2-s4);
+    padding-top: var(--v2-s6);
+  }
+  .insigniaStage {
+    min-height: 124px;
+    align-self: center;
+  }
+  .insigniaWrap {
+    padding: var(--v2-s3);
+  }
+  .insigniaText {
+    font-size: 28px;
+  }
+  .name,
+  .name[data-size="mid"] {
+    font-size: 30px;
+  }
+  .name[data-size="long"] {
+    font-size: 24px;
+  }
+  .actions > * {
+    min-height: 40px;
+    padding: 0 var(--v2-s3);
+    font-size: 14px;
+  }
+  .rankTier {
+    font-size: 20px;
+  }
+  .support {
+    gap: var(--v2-s5);
+  }
+  .support dd {
+    font-size: 26px;
+  }
+  .hero dd {
+    font-size: 76px;
+  }
+  .mode {
+    min-width: 116px;
+  }
+}

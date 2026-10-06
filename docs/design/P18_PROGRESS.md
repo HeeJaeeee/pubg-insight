@@ -1,0 +1,143 @@
+# P18 Progress — Anti-Slop / Image-led Interaction
+
+**Last updated:** 2026-09-24 KST  
+**Production boundary:** P17 remains live; P18 is development-checkout only.  
+**Binding contract:** `docs/design/P18_UI_UX_CONTRACT.md`
+
+## Durable step ledger
+
+| Step | State | Durable result |
+|---|---|---|
+| P18-00 Research/live forensic freeze | DONE | 2026-09-24 web research + live screenshot/source/test audit froze object-first direction and P18/P19 sequence |
+| P18-01 Anti-slop contract + RED perceptual gates | DONE | Inherited 14/14 PASS; new structural gate 3 RED / 1 PASS; browser perceptual gate 5 RED / 1 PASS; frozen Home geometry and weapon-dominance thresholds |
+| P18-02 Home Search/Object Canvas | DONE | Search-first wide canvas; Home structural 1/1 and browser geometry 4/4 PASS; official M416 above fold; inherited focused regression 31/31 PASS |
+| P18-03 Player Overview TL;DR | DONE | Production-like zero-mode fixture proven; 41/41 focused/inherited tests PASS; production build PASS; P18 browser 6/6 PASS; weapon entry improved to 1.0372 viewport |
+| P18-04 Match/Weapon/Attachment object flow | DONE | RED→GREEN structural object-flow gate; recent-match/selector/attachment card treatment removed; selected official attachment image continuity added; focused/inherited 41/41 PASS; build PASS; post-implementation browser 6/6 GREEN |
+| P18-05 Image-led motion continuity | DONE | 4/4 RED→GREEN continuity contract; project-owned FLIP source→target motion; reduced-motion skips geometry and preserves identical final state; motion/product matrix 54/54 PASS; build PASS |
+| P18-06 Dense/shared-shell harmonization | DONE | Intentional 4 RED / 1 inherited PASS → 5/5 GREEN; dense secondary marker; internal English chrome removed; provenance/chart/distribution de-carded; shared-shell tagline/glass blur removed; 78/78 regression PASS; build PASS |
+| P18-07 Perceptual/browser acceptance | DONE | Local browser harness restored; dedicated P18 browser 10/10 PASS; Dense E2E 2/2; responsive/theme screenshots 6/6; Dense visual 11/11; Web Vitals 6/6; frontend regression 87/87; security 7/7; contract 3/3; real 390px overflow found and fixed |
+| P18-08 Terminal acceptance | DONE | Frozen anti-slop rubric re-read; all 18 first-view screenshots manually reviewed via Home/Player/Dense contact sheets; motion source/runtime artifacts accepted; P18-only drift contains no backend/API/schema/parser/metric/dependency changes; development-checkout phase closed and handed to P19-00 |
+
+## Frozen findings
+
+- Current Home composition is marketing-hero-first, not search-first.
+- Current Home contains the exact three-equal explanatory pattern P18 rejects.
+- Current desktop layout leaves excessive unused canvas.
+- Current Player Overview gives repeated raw mode rows and large empty unavailable-rank space too much weight.
+- Official rich weapon assets and motion infrastructure already exist but visual prominence was not enforced.
+- P16 acceptance checked required DOM/data/image existence but lacked geometry/occupancy assertions.
+
+## P18-01 frozen RED measurements
+
+At 1440×900 on the inherited production build:
+
+- Home search width: **340.70px / 23.66%**; minimum frozen target: **34%**.
+- Home primary section width: **1180px / 81.94%**; minimum frozen target: **88%**.
+- visible rich official PUBG Home image: **none**; target: above-fold and >=28% viewport width.
+- marketing triptych: present.
+- mixed-language primary action copy: present.
+- existing weapon section entry: **1.0525 viewport heights**; accepted max **1.45**.
+- selected weapon/thumb ratio: **7.11× width / 5.11× height**; accepted minima **3× / 2.5×**.
+
+This confirms that the weapon stage is already a reusable foundation; Home/Overview hierarchy is the corrective target.
+
+## P18-02 accepted Home geometry
+
+At 1440×900 after the corrective Home rebuild:
+
+- search: **573.11px / 39.80%**, y **322.66px**;
+- primary canvas: **1360px / 94.44%**;
+- official M416 subject: **700.5px / 48.65%**, bottom **653.5px**;
+- Home structural contract: **1/1 PASS**;
+- Home perceptual browser contract: **4/4 PASS**;
+- focused inherited rich-asset/responsive/a11y/account UI regression: **31/31 PASS**.
+
+## P18-03 accepted Player TL;DR
+
+- exact observed zero-mode wall shape is now fixture-covered: only SQUAD 4경기/1승/5킬 becomes primary; five zero modes remain under `다른 모드 5`.
+- unavailable rank uses compact `랭크 집계 없음` state.
+- primary ranked view is bounded to 경기/승리/KD/승률/Top10/킬 plus rank/RP identity.
+- primary action copy is coherent Korean.
+- focused/inherited unit regression: **41/41 PASS**.
+- production Next.js build: **PASS**.
+- P18 browser geometry: **6/6 PASS**.
+- weapon entry: **1.0372 viewport heights**; render/thumb dominance remains **7.105× / 5.105×**.
+
+## P18-04 accepted object flow
+
+- Match cells are compact transparent rail items; placement/time remain primary and opaque IDs secondary.
+- weapon selector is official-image-led with transparent surface and localized underline selection.
+- accepted dominant `WeaponVisualStage` remains intact.
+- attachment options read as equipment slots rather than bordered cards.
+- selected attachment evidence now reconnects the actual official attachment image to its four frozen metrics.
+- exact UNKNOWN/no-fake-image semantics are preserved.
+- dedicated structural object-flow RED turned GREEN.
+- focused/inherited regression: **41/41 PASS**.
+- production build: **PASS**.
+- post-implementation full P18 browser suite: **6/6 GREEN**.
+- later browser rerun is environment-blocked because local Docker containers are currently down; P18-07 will rerun the full matrix when dependencies are available.
+
+## P18-05 accepted image-led motion continuity
+
+- project-owned `ImageContinuityTransition` performs localized FLIP continuity inside `src/motion` only.
+- weapon selector thumbnail → dominant weapon render is source/target linked.
+- attachment slot thumbnail → selected attachment evidence image is source/target linked.
+- official object silhouettes use uniform scale and preserve final layout geometry.
+- existing spatial pattern remains 0.28 s / 16 px; no new motion category or timing system was added.
+- no reveal/fade-up wall, spring, bounce, parallax, scroll-linked, loop or ambient motion was introduced.
+- forced reduced motion skips geometry measurement and renders the identical final content immediately.
+- dedicated P18 continuity contract: **4/4 PASS** after intentional **4/4 RED**.
+- motion governance/reduced-motion: **13/13 PASS**.
+- focused/inherited motion + product regression: **54/54 PASS**.
+- production build: **PASS**.
+- fresh browser rerun remains reserved for P18-07 because the local Docker test dependencies are currently down.
+
+## P18-06 accepted Dense/shared-shell harmonization
+
+- Dense Statistics is explicitly marked `data-p18-role="dense-secondary"` while retaining provenance, placement trend/table, distribution, weapon table, attachment table and comparison matrix.
+- visible implementation-English eyebrow copy was removed; `Observed distribution` became `배치 분포`.
+- provenance context, placement chart and distribution use divider-led transparent surfaces instead of repeated boxed dashboard cards.
+- dense data tables remain bordered because their grid structure is functional information separation.
+- shared AppShell is marked `data-p18-role="shared-shell"`; `Telemetry analytics` and glass `backdrop-filter` chrome were removed.
+- exactly one shared `상세 통계` navigation entry remains.
+- dedicated P18-06 contract: **5/5 PASS** after intentional **4 RED / 1 inherited PASS**.
+- focused/inherited Dense + P18 + responsive/a11y/motion regression: **78/78 PASS**.
+- production build: **PASS**.
+- `git diff --check`: **PASS** after removing three whitespace-only remnants.
+
+## P18-07 accepted browser/perceptual state
+
+- local-only PostgreSQL/Redis browser dependencies were restarted and reached healthy; production remained untouched.
+- dedicated P18 browser suite: **10/10 PASS**.
+- final 1440 geometry: Home search **39.80%** viewport width; primary canvas **94.44%**; official Home object **48.65%** and above fold; Player weapon entry **1.0194 viewport heights**; weapon/thumb dominance **5.329× / 3.971×**.
+- normal vs forced reduced-motion browser interaction reached an identical M416 + 4x ACOG final state.
+- runtime Home/Player/Dense containment and local-image-only checks: **3/3 PASS** across 390/1024/1440.
+- a real 390px Player overflow was found: 390→402px document width. The selection marker was contained, then an invalid undefined `--space-5` thumbnail cap was traced and replaced locally with a valid 48px existing-token combination; final 390px runtime PASS.
+- Detailed Statistics browser E2E: **2/2 PASS**.
+- canonical Home/Player/Dense responsive/theme screenshot matrix: **6/6 PASS**, 18 fresh screenshots.
+- representative dark/light desktop and mobile screenshots were manually reviewed against the frozen hierarchy.
+- Dense Storybook visual/overflow suite: **11/11 PASS**.
+- Web Vitals/performance: **6/6 PASS**; shared JS gzip **166.1 kB**; Player LCP **712 ms**, CLS **0.0406**; Dense LCP **320 ms**, CLS **0**.
+- frontend product/a11y/motion/asset regression: **87/87 PASS**.
+- security: **7/7 PASS**, auth **47/47**; contract drift: **3/3 PASS**; build and `git diff --check`: PASS.
+
+## P18-08 terminal acceptance
+
+- the binding P18 UI/UX contract was re-read in full through responsive/accessibility/performance requirements.
+- all 18 fresh first-view screenshots were manually reviewed as Home / Player / Dense contact sheets across 390/1024/1440 × Dark/Light; representative full desktop and mobile screenshots were also inspected separately.
+- Home remains search-first and object-led; Player preserves TL;DR competitive hierarchy without KPI-card/empty-rank regression; Dense remains a deliberate secondary analytical layer.
+- motion implementation review confirms project-owned localized FLIP continuity, uniform scale, 0.28 s restrained spatial timing, no reveal/spring/parallax/loop system, and immediate identical reduced-motion final state.
+- P18-only Git range `8def207..f52153b` contains frontend UI/motion/tests/design-doc changes only; forbidden backend/infra/ops/API/dependency paths are empty and dependency manifests are unchanged.
+- all P18-07 fresh gates remain GREEN: browser 10/10, Dense E2E 2/2, screenshot matrix 6/6, Dense visual 11/11, Web Vitals 6/6, frontend regression 87/87, security 7/7 + auth 47/47, contract drift 3/3, build/diff hygiene PASS.
+- no production mutation occurred during P18; P17 remains live.
+- P18 is accepted in the development checkout and closed.
+
+## Continuation target
+
+**P19-00 — Release issuance / accepted-source inventory.**
+
+P19-00 may inventory and freeze the accepted P18 source and P17 rollback anchor. Exact production artifacts and any live mutation remain gated by later P19 steps; production is still P17.
+
+## Update rule
+
+This file must be updated at every durable P18 subtask boundary **before the checkpoint**. A step is not considered handoff-ready when this file, `.agent/workplan.json`, and `.agent/handoff.md` disagree.

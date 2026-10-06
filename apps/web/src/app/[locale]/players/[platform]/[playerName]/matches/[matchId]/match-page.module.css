@@ -1,0 +1,30 @@
+.main {
+  width: 100%;
+  min-width: 0;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-page) var(--space-8);
+}
+
+.utilityLink {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.utilityLink:hover {
+  color: var(--color-text);
+}
+
+.utilityLink:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 560px) {
+  .main {
+    padding-inline: var(--space-4);
+    padding-block-start: var(--space-5);
+  }
+}

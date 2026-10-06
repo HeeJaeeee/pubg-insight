@@ -1,0 +1,32 @@
+[
+  {
+    "_D": "2026-01-02T00:00:15Z",
+    "_T": "LogItemDetach",
+    "common": { "isGame": 1.5 },
+    "character": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 85,
+      "location": { "x": 120, "y": 220, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "parentItem": {
+      "itemId": "Item_Weapon_M416_C",
+      "stackCount": 1,
+      "category": "Weapon",
+      "subCategory": "Rifle",
+      "attachedItems": []
+    },
+    "childItem": {
+      "itemId": "Item_Attach_Weapon_Upper_ACOG_01_C",
+      "stackCount": 1,
+      "category": "Attachment",
+      "subCategory": "Scope",
+      "attachedItems": []
+    }
+  }
+]

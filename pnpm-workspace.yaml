@@ -1,0 +1,5 @@
+packages:
+  - apps/*
+
+overrides:
+  vite-plugin-storybook-nextjs: 3.3.1

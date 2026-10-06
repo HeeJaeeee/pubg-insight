@@ -1,0 +1,62 @@
+[
+  {
+    "_D": "2026-01-02T00:00:00Z",
+    "_T": "LogItemAttach",
+    "common": { "isGame": 1.0 },
+    "character": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 100,
+      "location": { "x": 100, "y": 200, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "parentItem": {
+      "itemId": "Item_Weapon_M416_C",
+      "stackCount": 1,
+      "category": "Weapon",
+      "subCategory": "Rifle",
+      "attachedItems": []
+    },
+    "childItem": {
+      "itemId": "Item_Attach_Weapon_Upper_ACOG_01_C",
+      "stackCount": 1,
+      "category": "Attachment",
+      "subCategory": "Scope",
+      "attachedItems": []
+    }
+  },
+  {
+    "_D": "2026-01-02T00:00:02Z",
+    "_T": "LogItemAttach",
+    "common": { "isGame": 1.0 },
+    "character": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 100,
+      "location": { "x": 100, "y": 200, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "parentItem": {
+      "itemId": "Item_Weapon_M416_C",
+      "stackCount": 1,
+      "category": "Weapon",
+      "subCategory": "Rifle",
+      "attachedItems": []
+    },
+    "childItem": {
+      "itemId": "Item_Attach_Weapon_Muzzle_Suppressor_Large_C",
+      "stackCount": 1,
+      "category": "Attachment",
+      "subCategory": "Muzzle",
+      "attachedItems": []
+    }
+  }
+]

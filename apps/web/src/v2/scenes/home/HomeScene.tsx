@@ -1,0 +1,138 @@
+"use client";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "@/i18n/useTranslations";
+import { useRef, useState, type FormEvent } from "react";
+import { useSceneEntrance } from "@/motion/v2";
+import { LOBBY_MAPS, resolveMap } from "@/v2/assets/registry";
+import { Button, Label } from "@/v2/foundation/primitives";
+import { PlatformSelect } from "@/v2/shell/PlatformSelect";
+import { HomeDemo } from "@/v2/scenes/home/HomeDemo";
+import { HomeHub, type HomeHubProps } from "@/v2/scenes/home/HomeHub";
+import styles from "@/v2/scenes/home/home.module.css";
+import type { Notice } from "@/api/notices";
+import { NoticeStrip } from "@/v2/scenes/notices/NoticesScene";
+import { useRouter } from "@/i18n/navigation";
+
+export interface HomeShortcut {
+  label: string;
+  href: string;
+  kind: "default" | "favorite" | "recent";
+}
+
+export interface HomeSceneProps extends HomeHubProps {
+  /** Builds the destination for a submitted search. */
+  searchHref: (platform: string, playerName: string) => string;
+  shortcuts?: HomeShortcut[];
+  /** Latest published notice (pinned first); shown as a one-line strip. */
+  notice?: { item: Notice | null | undefined; href: string };
+}
+
+const SHORTCUT_LABEL: Record<HomeShortcut["kind"], string> = {
+  default: "기본",
+  favorite: "즐겨찾기",
+  recent: "최근",
+};
+
+export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref, notice }: HomeSceneProps) {
+    const t = useTranslations();
+  const router = useRouter();
+  const scope = useRef<HTMLDivElement>(null);
+  const [platform, setPlatform] = useState<string>("steam");
+  const [name, setName] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  useSceneEntrance(scope);
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    const trimmed = name.trim();
+    if (!trimmed) {
+      setError(t("닉네임을 입력하세요."));
+      return;
+    }
+    setError(null);
+    router.push(searchHref(platform, trimmed));
+  }
+
+  return (
+    <div ref={scope} className={styles.scene}>
+      <section className={styles.lobby} aria-labelledby="v2-home-title">
+        <div className={styles.copy}>
+          <h1 id="v2-home-title" className={styles.title} data-v2-enter>
+            PUBG <span>INSIGHT</span>
+          </h1>
+
+          <form className={styles.search} onSubmit={submit} role="search" aria-label={t('플레이어 검색')} data-v2-enter>
+            <span className="v2-sr-only" id="v2-home-platform-label">
+              {t('플랫폼')}</span>
+            <PlatformSelect
+              id="v2-home-platform"
+              labelId="v2-home-platform-label"
+              className={styles.platform}
+              value={platform}
+              onChange={setPlatform}
+            />
+            <label className="v2-sr-only" htmlFor="v2-home-name">
+              {t('PUBG 닉네임')}</label>
+            <input
+              id="v2-home-name"
+              className={styles.name}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={t('PUBG 닉네임')}
+              autoComplete="off"
+              spellCheck={false}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? "v2-home-error" : undefined}
+            />
+            <Button type="submit" variant="primary" className={styles.submit}>
+              {t('검색')}</Button>
+          </form>
+          {error ? (
+            <p id="v2-home-error" className={styles.error} role="alert">
+              {t(error)}
+            </p>
+          ) : null}
+
+          {shortcuts.length > 0 ? (
+            <ul className={styles.shortcuts} aria-label={t('빠른 이동')} data-v2-enter>
+              {shortcuts.slice(0, 5).map((s) => (
+                <li key={`${s.kind}-${s.href}`}>
+                  <Link href={s.href}>
+                    <span className={styles.shortcutKind}>{t(SHORTCUT_LABEL[s.kind])}</span>
+                    {t(s.label)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+
+        <section className={styles.subject} aria-label={t('기능 시연: M416 분석 스테이지')} data-v2-enter>
+          <HomeDemo />
+        </section>
+      </section>
+
+      <section className={styles.maps} aria-label={t('전장')} data-v2-enter>
+        <ul className={styles.mapStrip}>
+          {LOBBY_MAPS.map((key) => {
+            const map = resolveMap(key);
+            // lobby key art first, then the official in-game scene — never the flat minimap
+            const image = map.selection ?? map.theme;
+            if (!image) return null;
+            return (
+              <li key={key} className={styles.mapTile}>
+                <img src={image.src} alt="" loading="lazy" decoding="async" width={image.width ?? undefined} height={image.height ?? undefined} />
+                <span className={styles.mapName}>{t(map.name)}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {notice ? <NoticeStrip notice={notice.item} href={notice.href} /> : null}
+
+      <HomeHub leaderboard={leaderboard} compareHref={compareHref} />
+    </div>
+  );
+}

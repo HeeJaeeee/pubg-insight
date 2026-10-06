@@ -1,0 +1,515 @@
+{
+  "schema": "pubg-insight.v2.catalog/1",
+  "source": "https://pubg.com/ko/game-info/weapons/ar",
+  "accessed_at": "2026-09-27",
+  "runtime_hotlinking": false,
+  "weapons": {
+    "m16a4": {
+      "name": "M16A4"
+    },
+    "m416": {
+      "name": "M416"
+    },
+    "scar-l": {
+      "name": "SCAR-L"
+    },
+    "g36c": {
+      "name": "G36C"
+    },
+    "aug_a3": {
+      "name": "AUG"
+    },
+    "famas_g2": {
+      "name": "FAMAS"
+    },
+    "akm": {
+      "name": "AKM"
+    },
+    "beryl_m762": {
+      "name": "베릴 M762"
+    },
+    "mk47_mutant": {
+      "name": "Mk47 뮤턴트"
+    },
+    "groza": {
+      "name": "그로자"
+    },
+    "ace32": {
+      "name": "ACE32"
+    },
+    "mini14": {
+      "name": "미니14"
+    },
+    "mk12": {
+      "name": "Mk12"
+    },
+    "sks": {
+      "name": "SKS"
+    },
+    "slr": {
+      "name": "SLR"
+    },
+    "mk14": {
+      "name": "Mk14"
+    },
+    "vss": {
+      "name": "VSS"
+    },
+    "dragunov": {
+      "name": "드라구노프"
+    },
+    "tommy_gun": {
+      "name": "토미 건"
+    },
+    "ump45": {
+      "name": "UMP"
+    },
+    "micro_uzi": {
+      "name": "마이크로 UZI"
+    },
+    "vector": {
+      "name": "벡터"
+    },
+    "mp5k": {
+      "name": "MP5K"
+    },
+    "mp9": {
+      "name": "MP9"
+    },
+    "p90": {
+      "name": "P90"
+    },
+    "js9": {
+      "name": "JS9"
+    },
+    "kar98k": {
+      "name": "Kar98k"
+    },
+    "m24": {
+      "name": "M24"
+    },
+    "awm": {
+      "name": "AWM"
+    },
+    "win94": {
+      "name": "Win94"
+    },
+    "lynx_amr": {
+      "name": "링스 AMR"
+    },
+    "s12k": {
+      "name": "S12K"
+    },
+    "s1897": {
+      "name": "S1897"
+    },
+    "s686": {
+      "name": "S686"
+    },
+    "dbs": {
+      "name": "DBS"
+    },
+    "sawed_off": {
+      "name": "소드 오프"
+    },
+    "p18c": {
+      "name": "P18C"
+    },
+    "p92": {
+      "name": "P92"
+    },
+    "skorpion": {
+      "name": "스콜피온"
+    },
+    "deagle": {
+      "name": "Deagle"
+    },
+    "r1895": {
+      "name": "R1895"
+    },
+    "crowbar": {
+      "name": "쇠지렛대"
+    },
+    "machete": {
+      "name": "마체테"
+    },
+    "pan": {
+      "name": "프라이팬"
+    },
+    "sickle": {
+      "name": "낫"
+    },
+    "pickaxe": {
+      "name": "곡괭이"
+    },
+    "stun_grenade": {
+      "name": "섬광탄"
+    },
+    "frag_grenade": {
+      "name": "수류탄"
+    },
+    "molotov_cocktail": {
+      "name": "화염병"
+    },
+    "smoke_grenade": {
+      "name": "연막탄"
+    },
+    "c4": {
+      "name": "C4"
+    },
+    "bz_grenade": {
+      "name": "블루존 수류탄"
+    },
+    "m249": {
+      "name": "M249"
+    },
+    "mg3": {
+      "name": "MG3"
+    },
+    "m79": {
+      "name": "M79"
+    },
+    "crossbow": {
+      "name": "석궁"
+    },
+    "mortar": {
+      "name": "박격포"
+    },
+    "panzerfaust": {
+      "name": "판처파우스트"
+    },
+    "stun_gun": {
+      "name": "Stun Gun"
+    }
+  },
+  "attachments": {
+    "sights-red": {
+      "name": "레드 도트 사이트",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-sights-red.webp",
+      "source_sha256": "a84a098503ff5f6080865f83994d76210a7f2e1708c7647091248090f410f6c3",
+      "local_path": "/assets/v2/catalog/add-on/sights-red.webp",
+      "bytes": 13228,
+      "sha256": "10815d9c07b3b17fb0bdf50a515ba944c60e1435d4841dc4d82ea1fdf6ff0b8a"
+    },
+    "sights-holosight": {
+      "name": "홀로그램 조준기",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-sights-holosight.webp",
+      "source_sha256": "092a1a3862269c23557b583ca7bd3c2203587b77948ea4c60300c6d3b1d89b24",
+      "local_path": "/assets/v2/catalog/add-on/sights-holosight.webp",
+      "bytes": 10686,
+      "sha256": "4973c0976bd2fea3480086046c3f0c18c36a49097581c321a7f57de79f73456b"
+    },
+    "sights-hybrid_scope": {
+      "name": "하이브리드 스코프",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-sights-hybrid_scope.webp",
+      "source_sha256": "c5191c97e400e29eb92ae40cd123f908b52243dd64edb7cecdb3c6fc3fa742df",
+      "local_path": "/assets/v2/catalog/add-on/sights-hybrid_scope.webp",
+      "bytes": 12052,
+      "sha256": "c5d9e00964129881188be84cec9f8f33df6e01c842bd01fd649b83f478b9331c"
+    },
+    "sights-aimpoint2X": {
+      "name": "2배율 스코프",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-sights-aimpoint2X.webp",
+      "source_sha256": "845a84b7f69002cae811565122616bbf62bbeaa250d7e56f2ae95fc8cd57e0a0",
+      "local_path": "/assets/v2/catalog/add-on/sights-aimpoint2X.webp",
+      "bytes": 13148,
+      "sha256": "0b8ae1e20f038122dedd9f9d8510f93f0475ddc896897ffde1bbb78fc26b51c9"
+    },
+    "sights-aimpoint3X": {
+      "name": "3배율 스코프",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-sights-aimpoint3X.webp",
+      "source_sha256": "dc4cc0182747563cf9215d6a525cbe3008d5cb50b67394b6476478339d46d8a4",
+      "local_path": "/assets/v2/catalog/add-on/sights-aimpoint3X.webp",
+      "bytes": 15516,
+      "sha256": "65199151f3d4c07c5754ef28bfbd98eb0ba78e44520feee45deb8d34ce84f9dc"
+    },
+    "sights-aimpoint4X": {
+      "name": "4배율 스코프",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-sights-aimpoint4X.webp",
+      "source_sha256": "88a656304a4cd6c0357e8eeb53dfbc0bf07dcb72dd452c829880bed13057c6d3",
+      "local_path": "/assets/v2/catalog/add-on/sights-aimpoint4X.webp",
+      "bytes": 12628,
+      "sha256": "9c738bd63e9b6c05b89cc4ffd7e44c830e340ed1e8c9ff99de921269a5c4d54e"
+    },
+    "sights-aimpoint6X": {
+      "name": "6배율 스코프",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-sights-aimpoint6X.webp",
+      "source_sha256": "41a05161ee2116c60640829a8740f39e0bbbe00d57968a735d7c53a98a2dbcd3",
+      "local_path": "/assets/v2/catalog/add-on/sights-aimpoint6X.webp",
+      "bytes": 9336,
+      "sha256": "2de27dce4f9381bb93e5e57576ce95d76e4e1e187de8fb8c70f679e1e6c2a37c"
+    },
+    "magazines-quickdraw_large": {
+      "name": "퀵드로우 탄창(AR, DMR, LMG, S12K)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-magazines-quickdraw_large.webp",
+      "source_sha256": "d6190fe6769c5be417897b1b5c5b6b3e8ffc9d3fc722de21afa4eeb7818e0cee",
+      "local_path": "/assets/v2/catalog/add-on/magazines-quickdraw_large.webp",
+      "bytes": 10102,
+      "sha256": "add9dfcd6873a64be2567a3764ca2a90bd4985ca0952f12dc396c3f651768bdb"
+    },
+    "magazines-extended_large": {
+      "name": "대용량 탄창(AR, DMR, LMG, S12K)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-magazines-extended_large.webp",
+      "source_sha256": "c8a3aad41d77dcf04f3ab54827e2dcd735f8a6fe301ec224ac29dfe4f1eccb81",
+      "local_path": "/assets/v2/catalog/add-on/magazines-extended_large.webp",
+      "bytes": 8946,
+      "sha256": "d9b856cc6a30d3be3ee8abc7c064099a2ace558b0ec8d4c1cfd36adaf40afb97"
+    },
+    "magazines-extended_quickdraw_large": {
+      "name": "대용량 퀵드로우 탄창(AR, DMR, LMG, S12K)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-magazines-extended_quickdraw_large.webp",
+      "source_sha256": "8d21a957cdacba3a201fd4a92afa02f218590e129f0200d930a5a9ba49d82159",
+      "local_path": "/assets/v2/catalog/add-on/magazines-extended_quickdraw_large.webp",
+      "bytes": 9194,
+      "sha256": "6ac7bce96dba3b80b7552e8ac9972377fbb5e887fd7328c0531d102aa2b57661"
+    },
+    "muzzle-compensator_large": {
+      "name": "보정기(AR, DMR, O12, S12K)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-compensator_large.webp",
+      "source_sha256": "e92d90a4b26347b4186d75e89dd0b6f833a269aa5a1c04bf7d914a07b1d15f65",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-compensator_large.webp",
+      "bytes": 11574,
+      "sha256": "850345810308640686e814a03d15ba00b4e73fd5050495b5ab43489f2788c407"
+    },
+    "muzzle-flashhider_large": {
+      "name": "소염기(AR, DMR, O12, S12K)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-flashhider_large.webp",
+      "source_sha256": "d8405d0d7e103d961597f3d424399d016d847dbe5690a2c2dbd350688d43fbee",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-flashhider_large.webp",
+      "bytes": 10258,
+      "sha256": "e504d94a6d362246f3837ee5b69d8c7d8550a0eaf698f2d1aacc2bb20f91199a"
+    },
+    "muzzle-brake_large": {
+      "name": "제동기(AR, DMR, O12, S12K)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-brake_large.webp",
+      "source_sha256": "03ac1f6453a99201cd6e27d6904ecb452cb6dc6e6e46ca6b616eaff8f36fbc67",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-brake_large.webp",
+      "bytes": 10896,
+      "sha256": "d126a65af3b45fef1367cc5dae0fcffec209243fd5345e3d92ec212de13fdfaa"
+    },
+    "rail_laser_sight": {
+      "name": "레이저 사이트",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-rail_laser_sight.webp",
+      "source_sha256": "4f481405d1092c57f65c3ed3afb54d0b752ba94d6992eaded2395fda18aec4c3",
+      "local_path": "/assets/v2/catalog/add-on/rail_laser_sight.webp",
+      "bytes": 8606,
+      "sha256": "6654ff33e33000651636e551104a2e47201c62543120f740d1866d9e82e94042"
+    },
+    "rail-fore_grip": {
+      "name": "수직 손잡이",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-rail-fore_grip.webp",
+      "source_sha256": "27b5dfcbbd56c2e78f0b1d4fb31e05e9bdb7e8dce37d39ac318ab0239e79cbe1",
+      "local_path": "/assets/v2/catalog/add-on/rail-fore_grip.webp",
+      "bytes": 8302,
+      "sha256": "1685b294e342bc45cc5ac32bfa08210c384b89f3efd3b6d274b2abb76cde9b25"
+    },
+    "rail-half_grip": {
+      "name": "하프 그립",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-rail-half_grip.webp",
+      "source_sha256": "f2753f10465f3da390818f5acd8815eaf894c58db734deade9e8c3bd85428be5",
+      "local_path": "/assets/v2/catalog/add-on/rail-half_grip.webp",
+      "bytes": 11036,
+      "sha256": "662c2094bd097349a8b12e3a5c967e11ae515586a00b3b3c03e52f8e6be2074c"
+    },
+    "rail-light_grip": {
+      "name": "라이트 그립",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-rail-light_grip.webp",
+      "source_sha256": "99efe021ee6e13318843d11ebb882f17f5d544e9d0a033273749d8a7e7cb1854",
+      "local_path": "/assets/v2/catalog/add-on/rail-light_grip.webp",
+      "bytes": 11794,
+      "sha256": "84b941d7172b852cc487b900c4a7bdcb8a79e6d642a8518d1128be92eedca494"
+    },
+    "rail-tilted_grip": {
+      "name": "틸티드 그립",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-rail-tilted_grip.webp",
+      "source_sha256": "e52695606ea1a26f5301a0be48be0613f509de6f229183770df32429a51a658b",
+      "local_path": "/assets/v2/catalog/add-on/rail-tilted_grip.webp",
+      "bytes": 9078,
+      "sha256": "104bc5cce19d52ba89c38cbe1d725c21f582e9421783decd68508c8859235ab1"
+    },
+    "rail-thumb_grip": {
+      "name": "엄지 그립",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-rail-thumb_grip.webp",
+      "source_sha256": "74c39fadd48348784746798fe6645955856b2d9025348d488c078e009732cfbd",
+      "local_path": "/assets/v2/catalog/add-on/rail-thumb_grip.webp",
+      "bytes": 12184,
+      "sha256": "ec3a4f99bfe68f15163e7f7bdeaab0dcae7c49ab73e4f74a9b7795bf45045874"
+    },
+    "sights-aimpoint8X": {
+      "name": "8배율 스코프",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-sights-aimpoint8X.webp",
+      "source_sha256": "46b0117df6a8d4a7a570acf9369e53c7448816584e0a466b33a43d28d7b1e601",
+      "local_path": "/assets/v2/catalog/add-on/sights-aimpoint8X.webp",
+      "bytes": 11490,
+      "sha256": "9292d7c877f5d822aa9ddaad294cfea99bf8f8586b9562c791ba65ca99283390"
+    },
+    "sights-aimpoint15X": {
+      "name": "15배율 스코프",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-sights-aimpoint15X.webp",
+      "source_sha256": "f59fb3591e63b3040520993cb2fec6c48d8b0b23ccc48aef09365337b39a0bdc",
+      "local_path": "/assets/v2/catalog/add-on/sights-aimpoint15X.webp",
+      "bytes": 8604,
+      "sha256": "e38afccdb4271782d3d88dc8a057b45b9d5a62c0a5c51072765486e10e55ecdb"
+    },
+    "magazines-quickdraw_small": {
+      "name": "퀵드로우 탄창(권총, SMG)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-magazines-quickdraw_small.webp",
+      "source_sha256": "3177eaa2df345e762bdcebe8935d6307a5fcf0b77acd685159e745f447f1f9e7",
+      "local_path": "/assets/v2/catalog/add-on/magazines-quickdraw_small.webp",
+      "bytes": 9766,
+      "sha256": "f4b4095dca10c076f65a9c56d6492072f9ea6d1b246b1be8ab2c6714c17b3c22"
+    },
+    "magazines-extended_small": {
+      "name": "대용량 탄창(권총, SMG)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-magazines-extended_small.webp",
+      "source_sha256": "8c1836cef7900863c5a15a53089f8070f286c441e340c8d88832ab65e8af84c0",
+      "local_path": "/assets/v2/catalog/add-on/magazines-extended_small.webp",
+      "bytes": 7724,
+      "sha256": "7f2baccb5454f832a321e264f171196567dcf55eb0e72f5bf1f2782bbd252738"
+    },
+    "magazines-extended_quickdraw_small": {
+      "name": "대용량 퀵드로우 탄창(권총, SMG)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-magazines-extended_quickdraw_small.webp",
+      "source_sha256": "ba51cf3f044313296ff41a4fa80f11450c0d995ef3c8834e6baee3f87f76df66",
+      "local_path": "/assets/v2/catalog/add-on/magazines-extended_quickdraw_small.webp",
+      "bytes": 9154,
+      "sha256": "fa2bed4eada7475fe29adee298ffb050b886a9c11194f1f6113e3e4eabe87c4c"
+    },
+    "buttstock-composite": {
+      "name": "전술 개머리판",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-buttstock-composite.webp",
+      "source_sha256": "03d5d0ffa375c77b31aed7f1dbd45c329444fdddab8800ff907f75ab27ec07c9",
+      "local_path": "/assets/v2/catalog/add-on/buttstock-composite.webp",
+      "bytes": 9784,
+      "sha256": "e62a37d4deec1d8fac996636154a08a2e69caf4875ed061010faba6b04f8e3fc"
+    },
+    "buttstock-heavy": {
+      "name": "중량형 개머리판 (SMG, AR, LMG)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-buttstock-heavy.webp",
+      "source_sha256": "ffc253f1298a3be2d0e073ce2eab29f4cafa31e3575039718ad726775c02bec9",
+      "local_path": "/assets/v2/catalog/add-on/buttstock-heavy.webp",
+      "bytes": 13838,
+      "sha256": "bf8a8030787cbaf9fce7dfcee31fd55c83c063c045438e0d0028f8edd3499988"
+    },
+    "muzzle-suppressor_small": {
+      "name": "소음기(권총, SMG)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-suppressor_small.webp",
+      "source_sha256": "663bd9d55ba455a8de3c1127fed2420a15d21239df4e6870dcf503feae3ec86d",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-suppressor_small.webp",
+      "bytes": 7836,
+      "sha256": "d0808c6c4291f81ade3a87b9a244bcd53e471f3f2abdd592be8cb78cfc34dc56"
+    },
+    "muzzle-compensator_sniperrifle": {
+      "name": "보정기(DMR, SR)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-compensator_sniperrifle.webp",
+      "source_sha256": "4eafa87998c533e4f29224551a7a0f3c36917c9513cdb16aa39cd7579ffe84c2",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-compensator_sniperrifle.webp",
+      "bytes": 10644,
+      "sha256": "3d8c2bb334663c5d234362b28ddda6033d13064141df71af209c94cf40151060"
+    },
+    "muzzle-flashhider_sniperrifle": {
+      "name": "소염기(DMR, SR)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-flashhider_sniperrifle.webp",
+      "source_sha256": "c794e348e98f820ab0510bb3c6c73c025ef31c52e91ca0af5d28d675d4e8dea3",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-flashhider_sniperrifle.webp",
+      "bytes": 8636,
+      "sha256": "d772ea3fd1b84c06357a7ddd553741798d7555e28e0a9b7a4fc8cfbb806a4db5"
+    },
+    "magazines-extended_sniperrifle": {
+      "name": "대용량 탄창(DMR, SR)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-magazines-extended_sniperrifle.webp",
+      "source_sha256": "dd173f328eb31fcb82503f9465750780d41a13559d41866dda6fe255eb6a620c",
+      "local_path": "/assets/v2/catalog/add-on/magazines-extended_sniperrifle.webp",
+      "bytes": 9670,
+      "sha256": "64f195dd99bc0eee1da18cdf106b61540b5c524f4ca9ef8f4989a082fb101687"
+    },
+    "magazines-extended_quickdraw_sniperrifle": {
+      "name": "대용량 퀵드로우 탄창(DMR, SR)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-magazines-extended_quickdraw_sniperrifle.webp",
+      "source_sha256": "ada21683b63098a333205149df398c4e09a751640aca7929f295d86d7608a27d",
+      "local_path": "/assets/v2/catalog/add-on/magazines-extended_quickdraw_sniperrifle.webp",
+      "bytes": 11504,
+      "sha256": "bc31c51ae26335aa4d94b1e4de0bf38ded63f746c1c3e8742b13aa9251bd12c1"
+    },
+    "muzzle-suppressor_medium": {
+      "name": "71",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-suppressor_medium.webp",
+      "source_sha256": "36d018dbbf6e99837e7915031991e14d83dbdb5e18826650dee6e5a402deacfd",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-suppressor_medium.webp",
+      "bytes": 7150,
+      "sha256": "da6fa63052c2893122370222aeb025af77ba76dfa44821bebbb4504a31e0a0f2"
+    },
+    "buttstock-sniperrifle_cheekpad": {
+      "name": "칙패드",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-buttstock-sniperrifle_cheekpad.webp",
+      "source_sha256": "2f764237f9e3dbbec14f50ea086d2bd37a52f6f0358a7d831a4d4019c49f5776",
+      "local_path": "/assets/v2/catalog/add-on/buttstock-sniperrifle_cheekpad.webp",
+      "bytes": 7454,
+      "sha256": "e189edc0bcf878679e9eb5cb82ef305129a368217a92eda3802343ef0286f31b"
+    },
+    "muzzle-compensator_medium": {
+      "name": "보정기(SMG)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-compensator_medium.webp",
+      "source_sha256": "01f6adc98eb8fe70a8b6a1b2354101316d6636705d3ded91a7a8cb4dc93d854b",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-compensator_medium.webp",
+      "bytes": 7984,
+      "sha256": "0e69db7a7de662c6ef77b362d5291766cf2e1effc4b61a75fa0770c1320fef4a"
+    },
+    "muzzle-flashhider_medium": {
+      "name": "소염기(SMG)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-flashhider_medium.webp",
+      "source_sha256": "7437933a356eddcb80039347529cffdb9dc531cfe5a4949c9d037c6e20a64400",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-flashhider_medium.webp",
+      "bytes": 9642,
+      "sha256": "0fc41e0e48a1872a8a325e711cd3047516ac4044f26f3996276aa26b0658d279"
+    },
+    "buttstock-uzi": {
+      "name": "접이식 개머리판 (스콜피온, 마이크로 UZI, MP9)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-buttstock-uzi.webp",
+      "source_sha256": "1c18c4f2fda779d74e60a7ccbee2e7417df25c06e43b133ecd4e4828982e07f6",
+      "local_path": "/assets/v2/catalog/add-on/buttstock-uzi.webp",
+      "bytes": 7146,
+      "sha256": "6e1c58f6549190b0fa42da553f0060ea99da535d2fa0a5f3df19c883b3b84adb"
+    },
+    "buttstock-sniperrifle_bulletloops": {
+      "name": "탄띠 (SG, SR, Win94)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-buttstock-sniperrifle_bulletloops.webp",
+      "source_sha256": "27dd8820b66899952c541ac04b65f5434938d8e60206bacb0660fa420c9aad53",
+      "local_path": "/assets/v2/catalog/add-on/buttstock-sniperrifle_bulletloops.webp",
+      "bytes": 16066,
+      "sha256": "9bbd8c57980ef253d5a39f4b7f62be539d5793e5c75ebe25c5b2ce13bb0dbd5f"
+    },
+    "muzzle-choke": {
+      "name": "쵸크 (SG)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-choke.webp",
+      "source_sha256": "a0f8d6ceda2479c75b49bb93ed70e365157b1e500a4dbdb12055925bb6f30242",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-choke.webp",
+      "bytes": 8956,
+      "sha256": "8045ef6b643950afd51b605d34115ce6a0f1dfa3fa03e582d7eee028477aeca9"
+    },
+    "muzzle-duckbill": {
+      "name": "덕빌",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-muzzle-duckbill.webp",
+      "source_sha256": "cc0dfd49499d448bb59d1b778c0633eb6f21054e10bfb27f118d2d33567c149d",
+      "local_path": "/assets/v2/catalog/add-on/muzzle-duckbill.webp",
+      "bytes": 13106,
+      "sha256": "08e7cbb66d17dc6485b9bc758c08a5d615e66cf6b59e28a0e1603751768ea51b"
+    },
+    "buttstock-shotgun_bulletloops": {
+      "name": "탄띠 (산탄총)",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-buttstock-shotgun_bulletloops.webp",
+      "source_sha256": "1f04708bb139dd25a48e9c1e77e8477b9bc11e3f88ce52a4f3d41b39946303e1",
+      "local_path": "/assets/v2/catalog/add-on/buttstock-shotgun_bulletloops.webp",
+      "bytes": 13918,
+      "sha256": "f2a1193398794ba3183872074b911f86f702f8161744b5fc98e0403b9951d4a6"
+    },
+    "rail-fore_grip_crossbow": {
+      "name": "석궁용 화살통",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/static/game-info/weapons/images/add-on/img-weapons-add-on-rail-fore_grip_crossbow.webp",
+      "source_sha256": "d30a9105e48a330537cbae73848754bf97939e52cafd796224c97eb38b113868",
+      "local_path": "/assets/v2/catalog/add-on/rail-fore_grip_crossbow.webp",
+      "bytes": 9406,
+      "sha256": "562149d0a32ca75574bad8fb536350eb069d760f14461df706cd73d810c3a9d6"
+    }
+  }
+}

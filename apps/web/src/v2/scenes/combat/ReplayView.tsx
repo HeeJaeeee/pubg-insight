@@ -1,0 +1,315 @@
+"use client";
+import { useTranslations } from "@/i18n/useTranslations";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { playerPath } from "@/v2/data/paths";
+
+import type { CombatEvent, MatchReplay } from "@/api/product";
+import { resolveDamageCauser, resolveMap } from "@/v2/assets/registry";
+import { prefersReducedMotion } from "@/motion/v2";
+import combatStyles from "@/v2/scenes/combat/combat.module.css";
+import { clock } from "@/v2/scenes/combat/MatchCombat";
+import { MAP_VIEW, MapTiles, MapZoomControls, boxToViewBox, useMapViewport } from "@/v2/scenes/combat/mapViewport";
+import styles from "@/v2/scenes/combat/replay.module.css";
+
+const VIEW = MAP_VIEW;
+/** Visible map width (plot units) when follow mode starts from the full map. */
+const FOLLOW_SIZE = 220;
+const SPEEDS = [1, 4, 8, 16] as const;
+/** How long a fight line / feed entry stays visible, in match seconds. */
+const EVENT_WINDOW = 8;
+
+type Pt = { t: number; x: number; y: number };
+
+/** Position at time t by linear interpolation along a time-sorted route (null before the first sample). */
+export function positionAt(route: readonly Pt[], t: number): { x: number; y: number } | null {
+  if (route.length === 0 || t < route[0]!.t) return null;
+  const last = route[route.length - 1]!;
+  if (t >= last.t) return { x: last.x, y: last.y };
+  let lo = 0;
+  let hi = route.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (route[mid]!.t <= t) lo = mid;
+    else hi = mid;
+  }
+  const a = route[lo]!;
+  const b = route[hi]!;
+  const f = b.t === a.t ? 0 : (t - a.t) / (b.t - a.t);
+  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+}
+
+/** Latest zone sample at or before t. */
+export function zoneAt<Z extends { t: number }>(zones: readonly Z[], t: number): Z | null {
+  let found: Z | null = null;
+  for (const z of zones) {
+    if (z.t <= t) found = z;
+    else break;
+  }
+  return found;
+}
+
+/**
+ * 2D replay: every player's ground route over the official map, zone circles, and fights as
+ * they happen. Starts paused (and never autoplays); the timeline is a native range input.
+ */
+export function ReplayView({ replay }: { replay: MatchReplay | null | undefined }) {
+    const tr = useTranslations();
+  const [t, setT] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(8);
+  const [follow, setFollow] = useState(false);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => setReduced(prefersReducedMotion()), []);
+  const tRef = useRef(0);
+  // dragging / zooming by hand takes over from follow mode
+  const stopFollow = useCallback(() => setFollow(false), []);
+  const viewport = useMapViewport(undefined, stopFollow);
+  useEffect(() => {
+    tRef.current = t;
+  }, [t]);
+
+  const players = replay?.players ?? [];
+  const me = replay?.account_id ?? null;
+  const myTeam = players.find((p) => p.account_id === me)?.team_id ?? null;
+  const map = resolveMap(replay?.map_name ?? "");
+  const scale = map.worldSize ? VIEW / map.worldSize : null;
+  const duration = useMemo(() => {
+    const last = Math.max(0, ...players.flatMap((p) => (p.route ?? []).map((r) => r.t)), ...(replay?.events ?? []).map((e) => e.elapsed_seconds ?? 0));
+    return Math.max(replay?.duration_seconds ?? 0, Math.ceil(last));
+  }, [players, replay]);
+
+  // follow mode: keep the followed player centred (at the current zoom, or FOLLOW_SIZE from full view)
+  const { setBox, box: currentBox } = viewport;
+  useEffect(() => {
+    if (!follow || !scale) return;
+    const target = players.find((p) => p.account_id === (focusId ?? me));
+    const pos = target ? positionAt(target.route ?? [], target.death_seconds != null ? Math.min(t, target.death_seconds) : t) : null;
+    if (!pos) return;
+    const size = currentBox.size < VIEW - 0.5 ? currentBox.size : FOLLOW_SIZE;
+    setBox({ x: pos.x * scale - size / 2, y: pos.y * scale - size / 2, size });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-centre on time/target changes, not on our own box updates
+  }, [follow, t, focusId, me, players, scale, setBox]);
+
+  useEffect(() => {
+    if (!playing) return;
+    let frame = 0;
+    let prev = performance.now();
+    let acc = 0;
+    const tick = (now: number) => {
+      const dt = (now - prev) / 1000;
+      prev = now;
+      acc += dt;
+      // ~20 state updates per second keeps 100 SVG markers cheap
+      if (acc >= 0.05) {
+        const next = Math.min(duration, tRef.current + acc * speed);
+        acc = 0;
+        setT(next);
+        if (next >= duration) {
+          setPlaying(false);
+          return;
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, speed, duration]);
+
+  if (replay === undefined) return <p className={styles.note}>{tr("리플레이를 불러오는 중…")}</p>;
+  if (replay === null) return <p className={styles.note}>{tr("리플레이를 불러오지 못했습니다.")}</p>;
+  if (replay.state === "pending" && players.every((p) => (p.route ?? []).length === 0)) {
+    return <p className={styles.note}>{tr("이 경기의 이동 기록을 분석하는 중입니다. 잠시 뒤 자동으로 표시됩니다.")}</p>;
+  }
+  if (!map.art || !scale) return <p className={styles.note}>{tr("이 맵은 리플레이를 지원하지 않습니다.")}</p>;
+
+  const s = (v: number) => v * scale;
+  const zone = zoneAt(replay.zones ?? [], t);
+  const recent = (replay.events ?? []).filter((e) => e.elapsed_seconds != null && e.elapsed_seconds <= t && e.elapsed_seconds > t - EVENT_WINDOW);
+  const alive = players.filter((p) => p.death_seconds == null || t < p.death_seconds).length;
+
+  const followed = players.find((p) => p.account_id === (focusId ?? me));
+  const followPos = followed ? positionAt(followed.route ?? [], t) : null;
+  const box = viewport.box;
+  const viewBox = boxToViewBox(box);
+  const u = box.size / VIEW;
+
+  return (
+    <div className={styles.replay}>
+      <div className={styles.stage}>
+        <svg
+          className={styles.map}
+          viewBox={viewBox}
+          role="application"
+          aria-roledescription={tr("확대 가능한 지도")}
+          aria-label={tr("2D 리플레이 {v0} / {v1}, 생존 {v2}명. 휠, 드래그, 두 손가락으로 확대하거나 이동, 키보드 + − 0 및 방향키", { v0: clock(t), v1: clock(duration), v2: alive })}
+          {...viewport.bind}
+        >
+          <MapTiles stem={map.stem} base={map.art.src} box={box} widthPx={viewport.widthPx} className={styles.art} />
+          {zone?.white && zone.white_radius ? (
+            <circle cx={s(zone.white.x)} cy={s(zone.white.y)} r={s(zone.white_radius)} className={styles.white} strokeWidth={1.6 * u} />
+          ) : null}
+          {zone?.blue && zone.blue_radius ? (
+            <circle cx={s(zone.blue.x)} cy={s(zone.blue.y)} r={s(zone.blue_radius)} className={styles.blue} strokeWidth={2.4 * u} />
+          ) : null}
+          {recent.map((e, i) => {
+            if (!e.attacker_position || !e.victim_position) return null;
+            const age = (t - (e.elapsed_seconds ?? t)) / EVENT_WINDOW;
+            return (
+              <line
+                key={`l${i}`}
+                x1={s(e.attacker_position.x)}
+                y1={s(e.attacker_position.y)}
+                x2={s(e.victim_position.x)}
+                y2={s(e.victim_position.y)}
+                className={styles.shot}
+                data-kind={e.kind}
+                strokeWidth={1.4 * u}
+                opacity={1 - age}
+              />
+            );
+          })}
+          {players.map((p) => {
+            const route = p.route ?? [];
+            const dead = p.death_seconds != null && t >= p.death_seconds;
+            const at = positionAt(route, dead ? p.death_seconds! : t);
+            if (!at) return null;
+            const role = p.account_id === me ? "me" : myTeam != null && p.team_id === myTeam ? "team" : "other";
+            const x = s(at.x);
+            const y = s(at.y);
+            const r = (role === "me" ? 6 : role === "team" ? 4.6 : 3.4) * u;
+            return (
+              <g key={p.account_id} className={styles.player} data-role={role} data-dead={dead || undefined} data-focus={p.account_id === focusId || undefined}>
+                <title>{`${p.player_name}${dead ? tr(" (사망)") : ""}`}</title>
+                {dead ? (
+                  <path d={`M${x - r},${y - r}L${x + r},${y + r}M${x + r},${y - r}L${x - r},${y + r}`} strokeWidth={1.2 * u} />
+                ) : (
+                  <circle cx={x} cy={y} r={r} strokeWidth={0.8 * u} />
+                )}
+                {role !== "other" && !dead ? (
+                  <text x={x + r + 3 * u} y={y + 3 * u} fontSize={10 * u} strokeWidth={3 * u}>
+                    {p.player_name}
+                  </text>
+                ) : null}
+              </g>
+            );
+          })}
+        </svg>
+
+        <div className={styles.controls}>
+          <button
+            type="button"
+            className={styles.play}
+            onClick={() => {
+              if (t >= duration) setT(0);
+              setPlaying((v) => !v);
+            }}
+            aria-label={playing ? tr("일시정지") : tr("재생")}
+          >
+            {playing ? "❚❚" : "▶"}
+          </button>
+          <input
+            type="range"
+            className={styles.scrub}
+            min={0}
+            max={duration}
+            step={1}
+            value={Math.round(t)}
+            onChange={(e) => setT(Number(e.target.value))}
+            aria-label={tr("재생 위치")}
+            aria-valuetext={`${clock(t)} / ${clock(duration)}`}
+          />
+          <span className={styles.time}>
+            {clock(t)} / {clock(duration)}
+          </span>
+          <div className={styles.speeds} role="group" aria-label={tr("재생 속도")}>
+            {SPEEDS.map((v) => (
+              <button key={v} type="button" aria-pressed={v === speed} onClick={() => setSpeed(v)}>
+                {v}×
+              </button>
+            ))}
+          </div>
+          <button type="button" className={styles.follow} aria-pressed={follow} onClick={() => setFollow((f) => !f)} disabled={!followPos && !follow}>
+            {follow ? tr("따라가기 끄기") : tr("따라가기")}
+          </button>
+          <MapZoomControls viewport={viewport} className={`${combatStyles.zoomControls} ${styles.zoom}`} />
+        </div>
+        {reduced ? <p className={styles.hint}>{tr("동작 줄이기 설정이 켜져 있어 자동 재생하지 않습니다. 재생 위치를 직접 옮겨 보세요.")}</p> : null}
+      </div>
+
+      <aside className={styles.side}>
+        <dl className={styles.facts}>
+          <div>
+            <dt>{tr("생존")}</dt>
+            <dd>
+              {alive} / {players.length}
+            </dd>
+          </div>
+          <div>
+            <dt>{tr("자기장")}</dt>
+            <dd>{zone?.blue_radius ? `${Math.round(zone.blue_radius / 100)}m` : "—"}</dd>
+          </div>
+        </dl>
+        <label className={styles.focus}>
+          <span>{tr("따라갈 플레이어")}</span>
+          <select value={focusId ?? me ?? ""} onChange={(e) => setFocusId(e.target.value || null)}>
+            {[...players]
+              .sort((a, b) => {
+                if (a.account_id === me) return -1;
+                if (b.account_id === me) return 1;
+                const aTeam = myTeam != null && a.team_id === myTeam;
+                const bTeam = myTeam != null && b.team_id === myTeam;
+                if (aTeam && !bTeam) return -1;
+                if (!aTeam && bTeam) return 1;
+                return a.player_name.localeCompare(b.player_name);
+              })
+              .map((p) => (
+                <option key={p.account_id} value={p.account_id}>
+                  {p.player_name}
+                  {p.account_id === me ? tr(" (나)") : myTeam != null && p.team_id === myTeam ? tr(" (팀)") : ""}
+                </option>
+              ))}
+          </select>
+        </label>
+        <ol className={styles.feed} aria-label={tr("최근 교전")} aria-live="off">
+          {recent.length === 0 ? <li className={styles.quiet}>{tr("최근 {v0}초 동안 교전 없음", { v0: EVENT_WINDOW })}</li> : null}
+          {[...recent].reverse().map((e: CombatEvent, i) => (
+            <li key={i} data-mine={e.attacker_account_id === me ? "kill" : e.victim_account_id === me ? "death" : undefined}>
+              <span className={styles.feedTime}>{clock(e.elapsed_seconds)}</span>
+              <span>
+                <b>
+                  {e.attacker_name ? (
+                    <Link href={playerPath(replay.platform, e.attacker_name)} className={styles.link}>
+                      {e.attacker_name}
+                    </Link>
+                  ) : (
+                    resolveDamageCauser(e.damage_causer).name
+                  )}
+                </b>{" "}
+                {e.kind === "knock" ? "⇢" : "→"}{" "}
+                <b>
+                  <Link href={playerPath(replay.platform, e.victim_name)} className={styles.link}>
+                    {e.victim_name}
+                  </Link>
+                </b>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <ul className={styles.legend} aria-label={tr("범례")}>
+          <li>
+            <i data-role="me" /> {tr("나")}</li>
+          <li>
+            <i data-role="team" /> {tr("팀원")}</li>
+          <li>
+            <i data-role="other" /> {tr("다른 플레이어")}</li>
+          <li>
+            <i data-zone="blue" /> {tr("자기장")}</li>
+          <li>
+            <i data-zone="white" /> {tr("다음 안전 구역")}</li>
+        </ul>
+      </aside>
+    </div>
+  );
+}

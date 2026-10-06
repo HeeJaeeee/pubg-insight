@@ -1,0 +1,23 @@
+{
+  "name": "pubg-insight",
+  "private": true,
+  "packageManager": "pnpm@10.18.0",
+  "engines": {
+    "node": "24.14.0",
+    "pnpm": "10.18.0"
+  },
+  "scripts": {
+    "context": "python tools/projectctl.py context",
+    "task-status": "python tools/projectctl.py task-status",
+    "verify-state": "python tools/projectctl.py verify-state",
+    "doctor": "python tools/projectctl.py doctor",
+    "preflight": "python tools/projectctl.py preflight",
+    "verify": "python tools/projectctl.py verify"
+  },
+  "dependencies": {
+    "next-intl": "^4.14.8"
+  },
+  "devDependencies": {
+    "ts-morph": "^28.0.0"
+  }
+}

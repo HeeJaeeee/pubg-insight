@@ -1,0 +1,21 @@
+.badge {
+  display: inline-block;
+  flex: none;
+  width: var(--v2-mark-size, 22px);
+  height: var(--v2-mark-size, 22px);
+  vertical-align: middle;
+  background: var(--v2-ink);
+  -webkit-mask: var(--v2-mark) center / contain no-repeat;
+  mask: var(--v2-mark) center / contain no-repeat;
+}
+.text {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--v2-ink-2);
+}
+@media (forced-colors: active) {
+  .badge {
+    background: CanvasText;
+  }
+}

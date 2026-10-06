@@ -1,0 +1,13 @@
+task_id: v2-i18n-display-followup
+issued_by: user
+issued_at: 2026-09-30
+scope: Translate English account navigation and provider labels, separate numeric values and English units/labels, verify, commit and deploy to OCI.
+authorization: User explicitly requested additional fixes, commit and deployment; prior SSH connection and continuation-state recovery authorization remain applicable.
+required_docs:
+  - AGENTS.md
+  - docs/quality/V2_I18N_RECOVERY.md
+constraints:
+  - Preserve pre-existing lockfile peer edits and prior-agent artifacts.
+  - Preserve API, authentication and database semantics.
+  - No new dependencies; one additional release commit.
+  - Test authenticated account rendering with fixtures; do not mutate real user accounts.

@@ -1,0 +1,329 @@
+.section {
+  min-width: 0;
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--color-divider);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-end: var(--space-4);
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.primaryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  min-width: 0;
+}
+
+.rankPanel,
+.seasonPanel,
+.lifetimePanel {
+  min-width: 0;
+  background: transparent;
+}
+
+.rankPanel {
+  padding-inline-end: clamp(1rem, 3vw, 2.5rem);
+  border-inline-end: 1px solid var(--color-divider);
+}
+
+.seasonPanel {
+  padding-inline-start: 0;
+}
+
+.lifetimePanel {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.panelHeader {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-3);
+}
+
+.panelTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  font-weight: 750;
+}
+
+.modeTabs {
+  display: flex;
+  gap: var(--space-1);
+  margin-block-end: var(--space-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.modeTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.modeTab {
+  position: relative;
+  min-height: 2.5rem;
+  flex: 0 0 auto;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.modeTab:hover,
+.modeTab:focus-visible {
+  color: var(--color-text);
+}
+
+.modeTab:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.modeTab[data-selected="true"] {
+  border-block-end-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.seasonMetrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.seasonMetrics > div {
+  min-width: 0;
+}
+
+.seasonMetrics dt {
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+}
+
+.seasonMetrics dd {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  font-weight: 750;
+}
+
+.modeTransitionClip {
+  min-width: 0;
+  overflow: clip;
+}
+
+.primaryRank,
+.primarySeason {
+  min-width: 0;
+}
+
+.primaryModeHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.modeLabel {
+  display: block;
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.rankIdentity {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.tier {
+  min-width: 0;
+  color: var(--color-text);
+  font-size: clamp(1.45rem, 2.8vw, 2.3rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.rp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  white-space: nowrap;
+}
+
+.rp strong {
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: var(--space-5) 0 0;
+}
+
+.metric {
+  min-width: 0;
+}
+
+.metricLabel {
+  display: block;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.625rem;
+}
+
+.metricValue {
+  display: block;
+  margin: var(--space-1) 0 0;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.primarySeason {
+  padding-block: var(--space-1);
+}
+
+.rankEmptyCompact,
+.emptyCompact {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: 2rem;
+  color: var(--color-text-muted);
+}
+
+.rankEmptyCompact strong,
+.emptyCompact strong {
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.rankEmptyCompact span,
+.emptyCompact span {
+  font-size: 0.75rem;
+}
+
+.error {
+  margin: var(--space-3) 0 0;
+  color: var(--color-danger);
+  font-size: 0.75rem;
+}
+
+.loadingShell {
+  min-height: 9rem;
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--color-divider);
+}
+
+.loadingShell h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.loading {
+  margin: var(--space-3) 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.loadingBar {
+  width: min(24rem, 70%);
+  height: 0.5rem;
+  background: var(--color-surface-raised);
+}
+
+@media (max-width: 780px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .primaryGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .rankPanel {
+    padding-inline-end: 0;
+    padding-block-end: var(--space-5);
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--color-divider);
+  }
+
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .primaryModeHeading,
+  .rankIdentity {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .seasonMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+
+  .rankEmptyCompact,
+  .emptyCompact {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+
+}

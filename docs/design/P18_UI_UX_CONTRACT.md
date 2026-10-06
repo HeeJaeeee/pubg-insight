@@ -1,0 +1,206 @@
+# PUBG Insight P18 UI/UX Contract
+
+**Status:** Binding for Phase 18 implementation and Phase 19 promotion  
+**Issued:** 2026-09-24 KST  
+**Design thesis:** **Object-first analytical interface**
+
+This file is the durable visual/interaction Source of Truth for P18. It is not a mood board. Every P18 implementation step and every later P19 production acceptance must preserve it unless a new evidence-backed contract amendment is explicitly recorded.
+
+## 1. Product hierarchy
+
+PUBG Insight must look like PUBG data being inspected, not like a generic SaaS site describing a PUBG analytics product.
+
+Primary path:
+
+**Player → Match → Weapon → Attachment**
+
+Baseline player stats are expected context. Telemetry-backed weapon/attachment evidence is the differentiator.
+
+Dense Statistics is a deliberate secondary layer.
+
+## 2. Anti-slop prohibitions
+
+Do not use the following as automatic/default composition:
+
+- oversized centered marketing hero as the dominant Home object;
+- three equal feature cards/columns explaining the product;
+- generic KPI-card walls;
+- repeated bordered rectangles for every information unit;
+- nested card-inside-card hierarchy;
+- pill/badge proliferation;
+- small uppercase eyebrow labels as the default heading pattern;
+- generic abstract/stock decoration in place of PUBG subject imagery;
+- decorative gradient/glow/glass/blobs without state meaning;
+- safe narrow centered max-width as the default desktop composition;
+- sidebar + metric-card dashboard merely because the page contains statistics;
+- blanket fade-up/reveal, hover lift/scale, bouncy spring, parallax or looping ambient motion;
+- generated/fabricated PUBG weapon or attachment imagery.
+
+A component library, color, radius, or font is not prohibited by itself. Failure is the unconsidered combination of generic defaults that erases product-specific hierarchy.
+
+## 3. Home — Search / Object Canvas
+
+- Player search is the dominant first action and visible without scrolling.
+- Primary search controls are at least 44 CSS px in both dimensions where applicable.
+- A real locally stored official PUBG subject image is visible above the fold.
+- The visual counterweight to search is a truthful PUBG object, not decoration.
+- Copy is minimal: search scope, recent-32 telemetry context, weapon/attachment meaning.
+- Default Player / Favorites / Recent Search remain compact task-oriented utilities.
+- No giant slogan, three-column marketing explainer, autoplay carousel, parallax, decorative looping motion or glass showcase panel.
+- Desktop composition deliberately uses available canvas; it must not collapse into the current narrow centered document pattern.
+
+## 4. Player Overview — TL;DR competitive state
+
+Above-fold order:
+
+1. player identity / platform / freshness;
+2. meaningful current ranked/season state;
+3. at most 4–6 familiar core values;
+4. one concise recent-form cue;
+5. visible continuation toward Match / Weapon analysis.
+
+Rules:
+
+- prioritize the mode with meaningful/non-zero current activity;
+- zero-match modes do not receive equal primary visual weight;
+- unavailable rank is a compact state, never a large empty fixed-height panel;
+- no generic KPI-card wall;
+- Season / Ranked / Lifetime are baseline context, not the signature visual language;
+- account actions use coherent Korean labels;
+- pending / partial / stale remain explicit without blocking already available content.
+
+## 5. Weapon / Attachment — signature surface
+
+- One selected weapon is the dominant non-text visual object.
+- Prefer the locally materialized rich official PUBG render when available.
+- Preserve natural weapon silhouette with `object-fit: contain`; no crop/stretch.
+- Weapon selector uses real weapon imagery + concise identity while preserving semantic accessibility.
+- Selector must not visually resemble native radio controls.
+- Only 3–4 high-value weapon metrics are visible at once in the primary scene.
+- Attachment imagery belongs spatially to weapon slots/categories rather than generic equal cards.
+- Selected attachment receives concise co-performance evidence.
+- Provenance/sample/freshness stays truthful but visually secondary.
+- Unknown telemetry IDs remain UNKNOWN; never substitute a visually similar known object.
+
+## 6. Motion — object continuity, not ambient animation
+
+Motion exists to preserve context and lower simultaneous information density.
+
+Required patterns:
+
+- selector thumbnail → dominant weapon render continuity;
+- weapon A → B localized image transition with stable stage geometry;
+- attachment selection → slot/detail image continuity;
+- match/weapon context changes that preserve spatial anchor;
+- localized numeric interpolation only when values actually change.
+
+Timing envelope:
+
+- feedback: 120–180 ms;
+- selection: 160–220 ms;
+- attachment/object continuity: 180–260 ms;
+- weapon/shared-object: 240–320 ms;
+- route/context: <=320 ms;
+- ordinary spatial offset: generally <=20 CSS px.
+
+Use the project-owned Motion boundary. Native View Transition may be used only as progressive enhancement. Unsupported/reduced-motion paths must reach the same final functional state immediately.
+
+Forbidden:
+
+- blanket scroll reveal/fade-up;
+- hover lift/scale everywhere;
+- ornamental bounce/spring;
+- parallax/scroll-jacking;
+- autoplay hero animation;
+- looping decoration;
+- animated gradient/glow;
+- fake progress;
+- blocking transitions;
+- motion as the only information channel.
+
+## 7. Dense Statistics
+
+- Remains a separate deliberate route/layer.
+- One clear return path to Primary Experience.
+- No duplicate primary summaries.
+- Tables, comparisons, methodology, sample/valid/partial counts and provenance remain available.
+- Reduce decorative surface nesting.
+- Keep progressive loading/content-visibility behavior.
+- Do not force image/motion treatment onto inherently dense tables.
+
+## 8. Responsive / accessibility / performance
+
+Canonical review matrix:
+
+- 390×844 × Dark/Light;
+- 1024×768 × Dark/Light;
+- 1440×900 × Dark/Light;
+- 200% zoom/reflow;
+- motion enabled + forced reduced motion.
+
+Existing Phase 8 budgets remain ceilings.
+
+- primary interactive targets >=44 CSS px;
+- keyboard/focus/semantic behavior preserved;
+- no horizontal overflow;
+- responsive image geometry reserves space and avoids CLS;
+- do not eager-load every rich weapon render;
+- reduced-motion final-state equivalence is mandatory;
+- no flashing/oscillating motion.
+
+## 9. Perceptual acceptance — mandatory
+
+P18/P19 may not pass from DOM presence alone.
+
+Browser acceptance must record and assert bounding boxes/viewport ratios for critical objects. At 1440 desktop:
+
+- search is above fold;
+- primary search input/action meets >=44 CSS px target;
+- official PUBG subject imagery is above fold on Home;
+- Home uses canvas deliberately rather than a narrow centered document;
+- Player first viewport has no dominant empty rank rectangle;
+- core Player state is readable in first viewport;
+- zero-match modes do not form an equal-weight wall;
+- selected rich weapon render is materially larger/more dominant than selector thumbnails and secondary surfaces.
+
+Thresholds are frozen before GREEN from deliberate target geometry. They may not be reverse-engineered after implementation merely to pass.
+
+## 10. Copy and information budget
+
+- Prefer concise Korean primary UI copy.
+- Avoid mixed English/Korean CTA labels such as “Add to favorites (즐겨찾기 추가)”.
+- English may remain where it is canonical domain terminology or weapon/mode identity.
+- Product explanation should not repeat what the interface itself visibly demonstrates.
+- Primary surfaces show the minimum information required for the next decision; detail remains progressively disclosed.
+
+## 11. Permanent evidence / update discipline
+
+After **every durable P18 step**:
+
+1. create/update the step evidence under `.agent/evidence/`;
+2. update `.agent/workplan.json` status/evidence/current pointer;
+3. update `docs/design/P18_PROGRESS.md`;
+4. update `.agent/handoff.md`;
+5. update `.ai-bridge/current-plan.md` / `.ai-bridge/agent-status.md` when the continuation target changes;
+6. checkpoint with `projectctl checkpoint`;
+7. require `projectctl verify-state => CHECKPOINT_MATCH`.
+
+Any new visual decision that changes this contract must be written here **before** implementation and justified by evidence. Silent drift is not allowed.
+
+## 12. Scope boundary
+
+P18 is frontend/product-experience corrective work.
+
+By default:
+
+- no backend schema/API/parser/metric change;
+- no database migration/reset;
+- no dependency upgrade;
+- no generated PUBG subject imagery;
+- no competitor visual cloning;
+- no reset/revert/clean/stash-all;
+- no test/gate weakening;
+- no visual-golden rewrite merely to hide a mismatch;
+- no production mutation.
+
+Production remains P17 until P19.

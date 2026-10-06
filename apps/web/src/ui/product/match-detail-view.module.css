@@ -1,0 +1,199 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  border-block: 1px solid var(--color-divider);
+  padding-block: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-size: 0.6875rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.time {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.playerResult {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-width: 0;
+  padding-block: var(--space-4);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.playerResult > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.resultLabel {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 750;
+}
+
+.placement {
+  color: var(--color-text);
+  font-size: clamp(1.75rem, 5vw, 3.5rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.weaponCount {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+
+
+.usedWeapons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-block-start: var(--space-2);
+}
+
+.usedWeaponsHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.usedWeaponList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.usedWeaponLink,
+.usedWeaponStatic {
+  display: flex;
+  min-width: 0;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-block: 1px solid var(--color-divider);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.usedWeaponLink:hover {
+  border-block-color: color-mix(in srgb, var(--color-accent) 58%, var(--color-divider));
+}
+
+.usedWeaponLink:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.usedWeaponName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.usedWeaponMetrics {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .root {
+    padding-block: var(--space-5);
+  }
+
+  .playerResult {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .usedWeaponList {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.3fr);
+  gap: var(--space-4);
+  margin-block-start: var(--space-4);
+}
+
+.skeletonBlock {
+  border-block: 1px solid var(--color-divider);
+  background:
+    linear-gradient(
+      100deg,
+      transparent 20%,
+      color-mix(in srgb, var(--color-surface-strong) 70%, transparent) 50%,
+      transparent 80%
+    ),
+    var(--color-surface);
+  background-size: 220% 100%;
+  animation: sweep 1.8s ease-in-out infinite;
+}
+
+.skeletonBlockWide {
+  grid-column: 1 / -1;
+}
+
+@keyframes sweep {
+  from { background-position: 200% 0; }
+  to { background-position: -20% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonBlock { animation: none; }
+}
+
+@media (max-width: 720px) {
+  .skeletonGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .skeletonBlockWide {
+    grid-column: auto;
+  }
+}

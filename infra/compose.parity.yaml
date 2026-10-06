@@ -1,0 +1,98 @@
+services:
+  web:
+    image: pubg-insight-web:${PUBG_INSIGHT_IMAGE_TAG:-dev}
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+    environment:
+      APP_ENV: parity
+      BETTER_AUTH_URL: http://localhost:${PARITY_HTTP_PORT:-18080}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-test-secret-long-enough-for-better-auth-1234567890}
+      BETTER_AUTH_TRUSTED_ORIGINS: http://localhost:${PARITY_HTTP_PORT:-18080}
+      BETTER_AUTH_JWT_ISSUER: http://localhost:${PARITY_HTTP_PORT:-18080}
+      BETTER_AUTH_JWT_AUDIENCE: pubg-insight-api
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_FROM: no-reply@local.pubg-insight.test
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [app]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  api:
+    image: pubg-insight-backend:${PUBG_INSIGHT_IMAGE_TAG:-dev}
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: parity
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      PUBG_API_KEY: ${PUBG_API_KEY:-}
+      PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
+      PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [app]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  worker:
+    image: pubg-insight-backend:${PUBG_INSIGHT_IMAGE_TAG:-dev}
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    command: ["rq", "worker", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight"]
+    environment:
+      APP_ENV: parity
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      PUBG_API_KEY: ${PUBG_API_KEY:-}
+      PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
+      PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [app]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  apache:
+    image: httpd:2.4.68-alpine
+    ports:
+      - "127.0.0.1:${PARITY_HTTP_PORT:-18080}:80"
+    volumes:
+      - ./apache/parity.conf:/usr/local/apache2/conf/httpd.conf:ro
+    depends_on:
+      web:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    networks: [app]

@@ -1,0 +1,219 @@
+.authContainer {
+  max-width: 480px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.authHeader {
+  margin-block-end: var(--space-6);
+}
+
+.authTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.authSubtitle {
+  margin: var(--space-2) 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.authLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.authInput {
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  background: var(--color-surface-strong);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.authInput:focus-visible {
+  outline: 0;
+  border-color: var(--color-focus);
+  box-shadow: var(--focus-ring);
+}
+
+.authInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.helperText {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  margin-block: var(--space-2);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-divider);
+}
+
+.oauthGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footerLinks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  margin-block-start: var(--space-2);
+}
+
+.authLink {
+  color: var(--color-accent);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  padding: var(--space-1) var(--space-2);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.authLink:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.accountSection {
+  margin-block-start: var(--space-5);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-3);
+}
+
+.sessionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-block: var(--space-3);
+}
+
+.sessionItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  background: transparent;
+  border-block: 1px solid var(--color-divider);
+}
+
+.sessionItemCurrent {
+  border-inline-start: 3px solid var(--color-accent);
+}
+
+.sessionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sessionBadge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.providerList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-block: var(--space-3);
+}
+
+.providerItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  background: transparent;
+  border-block: 1px solid var(--color-divider);
+}
+
+.backupCodesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  background: transparent;
+  border-block: 1px solid var(--color-divider);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-text);
+  margin-block: var(--space-3);
+}
+
+.backupCode {
+  padding: var(--space-1) var(--space-2);
+  background: transparent;
+  text-align: center;
+}
+
+.dangerZone {
+  border-block-start: 2px solid var(--color-danger);
+  padding-block-start: var(--space-4);
+  margin-block-start: var(--space-8);
+}

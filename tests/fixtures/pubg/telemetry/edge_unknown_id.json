@@ -1,0 +1,27 @@
+[
+  {
+    "_D": "2026-01-02T00:10:00Z",
+    "_T": "LogPlayerAttack",
+    "common": { "isGame": 5.0 },
+    "attackId": 100010,
+    "fireWeaponStackCount": 1,
+    "attacker": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 70,
+      "location": { "x": 700, "y": 800, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "attackType": "Weapon",
+    "weapon": {
+      "itemId": "Item_Weapon_FutureNotInDictionary_C",
+      "stackCount": 1,
+      "attachedItems": []
+    },
+    "vehicle": null
+  }
+]

@@ -1,0 +1,65 @@
+.action {
+  min-height: calc(var(--space-8) + var(--space-3));
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.action[data-tone="primary"] {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.action[data-tone="danger"] {
+  background: var(--color-danger);
+  color: var(--color-surface-strong);
+}
+
+.action:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.field {
+  color: var(--color-text);
+}
+
+.segmented {
+  border-radius: var(--radius-sm);
+}
+
+.segmented:focus-within {
+  box-shadow: var(--focus-ring);
+}
+
+.surface {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-block-start: 1px solid var(--color-divider);
+  padding-block: var(--space-4);
+}
+
+.status {
+  --status-accent: var(--color-divider);
+
+  margin: 0;
+  border-inline-start: 2px solid var(--status-accent);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-strong);
+  color: var(--color-text);
+}
+
+.status[data-tone="info"] {
+  --status-accent: var(--color-accent);
+}
+
+.status[data-tone="positive"] {
+  --status-accent: var(--color-positive);
+}
+
+.status[data-tone="warning"] {
+  --status-accent: var(--color-warning);
+}
+
+.status[data-tone="danger"] {
+  --status-accent: var(--color-danger);
+}

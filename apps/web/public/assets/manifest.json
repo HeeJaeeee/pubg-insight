@@ -1,0 +1,1233 @@
+{
+  "schema_version": 1,
+  "source_repository": "pubg/api-assets",
+  "source_branch": "master",
+  "source_commit": "32b13b51128b8d8909ae5e77f3b833e01230b24d",
+  "verified_at": "2026-09-21",
+  "verification_method": "Pinned pubg/api-assets Git tree/raw download; local files verified byte-identical via git hash-object == upstream blob SHA",
+  "item_dictionary": {
+    "path": "dictionaries/telemetry/item/itemId.json",
+    "blob_sha": "ffb66e110173d51625454eb14931b6e91ac8cee2"
+  },
+  "assets": [
+    {
+      "id": "Item_Weapon_HK416_C",
+      "display_name": "M416",
+      "weapon_class": "AR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_HK416_C.png",
+      "upstream_blob_sha": "0143a2c1e96d54cf3f41654510fac95bb69128ec",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_HK416_C.png",
+      "natural_size": [
+        501,
+        140
+      ],
+      "intended_use": "foundation primary weapon visual anchor (base scene)"
+    },
+    {
+      "id": "Item_Weapon_SCAR-L_C",
+      "display_name": "SCAR-L",
+      "weapon_class": "AR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_SCAR-L_C.png",
+      "upstream_blob_sha": "6195504aae34d6fde2b750211f18646aeea1d17a",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_SCAR-L_C.png",
+      "natural_size": [
+        672,
+        200
+      ],
+      "intended_use": "deterministic weapon-selection candidate (AR, same attachment family as M416)"
+    },
+    {
+      "id": "Item_Weapon_AWM_C",
+      "display_name": "AWM",
+      "weapon_class": "SR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_AWM_C.png",
+      "upstream_blob_sha": "a74c5f3c9f3be2a08a32c1119fa9108f92d84bf8",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_AWM_C.png",
+      "natural_size": [
+        712,
+        200
+      ],
+      "intended_use": "stress weapon visual (SR family, sparse usage)"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_Compensator_Large_C",
+      "display_name": "Compensator (AR, DMR, S12K)",
+      "compatibility_evidence": "official itemId dictionary display name explicitly annotates AR class; M416 is AR",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_Compensator_Large_C.png",
+      "upstream_blob_sha": "80cbf4a033f7598df7da542b13d829c51d3bc4dc",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_Compensator_Large_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "M416 muzzle attachment visual (attachment selection)"
+    },
+    {
+      "id": "Item_Attach_Weapon_Lower_Foregrip_C",
+      "display_name": "Vertical Foregrip",
+      "compatibility_evidence": "lower-rail grip usable on AR weapons in PUBG (no class-annotated variant exists; only generic lower-slot item)",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Lower_Foregrip_C.png",
+      "upstream_blob_sha": "887d91cc022b0d6e651b24a9437d8e452ad78af0",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Lower_Foregrip_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "M416 lower attachment visual (attachment selection candidate)"
+    },
+    {
+      "id": "Item_Attach_Weapon_Magazine_Extended_Large_C",
+      "display_name": "Extended Mag (AR, DMR, M249, S12K)",
+      "compatibility_evidence": "official itemId dictionary display name explicitly annotates AR class; M416 is AR",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Magazine_Extended_Large_C.png",
+      "upstream_blob_sha": "fb67fe8e4176791e24fe251bced84078707e4dd2",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Magazine_Extended_Large_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "M416 magazine attachment visual (attachment selection candidate)"
+    },
+    {
+      "id": "Item_Attach_Weapon_Upper_CQBSS_C",
+      "display_name": "8x CQBSS Scope",
+      "compatibility_evidence": "upper-rail scope; PUBG SR weapons (incl. AWM) mount the 8x CQBSS scope (SR-class optic)",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Upper_CQBSS_C.png",
+      "upstream_blob_sha": "1ead069e2f20cfb9098522f4128dc4424fd5cd64",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Upper_CQBSS_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "AWM upper attachment visual (stress scene attachment)"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_Suppressor_SniperRifle_C",
+      "display_name": "Supressor (DMR, SR)",
+      "compatibility_evidence": "official itemId dictionary display name explicitly annotates SR class; AWM is SR",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_Suppressor_SniperRifle_C.png",
+      "upstream_blob_sha": "be518ca31c90d275944f62466125178cbdbf96fe",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_Suppressor_SniperRifle_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "AWM muzzle attachment visual (stress scene attachment)"
+    },
+    {
+      "id": "Item_Attach_Weapon_Magazine_Extended_SniperRifle_C",
+      "display_name": "Extended Mag (DMR, SR)",
+      "compatibility_evidence": "official itemId dictionary display name explicitly annotates SR class; AWM is SR",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Magazine_Extended_SniperRifle_C.png",
+      "upstream_blob_sha": "05bba159a730ae5373738f58dc2fca7c9b1ca588",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Magazine_Extended_SniperRifle_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "AWM magazine attachment visual (stress scene attachment)"
+    },
+    {
+      "id": "Item_Weapon_ACE32_C",
+      "display_name": "ACE32",
+      "weapon_class": "AR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_ACE32_C.png",
+      "upstream_blob_sha": "90a7fb643f219e4d06acba9d44997aebe56eff20",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_ACE32_C.png",
+      "natural_size": [
+        704,
+        200
+      ],
+      "intended_use": "production-observed weapon analytics identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Apple_C",
+      "display_name": "Apple",
+      "weapon_class": "Throwable",
+      "upstream_path": "Assets/Item/Equipment/Throwable/Item_Weapon_Apple_C.png",
+      "upstream_blob_sha": "51fe245bbe5a80bfb6858c3aafda7e7d07ab9129",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Apple_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed throwable analytics identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Grenade_C",
+      "display_name": "Frag Grenade",
+      "weapon_class": "Throwable",
+      "upstream_path": "Assets/Icons/Item/Equipment/Throwable/Item_Weapon_Grenade_C.png",
+      "upstream_blob_sha": "7912a27a6ca23772b88dfe97cf771577c549c2d1",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Grenade_C.png",
+      "natural_size": [
+        112,
+        200
+      ],
+      "intended_use": "production-observed throwable analytics identity and visual"
+    },
+    {
+      "id": "Item_Weapon_M24_C",
+      "display_name": "M24",
+      "weapon_class": "SR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_M24_C.png",
+      "upstream_blob_sha": "2c5f412cbc2f526fe28d115bdeec445201eb3924",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_M24_C.png",
+      "natural_size": [
+        776,
+        200
+      ],
+      "intended_use": "production-observed weapon analytics identity and visual"
+    },
+    {
+      "id": "Item_Weapon_M79_C",
+      "display_name": "M79",
+      "weapon_class": "Handgun",
+      "upstream_path": "Assets/Item/Weapon/Handgun/Item_Weapon_M79_C.png",
+      "upstream_blob_sha": "69d70bfe6c5572a3da1aee342181bfaef564c097",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_M79_C.png",
+      "natural_size": [
+        1156,
+        805
+      ],
+      "intended_use": "production-observed handgun/launcher analytics identity and visual"
+    },
+    {
+      "id": "Item_Weapon_MP5K_C",
+      "display_name": "MP5K",
+      "weapon_class": "SMG",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_MP5K_C.png",
+      "upstream_blob_sha": "3bd9e1f1c0f39c222abea28e45fd206b8456b860",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_MP5K_C.png",
+      "natural_size": [
+        288,
+        200
+      ],
+      "intended_use": "production-observed weapon analytics identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Mini14_C",
+      "display_name": "Mini 14",
+      "weapon_class": "DMR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Mini14_C.png",
+      "upstream_blob_sha": "46902690d3dc7f548d5053ea5b02278f9a401f30",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Mini14_C.png",
+      "natural_size": [
+        758,
+        200
+      ],
+      "intended_use": "production-observed weapon analytics identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Mk12_C",
+      "display_name": "Mk12",
+      "weapon_class": "DMR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Mk12_C.png",
+      "upstream_blob_sha": "b04c4cbd17068dea5bdce025b238d71ccc456456",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Mk12_C.png",
+      "natural_size": [
+        781,
+        200
+      ],
+      "intended_use": "production-observed weapon analytics identity and visual"
+    },
+    {
+      "id": "Item_Weapon_SKS_C",
+      "display_name": "SKS",
+      "weapon_class": "DMR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_SKS_C.png",
+      "upstream_blob_sha": "4f8c06ca0d99be010b54301d3a6cc306485a2948",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_SKS_C.png",
+      "natural_size": [
+        531,
+        140
+      ],
+      "intended_use": "production-observed weapon analytics identity and visual"
+    },
+    {
+      "id": "Item_Weapon_SmokeBomb_C",
+      "display_name": "Smoke Grenade",
+      "weapon_class": "Throwable",
+      "upstream_path": "Assets/Icons/Item/Equipment/Throwable/Item_Weapon_SmokeBomb_C.png",
+      "upstream_blob_sha": "79bdc09876d574dac93efdc90ab79d07fa5cb91a",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_SmokeBomb_C.png",
+      "natural_size": [
+        184,
+        200
+      ],
+      "intended_use": "production-observed throwable analytics identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Lower_HalfGrip_C",
+      "display_name": "Half Grip",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Lower_HalfGrip_C.png",
+      "upstream_blob_sha": "d0709861e07ec1ed82fa96c9512895b2d5e36a66",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Lower_HalfGrip_C.png",
+      "natural_size": [
+        2000,
+        2000
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Lower_LaserPointer_C",
+      "display_name": "Laser Sight",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Lower_LaserPointer_C.png",
+      "upstream_blob_sha": "cf6854164587b54b8ddc31a93b02f6c8cd8d6845",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Lower_LaserPointer_C.png",
+      "natural_size": [
+        2000,
+        2000
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Lower_LightweightForeGrip_C",
+      "display_name": "Light Grip",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Lower_LightweightForeGrip_C.png",
+      "upstream_blob_sha": "93d6e11c2bb36b842e9f82c8523256ef50746e1a",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Lower_LightweightForeGrip_C.png",
+      "natural_size": [
+        2000,
+        2000
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Lower_ThumbGrip_C",
+      "display_name": "Thumb Grip",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Lower_ThumbGrip_C.png",
+      "upstream_blob_sha": "e5ada48459be7796385759f924cbe07a3c30f8d3",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Lower_ThumbGrip_C.png",
+      "natural_size": [
+        2000,
+        2000
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Large_C",
+      "display_name": "Extended QuickDraw Mag (AR, DMR, M249, S12K)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Large_C.png",
+      "upstream_blob_sha": "f201781dda46556b64c48f31a5ba16f90d1f5687",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Large_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Medium_C",
+      "display_name": "Extended QuickDraw Mag (Handgun, SMG)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Medium_C.png",
+      "upstream_blob_sha": "7619821403a904d835cc34357683c4943b026a72",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Medium_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Magazine_ExtendedQuickDraw_SniperRifle_C",
+      "display_name": "Extended QuickDraw Mag (DMR, SR)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Magazine_ExtendedQuickDraw_SniperRifle_C.png",
+      "upstream_blob_sha": "61d8b292608744741f9d35b8c24eb6365f43fb90",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Magazine_ExtendedQuickDraw_SniperRifle_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Magazine_Extended_Medium_C",
+      "display_name": "Extended Mag (Handgun, SMG)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Magazine_Extended_Medium_C.png",
+      "upstream_blob_sha": "59ffa4509f061fc9a133604021ebc216d4a4ad46",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Magazine_Extended_Medium_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Magazine_QuickDraw_Large_C",
+      "display_name": "QuickDraw Mag (AR, DMR, M249, S12K)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Magazine_QuickDraw_Large_C.png",
+      "upstream_blob_sha": "9a1adbc1eb07f3f265c7eaa59f335d9c4194d6e6",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Magazine_QuickDraw_Large_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Magazine_QuickDraw_Medium_C",
+      "display_name": "Quickdraw Mag (Handgun, SMG)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Magazine_QuickDraw_Medium_C.png",
+      "upstream_blob_sha": "e82ee6bf9976930b6fc393c5442868eef8562963",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Magazine_QuickDraw_Medium_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Magazine_QuickDraw_SniperRifle_C",
+      "display_name": "Quickdraw Mag (DMR, SR)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Magazine_QuickDraw_SniperRifle_C.png",
+      "upstream_blob_sha": "3909158b2ddfca8f35ba0754a1fece7fdf130842",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Magazine_QuickDraw_SniperRifle_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_Choke_C",
+      "display_name": "Choke",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_Choke_C.png",
+      "upstream_blob_sha": "5601bff12e80eb52f68e9a07782b664e80894f86",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_Choke_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_Compensator_Medium_C",
+      "display_name": "Compensator (Handgun, SMG)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_Compensator_Medium_C.png",
+      "upstream_blob_sha": "9b3b05ff83c06af09c76276883168e5c7c45ad01",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_Compensator_Medium_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_Compensator_SniperRifle_C",
+      "display_name": "Compensator (DMR, SR)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_Compensator_SniperRifle_C.png",
+      "upstream_blob_sha": "a9730ce09ff578b7c0ba495bbbdc9565ccc5ae27",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_Compensator_SniperRifle_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_Duckbill_C",
+      "display_name": "Duckbill",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_Duckbill_C.png",
+      "upstream_blob_sha": "d2b0a6d384eb4ccb3f08735f27cc66f7ae36d2e2",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_Duckbill_C.png",
+      "natural_size": [
+        1080,
+        1080
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_FlashHider_Large_C",
+      "display_name": "Flash Hider (AR, DMR, S12K)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_FlashHider_Large_C.png",
+      "upstream_blob_sha": "83ef796a830b319e6af3dd5ea2ed3a0fe57eec17",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_FlashHider_Large_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_FlashHider_Medium_C",
+      "display_name": "Flash Hider (Handgun, SMG)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_FlashHider_Medium_C.png",
+      "upstream_blob_sha": "abe297c146dad8e47da739fa39478cd499f5430f",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_FlashHider_Medium_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_FlashHider_SniperRifle_C",
+      "display_name": "Flash Hider (DMR, SR)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_FlashHider_SniperRifle_C.png",
+      "upstream_blob_sha": "92a73a39f325cc7cd0b92e13499ba7a06abbbb6a",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_FlashHider_SniperRifle_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_Suppressor_Large_C",
+      "display_name": "Supressor (AR, DMR, S12K)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_Suppressor_Large_C.png",
+      "upstream_blob_sha": "a73560f348d8c8f1b6b6c8ecdfd39425e7a8be50",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_Suppressor_Large_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Muzzle_Suppressor_Medium_C",
+      "display_name": "Supressor (Handgun, SMG)",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Muzzle_Suppressor_Medium_C.png",
+      "upstream_blob_sha": "e5b8eecc97dff6ef47feb8b4a8760c36d26db8ce",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Muzzle_Suppressor_Medium_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Stock_AR_Composite_C",
+      "display_name": "Tactical Stock",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Stock_AR_Composite_C.png",
+      "upstream_blob_sha": "344ffe4c15877a5b1be9cb11f1fcb281d39fb6da",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Stock_AR_Composite_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Stock_SniperRifle_BulletLoops_C",
+      "display_name": "Sniper Rifle Bullet Loops",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Stock_SniperRifle_BulletLoops_C.png",
+      "upstream_blob_sha": "074efa42bd88f123e0c087ad487a1755847a0cd2",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Stock_SniperRifle_BulletLoops_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Stock_SniperRifle_CheekPad_C",
+      "display_name": "Sniper Rifle Cheek Pad",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Stock_SniperRifle_CheekPad_C.png",
+      "upstream_blob_sha": "7a0a203d8a7a7225abfd1c1ccece9407089e17cf",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Stock_SniperRifle_CheekPad_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Stock_UZI_C",
+      "display_name": "Uzi Stock",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Stock_UZI_C.png",
+      "upstream_blob_sha": "04e266446cccccdd18e34427aecca5368c4627da",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Stock_UZI_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Upper_ACOG_01_C",
+      "display_name": "4x ACOG Scope",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Upper_ACOG_01_C.png",
+      "upstream_blob_sha": "1bc75521a0a041b8dd6bc3b75976526272138d9c",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Upper_ACOG_01_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Upper_Aimpoint_C",
+      "display_name": "2x Aimpoint Scope",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Upper_Aimpoint_C.png",
+      "upstream_blob_sha": "aa9aa22531693ef74a027b0a3f4d0bb417d7e87b",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Upper_Aimpoint_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Upper_DotSight_01_C",
+      "display_name": "Red Dot Sight",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Upper_DotSight_01_C.png",
+      "upstream_blob_sha": "4943b2aa4b367d6eedc604ebc1d7833901d3636b",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Upper_DotSight_01_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Upper_Holosight_C",
+      "display_name": "Holographic Sight",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Upper_Holosight_C.png",
+      "upstream_blob_sha": "eadceeb32d3b32dc47ece0a8ba1ca9b17a88b867",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Upper_Holosight_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Upper_PM2_01_C",
+      "display_name": "15x PM II Scope",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Upper_PM2_01_C.png",
+      "upstream_blob_sha": "b1662d7add470f13ce93179a99f335c45c0caa3e",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Upper_PM2_01_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Upper_Scope3x_C",
+      "display_name": "3x Scope",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Upper_Scope3x_C.png",
+      "upstream_blob_sha": "3966d5bdcad7829dc6638b147d995c10bc4e2e77",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Upper_Scope3x_C.png",
+      "natural_size": [
+        2000,
+        2000
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Attach_Weapon_Upper_Scope6x_C",
+      "display_name": "6x Scope",
+      "compatibility_evidence": "Official itemId dictionary attests attachment identity; actual weapon relationship remains analytics-derived and is not inferred by this registry.",
+      "upstream_path": "Assets/Item/Attachment/Item_Attach_Weapon_Upper_Scope6x_C.png",
+      "upstream_blob_sha": "e52dff06ed127e559e67cdf4f623eb04497fca85",
+      "local_path": "apps/web/public/assets/attachments/Item_Attach_Weapon_Upper_Scope6x_C.png",
+      "natural_size": [
+        2000,
+        2000
+      ],
+      "intended_use": "production-observed attachment identity and visual"
+    },
+    {
+      "id": "Item_Weapon_AK47_C",
+      "display_name": "AKM",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_AK47_C.png",
+      "upstream_blob_sha": "5f6edf6389e329e82e274738c899e66a354c5d80",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_AK47_C.png",
+      "natural_size": [
+        656,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_AUG_C",
+      "display_name": "AUG A3",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_AUG_C.png",
+      "upstream_blob_sha": "2094a79c311f027b10b90e01df2e354304a3130c",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_AUG_C.png",
+      "natural_size": [
+        420,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Berreta686_C",
+      "display_name": "S686",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Berreta686_C.png",
+      "upstream_blob_sha": "65b33d32dff9fd0a2a0d5a5577881dcc508c840b",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Berreta686_C.png",
+      "natural_size": [
+        720,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_BerylM762_C",
+      "display_name": "Beryl",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_BerylM762_C.png",
+      "upstream_blob_sha": "e2bbd277e498c87b8cb1fb6f70c3b46adf438803",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_BerylM762_C.png",
+      "natural_size": [
+        618,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_BluezoneGrenade_C",
+      "display_name": "Bluezone Grenade",
+      "upstream_path": "Assets/Icons/Item/Equipment/Throwable/Item_Weapon_BluezoneGrenade_C.png",
+      "upstream_blob_sha": "b397e1ddb86de3c6b07bc444bf96246c046655c8",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_BluezoneGrenade_C.png",
+      "natural_size": [
+        224,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_C4_C",
+      "display_name": "C4",
+      "upstream_path": "Assets/Icons/Item/Equipment/Throwable/Item_Weapon_C4_C.png",
+      "upstream_blob_sha": "739f0fbce215276dfe681a23342a833694742e61",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_C4_C.png",
+      "natural_size": [
+        212,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Cowbar_C",
+      "display_name": "Crowbar",
+      "upstream_path": "Assets/Icons/Item/Weapon/Melee/Item_Weapon_Cowbar_C.png",
+      "upstream_blob_sha": "4d9bf14b47c3d3fbceaa1098a83226ca5d690b8b",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Cowbar_C.png",
+      "natural_size": [
+        520,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Crossbow_C",
+      "display_name": "Crossbow",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Crossbow_C.png",
+      "upstream_blob_sha": "69f0056fe95d6369f01cf5847721cf9d2a7d18bc",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Crossbow_C.png",
+      "natural_size": [
+        640,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_DP12_C",
+      "display_name": "DBS",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_DP12_C.png",
+      "upstream_blob_sha": "944315d38abb97bac42256b0e8b771c104d92210",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_DP12_C.png",
+      "natural_size": [
+        556,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_DesertEagle_C",
+      "display_name": "Deagle",
+      "upstream_path": "Assets/Icons/Item/Weapon/Handgun/Item_Weapon_DesertEagle_C.png",
+      "upstream_blob_sha": "b1be47065ac639f7852cc6940eaaef1c54ad66dd",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_DesertEagle_C.png",
+      "natural_size": [
+        316,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Dragunov_C",
+      "display_name": "Dragunov",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Dragunov_C.png",
+      "upstream_blob_sha": "ca9b9889a10b90060e3fef80b0c49b0aee2eead0",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Dragunov_C.png",
+      "natural_size": [
+        384,
+        100
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_FNFal_C",
+      "display_name": "SLR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_FNFal_C.png",
+      "upstream_blob_sha": "4ad1ad3b3454e3b7b4aa9513a7c2bba613cc6d34",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_FNFal_C.png",
+      "natural_size": [
+        697,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_FlareGun_C",
+      "display_name": "Flare Gun",
+      "upstream_path": "Assets/Icons/Item/Weapon/Handgun/Item_Weapon_FlareGun_C.png",
+      "upstream_blob_sha": "b72a5814f8945f0cb3da6d758372e8d8595d9760",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_FlareGun_C.png",
+      "natural_size": [
+        274,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_FlashBang_C",
+      "display_name": "Flashbang",
+      "upstream_path": "Assets/Item/Equipment/Throwable/Item_Weapon_FlashBang_C.png",
+      "upstream_blob_sha": "b5dff462a3e4c804e05ba52012528a6cc4f3b954",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_FlashBang_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_G18_C",
+      "display_name": "P18C",
+      "upstream_path": "Assets/Icons/Item/Weapon/Handgun/Item_Weapon_G18_C.png",
+      "upstream_blob_sha": "1d89b636353c0f2266ffb55a9ff037aeed128b4a",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_G18_C.png",
+      "natural_size": [
+        328,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Groza_C",
+      "display_name": "Groza",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Groza_C.png",
+      "upstream_blob_sha": "c9436c7ade114ca8e6c2b5574206b12117f5f7e1",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Groza_C.png",
+      "natural_size": [
+        424,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_K2_C",
+      "display_name": "K2",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_K2_C.png",
+      "upstream_blob_sha": "24017859dc2344214e144466ad46f7e807f80bb8",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_K2_C.png",
+      "natural_size": [
+        781,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Kar98k_C",
+      "display_name": "Kar98k",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Kar98k_C.png",
+      "upstream_blob_sha": "fa828a3f6bc70d54c9a937b49768edd76f5fec82",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Kar98k_C.png",
+      "natural_size": [
+        748,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_L6_C",
+      "display_name": "Lynx AMR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_L6_C.png",
+      "upstream_blob_sha": "e6c7ceacf605fe9df8e0c769f1c952bcb2e47c81",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_L6_C.png",
+      "natural_size": [
+        676,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_M16A4_C",
+      "display_name": "M16A4",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_M16A4_C.png",
+      "upstream_blob_sha": "5d33d6d94a87180af1e019a8403c2ca1fbf89ad1",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_M16A4_C.png",
+      "natural_size": [
+        656,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_M249_C",
+      "display_name": "M249",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_M249_C.png",
+      "upstream_blob_sha": "9440eb276e1e92799a48866de95d00a2473eae5e",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_M249_C.png",
+      "natural_size": [
+        632,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_M9_C",
+      "display_name": "P92",
+      "upstream_path": "Assets/Icons/Item/Weapon/Handgun/Item_Weapon_M9_C.png",
+      "upstream_blob_sha": "6aca8c424355ab76f40481ffbfd824a14afae309",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_M9_C.png",
+      "natural_size": [
+        328,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_MG3_C",
+      "display_name": "MG3",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_MG3_C.png",
+      "upstream_blob_sha": "28fadd81ca49931831b579756b691cea38016754",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_MG3_C.png",
+      "natural_size": [
+        504,
+        130
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_MP9_C",
+      "display_name": "MP9",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_MP9_C.png",
+      "upstream_blob_sha": "e7a62af43f4e4f6e49af40c28bb2dac8834f68ec",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_MP9_C.png",
+      "natural_size": [
+        204,
+        100
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Machete_C",
+      "display_name": "Machete",
+      "upstream_path": "Assets/Icons/Item/Weapon/Melee/Item_Weapon_Machete_C.png",
+      "upstream_blob_sha": "45d0435074e9f48db3e91074b8daa40240475255",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Machete_C.png",
+      "natural_size": [
+        544,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Mk14_C",
+      "display_name": "Mk14 EBR",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Mk14_C.png",
+      "upstream_blob_sha": "7935c1d5901fdea383f1bec9b5af625bb77027c1",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Mk14_C.png",
+      "natural_size": [
+        697,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Mk47Mutant_C",
+      "display_name": "Mk47 Mutant",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Mk47Mutant_C.png",
+      "upstream_blob_sha": "0688b4a7acd695b7a0ad3fe6cb83bc5aa2fef984",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Mk47Mutant_C.png",
+      "natural_size": [
+        656,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Molotov_C",
+      "display_name": "Molotov Cocktail",
+      "upstream_path": "Assets/Icons/Item/Equipment/Throwable/Item_Weapon_Molotov_C.png",
+      "upstream_blob_sha": "198b7e864e0b9f2015c68f885716bcc9dea46101",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Molotov_C.png",
+      "natural_size": [
+        176,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_NagantM1895_C",
+      "display_name": "R1895",
+      "upstream_path": "Assets/Icons/Item/Weapon/Handgun/Item_Weapon_NagantM1895_C.png",
+      "upstream_blob_sha": "741a4cdd3898aa6250eb4ace423dd3cd860fd92c",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_NagantM1895_C.png",
+      "natural_size": [
+        352,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_OriginS12_C",
+      "display_name": "O12",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_OriginS12_C.png",
+      "upstream_blob_sha": "780642b7e9594fe0139c7f01640caf7109e9ada0",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_OriginS12_C.png",
+      "natural_size": [
+        220,
+        100
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_P90_C",
+      "display_name": "P90",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_P90_C.png",
+      "upstream_blob_sha": "13f594f02675f5af26476c6839f559bd3f686a36",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_P90_C.png",
+      "natural_size": [
+        520,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Pan_C",
+      "display_name": "Pan",
+      "upstream_path": "Assets/Icons/Item/Weapon/Melee/Item_Weapon_Pan_C.png",
+      "upstream_blob_sha": "295d470ea596195886d9dc7289a7e0730215fe5b",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Pan_C.png",
+      "natural_size": [
+        320,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_PanzerFaust100M_C",
+      "display_name": "Panzerfaust",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_PanzerFaust100M_C.png",
+      "upstream_blob_sha": "722672b42ad1db9305939c7dbff53eac4bba5468",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_PanzerFaust100M_C.png",
+      "natural_size": [
+        618,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_QBZ95_C",
+      "display_name": "QBZ95",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_QBZ95_C.png",
+      "upstream_blob_sha": "5558b840234ca4f88f10efaaca2f5e4723dfda5f",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_QBZ95_C.png",
+      "natural_size": [
+        518,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Rock_C",
+      "display_name": "Rock",
+      "upstream_path": "Assets/Item/Equipment/Throwable/Item_Weapon_Rock_C.png",
+      "upstream_blob_sha": "ab3eeb40232fe1596ca623e98bcdcc3d01ca290f",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Rock_C.png",
+      "natural_size": [
+        512,
+        512
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Saiga12_C",
+      "display_name": "S12K",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Saiga12_C.png",
+      "upstream_blob_sha": "8d912f4e3d023834b3cd1c56c2e144627a6a217f",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Saiga12_C.png",
+      "natural_size": [
+        656,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Sawnoff_C",
+      "display_name": "Sawed-off",
+      "upstream_path": "Assets/Icons/Item/Weapon/Handgun/Item_Weapon_Sawnoff_C.png",
+      "upstream_blob_sha": "877f55a83f9cc3f834745f0ba411a85cd79134e7",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Sawnoff_C.png",
+      "natural_size": [
+        520,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Sickle_C",
+      "display_name": "Sickle",
+      "upstream_path": "Assets/Icons/Item/Weapon/Melee/Item_Weapon_Sickle_C.png",
+      "upstream_blob_sha": "9dc0bffe5e783826ad33d65b6286434c6c7b1e42",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Sickle_C.png",
+      "natural_size": [
+        360,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_StickyGrenade_C",
+      "display_name": "Sticky Bomb",
+      "upstream_path": "Assets/Icons/Item/Equipment/Throwable/Item_Weapon_StickyGrenade_C.png",
+      "upstream_blob_sha": "31595e1fdb7cfb33c44dee3de449be0ad7d781f9",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_StickyGrenade_C.png",
+      "natural_size": [
+        224,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Thompson_C",
+      "display_name": "Tommy Gun",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Thompson_C.png",
+      "upstream_blob_sha": "3d827576015106e15d7a29bd6eb81190052a0dfb",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Thompson_C.png",
+      "natural_size": [
+        600,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_UMP_C",
+      "display_name": "UMP9",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_UMP_C.png",
+      "upstream_blob_sha": "e23a300eebd5e87bf1aa581ec89c6980f117b333",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_UMP_C.png",
+      "natural_size": [
+        448,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_UZI_C",
+      "display_name": "Micro Uzi",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_UZI_C.png",
+      "upstream_blob_sha": "3a6cb3bd581ceb3891db8c3b765f8cb066347706",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_UZI_C.png",
+      "natural_size": [
+        312,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_VSS_C",
+      "display_name": "VSS",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_VSS_C.png",
+      "upstream_blob_sha": "202f525aeb2da3a9fa25820a7e2c0c3b7020ff10",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_VSS_C.png",
+      "natural_size": [
+        640,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Vector_C",
+      "display_name": "Vector",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Vector_C.png",
+      "upstream_blob_sha": "a6fbbcb7a50b24a5deda52307994442fcca02c65",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Vector_C.png",
+      "natural_size": [
+        446,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Win1894_C",
+      "display_name": "Win94",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Win1894_C.png",
+      "upstream_blob_sha": "a3b414790d0e4d8dc4f65025f60edb9ddaf971a0",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Win1894_C.png",
+      "natural_size": [
+        510,
+        140
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_Winchester_C",
+      "display_name": "S1897",
+      "upstream_path": "Assets/Icons/Item/Weapon/Main/Item_Weapon_Winchester_C.png",
+      "upstream_blob_sha": "12202a2f4f8574cb3e95b40c90666af2f7a92449",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_Winchester_C.png",
+      "natural_size": [
+        728,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    },
+    {
+      "id": "Item_Weapon_vz61Skorpion_C",
+      "display_name": "Skorpion",
+      "upstream_path": "Assets/Icons/Item/Weapon/Handgun/Item_Weapon_vz61Skorpion_C.png",
+      "upstream_blob_sha": "c38289c09120f34d69d96ccfbee060e50791c1b5",
+      "local_path": "apps/web/public/assets/weapons/Item_Weapon_vz61Skorpion_C.png",
+      "natural_size": [
+        248,
+        200
+      ],
+      "intended_use": "production-observed official PUBG item identity and visual"
+    }
+  ],
+  "invariants": {
+    "hotlink": "forbidden; production serves local materialized files only",
+    "silhouette": "natural aspect ratio must be preserved for every official render; firearm silhouettes remain horizontal while throwable/handgun source renders keep their official native ratio",
+    "rendering": "no distortion, cropping that changes silhouette, or non-official substitution is permitted"
+  }
+}

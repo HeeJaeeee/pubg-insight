@@ -1,0 +1,582 @@
+.playerIdentity {
+  min-width: 0;
+  padding-block: var(--space-6);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.playerName,
+.weaponName {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.contextLabel {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+}
+
+.weaponFrame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-block: 1px solid var(--color-divider);
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.weaponSubject {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .weaponSubject {
+    flex-direction: row;
+  }
+}
+
+.weaponVisual {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .weaponVisual {
+    max-width: 50%;
+  }
+}
+
+.weaponVisual :global(img),
+.weaponVisual :global(svg) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.primaryMetrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .primaryMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 1440px) {
+  .primaryMetrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-6);
+  }
+}
+
+.metric {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .metric {
+    padding-inline: var(--space-4);
+  }
+
+  .metric:nth-child(2n + 1) {
+    padding-inline-start: 0;
+  }
+
+  .metric + .metric {
+    border-inline-start: 1px solid var(--color-divider);
+  }
+}
+
+@media (min-width: 1440px) {
+  .metric:nth-child(2n + 1) {
+    padding-inline-start: var(--space-4);
+  }
+
+  .metric:first-child {
+    padding-inline-start: 0;
+  }
+}
+
+.metric dt {
+  color: var(--color-text-muted);
+}
+
+.metric dd {
+  margin: var(--space-1) 0 0;
+}
+
+.metricValue {
+  color: var(--color-text);
+  font-size: var(--type-title);
+  line-height: var(--type-title-line);
+  font-weight: var(--weight-title);
+}
+
+.metricValueClip {
+  position: relative;
+  overflow: hidden;
+}
+
+.metricValueClip > [data-motion-target="metric-value"] {
+  display: inline-block;
+}
+
+.attachmentLine {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.attachmentLine > span {
+  color: var(--color-text-muted);
+}
+
+.provenanceDisclosure {
+  border-block-start: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+}
+
+.provenanceDisclosure > summary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+.provenanceDisclosure > summary:hover,
+.provenanceDisclosure > summary:focus-visible {
+  color: var(--color-text);
+}
+
+.provenance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding-block: 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--type-micro);
+  line-height: var(--type-micro-line);
+}
+
+.provenance strong {
+  color: var(--color-text);
+}
+
+.stateNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 2px solid var(--color-divider);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.stateNotice > span {
+  color: var(--color-text-muted);
+}
+
+.stateNotice[data-tone="warning"] {
+  border-inline-start-color: var(--color-warning);
+}
+
+.stateNotice[data-tone="danger"] {
+  border-inline-start-color: var(--color-danger);
+}
+
+.stateNotice[data-tone="info"] {
+  border-inline-start-color: var(--color-accent);
+}
+
+/* ---- Weapon visual stage (official render as visual anchor) ---- */
+
+.stageGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/*
+ * 1024+: visual stage beside metrics; stage grows to 50% so the official
+ * render — not text — is the dominant object.
+ */
+@media (min-width: 768px) {
+  .stageGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/*
+ * 1440: stage takes 45% of main width (within the 40-55% contract), metrics
+ * stack tighter on the right and read as attributes of the weapon object.
+ */
+@media (min-width: 1440px) {
+  .stageGrid {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    gap: var(--space-8);
+  }
+
+  .primaryMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+  }
+}
+
+.visualStage {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-weapon-stage);
+  border: 1px solid var(--color-weapon-stage-border);
+  padding: var(--space-6);
+  overflow: hidden;
+}
+
+.weaponRenderClip {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  aspect-ratio: 501 / 140;
+  overflow: hidden;
+}
+
+.weaponRenderClip > [data-motion-target="weapon-render"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*
+ * The official weapon render keeps its natural ~3.5:1 PUBG rifle silhouette.
+ * Never cropped, never stretched — object-fit contain only.
+ */
+.weaponRender {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/*
+ * 390: the weapon render stays the primary visual anchor (not a thumbnail) —
+ * it fills the stage width; metrics follow below in a 2-column grouping.
+ */
+@media (max-width: 767px) {
+  .visualStage {
+    padding: var(--space-4);
+  }
+
+  .primaryMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* equipment slots compact to a natural 2-column grid at 390 */
+  .railList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+
+  .railEntry {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .primaryMetrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- Attachment rail (PUBG weapon equipment slots) ---- */
+
+.attachmentRail {
+  min-width: 0;
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-weapon-stage-border);
+}
+
+.railHeading {
+  display: block;
+  color: var(--color-text-muted);
+  margin-block-end: var(--space-3);
+}
+
+.railList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/*
+ * Equipment slot entry: slot label eyebrow above the official attachment
+ * image + name. Vertical identity — reads as slots on a weapon, not cards.
+ */
+.railEntry {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.railSlotLabel {
+  color: var(--color-text-muted);
+  font-size: var(--type-micro);
+  line-height: var(--type-micro-line);
+  letter-spacing: var(--type-micro-tracking);
+  text-transform: uppercase;
+  font-weight: var(--weight-micro);
+}
+
+.railEntry[data-selected="true"] .railSlotLabel {
+  color: var(--color-text);
+}
+
+.railOption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--space-8) + var(--space-4));
+  padding: var(--space-2) var(--space-3) calc(var(--space-2) + 2px);
+  background: transparent;
+  border: 0;
+  border-block-end: 1px solid var(--color-divider);
+  border-radius: 0;
+  font: inherit;
+  color: var(--color-text);
+}
+
+.railEntry[data-selected="true"] .railOption {
+  color: var(--color-text);
+}
+
+.railSharedSelection {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  pointer-events: none;
+  background: var(--color-accent);
+  border: 0;
+  border-radius: 0;
+  z-index: 1;
+}
+
+.railOption:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.railThumb {
+  display: block;
+  flex: none;
+  width: 100%;
+  max-width: calc(var(--space-8) + var(--space-4));
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: transparent;
+}
+
+.railIdentity {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+  text-align: start;
+}
+
+.railIdentity > span {
+  overflow-wrap: anywhere;
+}
+
+.railSelectedMark {
+  position: absolute;
+  inset-inline-end: var(--space-1);
+  inset-block-end: var(--space-1);
+  color: var(--color-accent);
+  font-weight: var(--weight-title);
+  pointer-events: none;
+}
+
+/* ---- Weapon analytics scene ---- */
+
+.scene {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/*
+ * Loadout strip selector: near-square utilitarian cells. The native radio
+ * circle is removed from the visual hierarchy (appearance:none, 0 size) while
+ * real radio semantics stay in the DOM for a11y.
+ */
+.weaponSwitch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.weaponSwitchCell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--space-8) + var(--space-3));
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.weaponSwitchCell[data-selected="true"] {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+.weaponSwitchCell[data-selected="true"] .weaponSwitchName {
+  font-weight: var(--weight-label);
+}
+
+.weaponSwitchCell:focus-within {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+/* visually-hidden native input: keeps radio semantics, paints nothing */
+.weaponSwitchInput {
+  appearance: none;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.weaponSwitchName {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--type-label);
+  line-height: var(--type-label-line);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: uppercase;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.weaponSwitchCell[data-selected="true"] .weaponSwitchName {
+  color: var(--color-accent);
+}
+
+.weaponSwitchMark {
+  display: inline-block;
+  width: 0.6em;
+  overflow: hidden;
+  vertical-align: text-bottom;
+  color: var(--color-accent);
+}
+
+.weaponSwitchClass {
+  color: var(--color-text-muted);
+  font-size: var(--type-micro);
+  letter-spacing: var(--type-micro-tracking);
+}
+
+.detailToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(var(--space-8) + var(--space-3));
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--color-text);
+}
+
+.detailToggle:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.detailToggle > span:last-child {
+  color: var(--color-text-muted);
+}
+
+.detailContent {
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.detailContent p {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+}

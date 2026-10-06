@@ -1,0 +1,36 @@
+{
+  "data": {
+    "type": "rankedplayerstats",
+    "id": "account.0000000000000001",
+    "attributes": {
+      "rankedGameModeStats": {
+        "squad-fpp": {
+          "currentTier": { "tier": "Diamond", "subTier": "2" },
+          "currentRankPoint": 3412,
+          "bestTier": { "tier": "Master", "subTier": "1" },
+          "bestRankPoint": 3601,
+          "roundsPlayed": 100,
+          "avgRank": 5.3,
+          "top10Ratio": 0.81,
+          "winRatio": 0.21,
+          "assists": 911,
+          "wins": 21,
+          "kda": 2.4,
+          "kills": 187,
+          "deaths": 79,
+          "damageDealt": 40210.5,
+          "dBNOs": 150
+        },
+        "squad": {
+          "currentTier": { "tier": "Unranked", "subTier": "" },
+          "currentRankPoint": 0,
+          "roundsPlayed": 3,
+          "top10Ratio": 0.33,
+          "wins": 0,
+          "kills": 2,
+          "deaths": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "data": {
+    "type": "playerSeason",
+    "id": "account.0000000000000001",
+    "attributes": {
+      "gameModeStats": {
+        "squad-fpp": {
+          "assists": 3,
+          "boosts": 12,
+          "dBNOs": 40,
+          "dailyKills": 0,
+          "damageDealt": 12500.4,
+          "days": 30,
+          "headshotKills": 25,
+          "heals": 60,
+          "killPoints": 0,
+          "kills": 90,
+          "longestKill": 88.2,
+          "longestTimeSurvived": 1333.8,
+          "losses": 42,
+          "maxKillStreaks": 4,
+          "mostSurvivalTime": 0,
+          "rankPoints": 1502.32,
+          "rankPointsTitle": "Silver",
+          "revives": 15,
+          "rideDistance": 4000.2,
+          "roadKills": 2,
+          "roundMostKills": 7,
+          "roundsPlayed": 100,
+          "suicides": 1,
+          "swimDistance": 120.5,
+          "teamKills": 2,
+          "timeSurvived": 90000.1,
+          "top10s": 25,
+          "vehicleDestroys": 1,
+          "walkDistance": 15000.7,
+          "weaponsAcquired": 210,
+          "wins": 8
+        }
+      },
+      "rankedGameModeStats": {
+        "squad": {
+          "bestRankPoint": 3025.5,
+          "currentRankPoint": 2900.1,
+          "divide": "1",
+          "matchesPlayed": 50,
+          "rank": "Platinum",
+          "rankTier": "Platinum-3",
+          "roundsPlayed": 50,
+          "tier": "Platinum",
+          "wins": 10,
+          "deaths": 35,
+          "kills": 120,
+          "assists": 20,
+          "top10s": 20
+        }
+      }
+    }
+  }
+}

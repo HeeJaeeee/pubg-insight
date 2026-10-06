@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "upstream_provenance": {
+    "sources": [
+      {
+        "repository": "pubg/api-documentation-content",
+        "ref": "master",
+        "tree_sha": "1037d54325819e4ec3c0158f78362e2fa5ebf5b7",
+        "files": {
+          "rst/telemetry-events.rst": "78a44ae1a76cef2a41ac56f3fed1a9b182c9bd18",
+          "rst/telemetry-objects.rst": "d69e586dbefec3c460095ef20591a803d8e02236",
+          "rst/telemetry.rst": "bc8055794d85cca0717e9c0063bd7f716b679461",
+          "swagger/en/schemas/participant.yml": "2859bf38826a4cddaad65ad6c77a694326a22849",
+          "swagger/en/schemas/match.yml": "8a46e0925cbd0a4aa8100f89b3a79c01e45ee02a",
+          "swagger/en/schemas/player.yml": "f25f478effe2a8d229b344db4fd2472bb8813bfb",
+          "swagger/en/schemas/season.yml": "8035fabfa6fb2195a9213fd23284cd8f8bb84f04",
+          "swagger/en/schemas/gameModeStats.yml": "c83677697aac08b869da2cb587dc306ead643a84",
+          "swagger/en/schemas/rankedGameModeStats.yml": "de5f430e02b12d1f555d1d8d24af3dfe5abcf02e"
+        }
+      },
+      {
+        "repository": "pubg/api-assets",
+        "ref": "master",
+        "files": {
+          "dictionaries/telemetry/item/itemId.json": "ffb66e110173d51625454eb14931b6e91ac8cee2",
+          "dictionaries/telemetry/damageTypeCategory.json": "7102c5a6fc931de12102a3c6b96293706eaf41cb"
+        }
+      }
+    ],
+    "verification_date": "2026-09-09 KST",
+    "verification_evidence": ".agent/evidence/2026-09-09-phase1-p1-02-upstream-evidence.md"
+  },
+  "identifier_minimization": "Account IDs, names, and match IDs are deterministic minimized placeholders (account.* UUID-shaped literals kept in upstream format). No semantic field was renamed, added, or removed. No API keys, tokens, or real private user data.",
+  "parser_version": "1.0.0",
+  "metric_definition_version": "1.0.0",
+  "fixtures": [
+    {
+      "path": "player.json",
+      "family": "player",
+      "source_schema": "swagger/en/schemas/player.yml",
+      "purpose": "Player identity lookup shape (players endpoint response)",
+      "consumers": ["pubg_insight.pubg (future)", "contract tests"]
+    },
+    {
+      "path": "season.json",
+      "family": "season",
+      "source_schema": "swagger/en/schemas/season.yml",
+      "purpose": "Season identity shape for season summary",
+      "consumers": ["contract tests"]
+    },
+    {
+      "path": "ranked.json",
+      "family": "ranked",
+      "source_schema": "swagger/en/schemas/rankedGameModeStats.yml",
+      "purpose": "Ranked summary shape",
+      "consumers": ["contract tests"]
+    },
+    {
+      "path": "match/match.json",
+      "family": "match",
+      "source_schema": "swagger/en/schemas/match.yml + participant.yml + roster.yml",
+      "purpose": "Match object with included participant (placement evidence: stats.winPlace)",
+      "consumers": ["pubg_insight.pubg (future)", "replay tests"]
+    },
+    {
+      "path": "telemetry/attack.json",
+      "family": "telemetry",
+      "source_schema": "rst/telemetry-events.rst LogPlayerAttack",
+      "purpose": "Weapon-use evidence events",
+      "consumers": ["pubg_insight.telemetry.events", "pubg_insight.analytics.metrics"]
+    },
+    {
+      "path": "telemetry/attach.json",
+      "family": "telemetry",
+      "source_schema": "rst/telemetry-events.rst LogItemAttach",
+      "purpose": "Attachment attach-state transitions",
+      "consumers": ["pubg_insight.telemetry.state"]
+    },
+    {
+      "path": "telemetry/detach.json",
+      "family": "telemetry",
+      "source_schema": "rst/telemetry-events.rst LogItemDetach",
+      "purpose": "Attachment detach-state transitions",
+      "consumers": ["pubg_insight.telemetry.state"]
+    },
+    {
+      "path": "telemetry/damage.json",
+      "family": "telemetry",
+      "source_schema": "rst/telemetry-events.rst LogPlayerTakeDamage",
+      "purpose": "Damage evidence events incl. self-damage and bluezone exclusion cases",
+      "consumers": ["pubg_insight.telemetry.events", "pubg_insight.analytics.metrics"]
+    },
+    {
+      "path": "telemetry/kill.json",
+      "family": "telemetry",
+      "source_schema": "rst/telemetry-events.rst LogPlayerKillV2",
+      "purpose": "Kill evidence events incl. suicide and unlinked-attack exclusion cases",
+      "consumers": ["pubg_insight.telemetry.events", "pubg_insight.analytics.metrics"]
+    },
+    {
+      "path": "telemetry/match_end.json",
+      "family": "telemetry",
+      "source_schema": "rst/telemetry-events.rst LogMatchEnd",
+      "purpose": "Match completion/eligibility evidence",
+      "consumers": ["pubg_insight.telemetry.events"]
+    },
+    {
+      "path": "telemetry/edge_unknown_id.json",
+      "family": "telemetry-edge",
+      "source_schema": "rst/telemetry-events.rst LogPlayerAttack with itemId not in api-assets itemId.json",
+      "purpose": "Unknown weapon ID remains replayable with raw ID retained",
+      "consumers": ["pubg_insight.telemetry.events", "pubg_insight.analytics.metrics"]
+    },
+    {
+      "path": "telemetry/edge_duplicate.json",
+      "family": "telemetry-edge",
+      "source_schema": "identical duplicated LogPlayerAttack/LogPlayerTakeDamage fragments",
+      "purpose": "Duplicate normalized events must not double-count",
+      "consumers": ["pubg_insight.telemetry.events"]
+    },
+    {
+      "path": "telemetry/edge_partial.json",
+      "family": "telemetry-edge",
+      "source_schema": "match with placement but zero attack events",
+      "purpose": "Partial-match semantics: excluded from weapon-family valid denominator",
+      "consumers": ["pubg_insight.analytics.metrics"]
+    }
+  ]
+}

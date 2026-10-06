@@ -1,0 +1,118 @@
+[
+  {
+    "_D": "2026-01-02T00:00:01Z",
+    "_T": "LogPlayerAttack",
+    "common": { "isGame": 1.0 },
+    "attackId": 100001,
+    "fireWeaponStackCount": 1,
+    "attacker": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 98,
+      "location": { "x": 100, "y": 200, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "attackType": "Weapon",
+    "weapon": {
+      "itemId": "Item_Weapon_M416_C",
+      "stackCount": 1,
+      "attachedItems": []
+    },
+    "vehicle": null
+  },
+  {
+    "_D": "2026-01-02T00:00:01Z",
+    "_T": "LogPlayerAttack",
+    "common": { "isGame": 1.0 },
+    "attackId": 100001,
+    "fireWeaponStackCount": 1,
+    "attacker": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 98,
+      "location": { "x": 100, "y": 200, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "attackType": "Weapon",
+    "weapon": {
+      "itemId": "Item_Weapon_M416_C",
+      "stackCount": 1,
+      "attachedItems": []
+    },
+    "vehicle": null
+  },
+  {
+    "_D": "2026-01-02T00:00:02Z",
+    "_T": "LogPlayerTakeDamage",
+    "common": { "isGame": 1.0 },
+    "attackId": 100001,
+    "attacker": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 98,
+      "location": { "x": 100, "y": 200, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "victim": {
+      "name": "Victim-One",
+      "teamId": 22,
+      "health": 87.5,
+      "location": { "x": 150, "y": 250, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000101",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "damageTypeCategory": "Damage_Gun",
+    "damageReason": "TorsoShot",
+    "damage": 12.5,
+    "damageCauserName": "Player_Weapon",
+    "isThroughPenetrableWall": false
+  },
+  {
+    "_D": "2026-01-02T00:00:02Z",
+    "_T": "LogPlayerTakeDamage",
+    "common": { "isGame": 1.0 },
+    "attackId": 100001,
+    "attacker": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 98,
+      "location": { "x": 100, "y": 200, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "victim": {
+      "name": "Victim-One",
+      "teamId": 22,
+      "health": 87.5,
+      "location": { "x": 150, "y": 250, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000101",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "damageTypeCategory": "Damage_Gun",
+    "damageReason": "TorsoShot",
+    "damage": 12.5,
+    "damageCauserName": "Player_Weapon",
+    "isThroughPenetrableWall": false
+  }
+]

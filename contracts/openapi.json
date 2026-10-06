@@ -1,0 +1,5539 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PUBG Insight API",
+    "description": "PUBG detailed record, weapon, attachment, and match analytics API.",
+    "version": "0.0.0"
+  },
+  "paths": {
+    "/api/v1/players/{platform}/{player_name}": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Player Summary",
+        "operationId": "player_summary_api_v1_players__platform___player_name__get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{platform}/{player_name}/seasons/{season_id}": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Season Summary",
+        "operationId": "season_summary_api_v1_players__platform___player_name__seasons__season_id__get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          },
+          {
+            "name": "season_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Season Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeasonSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{platform}/{player_name}/seasons/{season_id}/ranked": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Ranked Summary",
+        "operationId": "ranked_summary_api_v1_players__platform___player_name__seasons__season_id__ranked_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          },
+          {
+            "name": "season_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Season Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RankedSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{platform}/{player_name}/lifetime": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Lifetime Summary",
+        "operationId": "lifetime_summary_api_v1_players__platform___player_name__lifetime_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LifetimeSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{platform}/{player_name}/matches": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Recent Matches",
+        "description": "Newest matches; with match_type + game_mode, the newest of that mode from stored history.",
+        "operationId": "recent_matches_api_v1_players__platform___player_name__matches_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          },
+          {
+            "name": "match_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "competitive",
+                    "official"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Match Type"
+            }
+          },
+          {
+            "name": "game_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "solo",
+                    "solo-fpp",
+                    "duo",
+                    "duo-fpp",
+                    "squad",
+                    "squad-fpp"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Game Mode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentMatchesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{platform}/{player_name}/refresh": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Player Refresh Status",
+        "description": "Remaining cooldown before the next manual refresh of this player.",
+        "operationId": "player_refresh_status_api_v1_players__platform___player_name__refresh_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerRefreshResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Request Player Refresh",
+        "description": "Queue a manual refresh (one per player per cooldown, shared by every user).",
+        "operationId": "request_player_refresh_api_v1_players__platform___player_name__refresh_post",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerRefreshResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Cooldown still running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerRefreshResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{platform}/{match_id}": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Match Detail",
+        "operationId": "match_detail_api_v1_matches__platform___match_id__get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Match Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{platform}/{match_id}/combat": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Match Combat",
+        "operationId": "match_combat_api_v1_matches__platform___match_id__combat_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Match Id"
+            }
+          },
+          {
+            "name": "account_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9._-]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchCombatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/matches/{platform}/{match_id}/replay": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Match Replay",
+        "operationId": "match_replay_api_v1_matches__platform___match_id__replay_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "match_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Match Id"
+            }
+          },
+          {
+            "name": "account_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64,
+                  "pattern": "^[A-Za-z0-9._-]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Account Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchReplayResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{platform}/{player_name}/combat": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Player Combat",
+        "operationId": "player_combat_api_v1_players__platform___player_name__combat_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerCombatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{platform}/{player_name}/mastery": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Player Mastery",
+        "operationId": "player_mastery_api_v1_players__platform___player_name__mastery_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayerMasteryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/leaderboards/{shard}/{game_mode}": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Leaderboard",
+        "operationId": "leaderboard_api_v1_leaderboards__shard___game_mode__get",
+        "parameters": [
+          {
+            "name": "shard",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Shard"
+            }
+          },
+          {
+            "name": "game_mode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Game Mode"
+            }
+          },
+          {
+            "name": "season_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z0-9._-]+$",
+              "default": "current",
+              "title": "Season Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaderboardResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{platform}/{player_name}/weapons": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Weapon Analytics",
+        "operationId": "weapon_analytics_api_v1_players__platform___player_name__weapons_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeaponAnalyticsCollection"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/players/{platform}/{player_name}/weapons/{weapon_item_id}/attachments": {
+      "get": {
+        "tags": [
+          "product"
+        ],
+        "summary": "Attachment Analytics",
+        "operationId": "attachment_analytics_api_v1_players__platform___player_name__weapons__weapon_item_id__attachments_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "player_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Name"
+            }
+          },
+          {
+            "name": "weapon_item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Weapon Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttachmentAnalyticsCollection"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/preferences": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Get Preferences",
+        "operationId": "get_preferences_api_v1_me_preferences_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountPreferencesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Update Preferences",
+        "operationId": "update_preferences_api_v1_me_preferences_put",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePreferencesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountPreferencesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/favorites": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "List Favorites",
+        "operationId": "list_favorites_api_v1_me_favorites_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FavoritePlayersResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Add Favorite",
+        "operationId": "add_favorite_api_v1_me_favorites_post",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddFavoriteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FavoritePlayerItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/favorites/{platform}/{account_id}": {
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Remove Favorite",
+        "operationId": "remove_favorite_api_v1_me_favorites__platform___account_id__delete",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Account Id"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountOperationStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/history": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "List History",
+        "operationId": "list_history_api_v1_me_history_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentPlayerSearchesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Record History",
+        "operationId": "record_history_api_v1_me_history_post",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordSearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecentPlayerSearchItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Clear History",
+        "operationId": "clear_history_api_v1_me_history_delete",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountOperationStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/account-data": {
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Delete Account Data",
+        "operationId": "delete_account_data_api_v1_me_account_data_delete",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountOperationStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/comparisons": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "List Saved Comparisons",
+        "operationId": "list_saved_comparisons_api_v1_me_comparisons_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedComparisonsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Create Saved Comparison",
+        "operationId": "create_saved_comparison_api_v1_me_comparisons_post",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSavedComparisonRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedComparisonItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/comparisons/{comparison_id}": {
+      "patch": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Rename Saved Comparison",
+        "operationId": "rename_saved_comparison_api_v1_me_comparisons__comparison_id__patch",
+        "parameters": [
+          {
+            "name": "comparison_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Comparison Id"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSavedComparisonRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedComparisonItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Delete Saved Comparison",
+        "operationId": "delete_saved_comparison_api_v1_me_comparisons__comparison_id__delete",
+        "parameters": [
+          {
+            "name": "comparison_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Comparison Id"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountOperationStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notices": {
+      "get": {
+        "tags": [
+          "notices"
+        ],
+        "summary": "List Notices",
+        "operationId": "list_notices_api_v1_notices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoticesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/notices": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin List Notices",
+        "operationId": "admin_list_notices_api_v1_admin_notices_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoticesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Create Notice",
+        "operationId": "admin_create_notice_api_v1_admin_notices_post",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoticeWriteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoticeItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/notices/{notice_id}": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Update Notice",
+        "operationId": "admin_update_notice_api_v1_admin_notices__notice_id__patch",
+        "parameters": [
+          {
+            "name": "notice_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Notice Id"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoticeWriteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoticeItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Delete Notice",
+        "operationId": "admin_delete_notice_api_v1_admin_notices__notice_id__delete",
+        "parameters": [
+          {
+            "name": "notice_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Notice Id"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountOperationStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/pubg-usage": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Pubg Usage",
+        "operationId": "admin_pubg_usage_api_v1_admin_pubg_usage_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubgUsageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/pubg-usage/limit": {
+      "put": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Set Pubg Limit",
+        "operationId": "admin_set_pubg_limit_api_v1_admin_pubg_usage_limit_put",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PubgLimitOverrideRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PubgUsageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health Live",
+        "operationId": "health_live_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Live Health Live Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health Ready",
+        "operationId": "health_ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Ready Health Ready Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccountOperationStatus": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "AccountOperationStatus"
+      },
+      "AccountPreferencesResponse": {
+        "properties": {
+          "theme_mode": {
+            "type": "string",
+            "enum": [
+              "system",
+              "light",
+              "dark"
+            ],
+            "title": "Theme Mode",
+            "default": "system"
+          },
+          "default_player": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DefaultPlayerInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "AccountPreferencesResponse"
+      },
+      "AddFavoriteRequest": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id"
+        ],
+        "title": "AddFavoriteRequest"
+      },
+      "AnalysisProvenance": {
+        "properties": {
+          "sample_size": {
+            "minimum": 0,
+            "title": "Sample Size",
+            "type": "integer"
+          },
+          "valid_match_count": {
+            "minimum": 0,
+            "title": "Valid Match Count",
+            "type": "integer"
+          },
+          "partial_match_count": {
+            "minimum": 0,
+            "title": "Partial Match Count",
+            "type": "integer"
+          },
+          "window_start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window Start"
+          },
+          "window_end": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window End"
+          },
+          "updated_at": {
+            "title": "Updated At",
+            "type": "string"
+          },
+          "parser_version": {
+            "title": "Parser Version",
+            "type": "string"
+          },
+          "metric_definition_version": {
+            "title": "Metric Definition Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sample_size",
+          "valid_match_count",
+          "partial_match_count",
+          "window_start",
+          "window_end",
+          "updated_at",
+          "parser_version",
+          "metric_definition_version"
+        ],
+        "title": "AnalysisProvenance",
+        "type": "object"
+      },
+      "AttachmentAnalytics": {
+        "properties": {
+          "provenance": {
+            "$ref": "#/components/schemas/AnalysisProvenance"
+          },
+          "weapon_item_id": {
+            "title": "Weapon Item Id",
+            "type": "string"
+          },
+          "attachment_item_id": {
+            "title": "Attachment Item Id",
+            "type": "string"
+          },
+          "attachment_usage_match_count": {
+            "minimum": 0,
+            "title": "Attachment Usage Match Count",
+            "type": "integer"
+          },
+          "weapon_usage_match_count": {
+            "minimum": 0,
+            "title": "Weapon Usage Match Count",
+            "type": "integer"
+          },
+          "attachment_usage_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attachment Usage Rate"
+          },
+          "average_placement_when_used": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Placement When Used"
+          },
+          "top10_rate_when_used": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top10 Rate When Used"
+          }
+        },
+        "required": [
+          "provenance",
+          "weapon_item_id",
+          "attachment_item_id",
+          "attachment_usage_match_count",
+          "weapon_usage_match_count",
+          "attachment_usage_rate",
+          "average_placement_when_used",
+          "top10_rate_when_used"
+        ],
+        "title": "AttachmentAnalytics",
+        "type": "object"
+      },
+      "AttachmentAnalyticsCollection": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "weapon_item_id": {
+            "type": "string",
+            "title": "Weapon Item Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "partial",
+              "ready",
+              "stale"
+            ],
+            "title": "State"
+          },
+          "pending_match_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Pending Match Count",
+            "default": 0
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/AnalysisProvenance"
+          },
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/AttachmentAnalytics"
+            },
+            "type": "array",
+            "title": "Attachments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "player_name",
+          "weapon_item_id",
+          "state",
+          "provenance"
+        ],
+        "title": "AttachmentAnalyticsCollection"
+      },
+      "CauseCount": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "damage_causer": {
+            "type": "string",
+            "title": "Damage Causer"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "damage_causer",
+          "count"
+        ],
+        "title": "CauseCount"
+      },
+      "CombatEventSummary": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "kill",
+              "knock"
+            ],
+            "title": "Kind"
+          },
+          "elapsed_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Elapsed Seconds"
+          },
+          "attacker_account_id": {
+            "type": "string",
+            "title": "Attacker Account Id"
+          },
+          "attacker_name": {
+            "type": "string",
+            "title": "Attacker Name"
+          },
+          "attacker_position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MapPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "victim_account_id": {
+            "type": "string",
+            "title": "Victim Account Id"
+          },
+          "victim_name": {
+            "type": "string",
+            "title": "Victim Name"
+          },
+          "victim_position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MapPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "damage_causer": {
+            "type": "string",
+            "title": "Damage Causer"
+          },
+          "damage_reason": {
+            "type": "string",
+            "title": "Damage Reason"
+          },
+          "damage_category": {
+            "type": "string",
+            "title": "Damage Category"
+          },
+          "distance_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance M"
+          },
+          "is_headshot": {
+            "type": "boolean",
+            "title": "Is Headshot"
+          },
+          "is_suicide": {
+            "type": "boolean",
+            "title": "Is Suicide"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "attacker_account_id",
+          "attacker_name",
+          "victim_account_id",
+          "victim_name",
+          "damage_causer",
+          "damage_reason",
+          "damage_category",
+          "is_headshot",
+          "is_suicide"
+        ],
+        "title": "CombatEventSummary"
+      },
+      "CreateSavedComparisonRequest": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "comparison_kind": {
+            "type": "string",
+            "enum": [
+              "weapon",
+              "attachment"
+            ],
+            "title": "Comparison Kind"
+          },
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "parent_weapon_item_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Weapon Item Id"
+          },
+          "item_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 2,
+            "title": "Item Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "comparison_kind",
+          "platform",
+          "account_id",
+          "item_ids"
+        ],
+        "title": "CreateSavedComparisonRequest"
+      },
+      "DefaultPlayerInfo": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Player Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id"
+        ],
+        "title": "DefaultPlayerInfo"
+      },
+      "DistanceBand": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "min_m": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Min M"
+          },
+          "max_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max M"
+          },
+          "kills": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Kills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "min_m",
+          "kills"
+        ],
+        "title": "DistanceBand"
+      },
+      "FavoritePlayerItem": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Player Name"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id"
+        ],
+        "title": "FavoritePlayerItem"
+      },
+      "FavoritePlayersResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FavoritePlayerItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "FavoritePlayersResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LeaderboardEntry": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Rank"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "rank_points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank Points"
+          },
+          "tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier"
+          },
+          "sub_tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sub Tier"
+          },
+          "games": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Games"
+          },
+          "wins": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wins"
+          },
+          "kills": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kills"
+          },
+          "kda": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kda"
+          },
+          "average_kills": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Kills"
+          },
+          "average_damage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Damage"
+          },
+          "average_rank": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Rank"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "account_id",
+          "player_name"
+        ],
+        "title": "LeaderboardEntry"
+      },
+      "LeaderboardResponse": {
+        "properties": {
+          "shard": {
+            "type": "string",
+            "title": "Shard"
+          },
+          "season_id": {
+            "type": "string",
+            "title": "Season Id"
+          },
+          "game_mode": {
+            "type": "string",
+            "title": "Game Mode"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "entries": {
+            "items": {
+              "$ref": "#/components/schemas/LeaderboardEntry"
+            },
+            "type": "array",
+            "title": "Entries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "shard",
+          "season_id",
+          "game_mode",
+          "updated_at"
+        ],
+        "title": "LeaderboardResponse"
+      },
+      "LifetimeSummaryResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "season_id": {
+            "type": "string",
+            "title": "Season Id",
+            "default": "lifetime"
+          },
+          "game_modes": {
+            "items": {
+              "$ref": "#/components/schemas/SeasonGameModeSummary"
+            },
+            "type": "array",
+            "title": "Game Modes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id",
+          "player_name"
+        ],
+        "title": "LifetimeSummaryResponse"
+      },
+      "MapPoint": {
+        "properties": {
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "MapPoint"
+      },
+      "MasteryStat": {
+        "properties": {
+          "total": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          },
+          "average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average"
+          },
+          "career_best": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Career Best"
+          },
+          "last_match": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Match"
+          }
+        },
+        "type": "object",
+        "title": "MasteryStat"
+      },
+      "MatchCombatPoints": {
+        "properties": {
+          "match_id": {
+            "type": "string",
+            "title": "Match Id"
+          },
+          "map_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map Name"
+          },
+          "placement": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Placement"
+          },
+          "landing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MapPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kills": {
+            "items": {
+              "$ref": "#/components/schemas/MapPoint"
+            },
+            "type": "array",
+            "title": "Kills"
+          },
+          "deaths": {
+            "items": {
+              "$ref": "#/components/schemas/MapPoint"
+            },
+            "type": "array",
+            "title": "Deaths"
+          }
+        },
+        "type": "object",
+        "required": [
+          "match_id"
+        ],
+        "title": "MatchCombatPoints"
+      },
+      "MatchCombatResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "match_id": {
+            "type": "string",
+            "title": "Match Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "partial",
+              "ready",
+              "stale"
+            ],
+            "title": "State"
+          },
+          "map_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map Name"
+          },
+          "account_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id"
+          },
+          "team_account_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Team Account Ids"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/CombatEventSummary"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "tracks": {
+            "items": {
+              "$ref": "#/components/schemas/PlayerTrackSummary"
+            },
+            "type": "array",
+            "title": "Tracks"
+          },
+          "damage_dealt": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Damage Dealt"
+          },
+          "damage_taken": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Damage Taken"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "match_id",
+          "state"
+        ],
+        "title": "MatchCombatResponse",
+        "description": "Combat map data for one match, from the perspective of `account_id` (optional)."
+      },
+      "MatchDetailResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "match_id": {
+            "type": "string",
+            "title": "Match Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "partial",
+              "ready",
+              "stale"
+            ],
+            "title": "State"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "map_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map Name"
+          },
+          "game_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Game Mode"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds"
+          },
+          "participants": {
+            "items": {
+              "$ref": "#/components/schemas/MatchParticipantSummary"
+            },
+            "type": "array",
+            "title": "Participants"
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalysisProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "match_id",
+          "state"
+        ],
+        "title": "MatchDetailResponse"
+      },
+      "MatchParticipantSummary": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "placement": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Placement"
+          },
+          "weapons": {
+            "items": {
+              "$ref": "#/components/schemas/ParticipantWeaponSummary"
+            },
+            "type": "array",
+            "title": "Weapons"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "kills": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kills"
+          },
+          "damage_dealt": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Damage Dealt"
+          },
+          "assists": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assists"
+          },
+          "dbnos": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dbnos"
+          },
+          "headshot_kills": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headshot Kills"
+          },
+          "time_survived": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Survived"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "player_name"
+        ],
+        "title": "MatchParticipantSummary"
+      },
+      "MatchReplayResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "match_id": {
+            "type": "string",
+            "title": "Match Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "partial",
+              "ready",
+              "stale"
+            ],
+            "title": "State"
+          },
+          "map_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map Name"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds"
+          },
+          "account_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id"
+          },
+          "players": {
+            "items": {
+              "$ref": "#/components/schemas/ReplayPlayer"
+            },
+            "type": "array",
+            "title": "Players"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/CombatEventSummary"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "zones": {
+            "items": {
+              "$ref": "#/components/schemas/ZoneSample"
+            },
+            "type": "array",
+            "title": "Zones"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "match_id",
+          "state"
+        ],
+        "title": "MatchReplayResponse"
+      },
+      "NoticeItem": {
+        "properties": {
+          "notice_id": {
+            "type": "string",
+            "title": "Notice Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "pinned": {
+            "type": "boolean",
+            "title": "Pinned",
+            "default": false
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published",
+            "default": false
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "notice_id",
+          "title",
+          "body",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "NoticeItem"
+      },
+      "NoticeWriteRequest": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Body"
+          },
+          "pinned": {
+            "type": "boolean",
+            "title": "Pinned",
+            "default": false
+          },
+          "published": {
+            "type": "boolean",
+            "title": "Published",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "body"
+        ],
+        "title": "NoticeWriteRequest"
+      },
+      "NoticesResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NoticeItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "NoticesResponse"
+      },
+      "OpponentCount": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "player_name",
+          "count"
+        ],
+        "title": "OpponentCount"
+      },
+      "ParticipantWeaponSummary": {
+        "properties": {
+          "weapon_item_id": {
+            "type": "string",
+            "title": "Weapon Item Id"
+          },
+          "kills": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Kills"
+          },
+          "damage": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Damage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "weapon_item_id",
+          "kills",
+          "damage"
+        ],
+        "title": "ParticipantWeaponSummary"
+      },
+      "PlayerCombatResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "partial",
+              "ready",
+              "stale"
+            ],
+            "title": "State"
+          },
+          "sample_size": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Sample Size"
+          },
+          "analyzed_match_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Analyzed Match Count"
+          },
+          "kills": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Kills"
+          },
+          "knocks": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Knocks"
+          },
+          "deaths": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Deaths"
+          },
+          "headshot_kills": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Headshot Kills"
+          },
+          "headshot_kill_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headshot Kill Rate"
+          },
+          "average_kill_distance_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Kill Distance M"
+          },
+          "longest_kill_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longest Kill M"
+          },
+          "average_first_kill_seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average First Kill Seconds"
+          },
+          "average_death_seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Death Seconds"
+          },
+          "distance_bands": {
+            "items": {
+              "$ref": "#/components/schemas/DistanceBand"
+            },
+            "type": "array",
+            "title": "Distance Bands"
+          },
+          "death_causes": {
+            "items": {
+              "$ref": "#/components/schemas/CauseCount"
+            },
+            "type": "array",
+            "title": "Death Causes"
+          },
+          "victims": {
+            "items": {
+              "$ref": "#/components/schemas/OpponentCount"
+            },
+            "type": "array",
+            "title": "Victims"
+          },
+          "killers": {
+            "items": {
+              "$ref": "#/components/schemas/OpponentCount"
+            },
+            "type": "array",
+            "title": "Killers"
+          },
+          "weapons": {
+            "items": {
+              "$ref": "#/components/schemas/WeaponCombatSummary"
+            },
+            "type": "array",
+            "title": "Weapons"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/MatchCombatPoints"
+            },
+            "type": "array",
+            "title": "Matches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "player_name",
+          "account_id",
+          "state",
+          "sample_size",
+          "analyzed_match_count",
+          "kills",
+          "knocks",
+          "deaths",
+          "headshot_kills"
+        ],
+        "title": "PlayerCombatResponse",
+        "description": "Recent-match combat analytics derived from spatial telemetry."
+      },
+      "PlayerMasteryResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "survival": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SurvivalMasterySummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "weapons": {
+            "items": {
+              "$ref": "#/components/schemas/WeaponMasterySummary"
+            },
+            "type": "array",
+            "title": "Weapons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id",
+          "player_name"
+        ],
+        "title": "PlayerMasteryResponse"
+      },
+      "PlayerRefreshResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "cooldown"
+            ],
+            "title": "Status"
+          },
+          "cooldown_seconds": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Cooldown Seconds"
+          },
+          "retry_after_seconds": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Retry After Seconds"
+          },
+          "last_updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "player_name",
+          "status",
+          "cooldown_seconds",
+          "retry_after_seconds"
+        ],
+        "title": "PlayerRefreshResponse",
+        "description": "Manual \"전적 갱신\": queued now, or refused while the per-player cooldown runs."
+      },
+      "PlayerSummaryResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "partial",
+              "ready",
+              "stale"
+            ],
+            "title": "State"
+          },
+          "discovered_match_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Discovered Match Count"
+          },
+          "ready_match_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Ready Match Count"
+          },
+          "partial_match_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Partial Match Count"
+          },
+          "analysis_eta_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis Eta Seconds"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "player_name",
+          "state",
+          "discovered_match_count",
+          "ready_match_count",
+          "partial_match_count",
+          "updated_at"
+        ],
+        "title": "PlayerSummaryResponse"
+      },
+      "PlayerTrackSummary": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "landing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MapPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "route": {
+            "items": {
+              "$ref": "#/components/schemas/RoutePoint"
+            },
+            "type": "array",
+            "title": "Route"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id"
+        ],
+        "title": "PlayerTrackSummary"
+      },
+      "PubgLimitOverrideRequest": {
+        "properties": {
+          "limit_per_minute": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit Per Minute"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PubgLimitOverrideRequest",
+        "description": "Per-minute limit set by an administrator (e.g. after PUBG approves a raise); null clears it."
+      },
+      "PubgUsageHour": {
+        "properties": {
+          "hour": {
+            "type": "string",
+            "title": "Hour"
+          },
+          "metered": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Metered",
+            "description": "Rate-limited calls (players, seasons, lifetime, mastery, leaderboards)"
+          },
+          "matches": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Matches",
+            "description": "/matches calls (not rate limited)"
+          },
+          "telemetry": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Telemetry",
+            "description": "Telemetry downloads (not rate limited)"
+          },
+          "throttled": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Throttled",
+            "description": "Rate-limited calls PUBG answered with 429"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hour",
+          "metered",
+          "matches",
+          "telemetry",
+          "throttled"
+        ],
+        "title": "PubgUsageHour",
+        "description": "PUBG calls in one UTC hour (``hour`` = YYYYMMDDHH)."
+      },
+      "PubgUsageResponse": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available",
+            "description": "False when the shared budget store is unavailable"
+          },
+          "limit_per_minute": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Limit Per Minute"
+          },
+          "interactive_reserve": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Interactive Reserve"
+          },
+          "limit_source": {
+            "type": "string",
+            "enum": [
+              "override",
+              "observed",
+              "configured"
+            ],
+            "title": "Limit Source"
+          },
+          "configured_limit_per_minute": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Configured Limit Per Minute"
+          },
+          "override_limit_per_minute": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Override Limit Per Minute"
+          },
+          "observed_limit_per_minute": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Limit Per Minute",
+            "description": "Last X-RateLimit-Limit PUBG sent"
+          },
+          "observed_remaining": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Remaining",
+            "description": "Last X-RateLimit-Remaining PUBG sent"
+          },
+          "observed_reset_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed Reset At",
+            "description": "Last X-RateLimit-Reset (unix seconds)"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At",
+            "description": "When those headers were seen (unix seconds)"
+          },
+          "window_used": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Window Used",
+            "description": "Rate-limited calls in the current 60 s window"
+          },
+          "blocked_seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Blocked Seconds",
+            "description": "Seconds until PUBG accepts calls again (0 = not blocked)"
+          },
+          "hourly": {
+            "items": {
+              "$ref": "#/components/schemas/PubgUsageHour"
+            },
+            "type": "array",
+            "title": "Hourly",
+            "description": "Last 24 UTC hours, oldest first"
+          }
+        },
+        "type": "object",
+        "required": [
+          "available",
+          "limit_per_minute",
+          "interactive_reserve",
+          "limit_source",
+          "configured_limit_per_minute",
+          "window_used",
+          "blocked_seconds"
+        ],
+        "title": "PubgUsageResponse",
+        "description": "Administrator view of the shared PUBG request budget."
+      },
+      "RankedGameModeSummary": {
+        "properties": {
+          "game_mode": {
+            "type": "string",
+            "title": "Game Mode"
+          },
+          "matches_played": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matches Played"
+          },
+          "rounds_played": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rounds Played"
+          },
+          "wins": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wins"
+          },
+          "top10s": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top10S"
+          },
+          "kills": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kills"
+          },
+          "deaths": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deaths"
+          },
+          "assists": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assists"
+          },
+          "current_rank_point": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Rank Point"
+          },
+          "best_rank_point": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Rank Point"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "rank_tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank Tier"
+          },
+          "tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier"
+          },
+          "sub_tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sub Tier"
+          },
+          "best_rank_tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Rank Tier"
+          },
+          "damage_dealt": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Damage Dealt"
+          },
+          "top10_ratio": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top10 Ratio"
+          }
+        },
+        "type": "object",
+        "required": [
+          "game_mode"
+        ],
+        "title": "RankedGameModeSummary"
+      },
+      "RankedSummaryResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "season_id": {
+            "type": "string",
+            "title": "Season Id"
+          },
+          "game_modes": {
+            "items": {
+              "$ref": "#/components/schemas/RankedGameModeSummary"
+            },
+            "type": "array",
+            "title": "Game Modes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id",
+          "player_name",
+          "season_id"
+        ],
+        "title": "RankedSummaryResponse"
+      },
+      "RecentMatchSummary": {
+        "properties": {
+          "match_id": {
+            "type": "string",
+            "title": "Match Id"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "partial",
+              "ready",
+              "stale"
+            ],
+            "title": "State"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "placement": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Placement"
+          },
+          "map_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map Name"
+          },
+          "game_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Game Mode"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds"
+          },
+          "match_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Type"
+          },
+          "kills": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kills"
+          },
+          "damage_dealt": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Damage Dealt"
+          },
+          "assists": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assists"
+          },
+          "dbnos": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dbnos"
+          },
+          "headshot_kills": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headshot Kills"
+          },
+          "time_survived": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Survived"
+          }
+        },
+        "type": "object",
+        "required": [
+          "match_id",
+          "state"
+        ],
+        "title": "RecentMatchSummary"
+      },
+      "RecentMatchesResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "partial",
+              "ready",
+              "stale"
+            ],
+            "title": "State"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/RecentMatchSummary"
+            },
+            "type": "array",
+            "title": "Matches"
+          },
+          "match_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "competitive",
+                  "official"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Match Type"
+          },
+          "game_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Game Mode"
+          },
+          "stored_match_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Stored Match Count",
+            "default": 0
+          },
+          "unresolved_match_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Unresolved Match Count",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "player_name",
+          "state"
+        ],
+        "title": "RecentMatchesResponse"
+      },
+      "RecentPlayerSearchItem": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Player Name"
+          },
+          "last_searched_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Searched At"
+          },
+          "search_count": {
+            "type": "integer",
+            "title": "Search Count",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id"
+        ],
+        "title": "RecentPlayerSearchItem"
+      },
+      "RecentPlayerSearchesResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecentPlayerSearchItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "RecentPlayerSearchesResponse"
+      },
+      "RecordSearchRequest": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id"
+        ],
+        "title": "RecordSearchRequest"
+      },
+      "ReplayPlayer": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Id"
+          },
+          "placement": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Placement"
+          },
+          "landing": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MapPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "route": {
+            "items": {
+              "$ref": "#/components/schemas/RoutePoint"
+            },
+            "type": "array",
+            "title": "Route"
+          },
+          "death_seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Death Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "player_name"
+        ],
+        "title": "ReplayPlayer"
+      },
+      "RoutePoint": {
+        "properties": {
+          "t": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "T"
+          },
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
+          }
+        },
+        "type": "object",
+        "required": [
+          "t",
+          "x",
+          "y"
+        ],
+        "title": "RoutePoint"
+      },
+      "SavedComparisonItem": {
+        "properties": {
+          "comparison_id": {
+            "type": "string",
+            "title": "Comparison Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "comparison_kind": {
+            "type": "string",
+            "enum": [
+              "weapon",
+              "attachment"
+            ],
+            "title": "Comparison Kind"
+          },
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Player Name"
+          },
+          "parent_weapon_item_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Weapon Item Id"
+          },
+          "item_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Item Ids"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "comparison_id",
+          "title",
+          "comparison_kind",
+          "platform",
+          "account_id",
+          "item_ids",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "SavedComparisonItem"
+      },
+      "SavedComparisonsResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SavedComparisonItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "SavedComparisonsResponse"
+      },
+      "SeasonGameModeSummary": {
+        "properties": {
+          "game_mode": {
+            "type": "string",
+            "title": "Game Mode"
+          },
+          "rounds_played": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rounds Played"
+          },
+          "wins": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wins"
+          },
+          "losses": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Losses"
+          },
+          "top10s": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top10S"
+          },
+          "kills": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kills"
+          },
+          "assists": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assists"
+          },
+          "damage_dealt": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Damage Dealt"
+          },
+          "headshot_kills": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headshot Kills"
+          },
+          "longest_kill": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longest Kill"
+          },
+          "revives": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revives"
+          },
+          "time_survived": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Survived"
+          },
+          "walk_distance": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Walk Distance"
+          },
+          "ride_distance": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ride Distance"
+          },
+          "swim_distance": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Swim Distance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "game_mode"
+        ],
+        "title": "SeasonGameModeSummary"
+      },
+      "SeasonSummaryResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "season_id": {
+            "type": "string",
+            "title": "Season Id"
+          },
+          "game_modes": {
+            "items": {
+              "$ref": "#/components/schemas/SeasonGameModeSummary"
+            },
+            "type": "array",
+            "title": "Game Modes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id",
+          "player_name",
+          "season_id"
+        ],
+        "title": "SeasonSummaryResponse"
+      },
+      "SurvivalMasterySummary": {
+        "properties": {
+          "level": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "tier": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier"
+          },
+          "xp": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Xp"
+          },
+          "total_matches_played": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Matches Played"
+          },
+          "stats": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MasteryStat"
+            },
+            "type": "object",
+            "title": "Stats"
+          }
+        },
+        "type": "object",
+        "title": "SurvivalMasterySummary"
+      },
+      "UpdatePreferencesRequest": {
+        "properties": {
+          "theme_mode": {
+            "type": "string",
+            "enum": [
+              "system",
+              "light",
+              "dark"
+            ],
+            "title": "Theme Mode",
+            "default": "system"
+          },
+          "default_player": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DefaultPlayerInfo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "UpdatePreferencesRequest"
+      },
+      "UpdateSavedComparisonRequest": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Title"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "UpdateSavedComparisonRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WeaponAnalytics": {
+        "properties": {
+          "provenance": {
+            "$ref": "#/components/schemas/AnalysisProvenance"
+          },
+          "weapon_item_id": {
+            "title": "Weapon Item Id",
+            "type": "string"
+          },
+          "valid_match_count": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Valid Match Count",
+            "type": "integer"
+          },
+          "usage_match_count": {
+            "minimum": 0,
+            "title": "Usage Match Count",
+            "type": "integer"
+          },
+          "usage_rate": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usage Rate"
+          },
+          "attack_count": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Attack Count",
+            "type": "integer"
+          },
+          "hit_count": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Hit Count",
+            "type": "integer"
+          },
+          "kills": {
+            "minimum": 0,
+            "title": "Kills",
+            "type": "integer"
+          },
+          "damage": {
+            "minimum": 0.0,
+            "title": "Damage",
+            "type": "number"
+          },
+          "average_placement_when_used": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Placement When Used"
+          },
+          "top10_rate_when_used": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top10 Rate When Used"
+          }
+        },
+        "required": [
+          "provenance",
+          "weapon_item_id",
+          "usage_match_count",
+          "usage_rate",
+          "kills",
+          "damage",
+          "average_placement_when_used",
+          "top10_rate_when_used"
+        ],
+        "title": "WeaponAnalytics",
+        "type": "object"
+      },
+      "WeaponAnalyticsCollection": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "partial",
+              "ready",
+              "stale"
+            ],
+            "title": "State"
+          },
+          "pending_match_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Pending Match Count",
+            "default": 0
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/AnalysisProvenance"
+          },
+          "weapons": {
+            "items": {
+              "$ref": "#/components/schemas/WeaponAnalytics"
+            },
+            "type": "array",
+            "title": "Weapons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "player_name",
+          "state",
+          "provenance"
+        ],
+        "title": "WeaponAnalyticsCollection"
+      },
+      "WeaponCombatSummary": {
+        "properties": {
+          "damage_causer": {
+            "type": "string",
+            "title": "Damage Causer"
+          },
+          "kills": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Kills"
+          },
+          "knocks": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Knocks"
+          },
+          "headshot_kills": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Headshot Kills"
+          },
+          "average_kill_distance_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Kill Distance M"
+          },
+          "longest_kill_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longest Kill M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "damage_causer",
+          "kills",
+          "knocks",
+          "headshot_kills"
+        ],
+        "title": "WeaponCombatSummary"
+      },
+      "WeaponMasterySummary": {
+        "properties": {
+          "weapon_item_id": {
+            "type": "string",
+            "title": "Weapon Item Id"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "tier": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier"
+          },
+          "xp": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Xp"
+          },
+          "kills": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kills"
+          },
+          "defeats": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defeats"
+          },
+          "groggies": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Groggies"
+          },
+          "damage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Damage"
+          },
+          "headshots": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headshots"
+          },
+          "longest_defeat_m": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longest Defeat M"
+          },
+          "most_kills_in_game": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Most Kills In Game"
+          },
+          "most_damage_in_game": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Most Damage In Game"
+          }
+        },
+        "type": "object",
+        "required": [
+          "weapon_item_id"
+        ],
+        "title": "WeaponMasterySummary"
+      },
+      "ZoneSample": {
+        "properties": {
+          "t": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "T"
+          },
+          "blue": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MapPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "blue_radius": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blue Radius"
+          },
+          "white": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MapPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "white_radius": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "White Radius"
+          }
+        },
+        "type": "object",
+        "required": [
+          "t"
+        ],
+        "title": "ZoneSample"
+      }
+    }
+  }
+}

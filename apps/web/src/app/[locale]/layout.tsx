@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { headers } from "next/headers";
+import type { ReactNode } from "react";
+import { notFound } from "next/navigation";
+import { NextIntlProvider } from "@/ui/providers/NextIntlProvider";
+import { getMessages, getTranslations } from "next-intl/server";
+
+import "@/ui/global.css";
+
+import { MotionProvider } from "@/motion";
+import { UIProvider } from "@/ui/providers";
+import { resolvePersistedThemeMode } from "@/ui/server-theme";
+import { THEME_INIT_SCRIPT } from "@/ui/theme";
+import { locales } from "@/i18n";
+
+export const metadata: Metadata = {
+  title: "PUBG Insight",
+  description: "PUBG player, match, weapon, and attachment analytics",
+};
+
+export default async function RootLayout({
+  children,
+  params,
+}: Readonly<{ children: ReactNode; params: Promise<{ locale: string }> }>) {
+  const { locale } = await params;
+  if (!locales.some((supported) => supported === locale)) notFound();
+
+  const [messages, t] = await Promise.all([getMessages(), getTranslations()]);
+
+  const initialMode = await resolvePersistedThemeMode(await headers());
+  const explicitTheme =
+    initialMode === "light" || initialMode === "dark" ? initialMode : undefined;
+
+  return (
+    <html lang={locale} data-theme={explicitTheme} suppressHydrationWarning>
+      <head>
+        <script
+          id="pubg-insight-theme-init"
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
+      </head>
+      <body>
+        <a href="#main-content" className="skipLink">
+          {t("본문으로 건너뛰기")}</a>
+        <NextIntlProvider messages={messages} locale={locale}>
+          <UIProvider initialMode={initialMode}>
+            <MotionProvider>{children}</MotionProvider>
+          </UIProvider>
+        </NextIntlProvider>
+      </body>
+    </html>
+  );
+}

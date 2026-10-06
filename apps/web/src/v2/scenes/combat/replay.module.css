@@ -1,0 +1,322 @@
+.replay {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(260px, 1fr);
+  gap: var(--v2-s6);
+  align-items: start;
+}
+.stage {
+  display: grid;
+  gap: var(--v2-s2);
+  min-width: 0;
+}
+/* square map fits the viewport together with the header (64px) and the controls row */
+.map {
+  display: block;
+  justify-self: center;
+  width: min(100%, calc(100dvh - 240px));
+  min-width: min(100%, 320px);
+  aspect-ratio: 1;
+  background: var(--v2-void);
+  box-shadow: 0 0 0 1px var(--v2-edge);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.map:focus-visible {
+  outline: 2px solid var(--v2-signal);
+  outline-offset: 2px;
+}
+.art {
+  filter: saturate(0.5) brightness(0.62);
+}
+.blue {
+  fill: none;
+  stroke: var(--v2-zone);
+  opacity: 0.9;
+}
+.white {
+  fill: none;
+  stroke: var(--v2-ink);
+  stroke-dasharray: 6 4;
+  opacity: 0.8;
+}
+.shot {
+  stroke: var(--v2-signal-hot);
+  stroke-linecap: round;
+}
+.shot[data-kind="knock"] {
+  stroke-dasharray: 3 3;
+}
+.player circle {
+  stroke: var(--v2-void);
+}
+.player[data-role="me"] circle {
+  fill: var(--v2-signal);
+}
+.player[data-role="team"] circle {
+  fill: var(--v2-zone);
+}
+.player[data-role="other"] circle {
+  fill: var(--v2-ink);
+  opacity: 0.8;
+}
+.player[data-dead] path {
+  stroke: var(--v2-danger);
+  opacity: 0.55;
+}
+.player[data-role="me"][data-dead] path {
+  opacity: 1;
+}
+.player[data-focus] circle {
+  stroke: var(--v2-signal-hot);
+}
+.player text {
+  fill: var(--v2-ink);
+  paint-order: stroke;
+  stroke: var(--v2-void);
+  font-family: var(--v2-font-ui);
+  font-weight: 600;
+}
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+  align-items: center;
+  gap: var(--v2-s3);
+}
+.play,
+.follow {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--v2-s3);
+  border: 0;
+  background: var(--v2-signal);
+  color: var(--v2-signal-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.follow {
+  background: var(--v2-steel-3);
+  color: var(--v2-ink);
+  font-size: 13px;
+}
+.follow[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 var(--v2-signal);
+}
+.follow:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.scrub {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--v2-signal);
+}
+.time {
+  font-family: var(--v2-font-display);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--v2-ink-2);
+  white-space: nowrap;
+  width: 110px;
+  text-align: right;
+}
+.speeds {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--v2-void);
+  box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
+}
+.speeds button {
+  min-width: 40px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--v2-ink-3);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.speeds button[aria-pressed="true"] {
+  background: var(--v2-steel-3);
+  color: var(--v2-ink);
+}
+.hint,
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--v2-ink-3);
+}
+.note {
+  padding: var(--v2-s5);
+  background: var(--v2-steel-2);
+  font-size: 14px;
+  color: var(--v2-ink-2);
+}
+.side {
+  display: grid;
+  gap: var(--v2-s4);
+  min-width: 0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+}
+.facts div {
+  display: grid;
+  gap: 4px;
+  padding: var(--v2-s3) var(--v2-s4);
+  background: var(--v2-steel-2);
+}
+.facts dt {
+  font-size: 12px;
+  color: var(--v2-ink-3);
+}
+.facts dd {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: 26px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.focus {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--v2-ink-3);
+}
+.focus select {
+  min-height: 40px;
+  padding: 0 var(--v2-s3);
+  border: 0;
+  background: var(--v2-steel-2);
+  color: var(--v2-ink);
+  font: inherit;
+  font-size: 14px;
+}
+.feed {
+  display: grid;
+  gap: 2px;
+  min-height: 180px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.feed li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: var(--v2-s2);
+  padding: 6px var(--v2-s3);
+  background: var(--v2-steel-2);
+  color: var(--v2-ink-2);
+}
+.feed li[data-mine="kill"] {
+  box-shadow: inset 2px 0 0 var(--v2-signal);
+}
+.feed li[data-mine="death"] {
+  box-shadow: inset 2px 0 0 var(--v2-danger);
+}
+.feed b {
+  color: var(--v2-ink);
+}
+.feed .quiet {
+  display: block;
+  color: var(--v2-ink-3);
+}
+.feedTime {
+  font-family: var(--v2-font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--v2-ink-3);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v2-s2) var(--v2-s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--v2-ink-2);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.legend i[data-role="me"] {
+  background: var(--v2-signal);
+}
+.legend i[data-role="team"] {
+  background: var(--v2-zone);
+}
+.legend i[data-role="other"] {
+  background: var(--v2-ink-2);
+}
+.legend i[data-zone="blue"] {
+  box-shadow: inset 0 0 0 2px var(--v2-zone);
+}
+.legend i[data-zone="white"] {
+  box-shadow: inset 0 0 0 2px var(--v2-ink);
+}
+
+@media (max-width: 900px) {
+  .replay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* row 1: play · timeline · time; row 2: speeds; row 3: follow · zoom */
+  .controls {
+    grid-template-columns: 44px minmax(0, 1fr) max-content;
+    grid-template-areas:
+      "play scrub time"
+      "speeds speeds speeds"
+      "follow follow zoom";
+  }
+  .play {
+    grid-area: play;
+  }
+  .scrub {
+    grid-area: scrub;
+    min-width: 0;
+    width: 100%;
+  }
+  .time {
+    grid-area: time;
+  }
+  .speeds {
+    grid-area: speeds;
+    justify-self: start;
+  }
+  .follow {
+    grid-area: follow;
+    justify-self: start;
+  }
+  .zoom {
+    grid-area: zoom;
+    justify-self: end;
+  }
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+.link:hover {
+  text-decoration: underline;
+}

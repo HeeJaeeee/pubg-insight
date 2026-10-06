@@ -1,0 +1,907 @@
+from __future__ import annotations
+
+import hashlib
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from typing import Any
+
+from sqlalchemy import delete, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.orm import Session
+
+from pubg_insight.domain.ingestion import (
+    HEADER_ONLY_STATUS,
+    INFORMATIONAL_ISSUE_CODES,
+    IngestionIssue,
+    MatchSnapshot,
+    NormalizedMatchBundle,
+    ParticipantSnapshot,
+    PlayerSnapshot,
+)
+from pubg_insight.domain.match import MatchSample, SelectedMatch
+from pubg_insight.repositories.models import (
+    AttachmentTransitionModel,
+    CombatEventModel,
+    DamageEvidenceModel,
+    IngestionIssueModel,
+    KillEvidenceModel,
+    MatchModel,
+    MatchParticipantModel,
+    MatchZoneTimelineModel,
+    PlayerMatchRefModel,
+    PlayerModel,
+    PlayerTrackModel,
+    ServingCacheSnapshotModel,
+    WeaponUseEvidenceModel,
+)
+from pubg_insight.telemetry.combat import CombatTelemetry
+from pubg_insight.telemetry.events import (
+    AttachmentTransition,
+    DamageEvidence,
+    KillEvidence,
+    NormalizedEvents,
+    WeaponUseEvidence,
+)
+
+
+@dataclass(frozen=True)
+class PersistedMatch:
+    """Readback representation of an ingested match and its normalized artifacts."""
+
+    match: MatchSnapshot
+    status: str
+    events: NormalizedEvents
+    issues: tuple[IngestionIssue, ...] = ()
+
+
+@dataclass(frozen=True)
+class MatchHeader:
+    """Lightweight per-match serving row: header + the requested player's participant stats.
+
+    Loaded in two set-based queries for a whole match list, so list endpoints never
+    hydrate full telemetry evidence (the N+1 load_persisted_match path).
+    """
+
+    match_id: str
+    status: str
+    has_issues: bool
+    created_at: str
+    ended_at: str | None
+    map_name: str | None
+    game_mode: str | None
+    duration_seconds: int | None
+    stats_version: int | None
+    participant: ParticipantSnapshot | None
+    match_type: str | None = None
+
+
+def _participant_from_model(p: MatchParticipantModel) -> ParticipantSnapshot:
+    return ParticipantSnapshot(
+        account_id=p.account_id,
+        player_name=p.player_name,
+        placement=p.placement,
+        team_id=p.team_id,
+        kills=p.kills,
+        damage_dealt=p.damage_dealt,
+        dbnos=p.dbnos,
+        assists=p.assists,
+        headshot_kills=p.headshot_kills,
+        time_survived=p.time_survived,
+    )
+
+
+def _apply_participant_stats(model: MatchParticipantModel, p: ParticipantSnapshot) -> None:
+    model.player_name = p.player_name
+    model.placement = p.placement
+    model.team_id = p.team_id
+    model.kills = p.kills
+    model.damage_dealt = p.damage_dealt
+    model.dbnos = p.dbnos
+    model.assists = p.assists
+    model.headshot_kills = p.headshot_kills
+    model.time_survived = p.time_survived
+
+
+@dataclass(frozen=True)
+class ServingCacheSnapshot:
+    """Normalized public-serving snapshot persisted independently of Redis."""
+
+    cache_key: str
+    kind: str
+    platform: str
+    account_id: str | None
+    season_id: str | None
+    payload: dict[str, Any]
+    fetched_at: datetime
+    expires_at: datetime
+
+
+class IngestionRepository:
+    """Repository managing normalized persistence and readback within schema 'app'."""
+
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def commit(self) -> None:
+        """Make rows visible to other processes now (single-flight followers read them)."""
+        self._session.commit()
+
+    def upsert_serving_cache_snapshot(
+        self,
+        *,
+        cache_key: str,
+        kind: str,
+        platform: str,
+        account_id: str | None,
+        season_id: str | None,
+        payload: dict[str, Any],
+        fetched_at: datetime,
+        expires_at: datetime,
+    ) -> None:
+        """Insert or replace one normalized public-serving cache snapshot.
+
+        One atomic INSERT ... ON CONFLICT: parallel API processes and workers refreshing the same
+        key (e.g. the current-season catalog) can no longer fail with a duplicate-key error.
+        """
+
+        values = {
+            "cache_key": cache_key,
+            "kind": kind,
+            "platform": platform,
+            "account_id": account_id,
+            "season_id": season_id,
+            "payload": payload,
+            "fetched_at": fetched_at,
+            "expires_at": expires_at,
+        }
+        stmt = pg_insert(ServingCacheSnapshotModel).values(**values)
+        stmt = stmt.on_conflict_do_update(
+            index_elements=[ServingCacheSnapshotModel.cache_key],
+            set_={k: stmt.excluded[k] for k in values if k != "cache_key"},
+        )
+        self._session.execute(stmt)
+        # drop any stale copy of this row from the identity map (next read loads the new values)
+        for obj in list(self._session.identity_map.values()):
+            if isinstance(obj, ServingCacheSnapshotModel) and obj.cache_key == cache_key:
+                self._session.expire(obj)
+        self._session.flush()
+
+    def load_serving_cache_snapshot(self, cache_key: str) -> ServingCacheSnapshot | None:
+        """Load one normalized public-serving cache snapshot by deterministic key."""
+
+        stmt = select(ServingCacheSnapshotModel).where(
+            ServingCacheSnapshotModel.cache_key == cache_key
+        )
+        model = self._session.execute(stmt).scalar_one_or_none()
+        if model is None:
+            return None
+        return ServingCacheSnapshot(
+            cache_key=model.cache_key,
+            kind=model.kind,
+            platform=model.platform,
+            account_id=model.account_id,
+            season_id=model.season_id,
+            payload=dict(model.payload),
+            fetched_at=model.fetched_at,
+            expires_at=model.expires_at,
+        )
+
+    def upsert_player(self, player: PlayerSnapshot) -> None:
+        """Atomically upsert player identity in app.players."""
+        now = datetime.now(UTC)
+        stmt = select(PlayerModel).where(
+            PlayerModel.platform == player.platform,
+            PlayerModel.account_id == player.account_id,
+        )
+        existing = self._session.execute(stmt).scalar_one_or_none()
+        if existing is not None:
+            existing.player_name = player.player_name
+            existing.updated_at = now
+        else:
+            self._session.add(
+                PlayerModel(
+                    platform=player.platform,
+                    account_id=player.account_id,
+                    player_name=player.player_name,
+                    updated_at=now,
+                )
+            )
+        self._session.flush()
+
+    def load_player(self, platform: str, account_id: str) -> PlayerSnapshot | None:
+        """Load a player snapshot by platform and account ID."""
+        stmt = select(PlayerModel).where(
+            PlayerModel.platform == platform,
+            PlayerModel.account_id == account_id,
+        )
+        model = self._session.execute(stmt).scalar_one_or_none()
+        if model is None:
+            return None
+        refs = self.load_player_match_refs(platform, account_id)
+        return PlayerSnapshot(
+            platform=model.platform,
+            account_id=model.account_id,
+            player_name=model.player_name,
+            match_ids=refs,
+            updated_at=model.updated_at,
+        )
+
+    def load_player_by_name(self, platform: str, player_name: str) -> PlayerSnapshot | None:
+        """Load a player snapshot by platform and case-insensitive player name."""
+        from sqlalchemy import func
+        stmt = select(PlayerModel).where(
+            PlayerModel.platform == platform,
+            func.lower(PlayerModel.player_name) == player_name.lower(),
+        )
+        model = self._session.execute(stmt).scalar_one_or_none()
+        if model is None:
+            return None
+        refs = self.load_player_match_refs(platform, model.account_id)
+        return PlayerSnapshot(
+            platform=model.platform,
+            account_id=model.account_id,
+            player_name=model.player_name,
+            match_ids=refs,
+            updated_at=model.updated_at,
+        )
+
+    def replace_player_match_refs(
+        self,
+        platform: str,
+        account_id: str,
+        match_ids: Sequence[str],
+    ) -> None:
+        """Replace all match discovery references for a player in deterministic source order."""
+        self._session.execute(
+            delete(PlayerMatchRefModel).where(
+                PlayerMatchRefModel.platform == platform,
+                PlayerMatchRefModel.account_id == account_id,
+            )
+        )
+        now = datetime.now(UTC)
+        for idx, match_id in enumerate(match_ids):
+            self._session.add(
+                PlayerMatchRefModel(
+                    platform=platform,
+                    account_id=account_id,
+                    match_id=match_id,
+                    source_order=idx,
+                    discovered_at=now,
+                )
+            )
+        self._session.flush()
+
+    def merge_player_match_refs(
+        self,
+        platform: str,
+        account_id: str,
+        match_ids: Sequence[str],
+    ) -> tuple[str, ...]:
+        """Merge a fresh discovery into the player's stored match history (never forgets).
+
+        PUBG only lists roughly the last 14 days, so ids that dropped out of the upstream
+        list are kept after the fresh ones in their previous order. `discovered_at` keeps
+        the first-seen time. Returns the merged order (newest first).
+        """
+        existing = {
+            r.match_id: r
+            for r in self._session.execute(
+                select(PlayerMatchRefModel).where(
+                    PlayerMatchRefModel.platform == platform,
+                    PlayerMatchRefModel.account_id == account_id,
+                )
+            )
+            .scalars()
+            .all()
+        }
+        fresh = list(dict.fromkeys(m for m in match_ids if m))
+        fresh_set = set(fresh)
+        history = [r.match_id for r in sorted(existing.values(), key=lambda r: r.source_order) if r.match_id not in fresh_set]
+        merged = fresh + history
+        now = datetime.now(UTC)
+        for idx, match_id in enumerate(merged):
+            row = existing.get(match_id)
+            if row is None:
+                self._session.add(
+                    PlayerMatchRefModel(
+                        platform=platform,
+                        account_id=account_id,
+                        match_id=match_id,
+                        source_order=idx,
+                        discovered_at=now,
+                    )
+                )
+            elif row.source_order != idx:
+                row.source_order = idx
+        self._session.flush()
+        return tuple(merged)
+
+    def unknown_match_ids(self, match_ids: Sequence[str]) -> list[str]:
+        """Ids with no stored match row at all (never ingested, not even the header)."""
+        ids = list(dict.fromkeys(match_ids))
+        if not ids:
+            return []
+        known: set[str] = set()
+        for start in range(0, len(ids), 500):
+            chunk = ids[start : start + 500]
+            known.update(self._session.execute(select(MatchModel.match_id).where(MatchModel.match_id.in_(chunk))).scalars().all())
+        return [m for m in ids if m not in known]
+
+    def persist_match_header(self, snapshot: MatchSnapshot) -> bool:
+        """Store a match from its match document only (header + participant stats).
+
+        Never downgrades: a match already complete (or mid full ingest) is left alone.
+        Returns True when the header row was written.
+        """
+        match_model = self._session.execute(
+            select(MatchModel).where(MatchModel.match_id == snapshot.match_id)
+        ).scalar_one_or_none()
+        now = datetime.now(UTC)
+        if match_model is not None and match_model.ingestion_status in ("complete", "pending"):
+            return False
+        if match_model is None:
+            match_model = MatchModel(
+                match_id=snapshot.match_id,
+                platform=snapshot.platform,
+                created_at=snapshot.created_at,
+                parser_version="1.0.0",
+                ingestion_status=HEADER_ONLY_STATUS,
+                updated_at=now,
+            )
+            self._session.add(match_model)
+        match_model.platform = snapshot.platform
+        match_model.created_at = snapshot.created_at
+        match_model.ended_at = snapshot.ended_at
+        match_model.ingestion_status = HEADER_ONLY_STATUS
+        match_model.map_name = snapshot.map_name
+        match_model.game_mode = snapshot.game_mode
+        match_model.duration_seconds = snapshot.duration_seconds
+        match_model.stats_version = snapshot.stats_version
+        match_model.match_type = snapshot.match_type
+        match_model.updated_at = now
+        self._session.flush()
+        self._upsert_participants(snapshot.match_id, snapshot.participants)
+        self._session.flush()
+        return True
+
+    def match_ingestion_state(self, match_id: str) -> tuple[str, int | None] | None:
+        """(ingestion_status, stats_version) for a match, or None when never seen."""
+        row = self._session.execute(
+            select(MatchModel.ingestion_status, MatchModel.stats_version).where(MatchModel.match_id == match_id)
+        ).one_or_none()
+        return None if row is None else (row[0], row[1])
+
+    def match_telemetry_version(self, match_id: str) -> int | None:
+        """Spatial telemetry version of a match (None = never parsed / unknown match)."""
+        return self._session.execute(
+            select(MatchModel.telemetry_version).where(MatchModel.match_id == match_id)
+        ).scalar_one_or_none()
+
+    def telemetry_versions(self, match_ids: Sequence[str]) -> dict[str, int | None]:
+        ids = list(dict.fromkeys(match_ids))
+        if not ids:
+            return {}
+        rows = self._session.execute(
+            select(MatchModel.match_id, MatchModel.telemetry_version).where(MatchModel.match_id.in_(ids))
+        ).all()
+        return {r[0]: r[1] for r in rows}
+
+    def apply_combat_telemetry(self, match_id: str, combat: CombatTelemetry) -> bool:
+        """Replace a match's combat events and player tracks, then stamp telemetry_version.
+
+        Replace (not merge) keeps the rows exactly equal to one parser version's output.
+        Returns False when the match row does not exist.
+        """
+        match_model = self._session.execute(select(MatchModel).where(MatchModel.match_id == match_id)).scalar_one_or_none()
+        if match_model is None:
+            return False
+        self._session.execute(delete(CombatEventModel).where(CombatEventModel.match_id == match_id))
+        self._session.execute(delete(PlayerTrackModel).where(PlayerTrackModel.match_id == match_id))
+        self._session.execute(delete(MatchZoneTimelineModel).where(MatchZoneTimelineModel.match_id == match_id))
+        if combat.zones:
+            self._session.add(
+                MatchZoneTimelineModel(
+                    match_id=match_id,
+                    zones=[[z.t, z.blue_x, z.blue_y, z.blue_r, z.white_x, z.white_y, z.white_r] for z in combat.zones],
+                )
+            )
+        for e in combat.events:
+            self._session.add(
+                CombatEventModel(
+                    match_id=match_id,
+                    event_fingerprint=e.fingerprint,
+                    kind=e.kind,
+                    occurred_at=e.occurred_at,
+                    elapsed_seconds=e.elapsed_seconds,
+                    attacker_account_id=e.attacker_account_id[:64],
+                    attacker_name=e.attacker_name[:64],
+                    attacker_x=e.attacker_x,
+                    attacker_y=e.attacker_y,
+                    victim_account_id=e.victim_account_id[:64],
+                    victim_name=e.victim_name[:64],
+                    victim_x=e.victim_x,
+                    victim_y=e.victim_y,
+                    damage_causer=e.damage_causer[:96],
+                    damage_reason=e.damage_reason[:48],
+                    damage_category=e.damage_category[:64],
+                    distance=e.distance,
+                    is_headshot=e.is_headshot,
+                    is_suicide=e.is_suicide,
+                )
+            )
+        for t in combat.tracks:
+            self._session.add(
+                PlayerTrackModel(
+                    match_id=match_id,
+                    account_id=t.account_id[:64],
+                    landing_x=t.landing_x,
+                    landing_y=t.landing_y,
+                    route=[list(p) for p in t.route],
+                )
+            )
+        match_model.telemetry_version = combat.telemetry_version
+        match_model.updated_at = datetime.now(UTC)
+        self._session.flush()
+        return True
+
+    def load_combat_events(self, match_ids: Sequence[str], account_id: str | None = None) -> list[CombatEventModel]:
+        """Combat events for matches; with account_id only those it took part in (attacker or victim)."""
+        ids = list(dict.fromkeys(match_ids))
+        if not ids:
+            return []
+        stmt = select(CombatEventModel).where(CombatEventModel.match_id.in_(ids))
+        if account_id is not None:
+            stmt = stmt.where(
+                (CombatEventModel.attacker_account_id == account_id) | (CombatEventModel.victim_account_id == account_id)
+            )
+        rows = self._session.execute(stmt).scalars().all()
+        return sorted(rows, key=lambda r: (r.match_id, r.elapsed_seconds is None, r.elapsed_seconds or 0.0))
+
+    def load_player_tracks(self, match_ids: Sequence[str], account_ids: Sequence[str] | None = None) -> list[PlayerTrackModel]:
+        ids = list(dict.fromkeys(match_ids))
+        if not ids:
+            return []
+        stmt = select(PlayerTrackModel).where(PlayerTrackModel.match_id.in_(ids))
+        if account_ids is not None:
+            stmt = stmt.where(PlayerTrackModel.account_id.in_(list(account_ids)))
+        return list(self._session.execute(stmt).scalars().all())
+
+    def load_match_zones(self, match_id: str) -> list[list[float | None]]:
+        row = self._session.get(MatchZoneTimelineModel, match_id)
+        return list(row.zones) if row is not None else []
+
+    def load_player_matches(self, platform: str, account_id: str) -> list[MatchModel]:
+        """Match headers for a player's discovered refs (source order preserved)."""
+        ids = self.load_player_match_refs(platform, account_id)
+        if not ids:
+            return []
+        rows = {m.match_id: m for m in self._session.execute(select(MatchModel).where(MatchModel.match_id.in_(ids))).scalars()}
+        return [rows[i] for i in ids if i in rows]
+
+    def load_player_match_refs(self, platform: str, account_id: str) -> tuple[str, ...]:
+        """Load match IDs for a player ordered by source discovery position."""
+        stmt = (
+            select(PlayerMatchRefModel.match_id)
+            .where(
+                PlayerMatchRefModel.platform == platform,
+                PlayerMatchRefModel.account_id == account_id,
+            )
+            .order_by(PlayerMatchRefModel.source_order.asc())
+        )
+        results = self._session.execute(stmt).scalars().all()
+        return tuple(results)
+
+    def mark_match_pending(self, platform: str, match_id: str, created_at: str) -> None:
+        """Record a match with pending ingestion status."""
+        stmt = select(MatchModel).where(MatchModel.match_id == match_id)
+        existing = self._session.execute(stmt).scalar_one_or_none()
+        now = datetime.now(UTC)
+        if existing is not None:
+            existing.ingestion_status = "pending"
+            existing.updated_at = now
+        else:
+            self._session.add(
+                MatchModel(
+                    match_id=match_id,
+                    platform=platform,
+                    created_at=created_at,
+                    ended_at=None,
+                    ingestion_status="pending",
+                    parser_version="1.0.0",
+                    updated_at=now,
+                )
+            )
+        self._session.flush()
+
+    def persist_normalized_match(self, bundle: NormalizedMatchBundle) -> None:
+        """Persist normalized match, participants, evidence, and issues idempotently in one transaction."""
+        now = datetime.now(UTC)
+        match_snap = bundle.match
+
+        # 1. Upsert match header
+        stmt = select(MatchModel).where(MatchModel.match_id == match_snap.match_id)
+        existing_match = self._session.execute(stmt).scalar_one_or_none()
+        if existing_match is not None:
+            existing_match.platform = match_snap.platform
+            existing_match.created_at = match_snap.created_at
+            existing_match.ended_at = match_snap.ended_at
+            existing_match.ingestion_status = "complete"
+            existing_match.parser_version = bundle.parser_version
+            existing_match.updated_at = now
+            existing_match.map_name = match_snap.map_name
+            existing_match.game_mode = match_snap.game_mode
+            existing_match.duration_seconds = match_snap.duration_seconds
+            existing_match.stats_version = match_snap.stats_version
+            existing_match.match_type = match_snap.match_type
+        else:
+            self._session.add(
+                MatchModel(
+                    match_id=match_snap.match_id,
+                    platform=match_snap.platform,
+                    created_at=match_snap.created_at,
+                    ended_at=match_snap.ended_at,
+                    ingestion_status="complete",
+                    parser_version=bundle.parser_version,
+                    updated_at=now,
+                    map_name=match_snap.map_name,
+                    game_mode=match_snap.game_mode,
+                    duration_seconds=match_snap.duration_seconds,
+                    stats_version=match_snap.stats_version,
+                    match_type=match_snap.match_type,
+                )
+            )
+        self._session.flush()
+
+        # 2. Upsert participants
+        self._upsert_participants(match_snap.match_id, match_snap.participants)
+
+        # 3. Upsert weapon use evidence
+        for w in bundle.events.weapon_uses:
+            raw_fp = f"wu-{w.attack_id}-{w.player_account_id}-{w.weapon_item_id}-{w.occurred_at}"
+            fp = hashlib.sha256(raw_fp.encode("utf-8")).hexdigest()
+            w_stmt = select(WeaponUseEvidenceModel).where(
+                WeaponUseEvidenceModel.match_id == match_snap.match_id,
+                WeaponUseEvidenceModel.event_fingerprint == fp,
+            )
+            if self._session.execute(w_stmt).scalar_one_or_none() is None:
+                self._session.add(
+                    WeaponUseEvidenceModel(
+                        match_id=match_snap.match_id,
+                        event_fingerprint=fp,
+                        attack_id=w.attack_id,
+                        player_account_id=w.player_account_id,
+                        weapon_item_id=w.weapon_item_id,
+                        occurred_at=w.occurred_at,
+                    )
+                )
+
+        # 4. Upsert damage evidence
+        for d in bundle.events.damage:
+            raw_fp = f"dmg-{d.attack_id}-{d.attacker_account_id}-{d.victim_account_id}-{d.occurred_at}"
+            fp = hashlib.sha256(raw_fp.encode("utf-8")).hexdigest()
+            d_stmt = select(DamageEvidenceModel).where(
+                DamageEvidenceModel.match_id == match_snap.match_id,
+                DamageEvidenceModel.event_fingerprint == fp,
+            )
+            if self._session.execute(d_stmt).scalar_one_or_none() is None:
+                self._session.add(
+                    DamageEvidenceModel(
+                        match_id=match_snap.match_id,
+                        event_fingerprint=fp,
+                        attack_id=d.attack_id,
+                        attacker_account_id=d.attacker_account_id,
+                        victim_account_id=d.victim_account_id,
+                        damage=d.damage,
+                        damage_type_category=d.damage_type_category,
+                        occurred_at=d.occurred_at,
+                    )
+                )
+
+        # 5. Upsert kill evidence
+        for k in bundle.events.kills:
+            raw_fp = f"kill-{k.attack_id}-{k.killer_account_id}-{k.victim_account_id}"
+            fp = hashlib.sha256(raw_fp.encode("utf-8")).hexdigest()
+            k_stmt = select(KillEvidenceModel).where(
+                KillEvidenceModel.match_id == match_snap.match_id,
+                KillEvidenceModel.event_fingerprint == fp,
+            )
+            if self._session.execute(k_stmt).scalar_one_or_none() is None:
+                self._session.add(
+                    KillEvidenceModel(
+                        match_id=match_snap.match_id,
+                        event_fingerprint=fp,
+                        attack_id=k.attack_id,
+                        killer_account_id=k.killer_account_id,
+                        victim_account_id=k.victim_account_id,
+                        is_suicide=k.is_suicide,
+                    )
+                )
+
+        # 6. Upsert attachment transitions
+        for a in bundle.events.attachment_transitions:
+            raw_fp = f"att-{a.player_account_id}-{a.weapon_item_id}-{a.attachment_item_id}-{a.attached}-{a.occurred_at}"
+            fp = hashlib.sha256(raw_fp.encode("utf-8")).hexdigest()
+            a_stmt = select(AttachmentTransitionModel).where(
+                AttachmentTransitionModel.match_id == match_snap.match_id,
+                AttachmentTransitionModel.event_fingerprint == fp,
+            )
+            if self._session.execute(a_stmt).scalar_one_or_none() is None:
+                self._session.add(
+                    AttachmentTransitionModel(
+                        match_id=match_snap.match_id,
+                        event_fingerprint=fp,
+                        player_account_id=a.player_account_id,
+                        weapon_item_id=a.weapon_item_id,
+                        attachment_item_id=a.attachment_item_id,
+                        attached=a.attached,
+                        occurred_at=a.occurred_at,
+                    )
+                )
+
+        # 7. Upsert ingestion issues
+        for issue in bundle.issues:
+            i_stmt = select(IngestionIssueModel).where(
+                IngestionIssueModel.match_id == match_snap.match_id,
+                IngestionIssueModel.issue_fingerprint == issue.issue_fingerprint,
+            )
+            if self._session.execute(i_stmt).scalar_one_or_none() is None:
+                self._session.add(
+                    IngestionIssueModel(
+                        match_id=match_snap.match_id,
+                        issue_fingerprint=issue.issue_fingerprint,
+                        issue_code=issue.issue_code,
+                        detail=issue.detail,
+                        created_at=now,
+                    )
+                )
+
+        self._session.flush()
+
+        # 8. Spatial combat telemetry (replaces any earlier parse of this match)
+        if bundle.combat is not None:
+            self.apply_combat_telemetry(match_snap.match_id, bundle.combat)
+
+    def _upsert_participants(self, match_id: str, participants: Sequence[ParticipantSnapshot]) -> None:
+        existing = {
+            p.account_id: p
+            for p in self._session.execute(
+                select(MatchParticipantModel).where(MatchParticipantModel.match_id == match_id)
+            )
+            .scalars()
+            .all()
+        }
+        for p in participants:
+            row = existing.get(p.account_id)
+            if row is None:
+                row = MatchParticipantModel(match_id=match_id, account_id=p.account_id, player_name=p.player_name)
+                self._session.add(row)
+                existing[p.account_id] = row
+            _apply_participant_stats(row, p)
+
+    def apply_match_stats(self, snapshot: MatchSnapshot) -> bool:
+        """Backfill Match API header/participant stats onto an already-ingested match.
+
+        Touches only header columns and participant stat columns; telemetry evidence,
+        ingestion status and issues are left exactly as they were. Returns False when
+        the match row does not exist (nothing to backfill).
+        """
+        match_model = self._session.execute(
+            select(MatchModel).where(MatchModel.match_id == snapshot.match_id)
+        ).scalar_one_or_none()
+        if match_model is None:
+            return False
+        match_model.map_name = snapshot.map_name
+        match_model.game_mode = snapshot.game_mode
+        match_model.duration_seconds = snapshot.duration_seconds
+        match_model.stats_version = snapshot.stats_version
+        match_model.match_type = snapshot.match_type
+        match_model.updated_at = datetime.now(UTC)
+        self._upsert_participants(snapshot.match_id, snapshot.participants)
+        self._session.flush()
+        return True
+
+    def load_match_headers(self, match_ids: Sequence[str], account_id: str) -> dict[str, MatchHeader]:
+        """Set-based header read for a match list (3 queries total, independent of list length)."""
+        ids = list(dict.fromkeys(match_ids))
+        if not ids:
+            return {}
+        matches = self._session.execute(select(MatchModel).where(MatchModel.match_id.in_(ids))).scalars().all()
+        mine = {
+            p.match_id: p
+            for p in self._session.execute(
+                select(MatchParticipantModel).where(
+                    MatchParticipantModel.match_id.in_(ids),
+                    MatchParticipantModel.account_id == account_id,
+                )
+            )
+            .scalars()
+            .all()
+        }
+        with_issues = set(
+            self._session.execute(
+                select(IngestionIssueModel.match_id)
+                .where(
+                    IngestionIssueModel.match_id.in_(ids),
+                    IngestionIssueModel.issue_code.not_in(INFORMATIONAL_ISSUE_CODES),
+                )
+                .distinct()
+            )
+            .scalars()
+            .all()
+        )
+        return {
+            m.match_id: MatchHeader(
+                match_id=m.match_id,
+                status=m.ingestion_status,
+                has_issues=m.match_id in with_issues,
+                created_at=m.created_at,
+                ended_at=m.ended_at,
+                map_name=m.map_name,
+                game_mode=m.game_mode,
+                duration_seconds=m.duration_seconds,
+                stats_version=m.stats_version,
+                match_type=m.match_type,
+                participant=_participant_from_model(mine[m.match_id]) if m.match_id in mine else None,
+            )
+            for m in matches
+        }
+
+    def match_status(self, match_id: str) -> str | None:
+        """Stored ingestion status of one match (None when no row exists)."""
+        return self._session.execute(
+            select(MatchModel.ingestion_status).where(MatchModel.match_id == match_id)
+        ).scalar_one_or_none()
+
+    def mark_match_failed(self, platform: str, match_id: str, error_code: str | None = None) -> None:
+        """Mark match ingestion as failed with optional error code."""
+        stmt = select(MatchModel).where(MatchModel.match_id == match_id)
+        existing = self._session.execute(stmt).scalar_one_or_none()
+        now = datetime.now(UTC)
+        if existing is not None:
+            existing.ingestion_status = "failed"
+            existing.updated_at = now
+        else:
+            self._session.add(
+                MatchModel(
+                    match_id=match_id,
+                    platform=platform,
+                    created_at=now.isoformat(),
+                    ended_at=None,
+                    ingestion_status="failed",
+                    parser_version="1.0.0",
+                    updated_at=now,
+                )
+            )
+        self._session.flush()
+
+    def load_persisted_match(self, match_id: str) -> PersistedMatch | None:
+        """Load complete persisted match details, participants, events, and issues."""
+        m_stmt = select(MatchModel).where(MatchModel.match_id == match_id)
+        match_model = self._session.execute(m_stmt).scalar_one_or_none()
+        if match_model is None:
+            return None
+
+        p_stmt = select(MatchParticipantModel).where(MatchParticipantModel.match_id == match_id)
+        participants = [_participant_from_model(p) for p in self._session.execute(p_stmt).scalars().all()]
+
+        w_stmt = select(WeaponUseEvidenceModel).where(WeaponUseEvidenceModel.match_id == match_id)
+        weapon_uses = tuple(
+            WeaponUseEvidence(
+                attack_id=w.attack_id,
+                player_account_id=w.player_account_id,
+                weapon_item_id=w.weapon_item_id,
+                occurred_at=w.occurred_at,
+            )
+            for w in self._session.execute(w_stmt).scalars().all()
+        )
+
+        d_stmt = select(DamageEvidenceModel).where(DamageEvidenceModel.match_id == match_id)
+        damage = tuple(
+            DamageEvidence(
+                attack_id=d.attack_id,
+                attacker_account_id=d.attacker_account_id,
+                victim_account_id=d.victim_account_id,
+                damage=d.damage,
+                damage_type_category=d.damage_type_category,
+                occurred_at=d.occurred_at,
+            )
+            for d in self._session.execute(d_stmt).scalars().all()
+        )
+
+        k_stmt = select(KillEvidenceModel).where(KillEvidenceModel.match_id == match_id)
+        kills = tuple(
+            KillEvidence(
+                attack_id=k.attack_id,
+                killer_account_id=k.killer_account_id,
+                victim_account_id=k.victim_account_id,
+                is_suicide=k.is_suicide,
+            )
+            for k in self._session.execute(k_stmt).scalars().all()
+        )
+
+        a_stmt = select(AttachmentTransitionModel).where(AttachmentTransitionModel.match_id == match_id)
+        attachments = tuple(
+            AttachmentTransition(
+                player_account_id=a.player_account_id,
+                weapon_item_id=a.weapon_item_id,
+                attachment_item_id=a.attachment_item_id,
+                attached=a.attached,
+                occurred_at=a.occurred_at,
+            )
+            for a in self._session.execute(a_stmt).scalars().all()
+        )
+
+        i_stmt = select(IngestionIssueModel).where(IngestionIssueModel.match_id == match_id)
+        issues = tuple(
+            IngestionIssue(
+                issue_code=i.issue_code,
+                issue_fingerprint=i.issue_fingerprint,
+                detail=i.detail,
+            )
+            for i in self._session.execute(i_stmt).scalars().all()
+        )
+
+        events = NormalizedEvents(
+            weapon_uses=weapon_uses,
+            damage=damage,
+            kills=kills,
+            attachment_transitions=attachments,
+            ended_at=match_model.ended_at,
+        )
+
+        match_snap = MatchSnapshot(
+            platform=match_model.platform,
+            match_id=match_model.match_id,
+            created_at=match_model.created_at,
+            participants=tuple(participants),
+            telemetry_url="",
+            ended_at=match_model.ended_at,
+            map_name=match_model.map_name,
+            game_mode=match_model.game_mode,
+            duration_seconds=match_model.duration_seconds,
+            stats_version=match_model.stats_version,
+            match_type=match_model.match_type,
+        )
+
+        return PersistedMatch(
+            match=match_snap,
+            status=match_model.ingestion_status,
+            events=events,
+            issues=issues,
+        )
+
+    def load_match_sample(
+        self,
+        platform: str,
+        account_id: str,
+        limit: int = 32,
+    ) -> MatchSample:
+        """Load player's recent matches and evidence as frozen MatchSample for analytics."""
+        refs = self.load_player_match_refs(platform, account_id)
+        selected_matches: list[SelectedMatch] = []
+
+        for match_id in refs[:limit]:
+            persisted = self.load_persisted_match(match_id)
+            if persisted is None:
+                continue
+
+            # Look up placement for account_id
+            placement: int | None = None
+            for p in persisted.match.participants:
+                if p.account_id == account_id:
+                    placement = p.placement
+                    break
+
+            ended_at = persisted.match.ended_at or persisted.match.created_at
+
+            selected_matches.append(
+                SelectedMatch(
+                    match_id=persisted.match.match_id,
+                    ended_at=ended_at,
+                    placement=placement,
+                    events=persisted.events,
+                )
+            )
+
+        return MatchSample(matches=tuple(selected_matches))

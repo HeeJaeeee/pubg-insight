@@ -1,0 +1,18 @@
+[Unit]
+Description=PUBG Insight daily PostgreSQL backup to OCI Object Storage
+Requires=docker.service
+After=docker.service
+ConditionPathExists=/etc/pubg-insight/production.env
+ConditionPathExists=/opt/pubg-insight/tools/ops/backup.py
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+EnvironmentFile=/etc/pubg-insight/production.env
+Environment=PYTHONPATH=/opt/pubg-insight
+WorkingDirectory=/opt/pubg-insight
+UMask=0077
+ExecStartPre=/usr/bin/install -d -o root -g root -m 0700 /var/lib/pubg-insight/backups
+ExecStart=/usr/bin/python3 /opt/pubg-insight/tools/ops/backup.py --container pubg-insight-postgres-1 --user pubg_insight --database pubg_insight --artifact /var/lib/pubg-insight/backups/pubg-insight-daily.dump --retention-class daily --destination-kind oci --oci-executable /home/ubuntu/bin/oci
+ExecStartPost=/usr/bin/rm -f /var/lib/pubg-insight/backups/pubg-insight-daily.dump /var/lib/pubg-insight/backups/pubg-insight-daily.dump.metadata.json /var/lib/pubg-insight/backups/pubg-insight-daily.dump.manifest.json

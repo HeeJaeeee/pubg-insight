@@ -1,0 +1,133 @@
+# Bounded container logs (~100 MB per service): keeps disk use flat and access/security
+# events well inside the 3-month retention stated in the privacy policy.
+x-app-logging: &app-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+services:
+  postgres:
+    restart: unless-stopped
+    mem_limit: 1024m
+
+  redis:
+    restart: unless-stopped
+    mem_limit: 256m
+
+  web:
+    image: pubg-insight-web:${PUBG_INSIGHT_IMAGE_TAG:?PUBG_INSIGHT_IMAGE_TAG is required}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-15000}:3000"
+    mem_limit: 384m
+    environment:
+      APP_ENV: production
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:?BETTER_AUTH_URL is required}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET is required}
+      BETTER_AUTH_TRUSTED_ORIGINS: ${BETTER_AUTH_TRUSTED_ORIGINS:?BETTER_AUTH_TRUSTED_ORIGINS is required}
+      BETTER_AUTH_JWT_ISSUER: ${BETTER_AUTH_JWT_ISSUER:?BETTER_AUTH_JWT_ISSUER is required}
+      BETTER_AUTH_JWT_AUDIENCE: ${BETTER_AUTH_JWT_AUDIENCE:?BETTER_AUTH_JWT_AUDIENCE is required}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?GOOGLE_CLIENT_ID is required}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?GOOGLE_CLIENT_SECRET is required}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:?DISCORD_CLIENT_ID is required}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:?DISCORD_CLIENT_SECRET is required}
+      KAKAO_CLIENT_ID: ${KAKAO_CLIENT_ID:?KAKAO_CLIENT_ID is required}
+      KAKAO_CLIENT_SECRET: ${KAKAO_CLIENT_SECRET:?KAKAO_CLIENT_SECRET is required}
+      KAKAO_ENABLED: ${KAKAO_ENABLED:?KAKAO_ENABLED is required}
+      KAKAO_BIZ_APP_VERIFIED: ${KAKAO_BIZ_APP_VERIFIED:?KAKAO_BIZ_APP_VERIFIED is required}
+      KAKAO_EMAIL_SCOPE_APPROVED: ${KAKAO_EMAIL_SCOPE_APPROVED:?KAKAO_EMAIL_SCOPE_APPROVED is required}
+      KAKAO_LOGIN_ENABLED_CONFIRMED: ${KAKAO_LOGIN_ENABLED_CONFIRMED:?KAKAO_LOGIN_ENABLED_CONFIRMED is required}
+      KAKAO_REDIRECT_URI_CONFIRMED: ${KAKAO_REDIRECT_URI_CONFIRMED:?KAKAO_REDIRECT_URI_CONFIRMED is required}
+      KAKAO_PRIVACY_REQUIREMENTS_CONFIRMED: ${KAKAO_PRIVACY_REQUIREMENTS_CONFIRMED:?KAKAO_PRIVACY_REQUIREMENTS_CONFIRMED is required}
+      RESEND_API_KEY: ${RESEND_API_KEY:?RESEND_API_KEY is required}
+      RESEND_FROM: ${RESEND_FROM:?RESEND_FROM is required}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?TURNSTILE_SECRET_KEY is required}
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [app]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging: *app-logging
+
+  api:
+    image: pubg-insight-backend:${PUBG_INSIGHT_IMAGE_TAG:?PUBG_INSIGHT_IMAGE_TAG is required}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${API_PORT:-15001}:8000"
+    mem_limit: 384m
+    environment:
+      APP_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
+      BETTER_AUTH_JWKS_URL: http://web:3000/api/auth/jwks
+      BETTER_AUTH_JWT_ISSUER: ${BETTER_AUTH_JWT_ISSUER:?BETTER_AUTH_JWT_ISSUER is required}
+      BETTER_AUTH_JWT_AUDIENCE: ${BETTER_AUTH_JWT_AUDIENCE:?BETTER_AUTH_JWT_AUDIENCE is required}
+      PUBG_API_KEY: ${PUBG_API_KEY:-}
+      PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
+      PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
+      # PUBG API guidance: cache each player for at least 20-30 min (one match length)
+      PUBG_PLAYER_REFRESH_SECONDS: ${PUBG_PLAYER_REFRESH_SECONDS:-1800}
+      PUBG_PLAYER_MANUAL_REFRESH_SECONDS: ${PUBG_PLAYER_MANUAL_REFRESH_SECONDS:-1200}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [app]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging: *app-logging
+
+  worker:
+    image: pubg-insight-backend:${PUBG_INSIGHT_IMAGE_TAG:?PUBG_INSIGHT_IMAGE_TAG is required}
+    restart: unless-stopped
+    # A large match's telemetry (up to 128 MB of JSON) needs well over 512 MB while it is parsed;
+    # at 512 MB the kernel killed the job and the match was never analysed.
+    mem_limit: 2048m
+    # Match analysis (telemetry download + parse, ~1.5 s CPU each) runs 3 in parallel on the
+    # 4-OCPU host; the shared PUBG request budget keeps the metered calls within the key limit.
+    scale: 3
+    command: ["rq", "worker", "--with-scheduler", "--url", "${REDIS_URL}", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
+    environment:
+      APP_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
+      PUBG_API_KEY: ${PUBG_API_KEY:-}
+      PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
+      PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
+      PUBG_PLAYER_REFRESH_SECONDS: ${PUBG_PLAYER_REFRESH_SECONDS:-1800}
+      PUBG_PLAYER_MANUAL_REFRESH_SECONDS: ${PUBG_PLAYER_MANUAL_REFRESH_SECONDS:-1200}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [app]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging: *app-logging
+
+  mailpit:
+    profiles: ["never-production"]

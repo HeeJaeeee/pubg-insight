@@ -1,0 +1,185 @@
+[
+  {
+    "_D": "2026-01-02T00:00:07Z",
+    "_T": "LogPlayerKillV2",
+    "common": { "isGame": 1.0 },
+    "attackId": 100001,
+    "dBNOId": 1,
+    "victimGameResult": {
+      "rank": 12,
+      "gameResult": "none",
+      "teamId": 23,
+      "stats": {
+        "killCount": 0,
+        "distanceOnFoot": 0,
+        "distanceOnSwim": 0,
+        "distanceOnVehicle": 0,
+        "distanceOnParachute": 0,
+        "distanceOnFreefall": 0
+      },
+      "accountId": "account.0000000000000102"
+    },
+    "victim": {
+      "name": "Victim-Two",
+      "teamId": 23,
+      "health": 0,
+      "location": { "x": 160, "y": 260, "z": 300 },
+      "ranking": 12,
+      "accountId": "account.0000000000000102",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "victimWeapon": "Item_Weapon_SCAR-L_C",
+    "victimWeaponAdditionalInfo": [],
+    "dBNOMaker": null,
+    "dBNODamageInfo": null,
+    "finisher": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 98,
+      "location": { "x": 100, "y": 200, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "finishDamageInfo": {
+      "damageReason": "TorsoShot",
+      "damageTypeCategory": "Damage_Gun",
+      "damageCauserName": "Player_Weapon",
+      "additionalInfo": [],
+      "distance": 150.5,
+      "isThroughPenetrableWall": false
+    },
+    "killer": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 98,
+      "location": { "x": 100, "y": 200, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "killerDamageInfo": {
+      "damageReason": "TorsoShot",
+      "damageTypeCategory": "Damage_Gun",
+      "damageCauserName": "Player_Weapon",
+      "additionalInfo": [],
+      "distance": 150.5,
+      "isThroughPenetrableWall": false
+    },
+    "assists_AccountId": [],
+    "teamKillers_AccountId": [],
+    "isSuicide": false
+  },
+  {
+    "_D": "2026-01-02T00:06:00Z",
+    "_T": "LogPlayerKillV2",
+    "common": { "isGame": 2.0 },
+    "attackId": 100009,
+    "dBNOId": 0,
+    "victimGameResult": {
+      "rank": 15,
+      "gameResult": "none",
+      "teamId": 7,
+      "stats": {
+        "killCount": 1,
+        "distanceOnFoot": 0,
+        "distanceOnSwim": 0,
+        "distanceOnVehicle": 0,
+        "distanceOnParachute": 0,
+        "distanceOnFreefall": 0
+      },
+      "accountId": "account.0000000000000001"
+    },
+    "victim": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 0,
+      "location": { "x": 300, "y": 400, "z": 300 },
+      "ranking": 15,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": true,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "victimWeapon": "Item_Weapon_M416_C",
+    "victimWeaponAdditionalInfo": [],
+    "dBNOMaker": null,
+    "dBNODamageInfo": null,
+    "finisher": null,
+    "finishDamageInfo": null,
+    "killer": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 0,
+      "location": { "x": 300, "y": 400, "z": 300 },
+      "ranking": 15,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": true,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "killerDamageInfo": null,
+    "assists_AccountId": [],
+    "teamKillers_AccountId": [],
+    "isSuicide": true
+  },
+  {
+    "_D": "2026-01-02T00:08:00Z",
+    "_T": "LogPlayerKillV2",
+    "common": { "isGame": 2.0 },
+    "attackId": 777777,
+    "dBNOId": 0,
+    "victimGameResult": {
+      "rank": 20,
+      "gameResult": "none",
+      "teamId": 30,
+      "stats": {
+        "killCount": 0,
+        "distanceOnFoot": 0,
+        "distanceOnSwim": 0,
+        "distanceOnVehicle": 0,
+        "distanceOnParachute": 0,
+        "distanceOnFreefall": 0
+      },
+      "accountId": "account.0000000000000201"
+    },
+    "victim": {
+      "name": "Victim-Three",
+      "teamId": 30,
+      "health": 0,
+      "location": { "x": 500, "y": 600, "z": 300 },
+      "ranking": 20,
+      "accountId": "account.0000000000000201",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "victimWeapon": "",
+    "victimWeaponAdditionalInfo": [],
+    "dBNOMaker": null,
+    "dBNODamageInfo": null,
+    "finisher": null,
+    "finishDamageInfo": null,
+    "killer": {
+      "name": "WiskyNINJA",
+      "teamId": 7,
+      "health": 80,
+      "location": { "x": 400, "y": 500, "z": 300 },
+      "ranking": 0,
+      "accountId": "account.0000000000000001",
+      "isInBlueZone": false,
+      "isInRedZone": false,
+      "zone": []
+    },
+    "killerDamageInfo": null,
+    "assists_AccountId": [],
+    "teamKillers_AccountId": [],
+    "isSuicide": false
+  }
+]

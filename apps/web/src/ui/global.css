@@ -1,0 +1,42 @@
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "./tokens.css";
+@import "./typography.css";
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.skipLink {
+  position: absolute;
+  top: -9999px;
+  left: var(--space-4);
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-strong);
+  color: var(--color-accent);
+  font-weight: 600;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skipLink:focus-visible {
+  top: var(--space-4);
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}

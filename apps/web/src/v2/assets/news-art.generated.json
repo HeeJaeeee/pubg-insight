@@ -1,0 +1,107 @@
+{
+  "schema": "pubg-insight.v2.news-art/1",
+  "accessed_at": "2026-09-27",
+  "runtime_hotlinking": false,
+  "items": {
+    "Item_Weapon_CoverStructDropHandFlare_C": {
+      "id": "Item_Weapon_CoverStructDropHandFlare_C",
+      "name_ko": "긴급 엄폐 신호탄",
+      "kind": "scene",
+      "source_page": "https://pubg.com/ko/news/6996",
+      "source_section": "Patch Notes - Update 27.2 / Emergency Cover Flare",
+      "source_url": "https://wstatic-prod-boc.krafton.com/common/news/20240108/9NqpGf7h.jpg",
+      "crop": {
+        "left": 250,
+        "top": 480,
+        "width": 460,
+        "height": 230
+      },
+      "source_sha256": "b0841d8bddaa0608e868595e4c19a3883041bae603b29d9acfda01d56bcf4ea9",
+      "local_path": "/assets/v2/news-art/Item_Weapon_CoverStructDropHandFlare_C.webp",
+      "width": 460,
+      "height": 230,
+      "bytes": 24688,
+      "sha256": "6c98f52be4d03225836602b898c344d57bc1575d3fff4cd2731b2bb24e1f34ed"
+    },
+    "Item_Weapon_Ziplinegun_C": {
+      "id": "Item_Weapon_Ziplinegun_C",
+      "name_ko": "집라인 건",
+      "kind": "scene",
+      "source_page": "https://pubg.com/en/news/7369",
+      "source_section": "Patch Notes - Update 29.2 / Zipline Gun",
+      "source_url": "https://wstatic-prod-boc.krafton.com/common/news/20240513/lK3yT1Ii.jpg",
+      "crop": {
+        "left": 40,
+        "top": 290,
+        "width": 840,
+        "height": 580
+      },
+      "source_sha256": "0de9b321a92d169e59aa7846877e8a6f63d708515e917d5948a1f0c5a908627b",
+      "local_path": "/assets/v2/news-art/Item_Weapon_Ziplinegun_C.webp",
+      "width": 512,
+      "height": 354,
+      "bytes": 32074,
+      "sha256": "b820cbab28d48743236a1a5a9ab36d1552ebbc1d8319c1ff59bc931cfe7bf604"
+    },
+    "Item_Attach_Weapon_Upper_Thermal_C": {
+      "id": "Item_Attach_Weapon_Upper_Thermal_C",
+      "name_ko": "열화상 스코프",
+      "kind": "scene",
+      "source_page": "https://store.steampowered.com/news/app/578080/view/3942305442243618603",
+      "source_section": "PUBG LABS: Thermal Scope Mode",
+      "source_url": "https://clan.akamai.steamstatic.com/images/27971017/a335c9801cefd6f46402bfef570ff5aa5bd89ae2.png",
+      "crop": {
+        "left": 230,
+        "top": 180,
+        "width": 1510,
+        "height": 640
+      },
+      "source_sha256": "5636d91e1c9ceacaf2b042e92412461d8e5cc9cf45ab7717bb3af0e893331916",
+      "local_path": "/assets/v2/news-art/Item_Attach_Weapon_Upper_Thermal_C.webp",
+      "width": 512,
+      "height": 217,
+      "bytes": 12152,
+      "sha256": "3b82f8baac2224bfd142c95a75850bc821deef7425fb648dcc163b39f6e6e7e3"
+    },
+    "Insignia_Crystal": {
+      "id": "Insignia_Crystal",
+      "name_ko": "크리스탈",
+      "kind": "scene",
+      "source_page": "https://pubg.com/en/news/8722",
+      "source_section": "Dev Letter: Ranked Revamp / tiers (also Patch Notes 36.1, news 8725)",
+      "source_url": "https://wstatic-prod-boc.krafton.com/common/news/20250604/aqs1bGfy.jpg",
+      "crop": {
+        "left": 983,
+        "top": 300,
+        "width": 170,
+        "height": 150
+      },
+      "source_sha256": "3ed91a1b27728ad33d4f0ef06c201a3b47e8002d4e020b92c4350a0b7cd434ac",
+      "local_path": "/assets/v2/news-art/Insignia_Crystal.webp",
+      "width": 170,
+      "height": 150,
+      "bytes": 4624,
+      "sha256": "74f08ed378c6459566f75f3a2f471bb69ec1f4cfeb458a98ebe424191dd16b9a"
+    },
+    "Insignia_Survivor": {
+      "id": "Insignia_Survivor",
+      "name_ko": "서바이버",
+      "kind": "scene",
+      "source_page": "https://pubg.com/en/news/8722",
+      "source_section": "Dev Letter: Ranked Revamp / tiers (also Patch Notes 36.1, news 8725)",
+      "source_url": "https://wstatic-prod-boc.krafton.com/common/news/20250604/aqs1bGfy.jpg",
+      "crop": {
+        "left": 1645,
+        "top": 300,
+        "width": 170,
+        "height": 150
+      },
+      "source_sha256": "3ed91a1b27728ad33d4f0ef06c201a3b47e8002d4e020b92c4350a0b7cd434ac",
+      "local_path": "/assets/v2/news-art/Insignia_Survivor.webp",
+      "width": 170,
+      "height": 150,
+      "bytes": 7206,
+      "sha256": "89c711f584c31a4f564d3ba5bed66aa94d747de0d2dc9fea17cce6592522c2d2"
+    }
+  }
+}

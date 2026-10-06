@@ -1,0 +1,88 @@
+{
+  "schema": "pubg-insight.v2.map-theme/1",
+  "accessed_at": "2026-09-28",
+  "runtime_hotlinking": false,
+  "maps": {
+    "Erangel": {
+      "source_page": "https://pubg.com/en/game-info/maps/erangel",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/main_cde2eae/img/6748b40.webp",
+      "source_sha256": "882a5683d18b95b678f0d4fdb4d186c00a4c35944857a352ab06cc123ab49014",
+      "local_path": "/assets/v2/map-theme/Erangel.webp",
+      "width": 960,
+      "height": 540,
+      "sha256": "5e5b0948de75f796c2a1f9d790e146877efbf53285a30794bee75b715856e527"
+    },
+    "Miramar": {
+      "source_page": "https://pubg.com/en/game-info/maps/miramar",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/main_cde2eae/img/da5c44d.webp",
+      "source_sha256": "f630f6e4af44454efc93f5949ee9b71073d3d6355d2895e5104519d6680db259",
+      "local_path": "/assets/v2/map-theme/Miramar.webp",
+      "width": 960,
+      "height": 540,
+      "sha256": "4fd9868346cf23eaad2ccf91847508c6e0ff166a576fd92e7c07350fad7421eb"
+    },
+    "Sanhok": {
+      "source_page": "https://pubg.com/en/game-info/maps/sanhok",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/main_cde2eae/img/3f494af.webp",
+      "source_sha256": "b717036785e467dce41dcd736a45e2bde9ac120074914914038b0f239520f500",
+      "local_path": "/assets/v2/map-theme/Sanhok.webp",
+      "width": 960,
+      "height": 669,
+      "sha256": "baa2927aff7c2d5dce3bad51ccedcaa1afac000c3fa5b2ba9add5fd42c550333"
+    },
+    "Vikendi": {
+      "source_page": "https://pubg.com/en/game-info/maps/vikendi",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/main_cde2eae/img/d8f1cb6.webp",
+      "source_sha256": "35a831e6aedabfb1c236c5c9fa1a4ec32b8a30419b2b578362f2680b63f2d080",
+      "local_path": "/assets/v2/map-theme/Vikendi.webp",
+      "width": 960,
+      "height": 390,
+      "sha256": "16731bfec9cfac6a7d146ae19673497a1834bf372b313eca91ac4580a82ccb87"
+    },
+    "Karakin": {
+      "source_page": "https://pubg.com/en/game-info/maps/karakin",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/main_cde2eae/img/3ab4b86.webp",
+      "source_sha256": "20007a939203eb307d3c1348857206fbabeeadab4f78a29489a4d7284f6fcb6e",
+      "local_path": "/assets/v2/map-theme/Karakin.webp",
+      "width": 960,
+      "height": 607,
+      "sha256": "40f535c9d4afd8d8c1a10c1a7b9a9c278666b7bccfc4c78e95eea7228b1f1bd5"
+    },
+    "Paramo": {
+      "source_page": "https://pubg.com/en/game-info/maps/paramo",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/main_cde2eae/img/ab67904.webp",
+      "source_sha256": "f52d0e9367ac573aa3bbadc6f44ccc5a6a3f0904f6c41db473a48df3141822e9",
+      "local_path": "/assets/v2/map-theme/Paramo.webp",
+      "width": 960,
+      "height": 540,
+      "sha256": "b673a7a523c95a685b47a4a0cc7df67dbf103ef20948557632478a1c93acfea4"
+    },
+    "Taego": {
+      "source_page": "https://pubg.com/en/game-info/maps/taego",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/main_cde2eae/img/0d7bbfd.webp",
+      "source_sha256": "5fefe9c61ac622fd530a7ec42606f3369ae9d6fbea91b0c598f2fe880ce802c2",
+      "local_path": "/assets/v2/map-theme/Taego.webp",
+      "width": 960,
+      "height": 540,
+      "sha256": "882a551b51e285672550e49a6727c7658096aa11290d982227d9ebf6533ffa8e"
+    },
+    "Deston": {
+      "source_page": "https://pubg.com/en/game-info/maps/deston",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/main_cde2eae/img/1a1d79c.webp",
+      "source_sha256": "7d4146601eedbd3ec94015662ed07d081b11f471dabc79d8f05d1046d4964470",
+      "local_path": "/assets/v2/map-theme/Deston.webp",
+      "width": 960,
+      "height": 540,
+      "sha256": "f9967585ccf19b8f14c0463b210a75f1b2cee59f4a184f6b4b8689d4eaa98e73"
+    },
+    "Rondo": {
+      "source_page": "https://pubg.com/en/game-info/maps/rondo",
+      "source_url": "https://wstatic-prod.pubg.com/web/live/main_cde2eae/img/0281b8f.webp",
+      "source_sha256": "75f7180ec27e154e302ef454e822f99442497593cd3616c00d6df967c53f4fff",
+      "local_path": "/assets/v2/map-theme/Rondo.webp",
+      "width": 960,
+      "height": 540,
+      "sha256": "e16ebd9019b74e5a5de0ee05b689e24a03643dd12bf8d641c4fd479ec3e19240"
+    }
+  }
+}

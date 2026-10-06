@@ -1,0 +1,73 @@
+/*
+ * PUBG Insight typography contract.
+ *
+ * System font stack only — deterministic, no new font dependency. Scale roles
+ * are semantic; sizes clamp across 390/1024/1440. Metric numerals are tabular
+ * so dense statistics align. PUBG's condensed uppercase label language is
+ * approximated through tracking/transform roles, not a font swap.
+ */
+
+:root {
+  --font-ui: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-numeric: var(--font-ui);
+
+  --type-display: clamp(1.5rem, 4vw + 0.75rem, 2.25rem);
+  --type-display-line: 1.1;
+  --type-title: clamp(1.125rem, 2vw + 0.75rem, 1.5rem);
+  --type-title-line: 1.2;
+  --type-body: clamp(0.9375rem, 0.5vw + 0.85rem, 1rem);
+  --type-body-line: 1.5;
+  --type-label: 0.75rem;
+  --type-label-line: 1.35;
+  --type-label-tracking: 0.06em;
+  --type-micro: 0.6875rem;
+  --type-micro-line: 1.3;
+  --type-micro-tracking: 0.04em;
+
+  --weight-display: 700;
+  --weight-title: 600;
+  --weight-body: 400;
+  --weight-label: 600;
+  --weight-micro: 500;
+}
+
+/* metric/numeric alignment for tables and dense statistics */
+.t-numeric {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* PUBG-style condensed label language via tracking + uppercase */
+.t-label {
+  font-size: var(--type-label);
+  line-height: var(--type-label-line);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: uppercase;
+}
+
+.t-display {
+  font-size: var(--type-display);
+  line-height: var(--type-display-line);
+  font-weight: var(--weight-display);
+}
+
+.t-title {
+  font-size: var(--type-title);
+  line-height: var(--type-title-line);
+  font-weight: var(--weight-title);
+}
+
+.t-body {
+  font-size: var(--type-body);
+  line-height: var(--type-body-line);
+  font-weight: var(--weight-body);
+}
+
+.t-micro {
+  font-size: var(--type-micro);
+  line-height: var(--type-micro-line);
+  letter-spacing: var(--type-micro-tracking);
+  font-weight: var(--weight-micro);
+}

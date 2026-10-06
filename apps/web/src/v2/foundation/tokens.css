@@ -1,0 +1,211 @@
+/*
+ * PUBG Insight v2 "Armory" foundation tokens.
+ * Source of truth: docs/design/v2/ART_DIRECTION.md (짠3 palette, 짠4 type, 짠5 material/light).
+ * Scoped to .v2-root so legacy surfaces are unaffected until the route swap (plan Task 13).
+ */
+.v2-root {
+  /* palette */
+  --v2-void: #060809;
+  --v2-canvas: #0b0e10;
+  --v2-steel-1: #12161a;
+  --v2-steel-2: #191e23;
+  --v2-steel-3: #232a30;
+  --v2-edge: rgb(255 255 255 / 7%);
+  --v2-edge-strong: rgb(255 255 255 / 16%);
+  --v2-ink: #eceae4;
+  --v2-ink-2: #a7a9a4;
+  --v2-ink-3: #878b86;
+  --v2-signal: #f2c230;
+  --v2-signal-hot: #ffd95a;
+  --v2-signal-ink: #14110a;
+  --v2-win: #e7a93c;
+  --v2-top10: #c9b98f;
+  --v2-zone: #4a8cff;
+  --v2-danger: #ef5350;
+  --v2-live: #58c47c;
+  --v2-bar: #3a4148;
+  --v2-bar-deep: #252b31;
+  --v2-win-deep: #8f6420;
+  --v2-top10-deep: #6f6650;
+
+  /* light */
+  --v2-spot-core: rgb(255 236 190 / 14%);
+  --v2-spot-mid: rgb(255 226 160 / 5%);
+
+  /* type */
+  --v2-font-ui: "Pretendard Variable", Pretendard, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --v2-font-display: var(--v2-font-barlow), "Pretendard Variable", system-ui, sans-serif;
+
+  /* space (4px grid) */
+  --v2-s1: 4px;
+  --v2-s2: 8px;
+  --v2-s3: 12px;
+  --v2-s4: 16px;
+  --v2-s5: 20px;
+  --v2-s6: 24px;
+  --v2-s8: 32px;
+  --v2-s10: 40px;
+  --v2-s12: 48px;
+  --v2-s16: 64px;
+  --v2-gutter: clamp(16px, 4vw, 56px);
+
+  /* shape */
+  --v2-radius-0: 0;
+  --v2-radius-1: 2px;
+  --v2-radius-2: 6px;
+  --v2-chamfer: 12px;
+  --v2-chamfer-sm: 8px;
+
+  /* motion (CSS-level; GSAP choreography lives in src/motion/v2) */
+  --v2-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --v2-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --v2-dur-hover: 140ms;
+  --v2-dur-select: 220ms;
+
+  /* focus */
+  --v2-focus: 0 0 0 2px var(--v2-canvas), 0 0 0 4px var(--v2-signal);
+
+  /* Neutralize the legacy Astryx reset (`:where(p, h1…) { color: var(--color-text-primary) }`)
+     so v2 text always inherits from its v2 container, regardless of the legacy light/dark mode. */
+  --color-text-primary: currentColor;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background: var(--v2-canvas);
+  color: var(--v2-ink);
+  font-family: var(--v2-font-ui);
+  font-feature-settings: "ss06" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+}
+
+/* Film grain over the whole surface: removes flat digital banding (ART_DIRECTION 짠5). */
+.v2-root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.v2-root *,
+.v2-root *::before,
+.v2-root *::after {
+  box-sizing: border-box;
+}
+
+.v2-root :focus-visible {
+  outline: none;
+  box-shadow: var(--v2-focus);
+}
+
+.v2-root ::selection {
+  background: var(--v2-signal);
+  color: var(--v2-signal-ink);
+}
+
+.v2-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Pre-hydration hide for entrance choreography; the motion hook marks elements as entered. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-v2-js] .v2-root [data-v2-enter]:not([data-v2-entered]) {
+    opacity: 0;
+  }
+}
+
+/* Official news-image crops (opaque in-game scenes, not transparent renders): framed so they read as photos. */
+.v2-root img[src*="/assets/v2/news-art/"] {
+  border-radius: var(--v2-radius-1);
+  /* contain: the whole item stays visible in square chips */
+  object-fit: contain;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 8%);
+}
+
+/* In-page landing targets clear the sticky header (64px; two rows below 1180px/720px with search). */
+.v2-root #loadout {
+  scroll-margin-top: 72px;
+}
+@media (max-width: 1180px) {
+  .v2-root #loadout {
+    scroll-margin-top: 128px;
+  }
+}
+
+/* Short facts shown side by side: spacing separates them (never " · " text separators). */
+.v2-root .v2-facts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9em;
+}
+
+.v2-root .v2-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-root .v2-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* View-transition choreography (React <ViewTransition>, ART_DIRECTION 짠7). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(v2-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(v2-header) {
+  display: none;
+}
+::view-transition-new(v2-header) {
+  animation: none;
+}
+::view-transition-group(.v2-morph) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+::view-transition-old(.v2-nav-forward) {
+  animation: 140ms ease-in both v2-vt-fade reverse, 300ms cubic-bezier(0.65, 0, 0.35, 1) both v2-vt-slide-out;
+}
+::view-transition-new(.v2-nav-forward) {
+  animation: 200ms ease-out 120ms both v2-vt-fade, 300ms cubic-bezier(0.65, 0, 0.35, 1) both v2-vt-slide-in;
+}
+::view-transition-old(.v2-nav-back) {
+  animation: 140ms ease-in both v2-vt-fade reverse, 300ms cubic-bezier(0.65, 0, 0.35, 1) both v2-vt-slide-in reverse;
+}
+::view-transition-new(.v2-nav-back) {
+  animation: 200ms ease-out 120ms both v2-vt-fade, 300ms cubic-bezier(0.65, 0, 0.35, 1) both v2-vt-slide-out reverse;
+}
+@keyframes v2-vt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes v2-vt-slide-in {
+  from { translate: 20px 0; }
+  to { translate: 0 0; }
+}
+@keyframes v2-vt-slide-out {
+  from { translate: 0 0; }
+  to { translate: -20px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

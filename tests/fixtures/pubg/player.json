@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "type": "player",
+      "id": "account.0000000000000001",
+      "attributes": {
+        "name": "WiskyNINJA",
+        "shardId": "steam",
+        "patchVersion": "",
+        "titleId": "steam"
+      },
+      "relationships": {
+        "matches": {
+          "data": [
+            { "type": "match", "id": "00000000-0000-0000-0000-000000000001" },
+            { "type": "match", "id": "00000000-0000-0000-0000-000000000002" }
+          ]
+        }
+      }
+    }
+  ],
+  "links": {},
+  "meta": {}
+}

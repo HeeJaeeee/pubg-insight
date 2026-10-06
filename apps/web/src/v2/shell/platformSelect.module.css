@@ -1,0 +1,68 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Official platform mark as a mask: shape from pubg.com's SVG, tinted by the UI. */
+.mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--v2-mark) center / contain no-repeat;
+  mask: var(--v2-mark) center / contain no-repeat;
+}
+
+.label {
+  min-width: 0;
+}
+
+.list {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  list-style: none;
+  background: var(--v2-steel-2);
+  color: var(--v2-ink);
+  box-shadow: 0 0 0 1px var(--v2-edge-strong), 0 24px 48px -12px rgb(0 0 0 / 80%);
+  font-family: var(--v2-font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  overflow: visible;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  cursor: pointer;
+  color: var(--v2-ink-2);
+}
+.option[aria-selected="true"] {
+  color: var(--v2-ink);
+}
+.option[aria-selected="true"] .mark {
+  background: var(--v2-signal);
+}
+.option[data-active] {
+  background: var(--v2-steel-3);
+  box-shadow: inset 2px 0 0 var(--v2-signal);
+  color: var(--v2-ink);
+}
+
+@media (forced-colors: active) {
+  .mark {
+    background: CanvasText;
+  }
+  .option[data-active] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

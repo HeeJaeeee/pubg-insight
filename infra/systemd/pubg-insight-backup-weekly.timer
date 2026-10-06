@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule PUBG Insight weekly PostgreSQL backup
+
+[Timer]
+OnCalendar=Sun *-*-* 04:15:00 Asia/Seoul
+Persistent=true
+Unit=pubg-insight-backup-weekly.service
+
+[Install]
+WantedBy=timers.target

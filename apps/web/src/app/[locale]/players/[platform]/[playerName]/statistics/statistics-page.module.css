@@ -1,0 +1,123 @@
+.main {
+  min-height: calc(100vh - 7.5rem);
+  padding: var(--space-6) var(--space-page) var(--space-10);
+}
+
+.utilityLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-inline: var(--space-3);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin-block-end: var(--space-4);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.backLink::before {
+  content: "←";
+  margin-inline-end: var(--space-2);
+  color: var(--color-accent);
+}
+
+.backLink:hover {
+  color: var(--color-text);
+}
+
+.loading {
+  width: min(1280px, 100%);
+  margin-inline: auto;
+}
+
+.loadingHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block-end: var(--space-5);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.loadingTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.loadingNote {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.3fr);
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
+.skeletonBlock {
+  min-height: 12rem;
+  border-block: 1px solid var(--color-divider);
+  background:
+    linear-gradient(
+      100deg,
+      transparent 20%,
+      color-mix(in srgb, var(--color-surface-strong) 70%, transparent) 50%,
+      transparent 80%
+    ),
+    var(--color-surface);
+  background-size: 220% 100%;
+  animation: sweep 1.8s ease-in-out infinite;
+}
+
+.skeletonBlockWide {
+  grid-column: 1 / -1;
+  min-height: 24rem;
+}
+
+.error {
+  width: min(1280px, 100%);
+  margin-inline: auto;
+  padding-block: var(--space-6);
+}
+
+.error p {
+  color: var(--color-danger);
+}
+
+.error a {
+  color: var(--color-text);
+}
+
+@keyframes sweep {
+  from { background-position: 200% 0; }
+  to { background-position: -20% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonBlock { animation: none; }
+}
+
+@media (max-width: 720px) {
+  .main {
+    padding-inline: var(--space-3);
+  }
+
+  .skeletonGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .skeletonBlockWide {
+    grid-column: auto;
+  }
+}

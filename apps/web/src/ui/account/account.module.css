@@ -1,0 +1,190 @@
+.accountSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.settingRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.settingLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.settingDescription {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.defaultPlayerCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  background: transparent;
+  border-block: 1px solid var(--color-divider);
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.playerMeta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.playerName {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+.platformBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: transparent;
+  padding: 0;
+}
+
+.emptyNotice {
+  padding: var(--space-3) 0;
+  text-align: left;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  background: transparent;
+  border-block: 1px solid var(--color-divider);
+}
+
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.itemCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  background: transparent;
+  border-block: 1px solid var(--color-divider);
+  transition: border-color 0.15s ease;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.itemCard:hover {
+  border-color: var(--color-accent);
+}
+
+.itemLink {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+  min-width: 120px;
+}
+
+.itemLink:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.itemDetails {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--space-2);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.listTitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.recipeIdentity {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.recipeTitle {
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.accountIdentityHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-inline-start: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  margin-block-end: var(--space-2);
+}
+
+.accountIdentityBadge {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.accountIdentityTitle {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+.accountIdentityStatusLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.accountIdentityRole {
+  font-weight: 600;
+}
+
+.accountIdentitySecurityBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-positive);
+  font-weight: 600;
+}
