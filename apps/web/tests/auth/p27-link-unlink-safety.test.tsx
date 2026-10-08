@@ -20,11 +20,11 @@ afterEach(cleanup);
 
 describe("P27 explicit social link/unlink safety", () => {
   it("wires the real Better Auth account list through canUnlinkAccount before unlinkAccount", () => {
-    const accountPage = source("src/app/[locale]/account/page.tsx");
+    const accountPage = source("src/v2/scenes/account/AccountScene.tsx");
 
     expect(accountPage).toContain("canUnlinkAccount");
     expect(accountPage).toMatch(/providerId\s*===\s*["']credential["']/);
-    expect(accountPage).toContain("accountsRes.data");
+    expect(accountPage).toContain("authClient.listAccounts()");
     expect(accountPage).toMatch(/canUnlinkAccount[\s\S]*authClient\.unlinkAccount/);
   });
 

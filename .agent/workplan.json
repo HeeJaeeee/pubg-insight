@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": null,
-  "current_step_id": null,
+  "current_task_id": "v2-route-unprefix",
+  "current_step_id": "unprefix-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -102,6 +102,46 @@
           "title": "Verify live favicon/header and persist evidence",
           "status": "done",
           "evidence": ".agent/evidence/2026-10-08-logo-release.md"
+        }
+      ]
+    },
+    {
+      "id": "v2-route-unprefix",
+      "title": "Serve v2 at site root, deploy web",
+      "status": "in_progress",
+      "steps": [
+        {
+          "status": "done",
+          "title": "Baseline vitest/typecheck, inventory /v2 route literals",
+          "id": "unprefix-baseline",
+          "evidence": "tsc exit 0; vitest 602/603 (registry sha + asset-cache-policy native binding, pre-existing)"
+        },
+        {
+          "status": "done",
+          "title": "Move v2 into route group, delete legacy routes, redirects, codemod literals",
+          "id": "unprefix-implement",
+          "evidence": "v2 in [locale]/(armory); legacy routes removed; /v2 -> / 307; user-approved test retarget/removal of legacy-only contracts (p16,p26,representative-data removed; p18,p23,p24,p25x2,detailed-stats blocks removed; auth/p28/a11y/p20 retargeted). Finding: saved-comparison apply (ACC-18) absent from v2 surface"
+        },
+        {
+          "status": "in_progress",
+          "title": "typecheck, vitest vs baseline, residual grep, ARM64 candidate build",
+          "id": "unprefix-verify",
+          "evidence": "tsc 0; vitest 587/588 (only pre-existing registry sha + asset-cache-policy native binding fail); ARM64 candidate build pending on OCI host"
+        },
+        {
+          "status": "pending",
+          "title": "Commit and deploy web with rollback protection",
+          "id": "unprefix-release"
+        },
+        {
+          "status": "pending",
+          "title": "Walk journeys live, persist evidence",
+          "id": "unprefix-live-verify"
+        },
+        {
+          "status": "pending",
+          "title": "Advisor proposal-only plan for further features/optimisation",
+          "id": "unprefix-plan"
         }
       ]
     }

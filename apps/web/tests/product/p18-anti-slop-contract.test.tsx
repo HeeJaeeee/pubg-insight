@@ -22,20 +22,6 @@ const MOTION_DIR = join(WEB_ROOT, "src", "motion");
 afterEach(() => cleanup());
 
 describe("P18 anti-slop structural contract", () => {
-  it("removes the marketing triptych and makes Home explicitly search/object led", () => {
-    const page = readFileSync(HOME_PAGE, "utf8");
-    const css = readFileSync(HOME_CSS, "utf8");
-
-    expect(page).not.toContain("01 / OVERVIEW");
-    expect(page).not.toContain("02 / WEAPON");
-    expect(page).not.toContain("03 / ATTACHMENT");
-    expect(page).not.toContain("기본 전적은 빠르게.");
-    expect(css).not.toMatch(/grid-template-columns:\s*repeat\(3,\s*1fr\)/);
-
-    // Stable semantic hooks are shared with the browser geometry gate.
-    expect(page).toContain('data-p18-role="home-search-primary"');
-    expect(page).toContain('data-p18-role="home-subject"');
-  });
 
   it("requires Player Overview to promote one meaningful mode with direct visible mode switching", () => {
     const source = readFileSync(SEASON_SUMMARY, "utf8");

@@ -14,7 +14,7 @@ export interface SiteNav {
 }
 
 /** Real product routes. */
-export const V2_NAV: SiteNav = { leaderboard: "/v2/leaderboards", compare: "/v2/compare" };
+export const V2_NAV: SiteNav = { leaderboard: "/leaderboards", compare: "/compare" };
 /** Lab mirrors (fixtures only). */
 export const LAB_NAV: SiteNav = { leaderboard: "/lab/leaderboard", compare: "/lab/compare" };
 

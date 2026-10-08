@@ -43,8 +43,8 @@ describe("terms consent (server hooks)", () => {
 
 describe("post-login redirect", () => {
   it.each([
-    ["/v2/players/steam/abc", "/v2/players/steam/abc"],
-    ["/v2/compare?p=steam:a", "/v2/compare?p=steam:a"],
+    ["/players/steam/abc", "/players/steam/abc"],
+    ["/compare?p=steam:a", "/compare?p=steam:a"],
     ["https://evil.example/v2", V2_ROUTES.account],
     ["//evil.example/v2", V2_ROUTES.account],
     ["/v2\\..\\x", V2_ROUTES.account],

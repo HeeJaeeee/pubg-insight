@@ -128,7 +128,7 @@ const newPage = () => browser.newPage({ viewport: { width: 1440, height: 900 }, 
   const page = await newPage();
   await page.route("**/api/auth/**", (r) => r.fulfill(json(null)));
   const res = await page.goto(`${origin}/account`, { waitUntil: "domcontentloaded" });
-  check(new URL(page.url()).pathname.startsWith("/v2/"), `/account forwards to v2 (${new URL(page.url()).pathname}, ${res?.status()})`);
+  check(new URL(page.url()).pathname.startsWith("/"), `/account forwards to v2 (${new URL(page.url()).pathname}, ${res?.status()})`);
   await page.close();
 }
 

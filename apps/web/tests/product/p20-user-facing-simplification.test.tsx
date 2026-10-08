@@ -104,8 +104,6 @@ describe("P20 user-facing simplification contract", () => {
 
   it("contains no known developer-facing display literals in normal product surfaces", () => {
     const files = [
-      "src/app/[locale]/page.tsx",
-      "src/app/[locale]/players/[platform]/[playerName]/statistics/page.tsx",
       "src/ui/product/PlayerVerticalSlice.tsx",
       "src/ui/product/RecentMatchRail.tsx",
       "src/ui/product/PlayerSeasonSummary.tsx",

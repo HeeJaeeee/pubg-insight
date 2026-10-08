@@ -33,7 +33,7 @@ function errorText(err: unknown): string {
 }
 
 /**
- * Admin notice editor at /v2/admin/notices. Visible only to admins with 2FA (the same gate as the
+ * Admin notice editor at /admin/notices. Visible only to admins with 2FA (the same gate as the
  * account admin tools); every write is authorised again by the API from the signed token.
  */
 export function NoticeAdmin() {

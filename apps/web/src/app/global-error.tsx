@@ -32,7 +32,7 @@ export default function GlobalError({ error, retry }: { error: Error & { digest?
               style={{ minHeight: 48, padding: "0 24px", border: 0, background: "rgb(242 194 48)", color: "rgb(16 18 20)", fontSize: 15, fontWeight: 700, cursor: "pointer" }}
             >
               {t("다시 시도")}</button>
-            <a href={locale === "en" ? "/en/v2" : "/v2"} style={{ minHeight: 48, display: "inline-flex", alignItems: "center", padding: "0 24px", color: "rgb(236 234 228)", boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 24%)", textDecoration: "none" }}>
+            <a href={locale === "en" ? "/en" : "/"} style={{ minHeight: 48, display: "inline-flex", alignItems: "center", padding: "0 24px", color: "rgb(236 234 228)", boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 24%)", textDecoration: "none" }}>
               {t("홈으로")}</a>
           </div>
         </main>

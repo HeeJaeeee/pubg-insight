@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
  * must not explain internals — APIs, servers, caches, telemetry, coordinates, data sources.
  * Legal attribution required by the PUBG developer terms (footer) is the only exception.
  */
-const ROOTS = ["src/v2/scenes", "src/v2/shell", "src/app/[locale]/v2"].map((p) => join(__dirname, "..", "..", p));
+const ROOTS = ["src/v2/scenes", "src/v2/shell", "src/app/[locale]/(armory)"].map((p) => join(__dirname, "..", "..", p));
 const BANNED = /API|텔레메트리|캐시|서버에서|서버가|엔드포인트|업스트림|파서|스키마|좌표 범위|공개되지 않아|공식 API|공식 정보|공식 이미지|단일 큐|갱신합니다|나란히|봅니다/;
 /** Round 13: facts are separated by spacing (2-facts), never by " · " text separators. */
 const DOT_SEPARATOR = / · /;

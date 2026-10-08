@@ -73,25 +73,5 @@ describe("P25 used-weapon continuity", () => {
     expect(document.body.textContent).not.toContain("match-secret-p25");
   });
 
-  it("passes Match weapon context from the Match route without exposing the raw Match ID as copy", () => {
-    const route = source(
-      "src/app/[locale]/players/[platform]/[playerName]/matches/[matchId]/page.tsx",
-    );
 
-    expect(route).toContain("weaponAnalysisHref");
-    expect(route).toContain("?weapon=");
-    expect(route).toContain("&fromMatch=");
-    expect(route).toContain("#weapons");
-  });
-
-  it("lets the Player route consume weapon/fromMatch context and expose a return path", () => {
-    const playerPage = source(
-      "src/app/[locale]/players/[platform]/[playerName]/page.tsx",
-    );
-
-    expect(playerPage).toContain("useSearchParams");
-    expect(playerPage).toContain('searchParams.get("weapon")');
-    expect(playerPage).toContain('searchParams.get("fromMatch")');
-    expect(playerPage).toContain("analysisReturnHref");
-  });
 });

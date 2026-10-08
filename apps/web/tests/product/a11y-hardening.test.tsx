@@ -42,15 +42,13 @@ describe("Phase 8 Keyboard & Semantic Accessibility Hardening Contract (P8-04-01
 
     it("every route root owns or delegates to a single <main id=\"main-content\"> landmark", () => {
       const directMainRoutes = [
-        join(APP_DIR, "page.tsx"),
-        join(APP_DIR, "players", "[platform]", "[playerName]", "page.tsx"),
-        join(APP_DIR, "players", "[platform]", "[playerName]", "statistics", "page.tsx"),
-      ];
-      const secondaryRoutes = [
-        join(APP_DIR, "account", "page.tsx"),
-        join(APP_DIR, "(auth)", "login", "page.tsx"),
-        join(APP_DIR, "(auth)", "signup", "page.tsx"),
-        join(APP_DIR, "(auth)", "reset-password", "page.tsx"),
+        join(APP_DIR, "(armory)", "page.tsx"),
+        join(APP_DIR, "(armory)", "players", "[platform]", "[playerName]", "page.tsx"),
+        join(APP_DIR, "(armory)", "players", "[platform]", "[playerName]", "matches", "[matchId]", "page.tsx"),
+        join(APP_DIR, "(armory)", "account", "page.tsx"),
+        join(APP_DIR, "(armory)", "login", "page.tsx"),
+        join(APP_DIR, "(armory)", "signup", "page.tsx"),
+        join(APP_DIR, "(armory)", "reset-password", "page.tsx"),
       ];
 
       for (const route of directMainRoutes) {
@@ -59,20 +57,6 @@ describe("Phase 8 Keyboard & Semantic Accessibility Hardening Contract (P8-04-01
           /<main[^>]*id="main-content"/
         );
       }
-
-      for (const route of secondaryRoutes) {
-        const content = readFileSync(route, "utf8");
-        expect(content, `Missing SecondaryShell delegation in ${route.replace(WEB_ROOT, "")}`).toContain(
-          "<SecondaryShell"
-        );
-        expect(content).not.toMatch(/<main[^>]*id="main-content"/);
-      }
-
-      const secondaryShell = readFileSync(
-        join(UI_DIR, "navigation", "SecondaryShell.tsx"),
-        "utf8",
-      );
-      expect(secondaryShell).toMatch(/<main[^>]*id="main-content"/);
     });
   });
 
@@ -99,7 +83,7 @@ describe("Phase 8 Keyboard & Semantic Accessibility Hardening Contract (P8-04-01
 
   describe("Truthful Semantic Roles (Invariant 93)", () => {
     it("apps/web/src/app/[locale]/page.tsx has zero fake role='radiogroup' or role='radio' on static text", () => {
-      const code = readFileSync(join(APP_DIR, "page.tsx"), "utf8");
+      const code = readFileSync(join(APP_DIR, "(armory)", "page.tsx"), "utf8");
       expect(code).not.toMatch(/role="radiogroup"/);
       expect(code).not.toMatch(/role="radio"/);
     });

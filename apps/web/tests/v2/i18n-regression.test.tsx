@@ -28,7 +28,7 @@ describe("localized home data hydration", () => {
   it("renders translated leaderboard rows after loading, including changed row counts", () => {
     const view = (data: Leaderboard | undefined) => (
       <NextIntlProvider locale="en" messages={en}>
-        <HomeHub leaderboard={{ data, shard: "pc-as", href: "/v2/leaderboards", playerHref: (_, name) => `/v2/players/steam/${name}` }} />
+        <HomeHub leaderboard={{ data, shard: "pc-as", href: "/leaderboards", playerHref: (_, name) => `/players/steam/${name}` }} />
       </NextIntlProvider>
     );
     const result = render(view(undefined));
@@ -54,13 +54,13 @@ describe("source-copy translation catalogs", () => {
     expect(screen.queryByText("슬롯")).toBeNull();
   });
   it("keeps language-switch query and fragment in canonical locale URLs", () => {
-    expect(localePath("/v2/compare?p=steam:PlayerOne#compare", "ko")).toBe("/v2/compare?p=steam:PlayerOne#compare");
-    expect(localePath("/v2/compare?p=steam:PlayerOne#compare", "en")).toBe("/en/v2/compare?p=steam:PlayerOne#compare");
+    expect(localePath("/compare?p=steam:PlayerOne#compare", "ko")).toBe("/compare?p=steam:PlayerOne#compare");
+    expect(localePath("/compare?p=steam:PlayerOne#compare", "en")).toBe("/en/compare?p=steam:PlayerOne#compare");
   });
   it("retains the locale through OAuth return URLs without accepting external next targets", () => {
-    expect(socialCallbackURL("/v2/compare?p=steam:PlayerOne", "en")).toBe("/en/v2/welcome?next=%2Fv2%2Fcompare%3Fp%3Dsteam%3APlayerOne");
-    expect(socialCallbackURL("https://evil.invalid", "en")).toBe("/en/v2/welcome?next=%2Fv2%2Faccount");
-    expect(socialCallbackURL("/v2/account", "ko")).toBe("/v2/welcome?next=%2Fv2%2Faccount");
+    expect(socialCallbackURL("/compare?p=steam:PlayerOne", "en")).toBe("/en/welcome?next=%2Fcompare%3Fp%3Dsteam%3APlayerOne");
+    expect(socialCallbackURL("https://evil.invalid", "en")).toBe("/en/welcome?next=%2Faccount");
+    expect(socialCallbackURL("/account", "ko")).toBe("/welcome?next=%2Faccount");
   });
   it("has English copy for every official Korean weapon and attachment label", () => {
     const t = createTranslator({ locale: "en", messages: en as Record<string, string> });

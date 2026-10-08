@@ -8,7 +8,7 @@
 import { chromium } from "@playwright/test";
 
 const origin = process.argv[2] ?? "https://pubginsight.com";
-const PLAYER = "/v2/players/steam/kwonyeoungeun";
+const PLAYER = "/players/steam/kwonyeoungeun";
 const fail = [];
 const check = (ok, msg) => {
   console.log(ok ? "PASS" : "FAIL", msg);
@@ -18,9 +18,9 @@ const check = (ok, msg) => {
 const browser = await chromium.launch();
 const ctx = await browser.newContext();
 for (const [from, to] of [
-  ["/", "/v2"],
-  ["/login", "/v2/login"],
-  ["/signup", "/v2/signup"],
+  ["/", "/"],
+  ["/login", "/login"],
+  ["/signup", "/signup"],
   ["/players/steam/kwonyeoungeun", PLAYER],
 ]) {
   const r = await ctx.request.get(`${origin}${from}`, { maxRedirects: 0 });
@@ -38,7 +38,7 @@ check(mode.ok() && modeJson.match_type === "competitive" && typeof modeJson.stor
 await ctx.close();
 
 for (const [vp, size] of [["1440", { width: 1440, height: 900 }], ["1024", { width: 1024, height: 768 }], ["390", { width: 390, height: 844 }]]) {
-  for (const path of ["/v2", PLAYER, `${PLAYER}?view=detail`, "/v2/leaderboards", "/v2/compare", "/v2/login", "/v2/signup", "/v2/reset-password", "/v2/privacy", "/v2/terms", "/v2/no-such-page"]) {
+  for (const path of ["/", PLAYER, `${PLAYER}?view=detail`, "/leaderboards", "/compare", "/login", "/signup", "/reset-password", "/privacy", "/terms", "/no-such-page"]) {
     const page = await browser.newPage({ viewport: size, colorScheme: "dark", reducedMotion: "reduce" });
     const failed = [];
     page.on("response", (r) => {
@@ -59,8 +59,8 @@ for (const [vp, size] of [["1440", { width: 1440, height: 900 }], ["1024", { wid
     check(r.broken === 0, `${tag} no broken images`);
     check(failed.length === 0, `${tag} no failed requests ${failed.slice(0, 3).join(", ")}`);
     check(errors.length === 0, `${tag} no page errors ${errors.slice(0, 2).join(" | ")}`);
-    if (path === "/v2/login" || path === "/v2/signup") check(await page.getByRole("button", { name: "카카오톡으로 계속하기" }).isVisible(), `${tag} offers Kakao`);
-    if (path === "/v2/privacy") {
+    if (path === "/login" || path === "/signup") check(await page.getByRole("button", { name: "카카오톡으로 계속하기" }).isVisible(), `${tag} offers Kakao`);
+    if (path === "/privacy") {
       const text = await page.locator("main").innerText();
       check(text.includes("김재희") && text.includes("gogoomandoo1@gmail.com") && !text.includes("설정 필요"), `${tag} operator identity published`);
     }

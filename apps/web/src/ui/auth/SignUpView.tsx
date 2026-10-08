@@ -125,8 +125,8 @@ export function SignUpView({
             <label className={styles.helperText} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
               <input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} required />
               <span>
-                {t('[필수]')}<a href="/v2/terms" target="_blank" rel="noopener noreferrer">{t('이용약관')}</a>에 동의합니다. 개인정보 처리 내용은{" "}
-                <a href="/v2/privacy" target="_blank" rel="noopener noreferrer">{t('개인정보 처리방침')}</a>에서 확인할 수 있습니다.
+                {t('[필수]')}<a href="/terms" target="_blank" rel="noopener noreferrer">{t('이용약관')}</a>에 동의합니다. 개인정보 처리 내용은{" "}
+                <a href="/privacy" target="_blank" rel="noopener noreferrer">{t('개인정보 처리방침')}</a>에서 확인할 수 있습니다.
               </span>
             </label>
             <label className={styles.helperText} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>

@@ -12,13 +12,13 @@ import type { Leaderboard, MatchDetail, WeaponAnalyticsCollection } from "@/api/
 import { LeaderboardScene } from "@/v2/scenes/leaderboard/LeaderboardScene";
 import { accountQueryKeys } from "@/api/queryKeys";
 import { useTranslations } from "@/i18n/useTranslations";
-import WelcomePage from "@/app/[locale]/v2/welcome/page";
+import WelcomePage from "@/app/[locale]/(armory)/welcome/page";
 import en from "@/messages/en.json";
 import ko from "@/messages/ko.json";
 
 const { router } = vi.hoisted(() => ({ router: { replace: vi.fn(), push: vi.fn() } }));
-vi.mock("@/i18n/navigation", async (original) => ({ ...await original<object>(), useRouter: () => router, usePathname: () => "/v2/welcome" }));
-vi.mock("next/navigation", async (original) => ({ ...await original<object>(), useSearchParams: () => new URLSearchParams(), usePathname: () => "/en/v2/welcome" }));
+vi.mock("@/i18n/navigation", async (original) => ({ ...await original<object>(), useRouter: () => router, usePathname: () => "/welcome" }));
+vi.mock("next/navigation", async (original) => ({ ...await original<object>(), useSearchParams: () => new URLSearchParams(), usePathname: () => "/en/welcome" }));
 vi.mock("@/motion/v2", () => ({ useSceneEntrance: () => {} }));
 vi.mock("@/auth/client", () => ({ authClient: {
   getSession: vi.fn(async () => ({ data: { session: { id: "session" }, user: { id: "user", name: "Example Player", email: "example@example.test", emailVerified: true, createdAt: "2026-09-01T06:00:00Z", role: "user", twoFactorEnabled: false, termsVersion: "1.0" } } })),
@@ -63,7 +63,7 @@ describe("English account and numeric display", () => {
     expect(screen.getByText("Terms of Service 1.0")).toBeTruthy();
   });
   it("separates weapon statistic labels from zero kills and damage values", () => {
-    render(<NextIntlProvider locale="en" messages={en}><MatchScene match={match} playerName="ExamplePlayer" accountId="account.player" backHref="/v2/players/steam/ExamplePlayer" weaponHref={() => "/v2/players/steam/ExamplePlayer"} combat={null} /></NextIntlProvider>);
+    render(<NextIntlProvider locale="en" messages={en}><MatchScene match={match} playerName="ExamplePlayer" accountId="account.player" backHref="/players/steam/ExamplePlayer" weaponHref={() => "/players/steam/ExamplePlayer"} combat={null} /></NextIntlProvider>);
     const weapon = screen.getByRole("link", { name: /M416/ });
     expect(within(weapon).getByText("Kills").textContent).toBe("Kills 0");
     expect(within(weapon).getByText("Damage Dealt").textContent).toBe("Damage Dealt 476");
@@ -75,7 +75,7 @@ describe("English account and numeric display", () => {
   });
   it("separates podium average-kill labels from decimal values", () => {
     const board: Leaderboard = { shard: "pc-as", season_id: "fixture", game_mode: "squad-fpp", updated_at: "2026-09-01T06:00:00Z", entries: [{ account_id: "account.fixture", player_name: "ExamplePlayer", rank: 1, rank_points: 3000, average_kills: 1.81 }] };
-    render(<NextIntlProvider locale="en" messages={en}><LeaderboardScene data={board} shard="pc-as" onChange={() => {}} playerHref={() => "/v2/players/steam/ExamplePlayer"} /></NextIntlProvider>);
+    render(<NextIntlProvider locale="en" messages={en}><LeaderboardScene data={board} shard="pc-as" onChange={() => {}} playerHref={() => "/players/steam/ExamplePlayer"} /></NextIntlProvider>);
     expect(within(screen.getByRole("list", { name: "Top 3" })).getByText("Avg Kills 1.81")).toBeTruthy();
   });
   it.each([[1,"1 match"],[3,"3 matches"],[1234,"1,234 matches"]])("formats English match count %s", (count, text) => {

@@ -96,7 +96,7 @@ describe("P27 restricted admin management", () => {
   });
 
   it("wires the Account page to Better Auth listUsers and setRole, never impersonateUser", () => {
-    const source = readFileSync("src/app/[locale]/account/page.tsx", "utf8");
+    const source = readFileSync("src/v2/scenes/admin/UserAdmin.tsx", "utf8");
 
     expect(source).toContain("authClient.admin.listUsers");
     expect(source).toContain("authClient.admin.setRole");

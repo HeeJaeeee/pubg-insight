@@ -27,7 +27,7 @@ export function SystemScreen({ code, title, body, actions }: SystemScreenProps) 
         <p className={styles.body}>{body}</p>
         <div className={styles.actions}>
           {actions ?? (
-            <Link href="/v2" className={styles.primary}>
+            <Link href="/" className={styles.primary}>
               {t("홈으로")}</Link>
           )}
         </div>

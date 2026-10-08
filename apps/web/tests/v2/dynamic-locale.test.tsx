@@ -32,13 +32,13 @@ describe("dynamic English display copy", () => {
       points: [{ matchId: "match", index: 0, placement: 25, band: "mid", endedAt: null, state: "ready", mapKo: null, modeKo: null, kills: 2, damage: 100 }],
       known: 1, wins: 0, top10Rate: 0, averagePlacement: 25, bestPlacement: 25,
     };
-    render(<NextIntlProvider locale="en" messages={en}><FormRibbon model={model} matchHref={() => "/v2/match"} /></NextIntlProvider>);
+    render(<NextIntlProvider locale="en" messages={en}><FormRibbon model={model} matchHref={() => "/match"} /></NextIntlProvider>);
     expect(screen.getByRole("link", { name: "Time Unknown, #25, 2 kills" })).toBeTruthy();
     expect(screen.getByText("Middle of the Pack")).toBeTruthy();
   });
 
   it("localizes comparison groups, weapons, and survival-duration cells", () => {
-    render(<NextIntlProvider locale="en" messages={en}><CompareScene players={[player]} loading={[false]} missing={[false]} onAdd={() => {}} onRemove={() => {}} playerHref={() => "/v2/player"} /></NextIntlProvider>);
+    render(<NextIntlProvider locale="en" messages={en}><CompareScene players={[player]} loading={[false]} missing={[false]} onAdd={() => {}} onRemove={() => {}} playerHref={() => "/player"} /></NextIntlProvider>);
     expect(screen.getByText("Beryl M762")).toBeTruthy();
     expect(screen.getByText("This Season's Normal Matches")).toBeTruthy();
     expect(screen.getByText("2m 05s")).toBeTruthy();

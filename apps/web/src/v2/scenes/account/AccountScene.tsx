@@ -260,7 +260,7 @@ export function AccountScene() {
   const signOutHere = async () => {
     await authClient.signOut().catch(() => undefined);
     queryClient.clear();
-    router.replace("/v2");
+    router.replace("/");
   };
 
   return (
@@ -809,7 +809,7 @@ export function AccountScene() {
                     const res = await authClient.deleteUser(hasPassword ? { password: deletePassword } : {});
                     if (res.error) fail(hasPassword ? t("비밀번호를 확인하세요.") : t("보안을 위해 다시 로그인한 직후에 탈퇴할 수 있습니다."));
                     queryClient.clear();
-                    router.replace("/v2");
+                    router.replace("/");
                   },
                   t("탈퇴를 처리하지 못했습니다."),
                 );

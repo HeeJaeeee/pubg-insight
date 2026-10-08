@@ -1,11 +1,12 @@
-﻿task_id: brand-logo-b1
+task_id: v2-route-unprefix
 issued_by: user
 issued_at: 2026-10-08
-scope: Build the full logo kit for the approved B1 Insignia concept, apply it to the site (header mark, favicon, app icons) and deploy the web service to OCI.
-authorization: User explicitly approved B1, the kit, ledger registration and server deployment (2026-10-08).
+scope: Serve the v2 Armory product at the site root (no /v2 URL prefix), redirect old /v2 URLs, remove the unreachable legacy routes, then commit and deploy web to OCI. Afterwards the advisor drafts a proposal-only plan for further features/optimisation.
+authorization: User explicitly approved implementation, commit and server deployment of the root fix (2026-10-08). The follow-up plan is proposal-only; implementing it needs separate approval.
 required_docs:
   - AGENTS.md
   - docs/design/v2/ART_DIRECTION.md
 constraints:
-  - PUBG trademark guidelines: no PUBG logo use/variation; "PUBG" set in plain type only, never on a yellow field.
-  - No new dependencies. Preserve API, auth and database semantics; web-only release.
+  - No new dependencies. Web-only release; preserve API, auth and database semantics.
+  - Old /v2 URLs must keep working via temporary (307) redirects preserving query strings.
+  - Do not stage tools/week6_lab.db. Do not touch psycopg, cross-player comparison or TypeScript 6.

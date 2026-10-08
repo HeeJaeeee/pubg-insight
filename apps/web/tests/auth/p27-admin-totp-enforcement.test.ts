@@ -10,7 +10,7 @@ function source(relativePath: string): string {
 
 describe("P27 admin TOTP request enforcement wiring", () => {
   const authRoute = source("src/app/api/auth/[...all]/route.ts");
-  const accountPage = source("src/app/[locale]/account/page.tsx");
+  const accountPage = source("src/v2/scenes/account/AccountScene.tsx");
 
   it("enforces the project admin-TOTP guard at the real Better Auth admin route boundary", () => {
     expect(authRoute).toContain("assertAdminAccess");
@@ -19,10 +19,8 @@ describe("P27 admin TOTP request enforcement wiring", () => {
   });
 
   it("keeps the Account TOTP enrollment path available to an admin without TOTP", () => {
-    expect(accountPage).toContain("handleBeginTwoFactor");
     expect(accountPage).toContain("authClient.twoFactor.enable");
-    expect(accountPage).toContain('const userRole = (user as { role?: string }).role || "user"');
-    expect(accountPage).toContain("setRole(userRole)");
+    expect(accountPage).toContain('me.role === "admin"');
   });
 
   it("keeps impersonation prohibited at the auth route boundary", () => {

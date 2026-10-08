@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   TurnstileWidget,
   buildTurnstileFetchOptions,
-} from "../../src/app/[locale]/(auth)/turnstile-widget";
+} from "../../src/app/[locale]/(armory)/turnstile-widget";
 
 afterEach(() => {
   cleanup();

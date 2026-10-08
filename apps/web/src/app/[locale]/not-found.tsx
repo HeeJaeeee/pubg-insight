@@ -8,7 +8,7 @@ export default function NotFound() {
     const t = useTranslations();
   return (
     <V2Root>
-      <SiteHeader homeHref="/v2" />
+      <SiteHeader homeHref="/" />
       <main id="main-content">
         <SystemScreen code="404" title={t('페이지를 찾을 수 없습니다')} body={t('주소가 바뀌었거나 없는 페이지입니다. 홈에서 플레이어를 검색해 보세요.')} />
       </main>

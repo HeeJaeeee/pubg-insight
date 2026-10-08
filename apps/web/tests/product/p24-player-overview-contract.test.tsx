@@ -81,14 +81,4 @@ describe("P24 Player overview recovery RED contract", () => {
     expect(trend.textContent).not.toContain("match-p24");
   });
 
-  it("requires explicit Player-body next actions for weapon insight and Dense Statistics", () => {
-    const verticalSlice = source("src/ui/product/PlayerVerticalSlice.tsx");
-    const playerPage = source("src/app/[locale]/players/[platform]/[playerName]/page.tsx");
-
-    expect(verticalSlice).toContain('data-p24-role="player-next-actions"');
-    expect(verticalSlice).toContain("무기 인사이트 보기");
-    expect(verticalSlice).toContain("상세 통계 보기");
-    expect(verticalSlice).toContain("statisticsHref");
-    expect(playerPage).toContain('statisticsHref={playerHref + "/statistics"}');
-  });
 });

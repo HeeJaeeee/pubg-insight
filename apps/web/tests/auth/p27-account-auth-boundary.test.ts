@@ -9,8 +9,8 @@ function source(relativePath: string): string {
 }
 
 describe("P27 current Account/Auth boundary", () => {
-  const accountPage = source("src/app/[locale]/account/page.tsx");
-  const loginPage = source("src/app/[locale]/(auth)/login/page.tsx");
+  const accountPage = source("src/v2/scenes/account/AccountScene.tsx");
+  const loginPage = source("src/app/[locale]/(armory)/login/page.tsx");
   const accountView = source("src/ui/auth/AccountManagementView.tsx");
 
   it("wires the final-authentication-method unlink guard into the real Account journey", () => {

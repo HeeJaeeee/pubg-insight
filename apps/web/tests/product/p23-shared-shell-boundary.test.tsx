@@ -34,20 +34,6 @@ describe("P23 shared secondary-shell boundary", () => {
     expect(screen.getByText("secondary content")).not.toBeNull();
   });
 
-  it("routes Account and all Auth pages through SecondaryShell rather than standalone main chrome", () => {
-    const routes = [
-      "src/app/[locale]/account/page.tsx",
-      "src/app/[locale]/(auth)/login/page.tsx",
-      "src/app/[locale]/(auth)/signup/page.tsx",
-      "src/app/[locale]/(auth)/reset-password/page.tsx",
-    ];
-
-    for (const route of routes) {
-      const contents = source(route);
-      expect(contents).toContain("<SecondaryShell");
-      expect(contents).not.toMatch(/<main(?:\s|>)/);
-    }
-  });
 
   it("keeps the shared shell implementation product-first and free of a second brand chrome", () => {
     const shell = source("src/ui/navigation/SecondaryShell.tsx");

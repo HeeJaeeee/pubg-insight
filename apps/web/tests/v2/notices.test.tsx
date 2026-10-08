@@ -41,9 +41,9 @@ describe("notices", () => {
   });
 
   it("home strip shows only when a notice exists", () => {
-    const { container, rerender } = render(<NoticeStrip notice={null} href="/v2/notices" />);
+    const { container, rerender } = render(<NoticeStrip notice={null} href="/notices" />);
     expect(container.textContent).toBe("");
-    rerender(<NoticeStrip notice={notice("a", "점검 안내")} href="/v2/notices?id=a" />);
-    expect(screen.getByRole("link", { name: "점검 안내" }).getAttribute("href")).toBe("/v2/notices?id=a");
+    rerender(<NoticeStrip notice={notice("a", "점검 안내")} href="/notices?id=a" />);
+    expect(screen.getByRole("link", { name: "점검 안내" }).getAttribute("href")).toBe("/notices?id=a");
   });
 });

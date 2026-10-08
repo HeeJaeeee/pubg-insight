@@ -74,8 +74,8 @@ describe("legal route metadata", () => {
     ["terms", "Terms of Service | PUBG Insight", "이용약관 | PUBG Insight"],
   ])("selects the route language for %s metadata", async (route, enTitle, koTitle) => {
     const page = route === "privacy"
-      ? await import("@/app/[locale]/v2/privacy/page")
-      : await import("@/app/[locale]/v2/terms/page");
+      ? await import("@/app/[locale]/(armory)/privacy/page")
+      : await import("@/app/[locale]/(armory)/terms/page");
     expect(page).toHaveProperty("generateMetadata");
     const generate = (page as unknown as { generateMetadata: (props: { params: Promise<{ locale: string }> }) => Promise<{ title: string }> }).generateMetadata;
     expect((await generate({ params: Promise.resolve({ locale: "en" }) })).title).toBe(enTitle);
@@ -87,8 +87,8 @@ describe("legal route metadata", () => {
     ["terms", "Terms of Service", "Privacy Policy"],
   ])("passes the route language to %s content and its sibling link", async (route, title, sibling) => {
     const page = route === "privacy"
-      ? await import("@/app/[locale]/v2/privacy/page")
-      : await import("@/app/[locale]/v2/terms/page");
+      ? await import("@/app/[locale]/(armory)/privacy/page")
+      : await import("@/app/[locale]/(armory)/terms/page");
     type LegalElement = ReactElement<{ doc: { title: string }; sibling: { label: string } }>;
     type PageElement = ReactElement<{ children: ReactElement<{ children: LegalElement }>[] }>;
     const render = page.default as unknown as (props: { params: Promise<{ locale: string }> }) => Promise<PageElement>;

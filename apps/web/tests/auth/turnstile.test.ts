@@ -10,9 +10,9 @@ import {
 
 const WEB_ROOT = join(__dirname, "..", "..");
 const AUTH_ROUTE = join(WEB_ROOT, "src", "app", "api", "auth", "[...all]", "route.ts");
-const LOGIN_PAGE = join(WEB_ROOT, "src", "app", "[locale]", "(auth)", "login", "page.tsx");
-const SIGNUP_PAGE = join(WEB_ROOT, "src", "app", "[locale]", "(auth)", "signup", "page.tsx");
-const RESET_PAGE = join(WEB_ROOT, "src", "app", "[locale]", "(auth)", "reset-password", "page.tsx");
+const LOGIN_PAGE = join(WEB_ROOT, "src", "app", "[locale]", "(armory)", "login", "page.tsx");
+const SIGNUP_PAGE = join(WEB_ROOT, "src", "app", "[locale]", "(armory)", "signup", "page.tsx");
+const RESET_PAGE = join(WEB_ROOT, "src", "app", "[locale]", "(armory)", "reset-password", "page.tsx");
 
 
 describe("Risk-triggered Cloudflare Turnstile verification", () => {

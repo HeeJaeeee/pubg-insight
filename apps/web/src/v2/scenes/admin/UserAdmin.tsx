@@ -74,7 +74,7 @@ const SORTS: Record<Sort, { sortBy: string; sortDirection: "asc" | "desc" }> = {
 };
 
 /**
- * Member management at /v2/admin/users. Admins with 2FA can search, filter and sort members,
+ * Member management at /admin/users. Admins with 2FA can search, filter and sort members,
  * grant or revoke the admin role, suspend (with reason and length) or lift a suspension, see and
  * end a member's logged-in devices, and remove an account (its app data goes with it).
  * Every action is authorised again by Better Auth's admin endpoints and the admin-TOTP route guard.

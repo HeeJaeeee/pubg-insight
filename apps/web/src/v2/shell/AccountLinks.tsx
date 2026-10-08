@@ -21,7 +21,7 @@ export function AccountLinks() {
 
   // consent gate: members see the terms (again) before using member features
   useEffect(() => {
-    if (needsConsent && pathname.startsWith("/v2") && !CONSENT_EXEMPT.has(pathname)) {
+    if (needsConsent && !CONSENT_EXEMPT.has(pathname)) {
       router.replace(`${V2_ROUTES.welcome}?next=${encodeURIComponent(pathname)}`);
     }
   }, [needsConsent, pathname, router]);
@@ -33,7 +33,7 @@ export function AccountLinks() {
     );
   }
   // return to the current page after signing in (auth pages themselves are excluded)
-  const next = pathname.startsWith("/v2") && !/\/(login|signup|reset-password|verified|welcome)$/.test(pathname) ? pathname : null;
+  const next = !/\/(login|signup|reset-password|verified|welcome)$/.test(pathname) ? pathname : null;
   return (
     <>
       <Link href={next ? `${V2_ROUTES.login}?next=${encodeURIComponent(next)}` : V2_ROUTES.login}>{t('로그인')}</Link>

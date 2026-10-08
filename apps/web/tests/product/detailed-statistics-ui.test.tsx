@@ -254,22 +254,4 @@ describe("Phase 7 Dense Statistics UI", () => {
     expect(onToggleComparison).toHaveBeenCalledWith("Item_Weapon_HK416_C");
   });
 
-  it("keeps the accepted primary page and exposes exactly one 상세 통계 entry through the shared player nav", () => {
-    const pagePath = path.resolve(
-      __dirname,
-      "../../src/app/[locale]/players/[platform]/[playerName]/page.tsx"
-    );
-    const shellPath = path.resolve(
-      __dirname,
-      "../../src/ui/navigation/AppShell.tsx"
-    );
-    const source = fs.readFileSync(pagePath, "utf-8");
-    const shellSource = fs.readFileSync(shellPath, "utf-8");
-
-    expect(source).toContain("<AppShell");
-    expect(source).toContain("<PlayerVerticalSlice");
-    expect(source).not.toContain("denseLink");
-    expect(shellSource.match(/label: "상세 통계"/g)?.length ?? 0).toBe(1);
-    expect(shellSource).toContain('suffix: "/statistics"');
-  });
 });

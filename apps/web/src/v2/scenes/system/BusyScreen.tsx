@@ -55,7 +55,7 @@ export function BusyScreen({ onRetry }: BusyScreenProps) {
             }}
           >
             {t("지금 다시 시도")}</button>
-          <Link href="/v2" className={systemStyles.secondary}>
+          <Link href="/" className={systemStyles.secondary}>
             {t("홈으로")}</Link>
         </>
       }

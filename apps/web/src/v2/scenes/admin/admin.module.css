@@ -1,4 +1,4 @@
-/* Member management (/v2/admin/users); page frame, notes and messages come from notices.module.css. */
+/* Member management (/admin/users); page frame, notes and messages come from notices.module.css. */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
