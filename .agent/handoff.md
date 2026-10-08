@@ -1,4 +1,5 @@
-﻿# Follow-up proposal execution
-Status: DONE (A2 implemented, not deployed)
-Done: A1, A2 (v2 weapon/attachment comparison + saved comparisons in detail view), A3, B4, B5 one-offs, B6 script, B7 measurement, B8. Log: docs/plans/2026-10-08-post-unprefix-proposal.md
-Open (need user approval, not in ledger): deploy the A2 web change; delete the ~60 unreachable src files (ui/statistics etc.); ko message-catalog payload trim; compose image-pin unification.
+﻿# Comparison + cleanup release
+Status: DONE
+Web 0a31f7d live (A2 comparison UI + verified-orphan cleanup). Evidence: .agent/evidence/2026-10-08-comparison-release.md ; dead-code report: docs/quality/DEAD_CODE_XVERIFY.md
+Open (need approval): retire legacy UI + Storybook visual gates via ADR/Exception then delete src/ui legacy; ko message-catalog payload trim; compose image-pin unification; e2e check of signed-in saved comparisons.
+NEXT: no pending step.

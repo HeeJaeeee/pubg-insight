@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-08T06:09:05.787975+00:00",
-  "current_task_id": "dead-code-and-deploy",
-  "current_step_id": "dc-release",
-  "summary": "dead-code verified; release next",
+  "created_at": "2026-10-08T06:13:36.604460+00:00",
+  "current_task_id": null,
+  "current_step_id": null,
+  "summary": "Comparison release deployed and verified",
   "evidence": [
-    "docs/quality/DEAD_CODE_XVERIFY.md"
+    ".agent/evidence/2026-10-08-comparison-release.md"
   ],
   "manifest": {
     ".agent/task.yaml": "26cf581b3666858d5309ee6d53788a8b265378a480571a9d74d571107eb72e60",
-    ".agent/workplan.json": "2555ba602b391ea3faa4dc4dee62d9e72ef80102e2bca4344be6f8c908cfa1ba",
+    ".agent/workplan.json": "50c2d0f0aec2a65e53830f5210ec1b89edf1cb3b5152fd24601f4937b15bc5af",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11642,5 +11642,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "a7b5edcb0624d5ff34a7f8eca94c78316e1c4265dc1028e8b1f90c2e79f7b184"
+  "manifest_digest": "c96b2c26daa987df21025b10d959ad251d2fd93ca2b98a751ca0a0cfc8c5ffdd"
 }
