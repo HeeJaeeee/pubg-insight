@@ -274,10 +274,10 @@
   color: var(--v2-ink);
 }
 .wordmarkMark {
-  width: 14px;
-  height: 18px;
-  background: var(--v2-signal);
-  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  width: 20px;
+  height: 22px;
+  flex: none;
+  fill: var(--v2-signal);
 }
 .wordmarkThin {
   font-weight: 500;

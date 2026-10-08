@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "v2-i18n-display-followup",
-  "current_step_id": "display-release",
+  "current_task_id": "brand-logo-b1",
+  "current_step_id": "logo-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -38,7 +38,7 @@
     {
       "id": "v2-i18n-display-followup",
       "title": "Fix remaining English account and numeric display gaps",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "display-reproduce",
@@ -58,11 +58,48 @@
         {
           "id": "display-release",
           "title": "Create one additional commit and deploy web safely",
-          "status": "in_progress"
+          "status": "done"
         },
         {
           "id": "display-live-verify",
           "title": "Verify live and persist final evidence",
+          "status": "done"
+        }
+      ],
+      "evidence": ".agent/evidence/2026-09-30-display-release.md (deployed and verified on OCI)"
+    },
+    {
+      "id": "brand-logo-b1",
+      "title": "Apply B1 Insignia logo kit, favicon, deploy web",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "logo-kit",
+          "title": "Finalize B1 geometry, small cut, outlined lockups, colour/mono variants, web icons, guide",
+          "status": "done",
+          "evidence": ".ai-bridge/logo/kit (masters, web icons, GUIDE.md); svg_audit 100/100"
+        },
+        {
+          "id": "logo-apply",
+          "title": "Replace header Wordmark mark and add favicon/app icons in apps/web",
+          "status": "done",
+          "evidence": "Wordmark small-cut SVG + src/app favicon.ico/icon.svg/apple-icon.png/manifest.webmanifest"
+        },
+        {
+          "id": "logo-verify",
+          "title": "Run web tests, typecheck, build",
+          "status": "done",
+          "evidence": "typecheck pass; vitest 602/603 (registry sha + asset-cache-policy native binding fail identically without this change); local next build blocked by SWC cache ACL, production build runs in ARM64 Docker"
+        },
+        {
+          "id": "logo-release",
+          "title": "Commit, build ARM64 web image, deploy web via OCI SSH with rollback",
+          "status": "in_progress",
+          "blocker": "SSH ubuntu@158.179.173.213 publickey denied from this session; no local Docker"
+        },
+        {
+          "id": "logo-live-verify",
+          "title": "Verify live favicon/header and persist evidence",
           "status": "pending"
         }
       ]

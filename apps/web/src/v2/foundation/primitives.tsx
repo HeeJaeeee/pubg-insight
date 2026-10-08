@@ -146,9 +146,15 @@ export function Divider({ className, ...rest }: HTMLAttributes<HTMLHRElement>) {
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cx(styles.wordmark, className)}>
-      <span className={styles.wordmarkMark} aria-hidden="true" />
+      {/* B1 Insignia, small-size cut (.ai-bridge/logo/kit). */}
+      <svg className={styles.wordmarkMark} viewBox="30 18 196 220" aria-hidden="true" focusable="false">
+        <path
+          fillRule="evenodd"
+          d="M30 18H196L226 48V168L128 238L30 168Z M128 41L153 66L128 91L103 66Z M120 112H150V196H106V126Z"
+        />
+      </svg>
       <span>
-        PUBG <span className={styles.wordmarkThin}>Insight</span>
+        <span className={styles.wordmarkThin}>PUBG</span> Insight
       </span>
     </span>
   );

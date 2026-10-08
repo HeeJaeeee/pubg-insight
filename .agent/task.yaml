@@ -1,13 +1,11 @@
-task_id: v2-i18n-display-followup
+﻿task_id: brand-logo-b1
 issued_by: user
-issued_at: 2026-09-30
-scope: Translate English account navigation and provider labels, separate numeric values and English units/labels, verify, commit and deploy to OCI.
-authorization: User explicitly requested additional fixes, commit and deployment; prior SSH connection and continuation-state recovery authorization remain applicable.
+issued_at: 2026-10-08
+scope: Build the full logo kit for the approved B1 Insignia concept, apply it to the site (header mark, favicon, app icons) and deploy the web service to OCI.
+authorization: User explicitly approved B1, the kit, ledger registration and server deployment (2026-10-08).
 required_docs:
   - AGENTS.md
-  - docs/quality/V2_I18N_RECOVERY.md
+  - docs/design/v2/ART_DIRECTION.md
 constraints:
-  - Preserve pre-existing lockfile peer edits and prior-agent artifacts.
-  - Preserve API, authentication and database semantics.
-  - No new dependencies; one additional release commit.
-  - Test authenticated account rendering with fixtures; do not mutate real user accounts.
+  - PUBG trademark guidelines: no PUBG logo use/variation; "PUBG" set in plain type only, never on a yellow field.
+  - No new dependencies. Preserve API, auth and database semantics; web-only release.
