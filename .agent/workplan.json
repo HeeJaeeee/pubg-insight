@@ -71,7 +71,7 @@
     {
       "id": "brand-logo-b1",
       "title": "Apply B1 Insignia logo kit, favicon, deploy web",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "logo-kit",
@@ -94,13 +94,14 @@
         {
           "id": "logo-release",
           "title": "Commit, build ARM64 web image, deploy web via OCI SSH with rollback",
-          "status": "in_progress",
-          "blocker": "SSH ubuntu@158.179.173.213 publickey denied from this session; no local Docker"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-08-logo-release.md"
         },
         {
           "id": "logo-live-verify",
           "title": "Verify live favicon/header and persist evidence",
-          "status": "pending"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-08-logo-release.md"
         }
       ]
     }
