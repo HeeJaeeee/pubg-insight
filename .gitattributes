@@ -1,0 +1,2 @@
+# Hash-pinned upstream asset data must be checked out byte-for-byte (tests/v2/registry.test.ts verifies sha256).
+apps/web/src/v2/assets/data/** -text

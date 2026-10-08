@@ -1,12 +1,11 @@
-task_id: v2-route-unprefix
+task_id: post-unprefix-followup
 issued_by: user
 issued_at: 2026-10-08
-scope: Serve the v2 Armory product at the site root (no /v2 URL prefix), redirect old /v2 URLs, remove the unreachable legacy routes, then commit and deploy web to OCI. Afterwards the advisor drafts a proposal-only plan for further features/optimisation.
-authorization: User explicitly approved implementation, commit and server deployment of the root fix (2026-10-08). The follow-up plan is proposal-only; implementing it needs separate approval.
+scope: Execute docs/plans/2026-10-08-post-unprefix-proposal.md in order (A1 re-audit, A2 saved comparison, A3 match-field check, B4 test gate, B5 dead code, B6 release hygiene, B7 payload measurement, B8 docs).
+authorization: User said "proceed in order" (2026-10-08). Items that change production state (DB migration/backfill, production compose edits, deploys) still require explicit per-action confirmation.
 required_docs:
   - AGENTS.md
-  - docs/design/v2/ART_DIRECTION.md
+  - docs/plans/2026-10-08-post-unprefix-proposal.md
 constraints:
-  - No new dependencies. Web-only release; preserve API, auth and database semantics.
-  - Old /v2 URLs must keep working via temporary (307) redirects preserving query strings.
-  - Do not stage tools/week6_lab.db. Do not touch psycopg, cross-player comparison or TypeScript 6.
+  - No new dependencies. Do not weaken tests/gates. Do not stage tools/week6_lab.db.
+  - Excluded by user: psycopg bump, cross-player comparison, TypeScript 6.

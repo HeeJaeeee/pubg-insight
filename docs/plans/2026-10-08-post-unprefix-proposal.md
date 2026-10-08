@@ -27,3 +27,10 @@ Checked and not an issue: no TODO/FIXME/`ponytail:` in `apps/web/src` or `backen
 
 ## Recording rule
 `projectctl` has no "proposed" status, so these items are deliberately not in `workplan.json` (a `pending` entry would make the next worker implement unapproved work).
+
+## Execution log (2026-10-08, task `post-unprefix-followup`)
+
+- **A1 done** — see `docs/quality/V2_MATRIX_REAUDIT.md`. GAPs: weapon/attachment comparison (DEN-05/06/07) and saved-comparison create/apply (ACC-18/DEN-09).
+- **A2 blocked** on a product decision (v2 has no weapon comparison; v2 `/compare` is player-vs-player).
+- **A3 resolved without touching the DB**: the live public matches API returns non-null `map_name`, `game_mode`, `kills`, so migration `20260927_0005` is applied in production. Old-match backfill remains unproposed.
+- **B4 done**: (1) `.gitattributes` marks `apps/web/src/v2/assets/data/**` as `-text`; the 19 JSON files were CRLF on this checkout and the LF blob matched the manifest sha256. (2) The "native binding" failure and the local `next build` failure were one cause: `@swc/core` rejects a cache root whose ancestor DACL grants write to other principals (`%LOCALAPPDATA%` has an AppContainer SID, drive roots grant Authenticated Users). Run with `SWC_NATIVE_BINDING_CACHE=%USERPROFILE%\.swc-cache` (any dir under the user profile outside AppData). Result: vitest 591/591 (109 files), `next build` passes locally and confirms no route collisions.
