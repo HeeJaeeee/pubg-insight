@@ -1,0 +1,7 @@
+HOME https://pubginsight.com/
+LOGIN https://pubginsight.com/login
+LEADERBOARDS https://pubginsight.com/leaderboards
+PLAYER https://pubginsight.com/players/steam/kwonyeoungeun
+EN_HOME https://pubginsight.com/en
+FAVICON https://pubginsight.com/favicon.ico
+READY https://pubginsight.com/health/ready

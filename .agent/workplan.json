@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "post-unprefix-followup",
-  "current_step_id": "fu-b5",
+  "current_step_id": "fu-a2",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -151,7 +151,7 @@
     {
       "id": "post-unprefix-followup",
       "title": "Execute follow-up proposal in order",
-      "status": "in_progress",
+      "status": "blocked",
       "steps": [
         {
           "id": "fu-a1",
@@ -180,24 +180,29 @@
         {
           "id": "fu-b5",
           "title": "B5 Remove dead legacy code and one-off files",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "one-offs removed; dead-ui deletion deferred (docs/plans execution log)"
         },
         {
           "id": "fu-b6",
           "title": "B6 Release hygiene (single deploy script; compose pin needs approval)",
-          "status": "pending"
+          "status": "done",
+          "evidence": "infra/release/web-release.sh (compose pin unification needs approval)"
         },
         {
           "id": "fu-b7",
           "title": "B7 Measure payload/first-load JS",
-          "status": "pending"
+          "status": "done",
+          "evidence": "measured; i18n catalog inline finding in execution log"
         },
         {
           "id": "fu-b8",
           "title": "B8 Docs drift",
-          "status": "pending"
+          "status": "done",
+          "evidence": "ROADMAP header + PROGRESS fixed"
         }
-      ]
+      ],
+      "blocker": "fu-a2 awaits a product decision (weapon/attachment comparison + saved comparisons in v2); remaining deferred items listed in docs/plans/2026-10-08-post-unprefix-proposal.md"
     }
   ]
 }

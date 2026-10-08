@@ -1,8 +1,8 @@
 # PUBG Insight Development Roadmap
 
-**Status:** Phase 29 whole-product certification active in development; production remains on P21
+**Status:** Superseded by the v2 Armory track (ADR 0003): v2 is served at the site root since 2026-10-08 (web `3b970f1`); P29-P31 gates are not pursued. See `docs/plans/2026-10-08-post-unprefix-proposal.md` and `docs/quality/V2_MATRIX_REAUDIT.md`.
 **Date:** 2026-09-25 KST
-**Current active phase:** P29 — Whole-Product Completeness Gate in Development / Local Parity
+**Current active phase:** none; work is task-contract driven (see `.agent/task.yaml`)
 
 ## 1. Roadmap rule
 
