@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-08T05:21:47.078137+00:00",
-  "current_task_id": null,
-  "current_step_id": null,
-  "summary": "A2 implemented; task closed",
+  "created_at": "2026-10-08T06:09:05.787975+00:00",
+  "current_task_id": "dead-code-and-deploy",
+  "current_step_id": "dc-release",
+  "summary": "dead-code verified; release next",
   "evidence": [
-    "docs/plans/2026-10-08-post-unprefix-proposal.md"
+    "docs/quality/DEAD_CODE_XVERIFY.md"
   ],
   "manifest": {
-    ".agent/task.yaml": "caccbe6a863aed1ed6fd091521d793ab875b77e27ca4f875db44988cd9f6a429",
-    ".agent/workplan.json": "0a4377b75940b83d8330fb41e5008d96f60df2e96d8a21fc1a50f62eaa816f22",
+    ".agent/task.yaml": "26cf581b3666858d5309ee6d53788a8b265378a480571a9d74d571107eb72e60",
+    ".agent/workplan.json": "2555ba602b391ea3faa4dc4dee62d9e72ef80102e2bca4344be6f8c908cfa1ba",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11098,7 +11098,6 @@
     "apps/web/src/v2/lab/fixtures/combat/438030e4-f9ef-403c-bdfc-23227207dfd2.json": "9b657c27310be878b8e4f04dbe3410310d416b59ec387164db42e2d26d9b9f57",
     "apps/web/src/v2/lab/fixtures/combat/c1b0c9dc-ea94-4c95-b739-8a5f7b017a96.json": "422c57d59054ba4d5c0a13045df9aa1a6b60f0289a9314b61b7e38e0b9882aba",
     "apps/web/src/v2/lab/fixtures/combat/f34abc0b-e795-4cac-ade6-166fe09cacb5.json": "58f64e9bc19197d2dfd6b05dfc80a78db13120449dd756fc76dd6026dc8c6f34",
-    "apps/web/src/v2/lab/fixtures/platformSelect.module.css": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "apps/web/src/v2/lab/fixtures/steam-Yy37768_Gunerge.json": "11e4df0c1d0154a7a4e2fb0fe9e733d6b25fa3e914d4f46bffc14dbd625a55c0",
     "apps/web/src/v2/lab/fixtures/steam-chocoTaco.json": "8e6a1603e2907b28e1ade2ef4e011cffb4e4285ab404e62183f331b90a5b3480",
     "apps/web/src/v2/lab/labRoutes.ts": "838ad9418f8e19249fbfe3a0102014d400dd9bf06078634b607f3cae82310cfb",
@@ -11520,6 +11519,7 @@
     "docs/design/v2/PROGRESS.md": "fb5a0ddb9db1e6334395008db870112d8207c3357f163a34ef4264cfd34902d2",
     "docs/plans/2026-10-08-post-unprefix-proposal.md": "50467cb97fabe6f49a529c6137d5ab8cade8200b96d3144c495bdabd3c2b7ca7",
     "docs/quality/ACCESSIBILITY_QA.md": "299edbdf3b07d66e0f6ee33648197ec8f0cf7ab10e7a27906ead00c4cef67f2c",
+    "docs/quality/DEAD_CODE_XVERIFY.md": "715b83f0e1fdd1cb9eaaaee507a7ffaeb121de568123dc302a4ae44a0618e610",
     "docs/quality/EXECUTION_PROTOCOL.md": "81d14670f65a26c48e03085c542c353a10802453f6bb6f457426f6b7d5c5b991",
     "docs/quality/HANDOFF_PROTOCOL.md": "db55472429ffe676b36dce315d36b0c36bb53f9a01f61699bf1b1f08d679246e",
     "docs/quality/PRODUCT_COMPLETENESS_MATRIX.md": "66fcb669c855458d0fc2095fe22b01f94e3d59537f97c5fe8a6d22f2a4b45a53",
@@ -11642,5 +11642,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "6f46ba143251c1c49c05bed73e2ba794a82d2bacb3a4ae79d82a95391edd9d71"
+  "manifest_digest": "a7b5edcb0624d5ff34a7f8eca94c78316e1c4265dc1028e8b1f90c2e79f7b184"
 }

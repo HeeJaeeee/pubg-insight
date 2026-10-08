@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": null,
-  "current_step_id": null,
+  "current_task_id": "dead-code-and-deploy",
+  "current_step_id": "dc-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -200,6 +200,41 @@
           "title": "B8 Docs drift",
           "status": "done",
           "evidence": "ROADMAP header + PROGRESS fixed"
+        }
+      ]
+    },
+    {
+      "id": "dead-code-and-deploy",
+      "title": "Delete dead legacy code and deploy A2",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "dc-verify",
+          "title": "Cross-verify unreachable files (static graph, repo-wide refs, build output)",
+          "status": "done",
+          "evidence": "docs/quality/DEAD_CODE_XVERIFY.md"
+        },
+        {
+          "id": "dc-delete",
+          "title": "Delete verified-dead source and orphaned tests/stories",
+          "status": "done",
+          "evidence": "only the verified 0-byte orphan CSS deleted; rest gate-coupled (see report)"
+        },
+        {
+          "id": "dc-gates",
+          "title": "tsc, vitest, next build; compare build output to baseline",
+          "status": "done",
+          "evidence": "tsc 0, vitest 593/593, next build chunk list identical before/after"
+        },
+        {
+          "id": "dc-release",
+          "title": "Commit and deploy web with rollback",
+          "status": "in_progress"
+        },
+        {
+          "id": "dc-live",
+          "title": "Live verification and evidence",
+          "status": "pending"
         }
       ]
     }
