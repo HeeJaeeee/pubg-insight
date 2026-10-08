@@ -18,9 +18,9 @@ Status legend: DONE · IN REVIEW (awaiting user screenshot approval) · TODO · 
 | 9 | Loadout scene | IN REVIEW | 5 anchors for all 53 firearm renders; fixed geometry |
 | 10 | Match scene | IN REVIEW | map art backdrop, map/mode/duration, roster team (`team_id`), official kills/damage; falls back to telemetry sums / same placement until a match is backfilled |
 | 11 | Detail mode | IN REVIEW | season/lifetime mode tables, ranked, 32-match list, weapon table, part table, 분석 기준 |
-| 12 | Secondary surfaces | TODO | |
-| 13 | Responsive/a11y/perf hardening + route swap | TODO | v2 currently at `/v2`; legacy routes untouched |
-| 14 | Final approval + deploy prep | TODO | deployment needs separate approval |
+| 12 | Secondary surfaces | DONE | account, admin, compare, leaderboards, notices, legal pages live |
+| 13 | Route swap | DONE | v2 served at site root (2026-10-08, `.agent/evidence/2026-10-08-unprefix-release.md`); `/v2/*` 307 to `/*`. Responsive/a11y/perf hardening not re-audited, see `docs/plans/2026-10-08-post-unprefix-proposal.md` |
+| 14 | Final approval + deploy prep | DONE | deployed to production |
 
 ## Findings
 

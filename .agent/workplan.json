@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "v2-route-unprefix",
-  "current_step_id": "unprefix-plan",
+  "current_task_id": null,
+  "current_step_id": null,
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -108,7 +108,7 @@
     {
       "id": "v2-route-unprefix",
       "title": "Serve v2 at site root, deploy web",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "status": "done",
@@ -141,9 +141,10 @@
           "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
         },
         {
-          "status": "pending",
+          "status": "done",
           "title": "Advisor proposal-only plan for further features/optimisation",
-          "id": "unprefix-plan"
+          "id": "unprefix-plan",
+          "evidence": "docs/plans/2026-10-08-post-unprefix-proposal.md (proposal only, awaiting approval)"
         }
       ]
     }

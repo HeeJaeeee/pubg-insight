@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-08T04:44:43.569893+00:00",
-  "current_task_id": "v2-route-unprefix",
-  "current_step_id": "unprefix-plan",
-  "summary": "Root un-prefix deployed and live-verified",
+  "created_at": "2026-10-08T04:49:02.596168+00:00",
+  "current_task_id": null,
+  "current_step_id": null,
+  "summary": "Close v2-route-unprefix; proposal doc written",
   "evidence": [
-    ".agent/evidence/2026-10-08-unprefix-release.md"
+    "docs/plans/2026-10-08-post-unprefix-proposal.md"
   ],
   "manifest": {
     ".agent/task.yaml": "e5bb222a37042ff0b097f0b02adb327e7e91bd8412c41a24ea45d6a54563d089",
-    ".agent/workplan.json": "68734c058e2d15277bf120b4c2051ac3e239fb669a89fd61df0a50e355c612f1",
+    ".agent/workplan.json": "244fd1861a2e9ae037c7150c2df8d51e835ae73e0632034d7d3c9e125d5bab10",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11520,7 +11520,8 @@
     "docs/design/UX_COPY.md": "6f5dddeafbb08916d0b80f7353f48ff8a65894a32321b4b039013bfd6fab18a0",
     "docs/design/VISUAL_REFERENCES.md": "1423c00aaba1c090babeefbb392f0cbc19d4ecc71208365a5b7e351794d459db",
     "docs/design/v2/ART_DIRECTION.md": "ee4470cee1c90f94364805d6fc499bf1d76c025f668abb49ffb8a035d549d09c",
-    "docs/design/v2/PROGRESS.md": "551781225a0865de459bd902a9d2073512d3796e8c3c8ca81e868d0e72c4fb00",
+    "docs/design/v2/PROGRESS.md": "fb5a0ddb9db1e6334395008db870112d8207c3357f163a34ef4264cfd34902d2",
+    "docs/plans/2026-10-08-post-unprefix-proposal.md": "c6fc2e73a75df7e75b54b3c66495b18f90fd3e86798266dd942d91b75dda9857",
     "docs/quality/ACCESSIBILITY_QA.md": "299edbdf3b07d66e0f6ee33648197ec8f0cf7ab10e7a27906ead00c4cef67f2c",
     "docs/quality/EXECUTION_PROTOCOL.md": "81d14670f65a26c48e03085c542c353a10802453f6bb6f457426f6b7d5c5b991",
     "docs/quality/HANDOFF_PROTOCOL.md": "db55472429ffe676b36dce315d36b0c36bb53f9a01f61699bf1b1f08d679246e",
@@ -11641,5 +11642,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "b6ace228f88941d2bbccb7787e75706fc74d3ceaa7a3e51f2570bc1e57e4a79a"
+  "manifest_digest": "9a8a028d1ebde706913d247309da1d97245506bb1191630ef2d5c46e1727ed0a"
 }
