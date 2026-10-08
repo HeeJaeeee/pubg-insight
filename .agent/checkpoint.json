@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-08T01:26:22.115712+00:00",
-  "current_task_id": "brand-logo-b1",
-  "current_step_id": "logo-release",
-  "summary": "B1 logo applied in 382960d; release blocked on SSH access",
-  "evidence": [],
+  "created_at": "2026-10-08T01:37:25.075199+00:00",
+  "current_task_id": null,
+  "current_step_id": null,
+  "summary": "B1 logo 382960d deployed and verified live",
+  "evidence": [
+    ".agent/evidence/2026-10-08-logo-release.md"
+  ],
   "manifest": {
     ".agent/task.yaml": "833ea7e917f0b2b28490d7ab1eab97ff65466e5981a6ca46b21d8998b412cc5a",
-    ".agent/workplan.json": "b9b7c63493a03058b34a400b0d49d3fcdf7d9d849fb81e355259b4c06a849c12",
+    ".agent/workplan.json": "8c7dcd3538193b52593311822fa7469e518e8751512b71f45b451730f0eccb7e",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11653,5 +11655,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "f8ff451cc3540bf0429d3dba5c20d557b935c83190a5cf8f6d63bb73c7324d07"
+  "manifest_digest": "8eec310c2355f2a53baf1b691860c9c4c2ab73fa62dd1be87bef901c2579433d"
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "brand-logo-b1",
-  "current_step_id": "logo-release",
+  "current_task_id": null,
+  "current_step_id": null,
   "tasks": [
     {
       "id": "v2-i18n-recovery",
