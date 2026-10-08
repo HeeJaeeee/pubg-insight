@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-08T04:34:47.039852+00:00",
+  "created_at": "2026-10-08T04:44:43.569893+00:00",
   "current_task_id": "v2-route-unprefix",
-  "current_step_id": "unprefix-verify",
-  "summary": "Root un-prefix implemented; local gates equal baseline",
-  "evidence": [],
+  "current_step_id": "unprefix-plan",
+  "summary": "Root un-prefix deployed and live-verified",
+  "evidence": [
+    ".agent/evidence/2026-10-08-unprefix-release.md"
+  ],
   "manifest": {
     ".agent/task.yaml": "e5bb222a37042ff0b097f0b02adb327e7e91bd8412c41a24ea45d6a54563d089",
-    ".agent/workplan.json": "5d94876835e476abb1accc1fc810b252b8d1ee887ed8ad66a43814e683ce1127",
+    ".agent/workplan.json": "68734c058e2d15277bf120b4c2051ac3e239fb669a89fd61df0a50e355c612f1",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11639,5 +11641,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "c94061869daed1ee7de07074c019ce9a3e3af1c2cdc9ba3d5dc23168f51071da"
+  "manifest_digest": "b6ace228f88941d2bbccb7787e75706fc74d3ceaa7a3e51f2570bc1e57e4a79a"
 }

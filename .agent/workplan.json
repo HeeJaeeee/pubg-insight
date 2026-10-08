@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "v2-route-unprefix",
-  "current_step_id": "unprefix-verify",
+  "current_step_id": "unprefix-plan",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -123,20 +123,22 @@
           "evidence": "v2 in [locale]/(armory); legacy routes removed; /v2 -> / 307; user-approved test retarget/removal of legacy-only contracts (p16,p26,representative-data removed; p18,p23,p24,p25x2,detailed-stats blocks removed; auth/p28/a11y/p20 retargeted). Finding: saved-comparison apply (ACC-18) absent from v2 surface"
         },
         {
-          "status": "in_progress",
+          "status": "done",
           "title": "typecheck, vitest vs baseline, residual grep, ARM64 candidate build",
           "id": "unprefix-verify",
-          "evidence": "tsc 0; vitest 587/588 (only pre-existing registry sha + asset-cache-policy native binding fail); ARM64 candidate build pending on OCI host"
+          "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
         },
         {
-          "status": "pending",
+          "status": "done",
           "title": "Commit and deploy web with rollback protection",
-          "id": "unprefix-release"
+          "id": "unprefix-release",
+          "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
         },
         {
-          "status": "pending",
+          "status": "done",
           "title": "Walk journeys live, persist evidence",
-          "id": "unprefix-live-verify"
+          "id": "unprefix-live-verify",
+          "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
         },
         {
           "status": "pending",
