@@ -124,6 +124,8 @@ export function PlayerExperience(props: PlayerExperienceProps) {
               combatMatch={props.combatMatch}
               mastery={props.mastery}
               accountId={player.account_id ?? null}
+              platform={player.platform}
+              playerName={player.player_name}
             />
           ) : (
             <>

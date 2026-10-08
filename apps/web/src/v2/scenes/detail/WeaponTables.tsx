@@ -43,6 +43,12 @@ export function useRowLimit(visibleRows = VISIBLE_ROWS) {
   return ref;
 }
 
+/** Row-level comparison picker (checkbox next to the name); `selected` holds raw item ids. */
+export interface CompareToggle {
+  selected: ReadonlySet<string>;
+  onToggle: (rawId: string) => void;
+}
+
 /** Optional per-weapon combat columns (kill distance, headshot rate…) supplied by the caller. */
 export interface WeaponExtraColumn {
   key: string;
@@ -57,11 +63,13 @@ export function WeaponTable({
   selectedId,
   onSelect,
   extra = [],
+  compare,
 }: {
   weapons: readonly LoadoutWeapon[];
   selectedId: string | null;
   onSelect: (id: string) => void;
   extra?: readonly WeaponExtraColumn[];
+  compare?: CompareToggle;
 }) {
     const t = useTranslations();
   const { sort, toggle } = useSort("weapons");
@@ -93,6 +101,14 @@ export function WeaponTable({
             return (
               <tr key={w.identity.id} aria-selected={isSelected}>
                 <th scope="row">
+                  {compare ? (
+                    <input
+                      type="checkbox"
+                      checked={compare.selected.has(w.analytics.weapon_item_id)}
+                      onChange={() => compare.onToggle(w.analytics.weapon_item_id)}
+                      aria-label={t("{v0} 비교에 추가", { v0: t(w.identity.name) })}
+                    />
+                  ) : null}
                   <button type="button" className={styles.weaponCell} onClick={() => onSelect(w.identity.id)} aria-pressed={isSelected}>
                     <span className={styles.thumb}>
                       {img ? <img src={img.src} alt="" loading="lazy" /> : <UnknownGlyph kind="weapon" size={28} />}
@@ -137,7 +153,7 @@ const PART_COLUMNS: SortColumn<PartRow>[] = [
  * parts flat and labels the slot on every row. While a newly selected weapon's parts load, the
  * block keeps its previous height so nothing below jumps and the scroll position holds.
  */
-export function PartTable({ slots, loading, empty }: { slots: AttachmentSlotGroup[]; loading: boolean; empty: boolean }) {
+export function PartTable({ slots, loading, empty, compare }: { slots: AttachmentSlotGroup[]; loading: boolean; empty: boolean; compare?: CompareToggle }) {
     const t = useTranslations();
   const { sort, toggle } = useSort("parts");
   const partBox = useRowLimit();
@@ -174,6 +190,14 @@ export function PartTable({ slots, loading, empty }: { slots: AttachmentSlotGrou
                 <tr key={c.identity.id}>
                   <td>{!grouped || i === 0 || rows[i - 1]!.slotLabel !== c.slotLabel ? t(c.slotLabel) : ""}</td>
                   <th scope="row">
+                    {compare ? (
+                      <input
+                        type="checkbox"
+                        checked={compare.selected.has(c.rawId)}
+                        onChange={() => compare.onToggle(c.rawId)}
+                        aria-label={t("{v0} 비교에 추가", { v0: t(c.identity.name) })}
+                      />
+                    ) : null}
                     <span className={styles.weaponCell} data-static="">
                       <span className={styles.thumb} data-kind="part">
                         <AttachmentIcon choice={c} size={28} />

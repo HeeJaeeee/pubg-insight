@@ -342,6 +342,8 @@ export function buildLoadout(collection: WeaponAnalyticsCollection | null | unde
 
 export interface AttachmentChoice {
   identity: AttachmentIdentity;
+  /** attachment_item_id as served (comparison operands use the raw id). */
+  rawId: string;
   usageMatches: number;
   weaponMatches: number;
   usageRate: number | null;
@@ -363,6 +365,7 @@ export function buildAttachmentSlots(collection: AttachmentAnalyticsCollection |
     const list = groups.get(identity.slot) ?? [];
     list.push({
       identity,
+      rawId: a.attachment_item_id,
       usageMatches: a.attachment_usage_match_count,
       weaponMatches: a.weapon_usage_match_count,
       usageRate: a.attachment_usage_rate ?? null,

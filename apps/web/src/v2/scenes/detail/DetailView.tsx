@@ -18,6 +18,7 @@ import { resolveGameMode, resolveMap, resolveRank } from "@/v2/assets/registry";
 import { UnknownGlyph } from "@/v2/assets/UnknownGlyph";
 import { buildAttachmentSlots, buildLoadout, fmt, placementBand } from "@/v2/model/player";
 import styles from "@/v2/scenes/detail/detail.module.css";
+import { ComparePanel, useComparison } from "@/v2/scenes/detail/ComparePanel";
 import { PartTable, useRowLimit, WeaponTable, type WeaponExtraColumn } from "@/v2/scenes/detail/WeaponTables";
 import { combatWeaponColumns, PlayerCombatPanel } from "@/v2/scenes/combat/PlayerCombat";
 import { MasteryPanel, masteryWeaponColumns } from "@/v2/scenes/mastery/MasteryPanel";
@@ -38,6 +39,8 @@ export interface DetailViewProps {
   /** Per-match combat analysis state (selected match + its combat map). */
   combatMatch?: CombatMatchState;
   accountId?: string | null;
+  platform: string;
+  playerName: string;
   /** Weapon + survival mastery: undefined = loading, null = unavailable. */
   mastery?: PlayerMastery | null;
 }
@@ -199,6 +202,8 @@ export function DetailView({
   combat,
   combatMatch,
   accountId,
+  platform,
+  playerName,
   mastery,
 }: DetailViewProps) {
     const locale = useLocale();
@@ -212,6 +217,16 @@ export function DetailView({
   const slots = useMemo(() => buildAttachmentSlots(attachments ?? null), [attachments]);
   const provenance = weapons?.provenance;
   const matchBox = useRowLimit(10);
+  const comparison = useComparison({
+    platform,
+    playerName,
+    accountId: accountId ?? null,
+    weapons,
+    attachmentsFor,
+    loadoutWeapons: allWeapons,
+    selectedWeapon: selected,
+    onSelectWeapon,
+  });
   const weaponExtra: WeaponExtraColumn[] = useMemo(
     () => [...masteryWeaponColumns(mastery), ...combatWeaponColumns(combat)],
     [combat, mastery],
@@ -319,16 +334,22 @@ export function DetailView({
       <section className={styles.block} aria-labelledby="v2-detail-weapons" id="loadout">
         <h2 id="v2-detail-weapons" className={styles.title}>
           {t('무기')}</h2>
-        <WeaponTable weapons={allWeapons} selectedId={weaponId} onSelect={onSelectWeapon} extra={weaponExtra} />
+        <WeaponTable weapons={allWeapons} selectedId={weaponId} onSelect={onSelectWeapon} extra={weaponExtra} compare={{ selected: comparison.state.weaponIds, onToggle: comparison.state.toggleWeapon }} />
       </section>
 
       <section className={styles.block} aria-labelledby="v2-detail-attachments">
         <h2 id="v2-detail-attachments" className={styles.title}>
           {selected ? t("{v0} 파츠", { v0: selected.identity.name }) : t('파츠')}
         </h2>
-        <PartTable slots={slots} loading={attachments === undefined} empty={attachments !== undefined && slots.length === 0} />
+        <PartTable
+          slots={slots}
+          loading={attachments === undefined}
+          empty={attachments !== undefined && slots.length === 0}
+          compare={{ selected: comparison.state.attachmentIds, onToggle: comparison.state.toggleAttachment }}
+        />
       </section>
 
+      <ComparePanel comparison={comparison} platform={platform} accountId={accountId ?? null} validMatchCount={provenance?.valid_match_count} />
       <details className={styles.method}>
         <summary>{t('분석 기준')}</summary>
         <ul>
