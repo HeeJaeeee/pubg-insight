@@ -241,3 +241,32 @@
   line-height: 1.8;
   color: var(--v2-ink-2);
 }
+.saveForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--v2-s3);
+  align-items: end;
+  max-width: 560px;
+}
+.savedList {
+  display: grid;
+  gap: var(--v2-s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.savedItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: var(--v2-s3);
+  align-items: center;
+  padding: var(--v2-s2) var(--v2-s4);
+  background: var(--v2-steel-1);
+  box-shadow: 0 0 0 1px var(--v2-edge);
+}
+@media (max-width: 640px) {
+  .saveForm,
+  .savedItem {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

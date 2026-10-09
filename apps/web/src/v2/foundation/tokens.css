@@ -79,6 +79,16 @@
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   color-scheme: dark;
+  /* Korean wraps between words, not inside them (no orphaned last syllable such as "다."). */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* The legacy Astryx reset layer sets headings and body text to Figtree, which has no Hangul, so
+   Korean glyphs fell back to a serif system font. Zero specificity: component classes still win
+   and the unlayered rule beats the reset layer. */
+:where(.v2-root) :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, th, td, label, legend, figcaption, blockquote, small, strong, em, b) {
+  font-family: inherit;
 }
 
 /* Film grain over the whole surface: removes flat digital banding (ART_DIRECTION 짠5). */

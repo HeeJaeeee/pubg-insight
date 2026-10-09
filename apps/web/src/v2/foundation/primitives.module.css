@@ -1,4 +1,8 @@
 /* ---------------------------------------------------------------- Stage */
+/* Text-led heroes keep the dark steel base without the object spotlight. */
+.stage[data-spot="off"] {
+  background: linear-gradient(180deg, var(--v2-steel-1) 0%, var(--v2-void) 100%);
+}
 .stage {
   position: relative;
   isolation: isolate;

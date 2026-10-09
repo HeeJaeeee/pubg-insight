@@ -25,6 +25,7 @@ import {
   type WeaponDenseRow,
 } from "@/api/statistics";
 import { useTranslations } from "@/i18n/useTranslations";
+import { Button, Field } from "@/v2/foundation/primitives";
 import { resolveAttachment, resolveWeapon } from "@/v2/assets/registry";
 import { fmt, type LoadoutWeapon } from "@/v2/model/player";
 import styles from "@/v2/scenes/detail/detail.module.css";
@@ -214,12 +215,12 @@ export function ComparePanel({
           {t("비교")}
         </h2>
         {selection ? (
-          <button type="button" className={styles.rowLink} onClick={clear}>
+          <Button variant="quiet" onClick={clear}>
             {t("비교 지우기")}
-          </button>
+          </Button>
         ) : null}
       </div>
-      <p className={styles.empty}>{t("무기 또는 파츠 표에서 같은 종류를 2~4개 고르면 한 표에서 비교할 수 있습니다.")}</p>
+      {!selection ? <p className={styles.empty}>{t("표에서 같은 종류를 2~4개 고르면 비교표가 열립니다.")}</p> : null}
       {noticeText ? (
         <p className={styles.empty} role="status">
           {noticeText}
@@ -228,7 +229,7 @@ export function ComparePanel({
 
       {selection && count < 2 ? (
         <p className={styles.empty} role="status">
-          {t("같은 종류를 한 개 더 고르면 비교표가 표시됩니다.")}
+          {t("하나 더 고르면 비교표가 열립니다.")}
         </p>
       ) : null}
 
@@ -339,7 +340,7 @@ export function ComparePanel({
       ) : (
         <>
           <form
-            style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}
+            className={styles.saveForm}
             onSubmit={(e) => {
               e.preventDefault();
               if (!canSave || !title.trim() || !selection || !accountId) return;
@@ -353,19 +354,11 @@ export function ComparePanel({
               });
             }}
           >
-            <input
-              aria-label={t("비교 이름")}
-              value={title}
-              maxLength={80}
-              placeholder={t("비교 이름")}
-              onChange={(e) => setTitle(e.target.value)}
-              style={{ minHeight: 40, padding: "0 12px", flex: "1 1 200px", font: "inherit", color: "inherit", background: "transparent", border: "1px solid currentColor" }}
-            />
-            <button type="submit" className={styles.rowLink} disabled={!canSave || !title.trim() || create.isPending}>
+            <Field label="비교 이름" hideLabel value={title} maxLength={80} placeholder={t("비교 이름")} onChange={(e) => setTitle(e.target.value)} />
+            <Button type="submit" variant="primary" disabled={!canSave || !title.trim() || create.isPending}>
               {t("비교 저장")}
-            </button>
+            </Button>
           </form>
-          {!canSave ? <p className={styles.empty}>{t("같은 종류의 비교 대상 2개 이상을 선택하면 저장할 수 있습니다.")}</p> : null}
           {saveError ? (
             <p className={styles.empty} role="alert">
               {saveError}
@@ -374,25 +367,24 @@ export function ComparePanel({
           {mine.length === 0 ? (
             <p className={styles.empty}>{t("저장된 비교가 없습니다.")}</p>
           ) : (
-            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }}>
+            <ul className={styles.savedList}>
               {mine.map((item) => (
-                <li key={item.comparison_id} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-                  <strong style={{ flex: "1 1 160px" }}>{item.title}</strong>
-                  <span>
+                <li key={item.comparison_id} className={styles.savedItem}>
+                  <strong>{item.title}</strong>
+                  <span className={styles.empty}>
                     {item.comparison_kind === "weapon" ? t("무기 비교") : t("파츠 비교")} {t("{v0}개", { v0: item.item_ids.length })}
                   </span>
-                  <button type="button" className={styles.rowLink} aria-label={t("{v0} 불러오기", { v0: item.title })} onClick={() => apply(item)}>
+                  <Button variant="ghost" aria-label={t("{v0} 불러오기", { v0: item.title })} onClick={() => apply(item)}>
                     {t("불러오기")}
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.rowLink}
+                  </Button>
+                  <Button
+                    variant="quiet"
                     aria-label={t("{v0} 삭제", { v0: item.title })}
                     disabled={remove.isPending}
                     onClick={() => remove.mutate(item.comparison_id)}
                   >
                     {t("삭제")}
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>

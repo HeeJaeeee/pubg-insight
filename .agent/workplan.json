@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": null,
-  "current_step_id": null,
+  "current_task_id": "polish-ai-tells",
+  "current_step_id": "pl-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -237,6 +237,47 @@
           "title": "Live verification and evidence",
           "status": "done",
           "evidence": ".agent/evidence/2026-10-08-comparison-release.md"
+        }
+      ]
+    },
+    {
+      "id": "polish-ai-tells",
+      "title": "Fix AI-tell findings and deploy",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "pl-a",
+          "title": "A: 404 page, 60s formatting, Korean font fallback, mastery zeros, demo label",
+          "status": "done",
+          "evidence": "404 catch-all, formatDuration, font reset, mastery all-zero, demo label (tests + local build probes)"
+        },
+        {
+          "id": "pl-b",
+          "title": "B: reduce repeated decoration, placement format, Ctrl K hint",
+          "status": "done",
+          "evidence": "spotlight off on text heroes, Ctrl K on hover, mobile empty block; rest contract-defined (docs/adr/0004)"
+        },
+        {
+          "id": "pl-c",
+          "title": "C: copy trim, keep-all wrapping",
+          "status": "done",
+          "evidence": "keep-all wrapping, copy trimmed"
+        },
+        {
+          "id": "pl-d",
+          "title": "D: restyle comparison panel with site primitives",
+          "status": "done",
+          "evidence": "ComparePanel uses Button/Field primitives"
+        },
+        {
+          "id": "pl-verify",
+          "title": "Gates + advisor verification",
+          "status": "in_progress"
+        },
+        {
+          "id": "pl-release",
+          "title": "Commit, deploy, live verify, evidence",
+          "status": "pending"
         }
       ]
     }

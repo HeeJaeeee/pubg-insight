@@ -5,6 +5,7 @@ import { useTranslations } from "@/i18n/useTranslations";
 
 
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@/i18n/navigation";
 import { useParams, useSearchParams } from "next/navigation";
 
 import { useState } from "react";
@@ -16,7 +17,7 @@ import {
   playerQueryOptions,
 } from "@/api/product";
 import { playerPath } from "@/v2/data/paths";
-import { Button } from "@/v2/foundation/primitives";
+import { Button, buttonClassName } from "@/v2/foundation/primitives";
 import { MatchScene } from "@/v2/scenes/match/MatchScene";
 import { AccountLinks } from "@/v2/shell/AccountLinks";
 import { SiteFooter, SiteHeader } from "@/v2/shell/SiteHeader";
@@ -54,6 +55,16 @@ export default function V2MatchPage() {
             replay={replay.isError ? null : replay.data}
             onRequestReplay={() => setWantReplay(true)}
           />
+        ) : match.isError && (match.error as { status?: number } | null)?.status === 404 ? (
+          <div style={{ padding: "96px var(--v2-gutter)", display: "grid", gap: 16 }}>
+            <p role="alert" style={{ margin: 0 }}>
+              {t("경기를 찾을 수 없습니다. 주소를 확인하세요.")}</p>
+            <div>
+              <Link href={back} className={buttonClassName()}>
+                {t("선수 페이지로")}
+              </Link>
+            </div>
+          </div>
         ) : match.isError ? (
           <div style={{ padding: "96px var(--v2-gutter)", display: "grid", gap: 16 }}>
             <p role="alert" style={{ margin: 0 }}>

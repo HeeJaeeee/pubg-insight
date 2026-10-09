@@ -47,6 +47,7 @@ export function HomeDemo() {
         <div>
           <span className={styles.demoName}>{t(weapon.identity.name)}</span>
           <span className={styles.demoClass}>{t(weapon.identity.classLabel ?? "")}</span>
+          <span className={styles.demoSample} title={t("검색 전에 보여 주는 샘플 전적입니다.")}>{t("예시")}</span>
         </div>
       </div>
 

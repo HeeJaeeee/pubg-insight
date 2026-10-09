@@ -383,6 +383,13 @@ export function buildAttachmentSlots(collection: AttachmentAnalyticsCollection |
 
 /* ------------------------------------------------------------------ format */
 
+/** "14분 00초" / "14m 00s". Rounds the total first so 839.6s never renders as "13분 60초". */
+export function formatDuration(totalSeconds: number, locale: string): string {
+  const total = Math.max(0, Math.round(totalSeconds));
+  const m = Math.floor(total / 60);
+  const s = String(total % 60).padStart(2, "0");
+  return locale.startsWith("ko") ? `${m}분 ${s}초` : `${m}m ${s}s`;
+}
 export const fmt = {
   int: (v: number | null | undefined) => (v == null ? "—" : Math.round(v).toLocaleString("ko-KR")),
   dec: (v: number | null | undefined, d = 2) =>

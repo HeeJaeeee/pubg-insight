@@ -52,7 +52,7 @@ export function CompareScene({ players, loading, missing, onAdd, onRemove, playe
   let lastGroup = "";
   return (
     <section ref={scope} className={styles.scene} aria-labelledby="v2-compare-title">
-      <Stage className={styles.hero} floor={false} vignette={false}>
+      <Stage className={styles.hero} floor={false} vignette={false} spotlight={false}>
         <div className={styles.heroInner}>
           <h1 id="v2-compare-title" className={styles.title} data-v2-enter>
             {t("플레이어 비교")}</h1>

@@ -1173,5 +1173,14 @@
   "비교 저장": "Save comparison",
   "{v0} 불러오기": "Load {v0}",
   "불러오기": "Load",
-  "{v0} 비교에 추가": "Add {v0} to comparison"
+  "{v0} 비교에 추가": "Add {v0} to comparison",
+  "생존 마스터리 세부 기록은 이번 시즌에 제공되지 않았습니다．": "Detailed survival mastery stats were not provided for this season.",
+  "검색 전에 보여 주는 샘플 전적입니다．": "Sample record shown before you search.",
+  "예시": "Example",
+  "경기를 찾을 수 없습니다． 주소를 확인하세요．": "Match not found. Check the address.",
+  "선수 페이지로": "Back to player",
+  "표에서 같은 종류를 2~4개 고르면 비교표가 열립니다．": "Pick 2 to 4 items of the same kind in the tables to open the comparison.",
+  "하나 더 고르면 비교표가 열립니다．": "Pick one more to open the comparison.",
+  "파츠를 누르면 장착 시 순위를 볼 수 있습니다．": "Select a part to see placement when equipped.",
+  "전적 수집 완료": "Records fully loaded"
 }

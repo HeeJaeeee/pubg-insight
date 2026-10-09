@@ -11,7 +11,7 @@ import { useSceneEntrance } from "@/motion/v2";
 import { isExcludedWeaponId, resolveGameMode, resolveMap, resolveWeapon } from "@/v2/assets/registry";
 import { UnknownGlyph } from "@/v2/assets/UnknownGlyph";
 import { Button, Label, Stage, StatusChip } from "@/v2/foundation/primitives";
-import { fmt, placementBand } from "@/v2/model/player";
+import { fmt, formatDuration, placementBand } from "@/v2/model/player";
 import styles from "@/v2/scenes/match/match.module.css";
 import { useLocale } from "next-intl";
 
@@ -36,11 +36,7 @@ const STATE_LABEL: Record<MatchDetail["state"], { tone: "live" | "zone" | "warn"
   stale: { tone: "warn", label: "갱신 대기 중" },
 };
 
-function fmtDuration(seconds: number, locale: string): string {
-  const m = Math.floor(seconds / 60);
-  const s = Math.round(seconds % 60);
-  return locale === "en" ? `${m}m ${String(s).padStart(2, "0")}s` : `${m}분 ${String(s).padStart(2, "0")}초`;
-}
+const fmtDuration = formatDuration;
 
 export function MatchScene({ match, accountId, playerName, backHref, weaponHref, combat, replay, onRequestReplay }: MatchSceneProps) {
     const locale = useLocale();
@@ -89,7 +85,7 @@ export function MatchScene({ match, accountId, playerName, backHref, weaponHref,
 
   return (
     <section ref={scope} className={styles.scene} aria-labelledby="v2-match-title">
-      <Stage className={styles.hero} floor={false} vignette={false}>
+      <Stage className={styles.hero} floor={false} vignette={false} spotlight={false}>
         {map?.art ? <img className={styles.mapArt} src={map.art.src} alt="" aria-hidden="true" /> : null}
         <div className={styles.heroInner}>
           <Link href={backHref} className={styles.back} data-v2-enter>

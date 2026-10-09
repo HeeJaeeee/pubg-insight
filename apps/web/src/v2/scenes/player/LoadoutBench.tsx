@@ -315,7 +315,7 @@ export function LoadoutBench({
           ) : groups.length === 0 ? (
             <p className={styles.hint}>{t('이 무기의 파츠 장착 기록이 없습니다.')}</p>
           ) : (
-            <p className={styles.hint}>{t('파츠를 선택하면 장착했을 때의 순위를 비교합니다.')}</p>
+            <p className={styles.hint}>{t('파츠를 누르면 장착 시 순위를 볼 수 있습니다.')}</p>
           )}
         </div>
       </aside>

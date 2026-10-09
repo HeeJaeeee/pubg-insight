@@ -121,7 +121,7 @@ export function LeaderboardScene({ data, shard, onChange, playerHref }: Leaderbo
 
   return (
     <section ref={scope} className={styles.scene} aria-labelledby="v2-lb-title">
-      <Stage className={styles.hero} floor={false} vignette={false}>
+      <Stage className={styles.hero} floor={false} vignette={false} spotlight={false}>
         <div className={styles.heroInner}>
           <h1 id="v2-lb-title" className={styles.title} data-v2-enter>
             {t("리더보드")}{" "}<span>{regionLabel ? `${regionLabel.group} ${t(regionLabel.label)}` : shard}</span>

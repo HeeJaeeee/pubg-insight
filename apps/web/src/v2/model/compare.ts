@@ -4,7 +4,7 @@
  */
 import type { PlayerMastery, RankedSummary, RecentMatches, SeasonSummary, WeaponAnalyticsCollection } from "@/api/product";
 import { resolveRank, resolveWeapon, type RankIdentity } from "@/v2/assets/registry";
-import { buildLoadout, fmt } from "@/v2/model/player";
+import { buildLoadout, fmt, formatDuration } from "@/v2/model/player";
 
 export interface ComparePlayerData {
   key: string;
@@ -76,9 +76,7 @@ export function buildCompareRows(players: readonly ComparePlayerData[], mode: st
       label: "평균 생존",
       better: "high",
       values: season.map((s) => ratio(s?.time_survived, s?.rounds_played)),
-      format: (v) => (v == null ? "—" : locale.startsWith("ko")
-        ? `${Math.floor(v / 60)}분 ${String(Math.round(v % 60)).padStart(2, "0")}초`
-        : `${Math.floor(v / 60)}m ${String(Math.round(v % 60)).padStart(2, "0")}s`),
+      format: (v) => (v == null ? "—" : formatDuration(v, locale)),
     },
     { key: "rp", group: "랭크", label: "RP", better: "high", values: ranked.map((r) => r?.current_rank_point ?? null), format: int },
     { key: "rkda", group: "랭크", label: "K/D", better: "high", values: ranked.map((r) => ratio(r?.kills, r?.deaths)), format: dec },

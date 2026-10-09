@@ -14,10 +14,10 @@ const WEAPON_MAX_LEVEL = 100;
 
 type WeaponRow = NonNullable<PlayerMastery["weapons"]>[number] & { name: string };
 
-const SURVIVAL_FACTS: { key: string; label: string; value: "average" | "career_best" | "total"; format: (v: number, translate: (text: string, values?: Record<string, number | string>) => string) => string }[] = [
+const SURVIVAL_FACTS: { key: string; label: string; value: "average" | "career_best" | "total"; format: (v: number, translate: (text: string, values?: Record<string, number | string>) => string) => string; zeroIsMissing?: boolean }[] = [
   { key: "damageDealt", label: "평균 딜량", value: "average", format: (v) => fmt.int(v) },
   { key: "damageDealt", label: "최고 딜량", value: "career_best", format: (v) => fmt.int(v) },
-  { key: "position", label: "평균 순위", value: "average", format: (v) => `#${v.toFixed(1)}` },
+  { key: "position", label: "평균 순위", value: "average", format: (v) => `#${v.toFixed(1)}`, zeroIsMissing: true },
   { key: "timeSurvived", label: "평균 생존", value: "average", format: (v, t) => t("{v0}분", { v0: Math.floor(v / 60) }) },
   { key: "top10", label: "TOP 10", value: "total", format: (v, t) => t("{v0}회", { v0: v }) },
   { key: "teammatesRevived", label: "팀원 부활", value: "total", format: (v, t) => t("{v0}회", { v0: v }) },
@@ -56,6 +56,9 @@ export function MasteryPanel({ mastery }: { mastery: PlayerMastery | null | unde
   const survival = mastery.survival;
   const plate = survivalNameplate(survival?.level);
   const stats = survival?.stats ?? {};
+  // PUBG sometimes returns 0.0 for every survival stat of an account that clearly has matches; show
+  // that as "not provided" instead of a grid of zeros (and never an average position of #0.0).
+  const statsMissing = SURVIVAL_FACTS.every((f) => !stats[f.key]?.[f.value]) && (survival?.total_matches_played ?? 0) > 0;
 
   return (
     <div className={styles.panel}>
@@ -81,17 +84,21 @@ export function MasteryPanel({ mastery }: { mastery: PlayerMastery | null | unde
             </span>
           </div>
         </div>
-        <dl className={styles.facts}>
-          {SURVIVAL_FACTS.map((f) => {
-            const v = stats[f.key]?.[f.value];
-            return (
-              <div key={`${f.key}-${f.value}`}>
-                <dt>{t(f.label)}</dt>
-                <dd>{v == null ? "—" : f.format(v, t)}</dd>
-              </div>
-            );
-          })}
-        </dl>
+        {statsMissing ? (
+          <p className={styles.note}>{t("생존 마스터리 세부 기록은 이번 시즌에 제공되지 않았습니다.")}</p>
+        ) : (
+          <dl className={styles.facts}>
+            {SURVIVAL_FACTS.map((f) => {
+              const v = stats[f.key]?.[f.value];
+              return (
+                <div key={`${f.key}-${f.value}`}>
+                  <dt>{t(f.label)}</dt>
+                  <dd>{v == null || (f.zeroIsMissing && v === 0) ? "—" : f.format(v, t)}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        )}
       </section>
 
       <section aria-labelledby="v2-mastery-weapons" className={styles.weapons}>

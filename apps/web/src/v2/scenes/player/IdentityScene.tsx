@@ -73,7 +73,7 @@ function SyncLine({ tone }: { tone: SyncTone }) {
           <p>{t('과거 게임 전적은 계속 불러오는 중이며, 실시간으로 업데이트됩니다.')}</p>
         </>
       ) : tone === "done" ? (
-        <p className={styles.syncHead}>{t('전적을 전부 불러왔습니다.')}</p>
+        <p className={styles.syncHead}>{t('전적 수집 완료')}</p>
       ) : (
         <>
           <p className={styles.syncHead}>{t('일부 전적을 불러오지 못했습니다.')}</p>

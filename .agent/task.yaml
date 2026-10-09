@@ -1,11 +1,11 @@
-task_id: dead-code-and-deploy
+task_id: polish-ai-tells
 issued_by: user
-issued_at: 2026-10-08
-scope: Cross-verify and delete unreachable legacy source (src/ui, stories, unused api/auth files) with their now-orphaned tests; then deploy the web build (A2 comparison + cleanup) to OCI with rollback.
-authorization: User explicitly approved the deployment and the dead-code deletion, conditional on cross-verification that each file is unneeded (2026-10-08). Test removal limited to tests that only exercise deleted code.
+issued_at: 2026-10-09
+scope: Fix the AI-tell findings from the 2026-10-09 audit (404 page, 60-second formatting, Korean font fallback, mastery zeros, unlabeled demo data, repeated decoration, copy, comparison panel styling), verified by the advisor, then deploy web with rollback.
+authorization: User said "fix everything, get advisor verification, we can roll back anyway" (2026-10-09). Legacy UI stays untouched (user instruction 2026-10-08). Product-contract questions (winner highlighting on /compare) are flagged, not changed.
 required_docs:
   - AGENTS.md
-  - docs/plans/2026-10-08-post-unprefix-proposal.md
+  - docs/design/v2/ART_DIRECTION.md
 constraints:
-  - No new dependencies. Do not weaken tests that cover live code. Do not stage tools/week6_lab.db.
-  - Web-only release; preserve API, auth and database semantics.
+  - No new dependencies. Do not weaken tests. Do not delete the legacy src/ui or Storybook. Do not stage tools/week6_lab.db.
+  - Web-only release via infra/release/web-release.sh; preserve API/auth/DB semantics.

@@ -599,8 +599,10 @@
 
 @media (max-width: 760px) {
   .bench,
-  .bench[data-compact="true"] {
-    grid-template-rows: auto;
+  .bench[data-compact="true"],
+  .bench[data-stage-only="true"],
+  .bench[data-stage-only="true"][data-compact="true"] {
+    grid-template-rows: auto; /* stage-only (Home demo) otherwise keeps its 520px row and leaves an empty block */
   }
   .stage {
     height: auto;
