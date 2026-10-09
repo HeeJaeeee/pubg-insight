@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "polish-ai-tells",
-  "current_step_id": "pl-verify",
+  "current_task_id": null,
+  "current_step_id": null,
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -243,7 +243,7 @@
     {
       "id": "polish-ai-tells",
       "title": "Fix AI-tell findings and deploy",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "pl-a",
@@ -272,12 +272,14 @@
         {
           "id": "pl-verify",
           "title": "Gates + advisor verification",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-09-polish-release.md"
         },
         {
           "id": "pl-release",
           "title": "Commit, deploy, live verify, evidence",
-          "status": "pending"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-09-polish-release.md"
         }
       ]
     }
