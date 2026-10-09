@@ -63,12 +63,10 @@
   color: var(--v2-ink-3);
   box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
 }
-/* The shortcut hint is a developer-tool habit: show it only while the pointer rests on the field. */
+/* The shortcut hint chip is a developer-tool habit and shifted the field width on hover, so it stays
+   hidden. Ctrl/Cmd+K still focuses the field and the screen-reader hint is unchanged. */
 .kbd {
   display: none;
-}
-.form:hover:not(:focus-within) .kbd {
-  display: inline-flex;
 }
 
 .submit {

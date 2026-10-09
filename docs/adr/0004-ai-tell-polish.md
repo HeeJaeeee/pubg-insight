@@ -1,4 +1,4 @@
-﻿# ADR 0004: AI-tell polish (visual and copy corrections)
+# ADR 0004: AI-tell polish (visual and copy corrections)
 
 Status: Accepted (user chat approval 2026-10-09: "fix everything, get advisor verification, we can roll back anyway"). Rollback image: `pubg-insight-web:0a31f7df895d0377f51f0ea335820c5b098d0d94`.
 
@@ -10,12 +10,12 @@ A live audit (see the 2026-10-09 report) found unfinished-template tells. The v2
 |---|---|---|
 | Unmatched URLs render the v2 404 (`[...rest]` catch-all), distinct "match not found" state | `app/[locale]/(armory)/[...rest]/page.tsx`, match page | No contract impact |
 | Duration formatter rounds total seconds first ("13분 60초" fix) | `v2/model/player.ts`, `compare.ts`, `MatchScene.tsx` | none |
-| Korean headings/body no longer fall back to Figtree/serif (zero-specificity reset over Astryx's layer) | `v2/foundation/tokens.css` | Keeps Pretendard + Barlow stack of §typography |
+| Korean headings/body no longer fall back to Figtree (zero-specificity reset over Astryx's layer); Barlow display text now falls back to Pretendard before any system font (weapon names such as 판처파우스트 rendered in a system serif because the Barlow stack listed `system-ui` before Pretendard) | `v2/foundation/tokens.css`, `v2/foundation/fonts.ts` | Keeps Pretendard + Barlow stack of §typography |
 | `word-break: keep-all` on `.v2-root` | `tokens.css` | none |
 | All-zero survival mastery shown as "not provided"; average position 0 shown as "—" | `MasteryPanel.tsx` | Honors "missing stays null" |
 | Home M416 demo labelled "예시" | `HomeDemo.tsx`, `home.module.css` | none |
 | Spotlight cone removed from text-led heroes (Compare, Leaderboard, Match) | `Stage` `spotlight` prop, 3 scenes | ART_DIRECTION draws the spotlight on object stages (home, player, loadout), which keep it |
-| Ctrl K hint chip shown only while hovering the search field | `headerSearch.module.css` | none |
+| Ctrl K hint chip hidden (it shifted the field width by ~40px on hover); the shortcut and the screen-reader hint stay | `headerSearch.module.css` | none |
 | Home demo no longer leaves a 520px empty block on phones | `loadout.module.css` | none |
 | Comparison panel uses v2 `Button`/`Field`, no inline styles; helper copy trimmed | `ComparePanel.tsx`, `detail.module.css` | none |
 | Shorter status/helper strings | `IdentityScene.tsx`, `LoadoutBench.tsx` | ui-copy list respected |

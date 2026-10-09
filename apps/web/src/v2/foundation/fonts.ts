@@ -14,5 +14,7 @@ export const barlowCondensed = localFont({
   ],
   variable: "--v2-font-barlow",
   display: "swap",
-  fallback: ["Arial Narrow", "system-ui", "sans-serif"],
+  // Hangul must reach Pretendard before any system font (Barlow has no Hangul); Arial Narrow only
+  // stands in for the Latin glyphs while Barlow loads.
+  fallback: ["Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Arial Narrow", "sans-serif"],
 });
