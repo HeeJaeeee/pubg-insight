@@ -1,11 +1,10 @@
-task_id: polish-ai-tells
+task_id: seo-indexing-fix
 issued_by: user
-issued_at: 2026-10-09
-scope: Fix the AI-tell findings from the 2026-10-09 audit (404 page, 60-second formatting, Korean font fallback, mastery zeros, unlabeled demo data, repeated decoration, copy, comparison panel styling), verified by the advisor, then deploy web with rollback.
-authorization: User said "fix everything, get advisor verification, we can roll back anyway" (2026-10-09). Legacy UI stays untouched (user instruction 2026-10-08). Product-contract questions (winner highlighting on /compare) are flagged, not changed.
+issued_at: 2026-10-12
+scope: Fix Google Search Console indexing findings (duplicate-without-canonical, redirect, soft 404, crawled-not-indexed) and make Google show "PUBG Insight" as the site name instead of "pubginsight.com". Plan must be approved by the advisor before implementation.
+authorization: User said "task를 발급하고 수정계획을 Advisor에게 승인 받은 뒤 수행하라" (2026-10-12). Deploy is NOT authorized by this message; ask before releasing.
 required_docs:
   - AGENTS.md
-  - docs/design/v2/ART_DIRECTION.md
 constraints:
-  - No new dependencies. Do not weaken tests. Do not delete the legacy src/ui or Storybook. Do not stage tools/week6_lab.db.
-  - Web-only release via infra/release/web-release.sh; preserve API/auth/DB semantics.
+  - No new dependencies. Do not weaken tests. Legacy UI stays untouched. Do not stage tools/week6_lab.db.
+  - Web-only change; preserve API/auth/DB semantics.

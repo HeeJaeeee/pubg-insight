@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
+import { seoHeaders } from './seo';
 
 const handleLocale = createMiddleware(routing);
 
@@ -15,6 +16,11 @@ export default function proxy(request: NextRequest) {
       destination.hostname = process.env.HOSTNAME || '0.0.0.0';
       response.headers.set('x-middleware-rewrite', destination.toString());
     }
+  }
+  if (response.status < 300) {
+    const seo = seoHeaders(request.nextUrl.pathname, request.nextUrl.searchParams);
+    if (seo.link) response.headers.append('Link', seo.link);
+    if (seo.robots) response.headers.set('X-Robots-Tag', seo.robots);
   }
   return response;
 }

@@ -6,6 +6,7 @@ import { favoritesQueryOptions, historyQueryOptions, preferencesQueryOptions } f
 import { useAuthSession } from "@/api/authQuery";
 import { noticesQueryOptions } from "@/api/notices";
 import { leaderboardQueryOptions } from "@/api/product";
+import { SITE_ORIGIN } from "@/seo";
 import { comparePath, leaderboardPath, playerPath, V2_ROUTES } from "@/v2/data/paths";
 import { HomeScene, type HomeShortcut } from "@/v2/scenes/home/HomeScene";
 import { LEADERBOARD_MODE } from "@/v2/scenes/leaderboard/LeaderboardScene";
@@ -38,6 +39,19 @@ export default function V2HomePage() {
 
   return (
     <>
+      {/* Google site name: WebSite data on the home page (server-rendered HTML) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "PUBG Insight",
+            alternateName: ["PUBGInsight"],
+            url: `${SITE_ORIGIN}/`,
+          }),
+        }}
+      />
       <SiteHeader homeHref="/" utility={<AccountLinks />} />
       <main id="main-content">
         <HomeScene

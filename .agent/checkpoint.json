@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-09T06:38:11.517733+00:00",
-  "current_task_id": null,
-  "current_step_id": null,
-  "summary": "Polish release deployed and verified",
-  "evidence": [
-    ".agent/evidence/2026-10-09-polish-release.md"
-  ],
+  "created_at": "2026-10-12T05:40:47.224223+00:00",
+  "current_task_id": "seo-indexing-fix",
+  "current_step_id": "seo-release",
+  "summary": "SEO fix: alternateName, per-locale sitemap, ledger evidence corrected",
+  "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "ca1cb0700900910cb48ac04c7c0bceafd1ecc5dc76564c0789e2b87804b5fc01",
-    ".agent/workplan.json": "d9925e6a43eef757f585d5e22dd1914d1acf9c4f6612c975daf43e3a98b84736",
+    ".agent/task.yaml": "b717f936bfe94c28ee068984cf37cd34e0fe7ebb1905508ee4a27d027054485d",
+    ".agent/workplan.json": "388a0ef56630f1e539255b9cbc6f8ff2e5b4e0674b174dd1450eca553c524818",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -10907,7 +10905,7 @@
     "apps/web/src/app/[locale]/(armory)/login/page.tsx": "5bb2b1f187d94567c4a5e4613d7748dabe82b33a4fb3cbef6e598a7683680176",
     "apps/web/src/app/[locale]/(armory)/not-found.tsx": "3ba993ee210ea8588167f9cc7c4caf1bc65df6052fc9d2be1281f138e196a372",
     "apps/web/src/app/[locale]/(armory)/notices/page.tsx": "9c84f3eb5d6047c3d66e5d608fff6482ecd01ef1167ba81382fa86041aa5ef1d",
-    "apps/web/src/app/[locale]/(armory)/page.tsx": "88668629370959cc2d826ed913df481a03fc96359f266d814070d870cd11035a",
+    "apps/web/src/app/[locale]/(armory)/page.tsx": "f27412af4d07a42bd08e9ab0de0cd88c7842963d2f859ea05c4205e18ea51755",
     "apps/web/src/app/[locale]/(armory)/players/[platform]/[playerName]/matches/[matchId]/page.tsx": "5e5a8472b6a5e565ecaa3280a5c8b0b58a6114e96c45d3f7acacde5cbee0a6d6",
     "apps/web/src/app/[locale]/(armory)/players/[platform]/[playerName]/page.tsx": "6d21a58f5625e0b2c4b18b30c33fec9539aec1cec3e9b76de39435911ad2299b",
     "apps/web/src/app/[locale]/(armory)/privacy/page.tsx": "36f40dbdb84f86dfac647269c34b90308c590d2c863c36e35493b548cfab79c3",
@@ -10926,7 +10924,7 @@
     "apps/web/src/app/[locale]/lab/match/page.tsx": "f54b9d1a9329dbfb8e793dacd764813ded8166ad80551c94040f076bbf27360a",
     "apps/web/src/app/[locale]/lab/page.tsx": "5d1e8fa7abd50fefd06e06abe7b05981c1103cf88bab3b775eb8711009c8e47c",
     "apps/web/src/app/[locale]/lab/player/page.tsx": "c32d44b590885ddd432740eca5eebcbfc3cf52de0da22a100c797befcde8a4bf",
-    "apps/web/src/app/[locale]/layout.tsx": "4666f905a0419f0ff8d688a6857a60b44e6a439b36be950999fc881af0b5f40f",
+    "apps/web/src/app/[locale]/layout.tsx": "28341846480641b6aaf995b3cb9d0451f6d881f043695459aa28c0356bda0036",
     "apps/web/src/app/[locale]/not-found.tsx": "502e94621d1530b364f820b57fba4a9dc0905517eee335f51aabd0e7d0767244",
     "apps/web/src/app/api/account/ban-notice/route.ts": "57b6dcf563847900f10ab09a0d78c8bf8673aa53752f99740201737a8071a1c7",
     "apps/web/src/app/api/account/set-password/route.ts": "0f20813f775e87837a9557e89c56f844bb76037de0577cb7a8ee25c7fc95f166",
@@ -10937,6 +10935,8 @@
     "apps/web/src/app/global-error.tsx": "be97c7d09f519c5e5ecdd58e335816222fa7a8c33a08cfea8182c007ae2aee3b",
     "apps/web/src/app/icon.svg": "f905d57da103acc916a9bf83267145c6d3e60980fe29f2445c832b4595359d4a",
     "apps/web/src/app/manifest.webmanifest": "d21f615fab73a787b90a4006d9e535db3b891068be97beab0f714eaaf52debd4",
+    "apps/web/src/app/robots.ts": "fbeae3611ee058b34d55eba254ba16ecd5e96c6ba89949258b184156254eb583",
+    "apps/web/src/app/sitemap.ts": "27e03f2683fafd9eb39fc2cf517556575e68b127e018e6eb3dc9123c2745110c",
     "apps/web/src/auth/abuse.ts": "25500882abb0279f345f886e81d4b449f57f854cade3a16a20bf48033678e3db",
     "apps/web/src/auth/account-lifecycle.ts": "fec2bba0489acf1d23ee40ac2bce0997d8a4c404a0ac453e8e49ed13cebf0861",
     "apps/web/src/auth/admin.ts": "843fb09b2cc215a3d01865cb1789123cf2a0250cea72208a16d1687329f12480",
@@ -10964,7 +10964,7 @@
     "apps/web/src/i18n.ts": "45a1b4e2d73bfb883cc1905668095d9334a490477b7fb45febf6e12d77b57753",
     "apps/web/src/i18n/messageKey.ts": "fbc1e795d2b464e456a16910b9bea6485053cff8a4ad21e24b575a4349f1f0f1",
     "apps/web/src/i18n/navigation.ts": "d331c4db4446206456a309f2a852f361187b6e5b26b608704cecdac07cd421ce",
-    "apps/web/src/i18n/routing.ts": "294efedd43fa61264a0a573d6037f9aa44527527b59431c3714fabf1a9dde8dd",
+    "apps/web/src/i18n/routing.ts": "bc2e96b78061c8966b2a5e2a8077891c025691ad823ce6ce59c133d3e434c8cc",
     "apps/web/src/i18n/useTranslations.ts": "6506b2c33140ad48a17f8314f9c526e01eccf287ff32c4ddc497b6050e28f7eb",
     "apps/web/src/legal/versions.ts": "b66c0dea25cbdac465d2d320d1ed31cb8c1e09c054bc025d8ed6653d93d5be60",
     "apps/web/src/messages/en.json": "9a98fb8f9bde813ca024473228f523747a520c7d425594b5d4c90b24363f0c80",
@@ -10981,7 +10981,8 @@
     "apps/web/src/motion/v2/gsap.ts": "0e97356a30dc148431da49f47c57c6dc3146ce0e8a6039b7c018adcd5713df6e",
     "apps/web/src/motion/v2/index.ts": "3859dc1ec28830633de8c11af9bb7077c457e190b34b108a42962f39a431b865",
     "apps/web/src/motion/v2/viewTransition.tsx": "eff7d78fa52e4665d5e98bb0c65251e980dc92ef6aef3e73849d2ab399e73b8f",
-    "apps/web/src/proxy.ts": "cc4d8acbeea84d9ab6412b6749d3e6aeb4538a3747e2e837d4b6fa550c3dc5a3",
+    "apps/web/src/proxy.ts": "ad3c16ad69d7b0e41540c992664db5d157f6cfb4c838d1b9fb7f6211e84daaa0",
+    "apps/web/src/seo.ts": "423c83473b1eef16c92a0b0427bc5a6d9c418b41b013f57d09f020e91e8e1b0b",
     "apps/web/src/stories/AccountPersistence.stories.tsx": "585ff9ed7ef71cf631bc73e65835f5da1ba3d755434e2ff9e49c0560695c3e1a",
     "apps/web/src/stories/Phase5VerticalSlice.stories.tsx": "e55b3928b090fcb2b34c066f95cb58dbe8aec219c9d306aabd0702b7fc285e0e",
     "apps/web/src/stories/Phase7DetailedStatistics.stories.tsx": "08f40991e3cfe4fd3d57438b1abdab7f9825ab37db54080d44edd5537448db47",
@@ -11351,6 +11352,7 @@
     "apps/web/tests/v2/registry.test.ts": "d2a9c7f89c23c1150798603f10179ee7d59f451cf1f48f410bed45a3dd17ddcf",
     "apps/web/tests/v2/round6.test.ts": "451ad88054f393d30cfbed20d8f438bd1d9f3a34ba5d18d0e69aa19311e9b035",
     "apps/web/tests/v2/round8.test.ts": "ab31292fac185acf87a80a82cd9be18dad4c9a63017fba0a840abc57e1ad54fd",
+    "apps/web/tests/v2/seo.test.ts": "a3db322f5b2bcebcda8dbba5dc02a8407c789f3d88d5858d854289317b0baa11",
     "apps/web/tests/v2/sync-status.test.ts": "628937ff637745758d8db28a1892b98397ca51a4d625dc97aa4dc6c89b5e1642",
     "apps/web/tests/v2/ui-copy.test.ts": "92e3425c96ece19d15e01195a70caa56e8143505114dd93ee07171ad59f49759",
     "apps/web/tests/visual/__snapshots__/foundation.spec.ts/foundation-1024-dark.png": "6a99774ebca309ed5ebadc0b5f8ba63cb1049156e4d59924a8ef52599b62eaa3",
@@ -11646,5 +11648,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "0e6b04340a2a6eba05034c5e457126ecc9b1dbc8c3fb3681221b6d8bdc01d23c"
+  "manifest_digest": "ecfbee8c1e1b4d275ad72ff896fdd8b03724a20da2ea65aa2a2239b194be9d96"
 }

@@ -5,4 +5,6 @@ export const routing = defineRouting({
   defaultLocale: "ko",
   localePrefix: "as-needed",
   localeDetection: false,
+  // next-intl's hreflang header uses the proxy's http:// origin; src/seo.ts emits https canonical + hreflang
+  alternateLinks: false,
 });

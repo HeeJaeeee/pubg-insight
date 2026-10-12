@@ -12,10 +12,14 @@ import { UIProvider } from "@/ui/providers";
 import { resolvePersistedThemeMode } from "@/ui/server-theme";
 import { THEME_INIT_SCRIPT } from "@/ui/theme";
 import { locales } from "@/i18n";
+import { SITE_ORIGIN } from "@/seo";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: "PUBG Insight",
+  applicationName: "PUBG Insight",
   description: "PUBG player, match, weapon, and attachment analytics",
+  openGraph: { siteName: "PUBG Insight", type: "website" },
 };
 
 export default async function RootLayout({

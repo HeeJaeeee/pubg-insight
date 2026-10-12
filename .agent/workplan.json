@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": null,
-  "current_step_id": null,
+  "current_task_id": "seo-indexing-fix",
+  "current_step_id": "seo-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -280,6 +280,36 @@
           "title": "Commit, deploy, live verify, evidence",
           "status": "done",
           "evidence": ".agent/evidence/2026-10-09-polish-release.md"
+        }
+      ]
+    },
+    {
+      "id": "seo-indexing-fix",
+      "title": "Fix Search Console indexing findings and Google site name",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "seo-plan",
+          "title": "Write plan, get advisor approval",
+          "status": "done",
+          "evidence": "advisor approved with changes (proxy-based canonical; player index choice = user: allow)"
+        },
+        {
+          "id": "seo-impl",
+          "title": "Implement robots/sitemap/canonical/noindex/site-name JSON-LD with tests",
+          "status": "done",
+          "evidence": "src/seo.ts, proxy.ts, routing.ts alternateLinks:false, app/robots.ts, app/sitemap.ts, layout metadata, home WebSite JSON-LD, tests/v2/seo.test.ts"
+        },
+        {
+          "id": "seo-verify",
+          "title": "Run tsc and vitest (local next build/start blocked by SWC ACL; Docker build is the build gate)",
+          "status": "done",
+          "evidence": "tsc 0; vitest 598/598; only tests/product/asset-cache-policy.test.ts unloadable (loads untouched next.config.ts; SWC native binding refused by profile ACL)"
+        },
+        {
+          "id": "seo-release",
+          "title": "Commit; on user approval deploy via web-release.sh (docker buildx = build gate); live probes as rollback criteria; write evidence",
+          "status": "pending"
         }
       ]
     }
