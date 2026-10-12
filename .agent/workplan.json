@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "seo-indexing-fix",
-  "current_step_id": "seo-release",
+  "current_task_id": null,
+  "current_step_id": null,
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -286,7 +286,7 @@
     {
       "id": "seo-indexing-fix",
       "title": "Fix Search Console indexing findings and Google site name",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "seo-plan",
@@ -309,9 +309,11 @@
         {
           "id": "seo-release",
           "title": "Commit; on user approval deploy via web-release.sh (docker buildx = build gate); live probes as rollback criteria; write evidence",
-          "status": "pending"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-12-seo-release.md"
         }
-      ]
+      ],
+      "evidence": ".agent/evidence/2026-10-12-seo-release.md (deployed and verified on OCI)"
     }
   ]
 }
