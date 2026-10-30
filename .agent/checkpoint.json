@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-30T02:58:26.939156+00:00",
+  "created_at": "2026-10-30T04:52:36.151168+00:00",
   "current_task_id": null,
   "current_step_id": null,
-  "summary": "home-preview-carousel done locally (advisor fixes); tsc 0, vitest 601/601; not committed/deployed",
-  "evidence": [
-    "docs/design/P18_PROGRESS.md"
-  ],
+  "summary": "home-preview-release done: web bacc1ab live, private GitHub repo created with portfolio README",
+  "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "ebda67befaa2f4e56a63d57f5c424dfac4ecea88215d9b982c711eee3ec0780f",
-    ".agent/workplan.json": "c118adf81ea51557f3fac2a41aa633d3fac1059a942be16e516091621804643d",
+    ".agent/task.yaml": "34ffa42694ab883b6a989e82c5039f3f80a13e1c009db9f9d58418eb332c55c0",
+    ".agent/workplan.json": "68454f08c31e3a232a5b7bf1a502f13f1c37d72b12fa9267d08fc817dd83dc78",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -19,7 +17,7 @@
     ".python-version": "bb43f1441e57d9e313426a0cfcc2eac2a3d42b6dcf0e3b9c01add36258c4cb3a",
     "AGENTS.md": "7c6dbdc28acd71c3b318eacc1d79b67b1a33396e36f2c91a59b847c1fb862bd2",
     "PUBG_Insight_EXECUTION_PROTOCOL_v1.0.md": "030fe918f438fedc5f688350250ec8501ac8d431b358729cb8dee1a67c848ac1",
-    "README.md": "78470f24c655d0d3dacdf4774b8f1160056a7f641770248504ccc61b989989fd",
+    "README.md": "7d3fd133feedca05a7fc25b5c3966bf752f7497fd327fd36d3b5a83554e42790",
     "apps/web/.storybook/main.ts": "5b8209f79973a3d5d6cd4946add1e547e5147566db2145f69f20c4a1461b6b85",
     "apps/web/.storybook/preview.tsx": "6763e75d72274d219a52d2f06bed3ca3c172bc60bf7de8e12fe20bd69894f757",
     "apps/web/AGENTS.md": "ec1b6e023814ae1a510b02ea62229e5eb035d75e39e3335d5ea7f5ce5654d567",
@@ -11541,6 +11539,10 @@
     "docs/quality/V2_I18N_RECOVERY.md": "5a3fc8fc67b02828f78b2ebb16840e0d4a1e3d5e5e3f0cc35207d7bf7a9ead68",
     "docs/quality/V2_MATRIX_REAUDIT.md": "fbb6f7e478dabdcfe6cf21128dd536f737cbd9caca2aa8ae1b43f7d492cc6b11",
     "docs/quality/VISUAL_QA.md": "4de2df11cbf34c42038c51813d8cf1548ac71934dc2efe1caa7a011439ae6b2d",
+    "docs/readme/home-part-dialog.png": "39340ba98a32aac2e08ed6f2ac426348b7ffde3ed767a163d00a9ba5c49cfbdc",
+    "docs/readme/home-parts.png": "74496e11a51f94bbc39e2c4fe7441c6cd1222c2eed08a96faa01b1bfa21c0352",
+    "docs/readme/home-replay.png": "dacefb10d4f61da193fb0ee49893e229db7609778f28f342551cc05c08db5474",
+    "docs/readme/mobile-home.png": "fd98f0a78fd38e6b2294b25169ea693e4e5ff69ba6c295afea509d4d6e68dc18",
     "docs/superpowers/plans/2026-09-09-persistent-agent-continuation.md": "d3962e7c31516ebdd181e391867c60a70ffb00ca7095d96a9eb3efc82e3b15c0",
     "docs/superpowers/plans/2026-09-09-phase1-architecture-data-api-freeze.md": "0b8bb1c3799b8c9a65545f78e70d81a2597b70ed6ab13785187eee37bdc844e4",
     "docs/superpowers/plans/2026-09-10-phase2-ui-motion-foundation.md": "0d3c630e12f6b12c9751cc36ebe8a20b4dd8e0c89095b0a93b9f83cac7e03bd2",
@@ -11663,5 +11665,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "7a7725272136c63ae2a30e449cfee86ad20b67e42868b6ae0b665492218459c9"
+  "manifest_digest": "249c9f1c36e29b4071e0b26159aee5267fbcb3e28fb72a0e849dce9f5643ba65"
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "home-preview-release",
-  "current_step_id": "hr-repo",
+  "current_task_id": null,
+  "current_step_id": null,
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -440,7 +440,7 @@
     {
       "id": "home-preview-release",
       "title": "Commit + deploy home preview; publish project to new private GitHub repo with portfolio README",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "hr-commit",
@@ -469,12 +469,13 @@
         {
           "id": "hr-repo",
           "title": "Create private GitHub repo, push full history, set description/topics",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "https://github.com/HeeJaeeee/pubg-insight PRIVATE, full history pushed (main a3aa624), description/homepage/15 topics set"
         },
         {
           "id": "hr-checkpoint",
           "title": "handoff, checkpoint, verify-state CHECKPOINT_MATCH",
-          "status": "pending"
+          "status": "done"
         }
       ]
     }
