@@ -11,6 +11,8 @@ import { HomeHub, type HomeHubProps } from "@/v2/scenes/home/HomeHub";
 import styles from "@/v2/scenes/home/home.module.css";
 import type { Notice } from "@/api/notices";
 import { NoticeStrip } from "@/v2/scenes/notices/NoticesScene";
+import type { PatchNote } from "@/api/patchNotes";
+import { PatchNoteStrip } from "@/v2/scenes/patchnotes/PatchNotesScene";
 import { useRouter } from "@/i18n/navigation";
 
 export interface HomeShortcut {
@@ -25,6 +27,8 @@ export interface HomeSceneProps extends HomeHubProps {
   shortcuts?: HomeShortcut[];
   /** Latest published notice (pinned first); shown as a one-line strip. */
   notice?: { item: Notice | null | undefined; href: string };
+  /** Latest published patch note; shown as a one-line strip. */
+  patchNote?: { item: PatchNote | null | undefined; href: string };
 }
 
 const SHORTCUT_LABEL: Record<HomeShortcut["kind"], string> = {
@@ -33,7 +37,7 @@ const SHORTCUT_LABEL: Record<HomeShortcut["kind"], string> = {
   recent: "최근",
 };
 
-export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref, notice }: HomeSceneProps) {
+export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref, notice, patchNote }: HomeSceneProps) {
     const t = useTranslations();
   const router = useRouter();
   const scope = useRef<HTMLDivElement>(null);
@@ -131,6 +135,7 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
       </section>
 
       {notice ? <NoticeStrip notice={notice.item} href={notice.href} /> : null}
+      {patchNote ? <PatchNoteStrip note={patchNote.item} href={patchNote.href} /> : null}
 
       <HomeHub leaderboard={leaderboard} compareHref={compareHref} />
     </div>

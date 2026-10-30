@@ -2,7 +2,7 @@
 export const SITE_ORIGIN = "https://pubginsight.com";
 
 /** Locale-less paths that belong in search results (and the sitemap). */
-export const INDEXABLE_PATHS = ["/", "/leaderboards", "/notices", "/compare", "/terms", "/privacy"] as const;
+export const INDEXABLE_PATHS = ["/", "/leaderboards", "/notices", "/patch-notes", "/compare", "/terms", "/privacy"] as const;
 
 const PLAYER = /^\/players\/[^/]+\/[^/]+$/;
 // account/auth utility pages (many ?next= variants) and per-match pages (unbounded, thin)

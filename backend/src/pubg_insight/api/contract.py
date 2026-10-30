@@ -595,10 +595,10 @@ class PatchNoteItem(BaseModel):
     source_url: str
     published_on: str
     status: Literal["published", "review"]
-    sections: list[str] = Field(default_factory=list)
-    changes: list[PatchChangeItem] = Field(default_factory=list)
-    # administrator view only: official lines the rules could not structure
-    unparsed: list[str] = Field(default_factory=list)
+    sections: list[str]
+    changes: list[PatchChangeItem]
+    # administrator view only (empty on public reads): official lines the rules could not structure
+    unparsed: list[str]
 
 
 class PatchNotesResponse(BaseModel):

@@ -1,6 +1,6 @@
-# Patch notes implementation (in progress)
+# Patch notes (implementation done locally, deploy pending approval)
 Status: PARTIAL
-Web 8cf1517 live (replay-slide arrows aligned to map, live-checked).
-Done: ADR-0005, DATA_DEFINITIONS patch-note section, rules-only extractor backend/src/pubg_insight/patchnotes/extract.py with golden fixtures + tests (5/5, mypy strict, ruff).
-NEXT EXACT STEP: pn-backend - fetch module (Steam discovery, pubg.com/ko fetch, host allowlist, size cap), Alembic 0009 app.patch_notes + app.patch_note_changes, repository, RQ periodic job, GET /api/v1/patch-notes, admin review endpoint.
-Backend/DB deploy NOT approved yet: write backend release + rollback procedure and ask.
+Backend: extractor, source, sync service, Alembic 20261031_0009, API (public + admin review/approve), CLI sync; tests 20/20 targeted, ops 105/105. Full backend pytest hangs locally (needs Postgres/Redis), not a regression signal.
+Web: /patch-notes, /admin/patch-notes, home strip, nav link, sitemap; tsc 0, vitest 601/601.
+Release: infra/release/backend-release.sh + patchnotes systemd timer. Order: backend release (migrate 0009) -> web release -> install timer -> run sync once.
+NEXT EXACT STEP: ask user to approve backend+DB deploy.

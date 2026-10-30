@@ -1,0 +1,11 @@
+[Unit]
+Description=Sync PUBG Insight official patch notes every 6 hours
+
+[Timer]
+OnCalendar=*-*-* 00/6:20:00 Asia/Seoul
+RandomizedDelaySec=10min
+Persistent=true
+Unit=pubg-insight-patchnotes.service
+
+[Install]
+WantedBy=timers.target

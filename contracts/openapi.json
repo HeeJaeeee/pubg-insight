@@ -3723,7 +3723,10 @@
           "title",
           "source_url",
           "published_on",
-          "status"
+          "status",
+          "sections",
+          "changes",
+          "unparsed"
         ],
         "title": "PatchNoteItem"
       },

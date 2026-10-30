@@ -1033,11 +1033,11 @@ export interface components {
              */
             status: "published" | "review";
             /** Sections */
-            sections?: string[];
+            sections: string[];
             /** Changes */
-            changes?: components["schemas"]["PatchChangeItem"][];
+            changes: components["schemas"]["PatchChangeItem"][];
             /** Unparsed */
-            unparsed?: string[];
+            unparsed: string[];
         };
         /** PatchNotesResponse */
         PatchNotesResponse: {

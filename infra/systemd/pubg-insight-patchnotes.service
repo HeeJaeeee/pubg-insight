@@ -1,0 +1,10 @@
+[Unit]
+Description=PUBG Insight official patch-note sync (ADR-0005)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/bin/docker exec pubg-insight-worker-1 /app/.venv/bin/python -m pubg_insight.patchnotes.sync

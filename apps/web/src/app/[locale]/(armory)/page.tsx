@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { favoritesQueryOptions, historyQueryOptions, preferencesQueryOptions } from "@/api/account";
 import { useAuthSession } from "@/api/authQuery";
 import { noticesQueryOptions } from "@/api/notices";
+import { patchNotesQueryOptions } from "@/api/patchNotes";
 import { leaderboardQueryOptions } from "@/api/product";
 import { SITE_ORIGIN } from "@/seo";
 import { comparePath, leaderboardPath, playerPath, V2_ROUTES } from "@/v2/data/paths";
@@ -24,6 +25,8 @@ export default function V2HomePage() {
   const board = useQuery(leaderboardQueryOptions(shard, LEADERBOARD_MODE));
   const notices = useQuery(noticesQueryOptions());
   const latest = notices.data?.items?.[0] ?? null;
+  const patches = useQuery(patchNotesQueryOptions());
+  const latestPatch = patches.data?.items?.[0] ?? null;
 
   const shortcuts: HomeShortcut[] = [];
   const def = preferences.data?.default_player;
@@ -65,6 +68,7 @@ export default function V2HomePage() {
           }}
           compareHref={comparePath}
           notice={{ item: latest, href: latest ? `${V2_ROUTES.notices}?id=${encodeURIComponent(latest.notice_id)}` : V2_ROUTES.notices }}
+          patchNote={{ item: latestPatch, href: latestPatch ? `${V2_ROUTES.patchNotes}?id=${encodeURIComponent(latestPatch.news_id)}` : V2_ROUTES.patchNotes }}
         />
       </main>
       <SiteFooter />

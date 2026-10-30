@@ -11,10 +11,11 @@ import styles from "@/v2/shell/shell.module.css";
 export interface SiteNav {
   leaderboard: string;
   compare: string;
+  patchNotes?: string;
 }
 
 /** Real product routes. */
-export const V2_NAV: SiteNav = { leaderboard: "/leaderboards", compare: "/compare" };
+export const V2_NAV: SiteNav = { leaderboard: "/leaderboards", compare: "/compare", patchNotes: "/patch-notes" };
 /** Lab mirrors (fixtures only). */
 export const LAB_NAV: SiteNav = { leaderboard: "/lab/leaderboard", compare: "/lab/compare" };
 
@@ -44,6 +45,11 @@ export function SiteHeader({ homeHref = "/", center, utility, nav = V2_NAV }: Si
             {t("리더보드")}</Link>
           <Link href={nav.compare} aria-current={current(nav.compare)}>
             <span className={styles.navLong}>{t('플레이어')}{' '}</span>{t("비교")}</Link>
+          {nav.patchNotes ? (
+            <Link href={nav.patchNotes} aria-current={current(nav.patchNotes)}>
+              {t("패치노트")}
+            </Link>
+          ) : null}
         </nav>
       ) : null}
       {center ? <div className={styles.center}>{center}</div> : null}
