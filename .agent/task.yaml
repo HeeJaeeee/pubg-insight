@@ -2,7 +2,7 @@ task_id: patch-notes
 issued_by: user
 issued_at: 2026-10-31
 scope: (1) Ship the home arrow alignment (commit, push, web deploy, live check). (2) Start implementing patch-note ingest + rules-only summary + buff/nerf detection per docs/plans/2026-10-30-patch-notes-plan.md (D1 rules-only, D2 auto-publish validated / rest to admin review, D3 weapons+attachments).
-authorization: User 2026-10-31 "둘 다 승인, 배포하고 패치노트 구현 시작해". Covers commit/push/web deploy of the arrow change (OCI host/key per memory oci-ssh-access) and starting patch-note implementation. Backend/DB deploy of patch notes is NOT yet approved; show procedure and ask first.
+authorization: User 2026-10-31 "둘 다 승인, 배포하고 패치노트 구현 시작해". Covers commit/push/web deploy of the arrow change (OCI host/key per memory oci-ssh-access) and starting patch-note implementation. Backend/DB deploy approved by the user 2026-10-31 after reviewing the pre-deploy report ("승인, 배포 진행"): backend-release.sh (migration 20261031_0009), then web release, then install the patch-note timer and run one sync. User confirmed admin (2FA) access works.
 required_docs:
   - AGENTS.md
   - docs/plans/2026-10-30-patch-notes-plan.md

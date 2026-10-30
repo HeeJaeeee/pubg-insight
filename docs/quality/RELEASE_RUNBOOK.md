@@ -400,3 +400,13 @@ Production runs 9d869022645607db3a1ef96c21e640b790d9703.
 - Fixes Footer text line breaking.
 - Setup next-intl infrastructure for full site translation.
 - Added English locale dictionary and Language selector to Footer.
+
+## Patch notes release (2026-10-31 KST)
+
+Production runs `e83bcec9dc605a83502a1d6d95dc432990e5b7d3` (backend and web).
+
+- Backend via `infra/release/backend-release.sh` (first use): host ARM64 build, fresh OCI daily backup verified to have run, Alembic `20260929_0008` → `20261031_0009` (additive `app.patch_notes`), api + workers recreated, smoke and anonymous-401 admin checks, PostgreSQL/Redis/web identity unchanged.
+- Web via `infra/release/web-release.sh`.
+- `pubg-insight-patchnotes.timer` installed (every 6 h); runs `python -m pubg_insight.patchnotes.sync` inside `pubg-insight-worker-1`.
+- Trivy not run (not installed on the host).
+- Rollback: `PUBG_INSIGHT_IMAGE_TAG=e69e65a` for api/worker, web image `8cf1517…`; `app.patch_notes` can stay (older images ignore it). Disable the timer with `systemctl disable --now pubg-insight-patchnotes.timer`.

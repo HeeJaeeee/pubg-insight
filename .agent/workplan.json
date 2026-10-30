@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes",
-  "current_step_id": "pn-release",
+  "current_task_id": null,
+  "current_step_id": null,
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -532,7 +532,7 @@
     {
       "id": "patch-notes",
       "title": "Patch note ingest, summary, buff/nerf detection",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "pn-decide",
@@ -567,8 +567,8 @@
         {
           "id": "pn-release",
           "title": "Backend release + rollback procedure; deploy",
-          "status": "in_progress",
-          "evidence": "infra/release/backend-release.sh (build, OCI backup, forward-only alembic, api+worker swap, smoke, auto-rollback), infra/systemd/pubg-insight-patchnotes.{service,timer}; awaiting user deploy approval; pre-approval review: prod backend source == local except unreleased case-insensitive player lookup (made duplicate-safe + test); prod alembic 20260929_0008 asserted; live dry-run of first sync: 43.2 auto (none), 43.1 auto (11 rows verified), 42.3 review; attribution fixes (weapon reset per stat label, no section title as weapon) + tests 12/12; script: backup ConditionResult/ExecMainStatus, anon 401 checks; contract check 0. Admin 2FA status unknown (runbook: Google-only admin cannot enable 2FA) -> ask user"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-31-patch-notes-release.md"
         }
       ]
     },
@@ -582,6 +582,18 @@
           "title": "previewBar[data-narrow] uses --demo-map",
           "status": "done",
           "evidence": "tsc 0, home-preview test 2/2; not committed/deployed (awaiting approval)"
+        }
+      ]
+    },
+    {
+      "id": "patch-notes-followups",
+      "title": "Patch-note follow-ups: loadout badge, weapon renders on /patch-notes (P18), Trivy on host, before/after usage stats",
+      "status": "pending",
+      "steps": [
+        {
+          "id": "pnf-scope",
+          "title": "User decides which follow-ups to do",
+          "status": "pending"
         }
       ]
     }
