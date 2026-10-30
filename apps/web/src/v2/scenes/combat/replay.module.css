@@ -327,7 +327,7 @@
 }
 .replay[data-demo] .map {
   pointer-events: none;
-  width: min(100%, 560px, calc(100dvh - 280px));
+  width: 100%;
 }
 .replay[data-demo] .controls {
   grid-template-columns: auto minmax(0, 1fr) auto;

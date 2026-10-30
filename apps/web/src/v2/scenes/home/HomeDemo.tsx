@@ -4,7 +4,7 @@ import { useTranslations } from "@/i18n/useTranslations";
 
 
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import type { AttachmentAnalyticsCollection, WeaponAnalytics } from "@/api/product";
 import { resolveWeapon } from "@/v2/assets/registry";
@@ -13,9 +13,15 @@ import { AttachmentDetail, LoadoutBench } from "@/v2/scenes/player/LoadoutBench"
 import demo from "@/v2/scenes/home/demo-m416.json";
 import styles from "@/v2/scenes/home/home.module.css";
 
+const CARD_WIDTH = 320;
+const GAP = 8;
+
+type Placement = { left: number; width: number; top?: number; bottom?: number; originX: number };
+
 /**
  * Home demonstration: the real Loadout bench for M416 on example numbers. Nothing moves on its
- * own; clicking a part opens its analysis in a modal layer above the page (native <dialog>).
+ * own; clicking a part grows a small analysis card out of that part (non-modal, no backdrop,
+ * kept inside the demo). Esc, an outside click or the same part again closes it.
  */
 export function HomeDemo() {
     const t = useTranslations();
@@ -44,23 +50,82 @@ export function HomeDemo() {
     () => buildAttachmentSlots(attachments).flatMap((g) => g.choices).find((c) => c.identity.id === selected) ?? null,
     [attachments, selected],
   );
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [place, setPlace] = useState<Placement | null>(null);
+
+  // chip and narrow-screen rail render the same part twice; use the one that is laid out
+  const anchor = useCallback(() => {
+    const pressed = [...(rootRef.current?.querySelectorAll<HTMLButtonElement>('button[aria-pressed="true"]') ?? [])];
+    return pressed.find((b) => b.getClientRects().length > 0) ?? pressed[0] ?? null;
+  }, []);
+
+  const close = useCallback(
+    (refocus: boolean) => {
+      const part = anchor();
+      setSelected(null);
+      if (refocus) part?.focus();
+    },
+    [anchor],
+  );
+
+  // top-edge parts open the card downward, every other part upward, so it stays over the stage
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!choice || !root) {
+      setPlace(null);
+      return;
+    }
+    const measure = () => {
+      const part = anchor();
+      if (!part) return setPlace(null);
+      const r = root.getBoundingClientRect();
+      const b = part.getBoundingClientRect();
+      const width = Math.min(CARD_WIDTH, r.width);
+      const center = b.left + b.width / 2 - r.left;
+      const left = Math.min(Math.max(center - width / 2, 0), r.width - width);
+      const down = part.closest("[data-chip-edge]")?.getAttribute("data-chip-edge") === "top";
+      setPlace({
+        left,
+        width,
+        originX: center - left,
+        ...(down ? { top: b.bottom - r.top + GAP } : { bottom: r.bottom - b.top + GAP }),
+      });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [choice, anchor]);
+
   useEffect(() => {
-    const d = dialogRef.current;
-    if (!d) return;
-    if (choice && !d.open) d.showModal();
-    else if (!choice && d.open) d.close();
-  }, [choice]);
+    if (!choice) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close(true);
+    };
+    const onDown = (e: PointerEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (!target || cardRef.current?.contains(target)) return;
+      // a part button toggles by itself (same part closes, another part switches)
+      if (rootRef.current?.contains(target) && target.closest("button[aria-pressed]")) return;
+      close(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [choice, close]);
 
   return (
-    <div className={styles.demo}>
+    <div ref={rootRef} className={styles.demo}>
       <div className={styles.demoHead}>
         <div>
           <span className={styles.demoName}>{t(weapon.identity.name)}</span>
           <span className={styles.demoClass}>{t(weapon.identity.classLabel ?? "")}</span>
           <span className={styles.demoSample} title={t("검색 전에 보여 주는 예시 데이터입니다．")}>{t("예시")}</span>
         </div>
-        <span className={styles.demoHint}>{t("파츠를 눌러 분석 보기")}</span>
       </div>
 
       <LoadoutBench
@@ -73,32 +138,28 @@ export function HomeDemo() {
         focus={null}
       />
 
-      <dialog
-        ref={dialogRef}
-        className={styles.partDialog}
-        aria-label={choice ? t("{v0} 파츠 분석", { v0: t(choice.identity.name) }) : undefined}
-        onClose={() => setSelected(null)}
-        // a click on the backdrop lands on the <dialog> element itself
-        onClick={(e) => {
-          if (e.target === e.currentTarget) e.currentTarget.close();
-        }}
-      >
-        {choice ? (
-          <div className={styles.partDialogBody}>
-            <div className={styles.partDialogHead}>
-              <span className={styles.demoSample}>{t("예시")}</span>
-              <span>{t("M416 장착 시 기록")}</span>
-              <form method="dialog">
-                <button type="submit" className={styles.partDialogClose} aria-label={t("닫기")}>
-                  ×
-                </button>
-              </form>
-            </div>
-            <AttachmentDetail choice={choice} weapon={weapon} />
-            <p className={styles.partDialogNote}>{t("검색하면 내 최근 32경기로 같은 분석을 보여 줍니다．")}</p>
-          </div>
-        ) : null}
-      </dialog>
+      {choice && place ? (
+        <div
+          key={choice.identity.id}
+          ref={cardRef}
+          role="dialog"
+          aria-label={t("{v0} 파츠 분석", { v0: t(choice.identity.name) })}
+          className={styles.partPop}
+          data-dir={place.top != null ? "down" : "up"}
+          style={{
+            left: place.left,
+            width: place.width,
+            top: place.top,
+            bottom: place.bottom,
+            transformOrigin: `${place.originX}px ${place.top != null ? "top" : "bottom"}`,
+          }}
+        >
+          <button type="button" className={styles.partPopClose} aria-label={t("닫기")} onClick={() => close(true)}>
+            ×
+          </button>
+          <AttachmentDetail choice={choice} weapon={weapon} />
+        </div>
+      ) : null}
     </div>
   );
 }

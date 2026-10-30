@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": null,
-  "current_step_id": null,
+  "current_task_id": "home-preview-polish",
+  "current_step_id": "hpp-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -476,6 +476,93 @@
           "id": "hr-checkpoint",
           "title": "handoff, checkpoint, verify-state CHECKPOINT_MATCH",
           "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "home-preview-polish",
+      "title": "Home preview: drop hint copy, fit title/controls to map width, part popover anchored at the part",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "hpp-copy",
+          "title": "Remove demo hint/explanatory copy",
+          "status": "done",
+          "evidence": "demo hints, card footnote/label removed; unused i18n keys dropped"
+        },
+        {
+          "id": "hpp-layout",
+          "title": "Replay slide: title + controls sized to the map; smaller demo area",
+          "status": "done",
+          "evidence": ".replayDemo shares --demo-map width (title/map/controls); demo map width 100%; title clamp + nowrap"
+        },
+        {
+          "id": "hpp-popover",
+          "title": "Part analysis as anchored popover (animated from the part, no backdrop)",
+          "status": "done",
+          "evidence": "HomeDemo: non-modal role=dialog card anchored at visible pressed part, up/down by chip edge, clamped to .demo, 200ms grow-in (none under reduced motion), Esc/outside/same-part close"
+        },
+        {
+          "id": "hpp-verify",
+          "title": "tsc + vitest; checkpoint (commit/deploy only after user approval)",
+          "status": "done",
+          "evidence": "tsc 0; vitest 601/601 (asset-cache-policy SWC binding pre-existing). Not committed/deployed: awaiting user approval; no local browser (SWC ACL)"
+        },
+        {
+          "id": "hpp-release",
+          "title": "Commit, push, deploy web, live check, refresh README screenshot",
+          "status": "in_progress"
+        }
+      ]
+    },
+    {
+      "id": "patch-notes-plan",
+      "title": "Plan: patch note auto-ingest, summary, buff/nerf detection (advisor plan, no implementation)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "pn-plan",
+          "title": "Advisor plan recorded in docs/plans",
+          "status": "done",
+          "evidence": "docs/plans/2026-10-30-patch-notes-plan.md (Step 0 measured: robots allow, ids 11136/11057/10885..., mixed change formats)"
+        }
+      ]
+    },
+    {
+      "id": "patch-notes",
+      "title": "Patch note ingest, summary, buff/nerf detection",
+      "status": "pending",
+      "steps": [
+        {
+          "id": "pn-decide",
+          "title": "User decisions D1 (rules vs +Claude API), D2 (auto-publish vs review), D3 (scope)",
+          "status": "in_progress",
+          "evidence": "D2 approved (auto-publish validated, rest to review); D3 adopted (weapons+attachments only); D1 open: user asks for free built-in AI with guaranteed-accurate summary"
+        },
+        {
+          "id": "pn-adr",
+          "title": "ADR-0005 + DATA_DEFINITIONS (PatchChange, stat polarity)",
+          "status": "pending"
+        },
+        {
+          "id": "pn-golden",
+          "title": "Golden set from 43.1/42.3 + HTML fixtures",
+          "status": "pending"
+        },
+        {
+          "id": "pn-backend",
+          "title": "Fetch/parse/extract/validate/DB/API",
+          "status": "pending"
+        },
+        {
+          "id": "pn-ui",
+          "title": "/patch-notes, home strip, loadout badge",
+          "status": "pending"
+        },
+        {
+          "id": "pn-release",
+          "title": "Backend release + rollback procedure; deploy",
+          "status": "pending"
         }
       ]
     }

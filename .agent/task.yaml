@@ -1,10 +1,11 @@
-task_id: home-preview-release
+task_id: home-preview-polish
 issued_by: user
 issued_at: 2026-10-30
-scope: Commit the home-preview-carousel work, deploy web to OCI (also ships 414f696 replay-marker-tune), then create a NEW PRIVATE GitHub repository containing this whole project, with a detailed README suitable as a resume portfolio.
-authorization: User 2026-10-30 "커밋 후 배포. 배포가 완료되면, private 레포지토리를 새로 생성하여 이 프로젝트 전체를 반영해 ... 승인이 필요하면 멈추지 말고 이어서 진행해. 내가 책임을 감수하고 사전 승인한다." Commit, web deploy (OCI host/key per memory oci-ssh-access, auto-rollback armed), private repo creation and push are authorized for this task.
+scope: (1) Home preview demo - remove unnecessary explanatory copy (e.g. "모든 플레이어의 이동, 자기장, 교전을 경기 그대로"); fit the big "2D 리플레이" title and the playback controls to the map width so the demo area shrinks. (2) Part click must not open a modal; it opens a popup anchored at that part, animated smoothly, without covering unrelated page elements. (3) Separately: patch note auto-ingest + on-site summary + buff/nerf detection - PLAN ONLY, made by the advisor.
+authorization: User 2026-10-30 asked to make these fixes ("수정하라") and to have the advisor plan the patch-note feature. In the next turn the user approved item 1 ("1 승인"): commit, push to origin (GitHub private repo), web deploy to OCI (host/key per memory oci-ssh-access, auto-rollback armed), live check and README screenshot refresh. Patch notes: D2 approved (auto-publish validated changes, rest to admin review), D3 adopted (buff/nerf for weapons and attachments only); D1 open (user asked about free built-in AI, accuracy required). Patch-note implementation not yet requested.
 required_docs:
   - AGENTS.md
+  - docs/design/P18_UI_UX_CONTRACT.md
 constraints:
   - No new dependencies. Do not weaken tests. Do not stage tools/week6_lab.db.
-  - Repository must be PRIVATE. Audit history for secrets before pushing; never publish credentials, keys or the OCI host/key path.
+  - Honor prefers-reduced-motion. Web-only change.

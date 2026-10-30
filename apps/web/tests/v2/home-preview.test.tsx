@@ -20,14 +20,6 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(demo))));
   vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
   vi.stubGlobal("CSS", { escape: (s: string) => s, supports: () => false });
-  // jsdom has no <dialog> modal support
-  HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
-    this.setAttribute("open", "");
-  };
-  HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
-    this.removeAttribute("open");
-    this.dispatchEvent(new Event("close"));
-  };
 });
 afterEach(() => {
   cleanup();
@@ -45,12 +37,21 @@ describe("Home preview carousel", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "다음 시연" }));
     expect(screen.getByText("2 / 2")).toBeTruthy();
-    const part = document.querySelector<HTMLButtonElement>("[aria-pressed]");
-    expect(part).toBeTruthy();
-    fireEvent.click(part!);
-    const dialog = document.querySelector("dialog")!;
-    expect(dialog.hasAttribute("open")).toBe(true);
-    expect(dialog.textContent).toContain("장착 시 평균 순위");
+    const part = () => document.querySelector<HTMLButtonElement>("button[aria-pressed]")!;
+    fireEvent.click(part());
+    // a non-modal card anchored at the part, not a <dialog> modal
+    const card = screen.getByRole("dialog");
+    expect(document.querySelector("dialog")).toBeNull();
+    expect(card.textContent).toContain("장착 시 평균 순위");
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(part().getAttribute("aria-pressed")).toBe("false");
+
+    fireEvent.click(part());
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    fireEvent.click(part());
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("ships an anonymized demo replay", () => {

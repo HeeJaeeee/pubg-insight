@@ -41,8 +41,8 @@ export function HomePreview() {
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     // not while the timeline slider (or another input) owns the arrow keys
     if (e.target instanceof HTMLInputElement) return;
-    // nor while the part-analysis dialog is open (switching would unmount it)
-    if (e.target instanceof Element && e.target.closest("dialog")) return;
+    // nor while focus is inside the part-analysis card
+    if (e.target instanceof Element && e.target.closest('[role="dialog"]')) return;
     if (e.key === "ArrowLeft") go(-1);
     else if (e.key === "ArrowRight") go(1);
   };
@@ -67,13 +67,13 @@ export function HomePreview() {
 
       <div key={slide.key} className={styles.previewSlide} aria-roledescription={t("슬라이드")} aria-label={`${index + 1} / ${SLIDES.length}: ${t(slide.label)}`}>
         {slide.key === "replay" ? (
-          <div className={styles.demo}>
+          // title, map and controls share the map's width
+          <div className={`${styles.demo} ${styles.replayDemo}`}>
             <div className={styles.demoHead}>
               <div>
                 <span className={styles.demoName}>{t("2D 리플레이")}</span>
                 <span className={styles.demoSample} title={t("실제 경기를 익명 처리한 예시입니다．")}>{t("예시")}</span>
               </div>
-              <span className={styles.demoHint}>{t("모든 플레이어의 이동, 자기장, 교전을 경기 그대로")}</span>
             </div>
             {/* reserve the map's square while the demo loads (no layout shift) */}
             {replay === undefined ? <div className={styles.replaySlot} aria-busy="true" /> : <ReplayView replay={replay} demo />}

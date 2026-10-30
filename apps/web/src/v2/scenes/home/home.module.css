@@ -134,6 +134,7 @@
   padding-right: var(--v2-gutter);
 }
 .demo {
+  position: relative;
   display: grid;
   gap: var(--v2-s3);
 }
@@ -343,61 +344,66 @@
     animation: none;
   }
 }
-.demoHint {
-  font-size: 12px;
-  color: var(--v2-ink-3);
+/* replay slide: title, map and controls share one width (the map's) */
+.replayDemo {
+  --demo-map: min(100%, 560px, calc(100dvh - 280px));
+  width: var(--demo-map);
+  margin-inline: auto;
 }
-
-/* part analysis: modal layer above the page */
-.partDialog {
-  width: min(440px, calc(100vw - 32px));
-  padding: 0;
-  border: 0;
-  background: var(--v2-steel-1);
-  color: var(--v2-ink);
-  box-shadow: 0 0 0 1px var(--v2-edge-strong), 0 24px 64px rgb(0 0 0 / 55%);
-}
-.partDialog::backdrop {
-  background: rgb(0 0 0 / 60%);
-}
-.partDialogBody {
-  display: grid;
-  gap: var(--v2-s4);
-  padding: var(--v2-s5);
-}
-.partDialogHead {
-  display: flex;
-  align-items: center;
-  gap: var(--v2-s3);
-  font-size: 12px;
-  color: var(--v2-ink-3);
-}
-.partDialogHead form {
-  margin-left: auto;
-}
-.partDialogClose {
-  width: 44px;
-  height: 44px;
-  margin: -10px -10px -10px 0;
-  border: 0;
-  background: transparent;
-  color: var(--v2-ink-2);
-  font-size: 24px;
-  cursor: pointer;
-}
-.partDialogClose:hover {
-  color: var(--v2-ink);
-}
-.partDialogNote {
-  margin: 0;
-  font-size: 12px;
-  color: var(--v2-ink-3);
+.replayDemo .demoName {
+  font-size: clamp(34px, 9vw, 52px);
+  white-space: nowrap;
 }
 .replaySlot {
-  justify-self: center;
-  width: min(100%, 560px, calc(100dvh - 280px));
+  width: 100%;
   aspect-ratio: 1;
   margin-bottom: 52px;
   background: var(--v2-void);
   box-shadow: 0 0 0 1px var(--v2-edge);
+}
+
+/* part analysis: small card grown out of the clicked part (non-modal, stays inside the demo) */
+.partPop {
+  position: absolute;
+  z-index: 5;
+  padding: var(--v2-s4);
+  padding-top: var(--v2-s3);
+  background: var(--v2-steel-1);
+  box-shadow: 0 0 0 1px var(--v2-edge-strong), 0 16px 40px rgb(0 0 0 / 50%);
+  animation: partPopIn 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.partPop[data-dir="down"] {
+  --pop-from: -6px;
+}
+.partPop[data-dir="up"] {
+  --pop-from: 6px;
+}
+@keyframes partPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pop-from)) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partPop {
+    animation: none;
+  }
+}
+.partPopClose {
+  float: right;
+  width: 44px;
+  height: 44px;
+  margin: -8px -12px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--v2-ink-2);
+  font-size: 22px;
+  cursor: pointer;
+}
+.partPopClose:hover {
+  color: var(--v2-ink);
+}
+.partPopClose:focus-visible {
+  outline: 2px solid var(--v2-signal);
+  outline-offset: -4px;
 }

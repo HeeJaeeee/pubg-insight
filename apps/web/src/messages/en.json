@@ -298,7 +298,6 @@
   "모드": "Mode",
   "최근 경기 기록이 없습니다．": "No recent match records.",
   "이번 시즌 랭크 기록이 없습니다．": "No Ranked records this season.",
-  "기능 시연: M416 분석 스테이지": "Feature Demo: M416 Analysis Stage",
   "인증 앱(Google Authenticator 등)에 아래 키를 직접 입력하거나 설정 주소를 추가한 뒤, 표시된 6자리 코드를 입력하세요．": "Manually enter the key below into your authenticator app (Google Authenticator, etc.) or add the setup URL, then enter the 6-digit code shown.",
   "가한 피해": "Damage Dealt",
   "평균 순위": "Avg Rank",
@@ -1189,11 +1188,7 @@
   "이전 시연": "Previous demo",
   "다음 시연": "Next demo",
   "실제 경기를 익명 처리한 예시입니다．": "A real match with every player anonymized.",
-  "모든 플레이어의 이동, 자기장, 교전을 경기 그대로": "Every player's movement, zone and fight, as it happened",
   "2D 리플레이 시연 {v0} / {v1}, 생존 {v2}명": "2D replay demo {v0} / {v1}, {v2} alive",
   "검색 전에 보여 주는 예시 데이터입니다．": "Example data shown before you search.",
-  "파츠를 눌러 분석 보기": "Tap a part to see its analysis",
-  "{v0} 파츠 분석": "{v0} attachment analysis",
-  "M416 장착 시 기록": "Record when equipped on M416",
-  "검색하면 내 최근 32경기로 같은 분석을 보여 줍니다．": "Search your name to see the same analysis from your last 32 matches."
+  "{v0} 파츠 분석": "{v0} attachment analysis"
 }

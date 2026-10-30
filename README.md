@@ -8,9 +8,9 @@
   <img src="docs/readme/home-replay.png" alt="홈 화면: 검색과 2D 리플레이 미리보기" width="900">
 </p>
 
-| 무기·파츠 분석 미리보기 | 파츠 분석 레이어 | 모바일 |
+| 무기·파츠 분석 미리보기 | 파츠 분석 카드 | 모바일 |
 |---|---|---|
-| <img src="docs/readme/home-parts.png" alt="M416 파츠 스테이지" width="320"> | <img src="docs/readme/home-part-dialog.png" alt="파츠 클릭 시 분석 모달" width="320"> | <img src="docs/readme/mobile-home.png" alt="모바일 홈" width="150"> |
+| <img src="docs/readme/home-parts.png" alt="M416 파츠 스테이지" width="320"> | <img src="docs/readme/home-part-dialog.png" alt="파츠를 누르면 그 자리에서 뜨는 분석 카드" width="320"> | <img src="docs/readme/mobile-home.png" alt="모바일 홈" width="150"> |
 
 > 스크린샷의 미리보기 데이터는 실제 경기를 **익명화**한 데이터와 예시 수치입니다.
 
