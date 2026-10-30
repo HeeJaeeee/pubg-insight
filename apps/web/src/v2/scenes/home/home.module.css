@@ -286,6 +286,8 @@
 }
 /* Home preview carousel (P18 §3 amendment 2026-10-30): manual, never auto-rotates */
 .preview {
+  /* replay slide width: the map's */
+  --demo-map: min(100%, 560px, calc(100dvh - 280px));
   display: grid;
   gap: var(--v2-s3);
 }
@@ -293,6 +295,10 @@
   display: flex;
   align-items: center;
   gap: var(--v2-s3);
+}
+.previewBar[data-narrow] {
+  width: var(--demo-map);
+  margin-inline: auto;
 }
 .previewTitle {
   flex: 1;
@@ -346,7 +352,6 @@
 }
 /* replay slide: title, map and controls share one width (the map's) */
 .replayDemo {
-  --demo-map: min(100%, 560px, calc(100dvh - 280px));
   width: var(--demo-map);
   margin-inline: auto;
 }

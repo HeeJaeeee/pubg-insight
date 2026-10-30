@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-30T05:52:55.080947+00:00",
+  "created_at": "2026-10-30T16:41:13.745315+00:00",
   "current_task_id": "patch-notes",
-  "current_step_id": "pn-decide",
-  "summary": "home-preview-polish released (10501f8 live, checked); patch-notes D2/D3 decided, D1 analysis recorded",
+  "current_step_id": "pn-adr",
+  "summary": "D1 decided (rules-only); home arrows aligned to map width (local)",
   "evidence": [
     "docs/plans/2026-10-30-patch-notes-plan.md"
   ],
   "manifest": {
     ".agent/task.yaml": "b4605bc23666332c03bebc3ae62054c0ff7085e775876e8aad4e220a38fa4dff",
-    ".agent/workplan.json": "9d3e5745efd91fa2432b1aed9beaecb2cb7cc718c522cc7e8ef11991353d61b9",
+    ".agent/workplan.json": "c852e9110c515e041679531ec2241606ba2225f68fdd690f17d1b59cde84484b",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11140,10 +11140,10 @@
     "apps/web/src/v2/scenes/detail/sortable.tsx": "7e6917948913f024036ecea07444a05df3cb24c678037e84e3ca9cb880e99d61",
     "apps/web/src/v2/scenes/home/HomeDemo.tsx": "891ce9856714f798e8cd51961bbc18278175535129197e4d2df2c6b595dd0011",
     "apps/web/src/v2/scenes/home/HomeHub.tsx": "dad117ea161ff467c7fd7977c62573e87312b9ce7bb9eea0672b42fbe87507de",
-    "apps/web/src/v2/scenes/home/HomePreview.tsx": "cde43551f5c095ab6db4952e9e13f209ac4073c24ea258d5092958c19337d169",
+    "apps/web/src/v2/scenes/home/HomePreview.tsx": "e6d1738be8453fa1091d4c5a1ff5058b50288ee9997c89df8ba18085fc2ce5a8",
     "apps/web/src/v2/scenes/home/HomeScene.tsx": "ecbd62a26e394eed3982923885f69f6fedbf46002225f30aae0a7555d45753b5",
     "apps/web/src/v2/scenes/home/demo-m416.json": "1229fac8befdb10fb1d335926f4d260880b62226e25fdae42d0ff32656e8a943",
-    "apps/web/src/v2/scenes/home/home.module.css": "0c1c9299eed32ff1add73529426165cf35b11baa63a740db84b619769d30d20b",
+    "apps/web/src/v2/scenes/home/home.module.css": "a23cf306f9457fc1bc31756165fa564b8c51c2cf2f1e06d8092d602477526d65",
     "apps/web/src/v2/scenes/home/hub.module.css": "995eab957e9ce8662391636075cc6e22619a4665827914a1d0a661e0a8add74c",
     "apps/web/src/v2/scenes/leaderboard/LeaderboardScene.tsx": "3a1fee8c128da12035036e47aec6944b7ef5ab55e4cbb60c7883e006ff5dc4f9",
     "apps/web/src/v2/scenes/leaderboard/leaderboard.module.css": "2be045a0371c87a33c05420016c06956c000506d8cbfb7a8fd189ba94ae7edba",
@@ -11529,7 +11529,7 @@
     "docs/design/v2/ART_DIRECTION.md": "ee4470cee1c90f94364805d6fc499bf1d76c025f668abb49ffb8a035d549d09c",
     "docs/design/v2/PROGRESS.md": "fb5a0ddb9db1e6334395008db870112d8207c3357f163a34ef4264cfd34902d2",
     "docs/plans/2026-10-08-post-unprefix-proposal.md": "50467cb97fabe6f49a529c6137d5ab8cade8200b96d3144c495bdabd3c2b7ca7",
-    "docs/plans/2026-10-30-patch-notes-plan.md": "2d4e8f749b1435053f2720fd310ed8cef8baa13ee0ded396835eee5b61dee7b2",
+    "docs/plans/2026-10-30-patch-notes-plan.md": "ea9a5805e970b6bac46c0bbc14ef7e8f9d4ad3599431f1189009ad032e0711b7",
     "docs/quality/ACCESSIBILITY_QA.md": "299edbdf3b07d66e0f6ee33648197ec8f0cf7ab10e7a27906ead00c4cef67f2c",
     "docs/quality/DEAD_CODE_XVERIFY.md": "715b83f0e1fdd1cb9eaaaee507a7ffaeb121de568123dc302a4ae44a0618e610",
     "docs/quality/EXECUTION_PROTOCOL.md": "81d14670f65a26c48e03085c542c353a10802453f6bb6f457426f6b7d5c5b991",
@@ -11668,5 +11668,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "200656d2ee69cf22c7f389dcb2bd08b6c844d34e99c7aa0c9d04e91c89b99775"
+  "manifest_digest": "70bc9b15f6901ee2776739e6acf28d202e7678994a6d2b74ae4eed223990fe1f"
 }

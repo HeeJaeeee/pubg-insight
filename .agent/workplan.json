@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "patch-notes",
-  "current_step_id": "pn-decide",
+  "current_step_id": "pn-adr",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -537,13 +537,13 @@
         {
           "id": "pn-decide",
           "title": "User decisions D1 (rules vs +Claude API), D2 (auto-publish vs review), D3 (scope)",
-          "status": "in_progress",
-          "evidence": "D2 approved (auto-publish validated, rest to review); D3 adopted (weapons+attachments only); D1 open: user asks for free built-in AI with guaranteed-accurate summary"
+          "status": "done",
+          "evidence": "D2 approved (auto-publish validated, rest to review); D3 adopted (weapons+attachments only); D1 open: user asks for free built-in AI with guaranteed-accurate summary; 2026-10-31 rules-only prototype on official Korean notes: 43.1 11/11, 42.3 6 core changes (after region fix), 43.2 none (correct); gaps: qualifier loss, prose-numeric and non-numeric lines dropped -> completeness gate routes to review. D1 recommendation awaiting user confirmation.; 2026-10-31 user chose D1 = rules-only extraction from official Korean text (no generative AI), completeness gate -> admin review"
         },
         {
           "id": "pn-adr",
           "title": "ADR-0005 + DATA_DEFINITIONS (PatchChange, stat polarity)",
-          "status": "pending"
+          "status": "in_progress"
         },
         {
           "id": "pn-golden",
@@ -564,6 +564,19 @@
           "id": "pn-release",
           "title": "Backend release + rollback procedure; deploy",
           "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "home-arrows",
+      "title": "Home preview arrows aligned to map width on replay slide",
+      "status": "done",
+      "steps": [
+        {
+          "id": "ha-impl",
+          "title": "previewBar[data-narrow] uses --demo-map",
+          "status": "done",
+          "evidence": "tsc 0, home-preview test 2/2; not committed/deployed (awaiting approval)"
         }
       ]
     }

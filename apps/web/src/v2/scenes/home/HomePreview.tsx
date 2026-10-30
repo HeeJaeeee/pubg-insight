@@ -50,7 +50,7 @@ export function HomePreview() {
 
   return (
     <section className={styles.preview} aria-roledescription={t("슬라이드")} aria-label={t("기능 시연")} onKeyDown={onKeyDown}>
-      <div className={styles.previewBar}>
+      <div className={styles.previewBar} data-narrow={slide.key === "replay" || undefined}>
         <button type="button" className={styles.previewArrow} onClick={() => go(-1)} aria-label={t("이전 시연")}>
           ‹
         </button>
