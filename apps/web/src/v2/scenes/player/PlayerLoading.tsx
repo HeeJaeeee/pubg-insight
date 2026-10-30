@@ -2,6 +2,7 @@ import { useTranslations } from "@/i18n/useTranslations";
 import { useLocale } from "next-intl";
 import { formatRemaining, type GateStep } from "@/v2/data/loadGate";
 import { Button } from "@/v2/foundation/primitives";
+import { resolveMap } from "@/v2/assets/registry";
 import { PlatformBadge } from "@/v2/shell/PlatformBadge";
 import styles from "@/v2/scenes/player/loading.module.css";
 
@@ -55,12 +56,14 @@ export function PlayerLoading({
   const done = steps.filter((s) => s.done && !s.failed).length;
   const pct = Math.round((done / Math.max(1, steps.length)) * 100);
   const hasFailure = failed.length > 0;
+  const art = resolveMap("Baltic_Main").theme ?? resolveMap("Baltic_Main").selection;
   const showStalled = stalled && !hasFailure;
   // any analysis object from the gate means "show the time" (it arrives at the latest 5 s in)
   const showEta = Boolean(analysis && !hasFailure && !showStalled);
   return (
     <section className={styles.screen} aria-labelledby="v2-loading-title" aria-busy={!hasFailure}>
-      <div className={styles.layout} data-eta={showEta || showStalled || undefined}>
+      {art ? <img className={styles.art} src={art.src} alt="" aria-hidden="true" decoding="async" /> : null}
+      <div className={styles.layout}>
         <div className={styles.copy}>
           <PlatformBadge platform={platform} />
           <h1 id="v2-loading-title" className={styles.title}>

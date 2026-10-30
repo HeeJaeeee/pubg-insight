@@ -55,6 +55,10 @@ const settled = (q: GateQuery) => q.isFetched || q.isError;
 
 export function evaluateLoadGate(input: GateInput): GateResult {
   const analysisDone = input.analysis ? !input.analysis.inFlight || input.analysisWaitedOut : false;
+  const weaponsDone = input.weapons.hasData || input.weapons.isError;
+  // Parts depend on the weapon list and the match analysis: while either is still running, an
+  // early "none"/"loaded" is provisional (the lead gun can change), so it must not show as done.
+  const partsDone = input.attachments !== "loading" && weaponsDone && analysisDone;
   const steps: GateStep[] = [
     { key: "player", label: "플레이어", done: input.player.hasData, failed: input.player.isError },
     { key: "season", label: "이번 시즌", done: settled(input.season), failed: input.season.isError },
@@ -62,11 +66,11 @@ export function evaluateLoadGate(input: GateInput): GateResult {
     { key: "lifetime", label: "통산 기록", done: settled(input.lifetime), failed: input.lifetime.isError },
     { key: "matches", label: "최근 경기", done: settled(input.matches), failed: input.matches.isError },
     { key: "analysis", label: "경기 분석", done: analysisDone },
-    { key: "weapons", label: "무기 분석", done: input.weapons.hasData || input.weapons.isError, failed: input.weapons.isError },
+    { key: "weapons", label: "무기 분석", done: weaponsDone, failed: input.weapons.isError },
     {
       key: "parts",
       label: "파츠 분석",
-      done: input.attachments !== "loading",
+      done: partsDone,
       failed: input.attachments === "failed",
     },
   ];

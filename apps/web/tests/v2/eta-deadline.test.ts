@@ -34,4 +34,9 @@ describe("evaluateLoadGate parts step", () => {
     const parts = evaluateLoadGate(base).steps.find((s) => s.key === "parts");
     expect(parts?.done).toBe(false);
   });
+  it("is not done while match analysis runs, even if parts answered \"none\"", () => {
+    const early = { ...base, weapons: { isFetched: true, isError: false, hasData: true }, attachments: "none" as const, analysis: { ready: 3, total: 10, inFlight: true } };
+    expect(evaluateLoadGate(early).steps.find((s) => s.key === "parts")?.done).toBe(false);
+    expect(evaluateLoadGate({ ...early, analysis: { ready: 10, total: 10, inFlight: false } }).steps.find((s) => s.key === "parts")?.done).toBe(true);
+  });
 });
