@@ -49,8 +49,13 @@ describe("patch-note weapon mapping", () => {
       note("43.1", "2026-09-09T00:00:00Z", [change(["M249", "RPD"], "nerf"), change(["RPD"], "adjusted")]),
     ];
     expect(latestPatchFor("Item_Weapon_M249_C", notes, NOW)).toMatchObject({ direction: "nerf", note: { version: "43.1" } });
-    // mixed directions in one update read as "adjusted"
-    expect(latestPatchFor("Item_Weapon_RPD_C", notes, NOW)?.direction).toBe("adjusted");
+    // a neutral change (spawn rate) does not dilute the nerf
+    expect(latestPatchFor("Item_Weapon_RPD_C", notes, NOW)?.direction).toBe("nerf");
+    // buff and nerf in one update read as "adjusted"
+    const mixed = [note("43.1", "2026-09-09T00:00:00Z", [change(["M249"], "nerf"), change(["LMG"], "buff")])];
+    expect(latestPatchFor("Item_Weapon_M249_C", mixed, NOW)?.direction).toBe("adjusted");
+    const onlyNeutral = [note("43.1", "2026-09-09T00:00:00Z", [change(["M249"], "adjusted")])];
+    expect(latestPatchFor("Item_Weapon_M249_C", onlyNeutral, NOW)?.direction).toBe("adjusted");
     expect(latestPatchFor("Item_Weapon_HK416_C", notes, NOW)).toBeNull();
     // older than 60 days: history, no badge
     expect(latestPatchFor("Item_Weapon_M249_C", notes, new Date("2026-12-31T00:00:00Z").getTime())).toBeNull();

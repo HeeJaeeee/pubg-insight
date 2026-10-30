@@ -9,3 +9,4 @@ required_docs:
   - docs/quality/SECURITY_QA.md
 constraints:
   - Only the listed packages change (plus what their upgrade strictly requires). No new dependencies. Do not weaken tests or the Trivy policy. Do not stage tools/week6_lab.db.
+# 2026-10-31: user approved web deploy of 7d6b9c8 (loadout patch badge + patch-notes weapon art): "승인, 배포해".

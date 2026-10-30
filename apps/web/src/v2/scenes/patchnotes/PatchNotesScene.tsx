@@ -175,8 +175,17 @@ export function latestPatchFor(
     if (now - new Date(note.published_on).getTime() > BADGE_MAX_AGE_DAYS * 86_400_000) continue;
     const hits = note.changes.filter((c) => c.items.some((item) => patchItemMatchesWeapon(item, weaponId)));
     if (hits.length === 0) continue;
+    // neutral changes (spawn rates etc.) do not dilute a clear buff or nerf; buff + nerf reads as "adjusted"
     const dirs = new Set(hits.map((c) => c.direction));
-    const direction = dirs.size === 1 ? hits[0]!.direction : dirs.has("new") ? "new" : "adjusted";
+    const direction: PatchChange["direction"] = dirs.has("new")
+      ? "new"
+      : dirs.has("buff") && dirs.has("nerf")
+        ? "adjusted"
+        : dirs.has("buff")
+          ? "buff"
+          : dirs.has("nerf")
+            ? "nerf"
+            : "adjusted";
     return { note, direction };
   }
   return null;
