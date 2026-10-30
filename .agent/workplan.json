@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-secfix",
+  "current_step_id": "pnf-badge",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -588,7 +588,7 @@
     {
       "id": "patch-notes-followups",
       "title": "Patch-note follow-ups: loadout badge, weapon renders on /patch-notes (P18), Trivy on host, before/after usage stats",
-      "status": "blocked",
+      "status": "in_progress",
       "steps": [
         {
           "id": "pnf-trivy",
@@ -599,13 +599,13 @@
         {
           "id": "pnf-secfix",
           "title": "Dependency security release (PyJWT, certifi, msgpack, urllib3, next, sharp)",
-          "status": "blocked",
-          "blocker": "dependency baseline change needs user approval"
+          "status": "done",
+          "evidence": "dc87060 live; Trivy rescan backend 0 / web 0; .agent/evidence/2026-10-31-trivy-scan.md"
         },
         {
           "id": "pnf-badge",
           "title": "Loadout buff/nerf badge (weapon name -> registry id mapping)",
-          "status": "pending"
+          "status": "in_progress"
         },
         {
           "id": "pnf-renders",
@@ -617,8 +617,7 @@
           "title": "Before/after patch usage stats",
           "status": "pending"
         }
-      ],
-      "blocker": "security release approval"
+      ]
     }
   ]
 }
