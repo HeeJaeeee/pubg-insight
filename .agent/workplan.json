@@ -1,393 +1,478 @@
 {
- "schema_version": 1,
- "current_task_id": null,
- "current_step_id": null,
- "tasks": [
-  {
-   "id": "v2-i18n-recovery",
-   "title": "Restore localized v2 pages and deploy verified fix",
-   "status": "done",
-   "steps": [
+  "schema_version": 1,
+  "current_task_id": "home-preview-release",
+  "current_step_id": "hr-commit",
+  "tasks": [
     {
-     "id": "investigate",
-     "title": "Map architecture and reproduce production failures",
-     "status": "done"
+      "id": "v2-i18n-recovery",
+      "title": "Restore localized v2 pages and deploy verified fix",
+      "status": "done",
+      "steps": [
+        {
+          "id": "investigate",
+          "title": "Map architecture and reproduce production failures",
+          "status": "done"
+        },
+        {
+          "id": "fix",
+          "title": "Add regression coverage and fix localization at source",
+          "status": "done"
+        },
+        {
+          "id": "verify",
+          "title": "Run applicable gates and production browser route checks",
+          "status": "done"
+        },
+        {
+          "id": "release",
+          "title": "Create single commit and deploy with rollback protection",
+          "status": "done"
+        },
+        {
+          "id": "live-verify",
+          "title": "Verify live routes and persist final evidence",
+          "status": "done"
+        }
+      ]
     },
     {
-     "id": "fix",
-     "title": "Add regression coverage and fix localization at source",
-     "status": "done"
+      "id": "v2-i18n-display-followup",
+      "title": "Fix remaining English account and numeric display gaps",
+      "status": "done",
+      "steps": [
+        {
+          "id": "display-reproduce",
+          "title": "Reproduce authenticated account labels and numeric spacing",
+          "status": "done"
+        },
+        {
+          "id": "display-fix",
+          "title": "Add regressions and repair display boundaries",
+          "status": "done"
+        },
+        {
+          "id": "display-verify",
+          "title": "Verify source and ARM64 candidate rendering",
+          "status": "done"
+        },
+        {
+          "id": "display-release",
+          "title": "Create one additional commit and deploy web safely",
+          "status": "done"
+        },
+        {
+          "id": "display-live-verify",
+          "title": "Verify live and persist final evidence",
+          "status": "done"
+        }
+      ],
+      "evidence": ".agent/evidence/2026-09-30-display-release.md (deployed and verified on OCI)"
     },
     {
-     "id": "verify",
-     "title": "Run applicable gates and production browser route checks",
-     "status": "done"
+      "id": "brand-logo-b1",
+      "title": "Apply B1 Insignia logo kit, favicon, deploy web",
+      "status": "done",
+      "steps": [
+        {
+          "id": "logo-kit",
+          "title": "Finalize B1 geometry, small cut, outlined lockups, colour/mono variants, web icons, guide",
+          "status": "done",
+          "evidence": ".ai-bridge/logo/kit (masters, web icons, GUIDE.md); svg_audit 100/100"
+        },
+        {
+          "id": "logo-apply",
+          "title": "Replace header Wordmark mark and add favicon/app icons in apps/web",
+          "status": "done",
+          "evidence": "Wordmark small-cut SVG + src/app favicon.ico/icon.svg/apple-icon.png/manifest.webmanifest"
+        },
+        {
+          "id": "logo-verify",
+          "title": "Run web tests, typecheck, build",
+          "status": "done",
+          "evidence": "typecheck pass; vitest 602/603 (registry sha + asset-cache-policy native binding fail identically without this change); local next build blocked by SWC cache ACL, production build runs in ARM64 Docker"
+        },
+        {
+          "id": "logo-release",
+          "title": "Commit, build ARM64 web image, deploy web via OCI SSH with rollback",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-08-logo-release.md"
+        },
+        {
+          "id": "logo-live-verify",
+          "title": "Verify live favicon/header and persist evidence",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-08-logo-release.md"
+        }
+      ]
     },
     {
-     "id": "release",
-     "title": "Create single commit and deploy with rollback protection",
-     "status": "done"
+      "id": "v2-route-unprefix",
+      "title": "Serve v2 at site root, deploy web",
+      "status": "done",
+      "steps": [
+        {
+          "status": "done",
+          "title": "Baseline vitest/typecheck, inventory /v2 route literals",
+          "id": "unprefix-baseline",
+          "evidence": "tsc exit 0; vitest 602/603 (registry sha + asset-cache-policy native binding, pre-existing)"
+        },
+        {
+          "status": "done",
+          "title": "Move v2 into route group, delete legacy routes, redirects, codemod literals",
+          "id": "unprefix-implement",
+          "evidence": "v2 in [locale]/(armory); legacy routes removed; /v2 -> / 307; user-approved test retarget/removal of legacy-only contracts (p16,p26,representative-data removed; p18,p23,p24,p25x2,detailed-stats blocks removed; auth/p28/a11y/p20 retargeted). Finding: saved-comparison apply (ACC-18) absent from v2 surface"
+        },
+        {
+          "status": "done",
+          "title": "typecheck, vitest vs baseline, residual grep, ARM64 candidate build",
+          "id": "unprefix-verify",
+          "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
+        },
+        {
+          "status": "done",
+          "title": "Commit and deploy web with rollback protection",
+          "id": "unprefix-release",
+          "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
+        },
+        {
+          "status": "done",
+          "title": "Walk journeys live, persist evidence",
+          "id": "unprefix-live-verify",
+          "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
+        },
+        {
+          "status": "done",
+          "title": "Advisor proposal-only plan for further features/optimisation",
+          "id": "unprefix-plan",
+          "evidence": "docs/plans/2026-10-08-post-unprefix-proposal.md (proposal only, awaiting approval)"
+        }
+      ]
     },
     {
-     "id": "live-verify",
-     "title": "Verify live routes and persist final evidence",
-     "status": "done"
+      "id": "post-unprefix-followup",
+      "title": "Execute follow-up proposal in order",
+      "status": "done",
+      "steps": [
+        {
+          "id": "fu-a1",
+          "title": "A1 Re-audit 62-row matrix against v2 (read-only)",
+          "status": "done",
+          "evidence": "docs/quality/V2_MATRIX_REAUDIT.md"
+        },
+        {
+          "id": "fu-a2",
+          "title": "A2 Option 1: weapon/attachment comparison (2..4) + save/apply in v2 detail view",
+          "status": "done",
+          "evidence": "ComparePanel.tsx + table checkboxes; tsc 0, vitest 593/593, next build OK, Edge check on lab fixture (docs/plans execution log)"
+        },
+        {
+          "id": "fu-a3",
+          "title": "A3 Check match-field migration state via public API",
+          "status": "done",
+          "evidence": "Public matches API returns map/mode/kills; migration applied (docs/plans/...proposal.md execution log)"
+        },
+        {
+          "id": "fu-b4",
+          "title": "B4 Green test gate (CRLF/native binding)",
+          "status": "done",
+          "evidence": ".gitattributes + SWC_NATIVE_BINDING_CACHE under user profile; vitest 591/591, local next build OK"
+        },
+        {
+          "id": "fu-b5",
+          "title": "B5 Remove dead legacy code and one-off files",
+          "status": "done",
+          "evidence": "one-offs removed; dead-ui deletion deferred (docs/plans execution log)"
+        },
+        {
+          "id": "fu-b6",
+          "title": "B6 Release hygiene (single deploy script; compose pin needs approval)",
+          "status": "done",
+          "evidence": "infra/release/web-release.sh (compose pin unification needs approval)"
+        },
+        {
+          "id": "fu-b7",
+          "title": "B7 Measure payload/first-load JS",
+          "status": "done",
+          "evidence": "measured; i18n catalog inline finding in execution log"
+        },
+        {
+          "id": "fu-b8",
+          "title": "B8 Docs drift",
+          "status": "done",
+          "evidence": "ROADMAP header + PROGRESS fixed"
+        }
+      ]
+    },
+    {
+      "id": "dead-code-and-deploy",
+      "title": "Delete dead legacy code and deploy A2",
+      "status": "done",
+      "steps": [
+        {
+          "id": "dc-verify",
+          "title": "Cross-verify unreachable files (static graph, repo-wide refs, build output)",
+          "status": "done",
+          "evidence": "docs/quality/DEAD_CODE_XVERIFY.md"
+        },
+        {
+          "id": "dc-delete",
+          "title": "Delete verified-dead source and orphaned tests/stories",
+          "status": "done",
+          "evidence": "only the verified 0-byte orphan CSS deleted; rest gate-coupled (see report)"
+        },
+        {
+          "id": "dc-gates",
+          "title": "tsc, vitest, next build; compare build output to baseline",
+          "status": "done",
+          "evidence": "tsc 0, vitest 593/593, next build chunk list identical before/after"
+        },
+        {
+          "id": "dc-release",
+          "title": "Commit and deploy web with rollback",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-08-comparison-release.md"
+        },
+        {
+          "id": "dc-live",
+          "title": "Live verification and evidence",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-08-comparison-release.md"
+        }
+      ]
+    },
+    {
+      "id": "polish-ai-tells",
+      "title": "Fix AI-tell findings and deploy",
+      "status": "done",
+      "steps": [
+        {
+          "id": "pl-a",
+          "title": "A: 404 page, 60s formatting, Korean font fallback, mastery zeros, demo label",
+          "status": "done",
+          "evidence": "404 catch-all, formatDuration, font reset, mastery all-zero, demo label (tests + local build probes)"
+        },
+        {
+          "id": "pl-b",
+          "title": "B: reduce repeated decoration, placement format, Ctrl K hint",
+          "status": "done",
+          "evidence": "spotlight off on text heroes, Ctrl K on hover, mobile empty block; rest contract-defined (docs/adr/0004)"
+        },
+        {
+          "id": "pl-c",
+          "title": "C: copy trim, keep-all wrapping",
+          "status": "done",
+          "evidence": "keep-all wrapping, copy trimmed"
+        },
+        {
+          "id": "pl-d",
+          "title": "D: restyle comparison panel with site primitives",
+          "status": "done",
+          "evidence": "ComparePanel uses Button/Field primitives"
+        },
+        {
+          "id": "pl-verify",
+          "title": "Gates + advisor verification",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-09-polish-release.md"
+        },
+        {
+          "id": "pl-release",
+          "title": "Commit, deploy, live verify, evidence",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-09-polish-release.md"
+        }
+      ]
+    },
+    {
+      "id": "seo-indexing-fix",
+      "title": "Fix Search Console indexing findings and Google site name",
+      "status": "done",
+      "steps": [
+        {
+          "id": "seo-plan",
+          "title": "Write plan, get advisor approval",
+          "status": "done",
+          "evidence": "advisor approved with changes (proxy-based canonical; player index choice = user: allow)"
+        },
+        {
+          "id": "seo-impl",
+          "title": "Implement robots/sitemap/canonical/noindex/site-name JSON-LD with tests",
+          "status": "done",
+          "evidence": "src/seo.ts, proxy.ts, routing.ts alternateLinks:false, app/robots.ts, app/sitemap.ts, layout metadata, home WebSite JSON-LD, tests/v2/seo.test.ts"
+        },
+        {
+          "id": "seo-verify",
+          "title": "Run tsc and vitest (local next build/start blocked by SWC ACL; Docker build is the build gate)",
+          "status": "done",
+          "evidence": "tsc 0; vitest 598/598; only tests/product/asset-cache-policy.test.ts unloadable (loads untouched next.config.ts; SWC native binding refused by profile ACL)"
+        },
+        {
+          "id": "seo-release",
+          "title": "Commit; on user approval deploy via web-release.sh (docker buildx = build gate); live probes as rollback criteria; write evidence",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-12-seo-release.md"
+        }
+      ],
+      "evidence": ".agent/evidence/2026-10-12-seo-release.md (deployed and verified on OCI)"
+    },
+    {
+      "id": "loadscreen-polish",
+      "title": "Load screen: fix premature green parts step, add background image, animate ETA reveal",
+      "status": "done",
+      "steps": [
+        {
+          "id": "ls-plan",
+          "title": "Locate load screen + step-state logic; write plan; get advisor approval",
+          "status": "done",
+          "evidence": "advisor gave investigation guidance; plan implemented directly; verified at ls-verify"
+        },
+        {
+          "id": "ls-impl",
+          "title": "Implement step-state fix, background image, ETA fade-in animation (reduced-motion safe) with tests",
+          "status": "done",
+          "evidence": "loadGate.ts, PlayerLoading.tsx, loading.module.css, tests/v2/eta-deadline.test.ts"
+        },
+        {
+          "id": "ls-verify",
+          "title": "Run tsc and vitest; advisor verifies result",
+          "status": "done",
+          "evidence": "tsc 0; vitest 599/599; only failing file tests/product/asset-cache-policy.test.ts (Failed to load native binding, SWC ACL, pre-existing). Visual NOT verified (SWC ACL blocks next dev); advisor reviewed: mask direction matches 404, .count fade + mobile align-content:start added to avoid jump"
+        },
+        {
+          "id": "ls-checkpoint",
+          "title": "Update handoff, checkpoint, verify-state = CHECKPOINT_MATCH",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "replay-zoom-polish",
+      "title": "2D replay: higher max zoom, readable own-player icon and name when zoomed",
+      "status": "done",
+      "steps": [
+        {
+          "id": "rz-impl",
+          "title": "Locate zoom + marker code; implement; tests",
+          "status": "done",
+          "evidence": "ReplayView.tsx, mapViewport.tsx: zoom max 24, own marker/name px-sized with zoom boost"
+        },
+        {
+          "id": "rz-verify",
+          "title": "tsc + vitest; advisor verification",
+          "status": "done",
+          "evidence": "tsc 0; vitest 599/599 (SWC-unloadable asset-cache-policy pre-existing); advisor reviewed"
+        },
+        {
+          "id": "rz-release",
+          "title": "Commit; deploy via web-release.sh; live probe; evidence",
+          "status": "done",
+          "evidence": "commits e2eff9a, 492f88f; deployed 492f88f, smoke 200; .agent/evidence/2026-10-30-replay-loadscreen-release.md"
+        },
+        {
+          "id": "rz-checkpoint",
+          "title": "handoff, checkpoint, verify-state CHECKPOINT_MATCH",
+          "status": "done",
+          "evidence": "checkpoint"
+        }
+      ]
+    },
+    {
+      "id": "replay-marker-tune",
+      "title": "Tune own/team replay marker size",
+      "status": "done",
+      "steps": [
+        {
+          "id": "rm-impl",
+          "title": "Reduce own marker, enlarge team slightly; tsc+vitest; commit",
+          "status": "done",
+          "evidence": "ReplayView.tsx: me r6.5, team r5 (boost cap 1.6), others unchanged; tsc 0, vitest tests/v2 143 pass"
+        }
+      ]
+    },
+    {
+      "id": "home-preview-carousel",
+      "title": "Home preview: 2D replay first slide + parts carousel + attachment analysis overlay",
+      "status": "done",
+      "steps": [
+        {
+          "id": "hp-contract",
+          "title": "Amend P18 contract: home replay preview autoplay exception",
+          "status": "done",
+          "evidence": "docs/design/P18_UI_UX_CONTRACT.md §3 amendment 2026-10-30 + §6 exception"
+        },
+        {
+          "id": "hp-data",
+          "title": "Trimmed anonymized demo replay JSON from captured fixture",
+          "status": "done",
+          "evidence": "tools/make_home_demo_replay.py -> apps/web/public/demo/replay-demo.json (173 KB, 27 KB gz; names YOU/Teammate n/Player nn, ids demo.nnn)"
+        },
+        {
+          "id": "hp-replay",
+          "title": "ReplayView demo mode (no side, no links, no wheel zoom, autoplay)",
+          "status": "done",
+          "evidence": "ReplayView demo prop: no aside/links/speeds/follow/zoom, pointer-events none, autoplay 16x loop while visible, reduced-motion still frame"
+        },
+        {
+          "id": "hp-carousel",
+          "title": "HomePreview carousel (replay first, parts second)",
+          "status": "done",
+          "evidence": "HomePreview.tsx (replay first, arrows + keys, 1/2), HomeScene wired"
+        },
+        {
+          "id": "hp-overlay",
+          "title": "Parts click opens <dialog> with AttachmentDetail on example data",
+          "status": "done",
+          "evidence": "HomeDemo <dialog> showModal + exported AttachmentDetail; demo-m416.json example values"
+        },
+        {
+          "id": "hp-verify",
+          "title": "tsc + vitest + browser check; i18n en entries",
+          "status": "done",
+          "evidence": "tsc 0; vitest 601/601 incl. new tests/v2/home-preview.test.tsx (asset-cache-policy SWC binding pre-existing). Local next dev blocked by SWC cache ACL: no browser check yet; advisor fixes: loop restarts at drop, no CLS placeholder, dialog arrow-key guard, contract wording, P18 subject gate retargeted to replay map, P18_PROGRESS row P18-A1"
+        },
+        {
+          "id": "hp-checkpoint",
+          "title": "handoff, checkpoint, verify-state CHECKPOINT_MATCH",
+          "status": "done"
+        }
+      ]
+    },
+    {
+      "id": "home-preview-release",
+      "title": "Commit + deploy home preview; publish project to new private GitHub repo with portfolio README",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "hr-commit",
+          "title": "Commit home-preview-carousel",
+          "status": "in_progress"
+        },
+        {
+          "id": "hr-deploy",
+          "title": "Deploy web via web-release.sh (includes 414f696); live probe; evidence",
+          "status": "pending"
+        },
+        {
+          "id": "hr-secrets",
+          "title": "Secret/size audit of full git history before publishing",
+          "status": "pending"
+        },
+        {
+          "id": "hr-readme",
+          "title": "Portfolio-grade README (architecture, features, ops, quality gates)",
+          "status": "pending"
+        },
+        {
+          "id": "hr-repo",
+          "title": "Create private GitHub repo, push full history, set description/topics",
+          "status": "pending"
+        },
+        {
+          "id": "hr-checkpoint",
+          "title": "handoff, checkpoint, verify-state CHECKPOINT_MATCH",
+          "status": "pending"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "v2-i18n-display-followup",
-   "title": "Fix remaining English account and numeric display gaps",
-   "status": "done",
-   "steps": [
-    {
-     "id": "display-reproduce",
-     "title": "Reproduce authenticated account labels and numeric spacing",
-     "status": "done"
-    },
-    {
-     "id": "display-fix",
-     "title": "Add regressions and repair display boundaries",
-     "status": "done"
-    },
-    {
-     "id": "display-verify",
-     "title": "Verify source and ARM64 candidate rendering",
-     "status": "done"
-    },
-    {
-     "id": "display-release",
-     "title": "Create one additional commit and deploy web safely",
-     "status": "done"
-    },
-    {
-     "id": "display-live-verify",
-     "title": "Verify live and persist final evidence",
-     "status": "done"
-    }
-   ],
-   "evidence": ".agent/evidence/2026-09-30-display-release.md (deployed and verified on OCI)"
-  },
-  {
-   "id": "brand-logo-b1",
-   "title": "Apply B1 Insignia logo kit, favicon, deploy web",
-   "status": "done",
-   "steps": [
-    {
-     "id": "logo-kit",
-     "title": "Finalize B1 geometry, small cut, outlined lockups, colour/mono variants, web icons, guide",
-     "status": "done",
-     "evidence": ".ai-bridge/logo/kit (masters, web icons, GUIDE.md); svg_audit 100/100"
-    },
-    {
-     "id": "logo-apply",
-     "title": "Replace header Wordmark mark and add favicon/app icons in apps/web",
-     "status": "done",
-     "evidence": "Wordmark small-cut SVG + src/app favicon.ico/icon.svg/apple-icon.png/manifest.webmanifest"
-    },
-    {
-     "id": "logo-verify",
-     "title": "Run web tests, typecheck, build",
-     "status": "done",
-     "evidence": "typecheck pass; vitest 602/603 (registry sha + asset-cache-policy native binding fail identically without this change); local next build blocked by SWC cache ACL, production build runs in ARM64 Docker"
-    },
-    {
-     "id": "logo-release",
-     "title": "Commit, build ARM64 web image, deploy web via OCI SSH with rollback",
-     "status": "done",
-     "evidence": ".agent/evidence/2026-10-08-logo-release.md"
-    },
-    {
-     "id": "logo-live-verify",
-     "title": "Verify live favicon/header and persist evidence",
-     "status": "done",
-     "evidence": ".agent/evidence/2026-10-08-logo-release.md"
-    }
-   ]
-  },
-  {
-   "id": "v2-route-unprefix",
-   "title": "Serve v2 at site root, deploy web",
-   "status": "done",
-   "steps": [
-    {
-     "status": "done",
-     "title": "Baseline vitest/typecheck, inventory /v2 route literals",
-     "id": "unprefix-baseline",
-     "evidence": "tsc exit 0; vitest 602/603 (registry sha + asset-cache-policy native binding, pre-existing)"
-    },
-    {
-     "status": "done",
-     "title": "Move v2 into route group, delete legacy routes, redirects, codemod literals",
-     "id": "unprefix-implement",
-     "evidence": "v2 in [locale]/(armory); legacy routes removed; /v2 -> / 307; user-approved test retarget/removal of legacy-only contracts (p16,p26,representative-data removed; p18,p23,p24,p25x2,detailed-stats blocks removed; auth/p28/a11y/p20 retargeted). Finding: saved-comparison apply (ACC-18) absent from v2 surface"
-    },
-    {
-     "status": "done",
-     "title": "typecheck, vitest vs baseline, residual grep, ARM64 candidate build",
-     "id": "unprefix-verify",
-     "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
-    },
-    {
-     "status": "done",
-     "title": "Commit and deploy web with rollback protection",
-     "id": "unprefix-release",
-     "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
-    },
-    {
-     "status": "done",
-     "title": "Walk journeys live, persist evidence",
-     "id": "unprefix-live-verify",
-     "evidence": ".agent/evidence/2026-10-08-unprefix-release.md"
-    },
-    {
-     "status": "done",
-     "title": "Advisor proposal-only plan for further features/optimisation",
-     "id": "unprefix-plan",
-     "evidence": "docs/plans/2026-10-08-post-unprefix-proposal.md (proposal only, awaiting approval)"
-    }
-   ]
-  },
-  {
-   "id": "post-unprefix-followup",
-   "title": "Execute follow-up proposal in order",
-   "status": "done",
-   "steps": [
-    {
-     "id": "fu-a1",
-     "title": "A1 Re-audit 62-row matrix against v2 (read-only)",
-     "status": "done",
-     "evidence": "docs/quality/V2_MATRIX_REAUDIT.md"
-    },
-    {
-     "id": "fu-a2",
-     "title": "A2 Option 1: weapon/attachment comparison (2..4) + save/apply in v2 detail view",
-     "status": "done",
-     "evidence": "ComparePanel.tsx + table checkboxes; tsc 0, vitest 593/593, next build OK, Edge check on lab fixture (docs/plans execution log)"
-    },
-    {
-     "id": "fu-a3",
-     "title": "A3 Check match-field migration state via public API",
-     "status": "done",
-     "evidence": "Public matches API returns map/mode/kills; migration applied (docs/plans/...proposal.md execution log)"
-    },
-    {
-     "id": "fu-b4",
-     "title": "B4 Green test gate (CRLF/native binding)",
-     "status": "done",
-     "evidence": ".gitattributes + SWC_NATIVE_BINDING_CACHE under user profile; vitest 591/591, local next build OK"
-    },
-    {
-     "id": "fu-b5",
-     "title": "B5 Remove dead legacy code and one-off files",
-     "status": "done",
-     "evidence": "one-offs removed; dead-ui deletion deferred (docs/plans execution log)"
-    },
-    {
-     "id": "fu-b6",
-     "title": "B6 Release hygiene (single deploy script; compose pin needs approval)",
-     "status": "done",
-     "evidence": "infra/release/web-release.sh (compose pin unification needs approval)"
-    },
-    {
-     "id": "fu-b7",
-     "title": "B7 Measure payload/first-load JS",
-     "status": "done",
-     "evidence": "measured; i18n catalog inline finding in execution log"
-    },
-    {
-     "id": "fu-b8",
-     "title": "B8 Docs drift",
-     "status": "done",
-     "evidence": "ROADMAP header + PROGRESS fixed"
-    }
-   ]
-  },
-  {
-   "id": "dead-code-and-deploy",
-   "title": "Delete dead legacy code and deploy A2",
-   "status": "done",
-   "steps": [
-    {
-     "id": "dc-verify",
-     "title": "Cross-verify unreachable files (static graph, repo-wide refs, build output)",
-     "status": "done",
-     "evidence": "docs/quality/DEAD_CODE_XVERIFY.md"
-    },
-    {
-     "id": "dc-delete",
-     "title": "Delete verified-dead source and orphaned tests/stories",
-     "status": "done",
-     "evidence": "only the verified 0-byte orphan CSS deleted; rest gate-coupled (see report)"
-    },
-    {
-     "id": "dc-gates",
-     "title": "tsc, vitest, next build; compare build output to baseline",
-     "status": "done",
-     "evidence": "tsc 0, vitest 593/593, next build chunk list identical before/after"
-    },
-    {
-     "id": "dc-release",
-     "title": "Commit and deploy web with rollback",
-     "status": "done",
-     "evidence": ".agent/evidence/2026-10-08-comparison-release.md"
-    },
-    {
-     "id": "dc-live",
-     "title": "Live verification and evidence",
-     "status": "done",
-     "evidence": ".agent/evidence/2026-10-08-comparison-release.md"
-    }
-   ]
-  },
-  {
-   "id": "polish-ai-tells",
-   "title": "Fix AI-tell findings and deploy",
-   "status": "done",
-   "steps": [
-    {
-     "id": "pl-a",
-     "title": "A: 404 page, 60s formatting, Korean font fallback, mastery zeros, demo label",
-     "status": "done",
-     "evidence": "404 catch-all, formatDuration, font reset, mastery all-zero, demo label (tests + local build probes)"
-    },
-    {
-     "id": "pl-b",
-     "title": "B: reduce repeated decoration, placement format, Ctrl K hint",
-     "status": "done",
-     "evidence": "spotlight off on text heroes, Ctrl K on hover, mobile empty block; rest contract-defined (docs/adr/0004)"
-    },
-    {
-     "id": "pl-c",
-     "title": "C: copy trim, keep-all wrapping",
-     "status": "done",
-     "evidence": "keep-all wrapping, copy trimmed"
-    },
-    {
-     "id": "pl-d",
-     "title": "D: restyle comparison panel with site primitives",
-     "status": "done",
-     "evidence": "ComparePanel uses Button/Field primitives"
-    },
-    {
-     "id": "pl-verify",
-     "title": "Gates + advisor verification",
-     "status": "done",
-     "evidence": ".agent/evidence/2026-10-09-polish-release.md"
-    },
-    {
-     "id": "pl-release",
-     "title": "Commit, deploy, live verify, evidence",
-     "status": "done",
-     "evidence": ".agent/evidence/2026-10-09-polish-release.md"
-    }
-   ]
-  },
-  {
-   "id": "seo-indexing-fix",
-   "title": "Fix Search Console indexing findings and Google site name",
-   "status": "done",
-   "steps": [
-    {
-     "id": "seo-plan",
-     "title": "Write plan, get advisor approval",
-     "status": "done",
-     "evidence": "advisor approved with changes (proxy-based canonical; player index choice = user: allow)"
-    },
-    {
-     "id": "seo-impl",
-     "title": "Implement robots/sitemap/canonical/noindex/site-name JSON-LD with tests",
-     "status": "done",
-     "evidence": "src/seo.ts, proxy.ts, routing.ts alternateLinks:false, app/robots.ts, app/sitemap.ts, layout metadata, home WebSite JSON-LD, tests/v2/seo.test.ts"
-    },
-    {
-     "id": "seo-verify",
-     "title": "Run tsc and vitest (local next build/start blocked by SWC ACL; Docker build is the build gate)",
-     "status": "done",
-     "evidence": "tsc 0; vitest 598/598; only tests/product/asset-cache-policy.test.ts unloadable (loads untouched next.config.ts; SWC native binding refused by profile ACL)"
-    },
-    {
-     "id": "seo-release",
-     "title": "Commit; on user approval deploy via web-release.sh (docker buildx = build gate); live probes as rollback criteria; write evidence",
-     "status": "done",
-     "evidence": ".agent/evidence/2026-10-12-seo-release.md"
-    }
-   ],
-   "evidence": ".agent/evidence/2026-10-12-seo-release.md (deployed and verified on OCI)"
-  },
-  {
-   "id": "loadscreen-polish",
-   "title": "Load screen: fix premature green parts step, add background image, animate ETA reveal",
-   "status": "done",
-   "steps": [
-    {
-     "id": "ls-plan",
-     "title": "Locate load screen + step-state logic; write plan; get advisor approval",
-     "status": "done",
-     "evidence": "advisor gave investigation guidance; plan implemented directly; verified at ls-verify"
-    },
-    {
-     "id": "ls-impl",
-     "title": "Implement step-state fix, background image, ETA fade-in animation (reduced-motion safe) with tests",
-     "status": "done",
-     "evidence": "loadGate.ts, PlayerLoading.tsx, loading.module.css, tests/v2/eta-deadline.test.ts"
-    },
-    {
-     "id": "ls-verify",
-     "title": "Run tsc and vitest; advisor verifies result",
-     "status": "done",
-     "evidence": "tsc 0; vitest 599/599; only failing file tests/product/asset-cache-policy.test.ts (Failed to load native binding, SWC ACL, pre-existing). Visual NOT verified (SWC ACL blocks next dev); advisor reviewed: mask direction matches 404, .count fade + mobile align-content:start added to avoid jump"
-    },
-    {
-     "id": "ls-checkpoint",
-     "title": "Update handoff, checkpoint, verify-state = CHECKPOINT_MATCH",
-     "status": "done"
-    }
-   ]
-  },
-  {
-   "id": "replay-zoom-polish",
-   "title": "2D replay: higher max zoom, readable own-player icon and name when zoomed",
-   "status": "done",
-   "steps": [
-    {
-     "id": "rz-impl",
-     "title": "Locate zoom + marker code; implement; tests",
-     "status": "done",
-     "evidence": "ReplayView.tsx, mapViewport.tsx: zoom max 24, own marker/name px-sized with zoom boost"
-    },
-    {
-     "id": "rz-verify",
-     "title": "tsc + vitest; advisor verification",
-     "status": "done",
-     "evidence": "tsc 0; vitest 599/599 (SWC-unloadable asset-cache-policy pre-existing); advisor reviewed"
-    },
-    {
-     "id": "rz-release",
-     "title": "Commit; deploy via web-release.sh; live probe; evidence",
-     "status": "done",
-     "evidence": "commits e2eff9a, 492f88f; deployed 492f88f, smoke 200; .agent/evidence/2026-10-30-replay-loadscreen-release.md"
-    },
-    {
-     "id": "rz-checkpoint",
-     "title": "handoff, checkpoint, verify-state CHECKPOINT_MATCH",
-     "status": "done",
-     "evidence": "checkpoint"
-    }
-   ]
-  },
-  {
-   "id": "replay-marker-tune",
-   "title": "Tune own/team replay marker size",
-   "status": "done",
-   "steps": [
-    {
-     "id": "rm-impl",
-     "title": "Reduce own marker, enlarge team slightly; tsc+vitest; commit",
-     "status": "done",
-     "evidence": "ReplayView.tsx: me r6.5, team r5 (boost cap 1.6), others unchanged; tsc 0, vitest tests/v2 143 pass"
-    }
-   ]
-  }
- ]
+  ]
 }

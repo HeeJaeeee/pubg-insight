@@ -1,0 +1,87 @@
+"use client";
+
+import { useEffect, useState, type KeyboardEvent } from "react";
+
+import type { MatchReplay } from "@/api/product";
+import { useTranslations } from "@/i18n/useTranslations";
+import { ReplayView } from "@/v2/scenes/combat/ReplayView";
+import { HomeDemo } from "@/v2/scenes/home/HomeDemo";
+import styles from "@/v2/scenes/home/home.module.css";
+
+/** Trimmed, name-anonymized real match built by tools/make_home_demo_replay.py. */
+const DEMO_REPLAY_URL = "/demo/replay-demo.json";
+
+const SLIDES = [
+  { key: "replay", label: "2D 리플레이" },
+  { key: "parts", label: "무기와 파츠 분석" },
+] as const;
+
+/**
+ * Home preview (P18 §3 amendment 2026-10-30): a manual two-slide carousel, 2D replay first.
+ * Never auto-rotates. Only the visible slide is rendered, so the hidden one cannot take focus
+ * and the replay stops when the visitor switches away.
+ */
+export function HomePreview() {
+  const t = useTranslations();
+  const [index, setIndex] = useState(0);
+  const [replay, setReplay] = useState<MatchReplay | null | undefined>(undefined);
+
+  useEffect(() => {
+    let live = true;
+    fetch(DEMO_REPLAY_URL)
+      .then((r) => (r.ok ? (r.json() as Promise<MatchReplay>) : null))
+      .then((d) => live && setReplay(d))
+      .catch(() => live && setReplay(null));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const go = (step: number) => setIndex((i) => (i + step + SLIDES.length) % SLIDES.length);
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    // not while the timeline slider (or another input) owns the arrow keys
+    if (e.target instanceof HTMLInputElement) return;
+    // nor while the part-analysis dialog is open (switching would unmount it)
+    if (e.target instanceof Element && e.target.closest("dialog")) return;
+    if (e.key === "ArrowLeft") go(-1);
+    else if (e.key === "ArrowRight") go(1);
+  };
+  const slide = SLIDES[index]!;
+
+  return (
+    <section className={styles.preview} aria-roledescription={t("슬라이드")} aria-label={t("기능 시연")} onKeyDown={onKeyDown}>
+      <div className={styles.previewBar}>
+        <button type="button" className={styles.previewArrow} onClick={() => go(-1)} aria-label={t("이전 시연")}>
+          ‹
+        </button>
+        <p className={styles.previewTitle} aria-live="polite">
+          <strong>{t(slide.label)}</strong>
+          <span className="v2-num">
+            {index + 1} / {SLIDES.length}
+          </span>
+        </p>
+        <button type="button" className={styles.previewArrow} onClick={() => go(1)} aria-label={t("다음 시연")}>
+          ›
+        </button>
+      </div>
+
+      <div key={slide.key} className={styles.previewSlide} aria-roledescription={t("슬라이드")} aria-label={`${index + 1} / ${SLIDES.length}: ${t(slide.label)}`}>
+        {slide.key === "replay" ? (
+          <div className={styles.demo}>
+            <div className={styles.demoHead}>
+              <div>
+                <span className={styles.demoName}>{t("2D 리플레이")}</span>
+                <span className={styles.demoSample} title={t("실제 경기를 익명 처리한 예시입니다．")}>{t("예시")}</span>
+              </div>
+              <span className={styles.demoHint}>{t("모든 플레이어의 이동, 자기장, 교전을 경기 그대로")}</span>
+            </div>
+            {/* reserve the map's square while the demo loads (no layout shift) */}
+            {replay === undefined ? <div className={styles.replaySlot} aria-busy="true" /> : <ReplayView replay={replay} demo />}
+          </div>
+        ) : (
+          <HomeDemo />
+        )}
+      </div>
+    </section>
+  );
+}

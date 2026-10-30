@@ -47,6 +47,7 @@ A component library, color, radius, or font is not prohibited by itself. Failure
 - Copy is minimal: search scope, recent-32 telemetry context, weapon/attachment meaning.
 - Default Player / Favorites / Recent Search remain compact task-oriented utilities.
 - No giant slogan, three-column marketing explainer, autoplay carousel, parallax, decorative looping motion or glass showcase panel.
+- Amendment 2026-10-30 (user decision): the Home preview is a manual two-slide carousel (never auto-rotates). Slide 1 is the 2D replay demo, the product's differentiator; slide 2 is the M416 attachment stage. The replay demo is the one permitted autoplay: it plays a real (trimmed, name-anonymized) match at fixed speed while visible, pauses off-screen, stops autoplaying once the visitor presses pause, and does not autoplay under reduced motion (it shows a still frame of a live fight instead). Its map art counts as the official PUBG subject image above the fold. Demo names never link to player pages.
 - Desktop composition deliberately uses available canvas; it must not collapse into the current narrow centered document pattern.
 
 ## 4. Player Overview — TL;DR competitive state
@@ -111,7 +112,7 @@ Forbidden:
 - hover lift/scale everywhere;
 - ornamental bounce/spring;
 - parallax/scroll-jacking;
-- autoplay hero animation;
+- autoplay hero animation (exception: the Home replay demo, §3 amendment 2026-10-30);
 - looping decoration;
 - animated gradient/glow;
 - fake progress;

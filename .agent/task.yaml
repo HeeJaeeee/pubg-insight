@@ -1,9 +1,10 @@
-task_id: replay-marker-tune
+task_id: home-preview-release
 issued_by: user
 issued_at: 2026-10-30
-scope: 2D replay markers: own marker was too large. Make own and teammate markers/names only slightly larger than the original; keep others unchanged.
-authorization: User said "나만 너무 크잖아. 팀원과 나를 기존보다 조금만 크게 해." (2026-10-30). Commit allowed implicitly with code change; deploy NOT authorized, ask first.
+scope: Commit the home-preview-carousel work, deploy web to OCI (also ships 414f696 replay-marker-tune), then create a NEW PRIVATE GitHub repository containing this whole project, with a detailed README suitable as a resume portfolio.
+authorization: User 2026-10-30 "커밋 후 배포. 배포가 완료되면, private 레포지토리를 새로 생성하여 이 프로젝트 전체를 반영해 ... 승인이 필요하면 멈추지 말고 이어서 진행해. 내가 책임을 감수하고 사전 승인한다." Commit, web deploy (OCI host/key per memory oci-ssh-access, auto-rollback armed), private repo creation and push are authorized for this task.
 required_docs:
   - AGENTS.md
 constraints:
   - No new dependencies. Do not weaken tests. Do not stage tools/week6_lab.db.
+  - Repository must be PRIVATE. Audit history for secrets before pushing; never publish credentials, keys or the OCI host/key path.

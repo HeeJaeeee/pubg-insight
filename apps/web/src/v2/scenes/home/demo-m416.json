@@ -1,10 +1,10 @@
 {
-  "note": "Snapshot of a real public /api/v1 response (steam player, captured 2026-09-27) used only as the Home demonstration. Not live data.",
+  "note": "Illustrative example values (not a real player) used only as the Home demonstration. Shape follows the /api/v1 weapon + attachment analytics responses.",
   "weapon": {
     "provenance": {
       "sample_size": 32,
-      "valid_match_count": 3,
-      "partial_match_count": 29,
+      "valid_match_count": 32,
+      "partial_match_count": 0,
       "window_start": "2026-09-23T19:35:09.312Z",
       "window_end": "2026-09-26T22:26:55.752Z",
       "updated_at": "2026-09-27T04:23:36.727029+00:00",
@@ -12,23 +12,23 @@
       "metric_definition_version": "1.0.0"
     },
     "weapon_item_id": "Item_Weapon_HK416_C",
-    "valid_match_count": 3,
-    "usage_match_count": 3,
-    "usage_rate": 1,
-    "kills": 1,
-    "damage": 143.49999618530273,
-    "average_placement_when_used": 16.333333333333332,
-    "top10_rate_when_used": 0.3333333333333333
+    "valid_match_count": 32,
+    "usage_match_count": 28,
+    "usage_rate": 0.875,
+    "kills": 47,
+    "damage": 6820.0,
+    "average_placement_when_used": 9.4,
+    "top10_rate_when_used": 0.57
   },
   "attachments": {
     "platform": "steam",
-    "player_name": "chocoTaco",
+    "player_name": "DEMO",
     "weapon_item_id": "Item_Weapon_HK416_C",
-    "state": "partial",
+    "state": "ready",
     "provenance": {
       "sample_size": 32,
-      "valid_match_count": 3,
-      "partial_match_count": 29,
+      "valid_match_count": 32,
+      "partial_match_count": 0,
       "window_start": "2026-09-23T19:35:09.312Z",
       "window_end": "2026-09-26T22:26:55.752Z",
       "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -39,8 +39,8 @@
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -49,17 +49,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Lower_Foregrip_C",
-        "attachment_usage_match_count": 2,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0.6666666666666666,
-        "average_placement_when_used": 11,
-        "top10_rate_when_used": 0.5
+        "attachment_usage_match_count": 11,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.39285714285714285,
+        "average_placement_when_used": 8.7,
+        "top10_rate_when_used": 0.64
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -68,17 +68,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Lower_TiltedGrip_C",
-        "attachment_usage_match_count": 1,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0.3333333333333333,
-        "average_placement_when_used": 1,
-        "top10_rate_when_used": 1
+        "attachment_usage_match_count": 14,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.5,
+        "average_placement_when_used": 7.9,
+        "top10_rate_when_used": 0.64
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -87,17 +87,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Magazine_Extended_Large_C",
-        "attachment_usage_match_count": 2,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0.6666666666666666,
-        "average_placement_when_used": 11,
-        "top10_rate_when_used": 0.5
+        "attachment_usage_match_count": 25,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.8928571428571429,
+        "average_placement_when_used": 9.1,
+        "top10_rate_when_used": 0.6
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -106,17 +106,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Muzzle_AR_MuzzleBrake_C",
-        "attachment_usage_match_count": 1,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0.3333333333333333,
-        "average_placement_when_used": 1,
-        "top10_rate_when_used": 1
+        "attachment_usage_match_count": 6,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.21428571428571427,
+        "average_placement_when_used": 11.3,
+        "top10_rate_when_used": 0.5
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -125,17 +125,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Muzzle_Compensator_Large_C",
-        "attachment_usage_match_count": 1,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0.3333333333333333,
-        "average_placement_when_used": 21,
-        "top10_rate_when_used": 0
+        "attachment_usage_match_count": 19,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.6785714285714286,
+        "average_placement_when_used": 8.4,
+        "top10_rate_when_used": 0.63
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -144,17 +144,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Muzzle_FlashHider_Large_C",
-        "attachment_usage_match_count": 0,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0,
-        "average_placement_when_used": null,
-        "top10_rate_when_used": null
+        "attachment_usage_match_count": 3,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.10714285714285714,
+        "average_placement_when_used": 14.0,
+        "top10_rate_when_used": 0.33
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -163,17 +163,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Stock_AR_Composite_C",
-        "attachment_usage_match_count": 2,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0.6666666666666666,
-        "average_placement_when_used": 24,
-        "top10_rate_when_used": 0
+        "attachment_usage_match_count": 9,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.32142857142857145,
+        "average_placement_when_used": 10.2,
+        "top10_rate_when_used": 0.56
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -182,17 +182,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Stock_AR_HeavyStock_C",
-        "attachment_usage_match_count": 1,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0.3333333333333333,
-        "average_placement_when_used": 1,
-        "top10_rate_when_used": 1
+        "attachment_usage_match_count": 7,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.25,
+        "average_placement_when_used": 12.6,
+        "top10_rate_when_used": 0.43
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -201,17 +201,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Upper_DotSight_01_C",
-        "attachment_usage_match_count": 2,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0.6666666666666666,
-        "average_placement_when_used": 11,
+        "attachment_usage_match_count": 12,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.42857142857142855,
+        "average_placement_when_used": 10.8,
         "top10_rate_when_used": 0.5
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -220,17 +220,17 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Upper_Holosight_C",
-        "attachment_usage_match_count": 1,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0.3333333333333333,
-        "average_placement_when_used": 1,
-        "top10_rate_when_used": 1
+        "attachment_usage_match_count": 8,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.2857142857142857,
+        "average_placement_when_used": 9.6,
+        "top10_rate_when_used": 0.5
       },
       {
         "provenance": {
           "sample_size": 32,
-          "valid_match_count": 3,
-          "partial_match_count": 29,
+          "valid_match_count": 32,
+          "partial_match_count": 0,
           "window_start": "2026-09-23T19:35:09.312Z",
           "window_end": "2026-09-26T22:26:55.752Z",
           "updated_at": "2026-09-27T05:28:36.122097+00:00",
@@ -239,11 +239,11 @@
         },
         "weapon_item_id": "Item_Weapon_HK416_C",
         "attachment_item_id": "Item_Attach_Weapon_Upper_Scope3x_C",
-        "attachment_usage_match_count": 0,
-        "weapon_usage_match_count": 3,
-        "attachment_usage_rate": 0,
-        "average_placement_when_used": null,
-        "top10_rate_when_used": null
+        "attachment_usage_match_count": 6,
+        "weapon_usage_match_count": 28,
+        "attachment_usage_rate": 0.21428571428571427,
+        "average_placement_when_used": 6.8,
+        "top10_rate_when_used": 0.83
       }
     ]
   }

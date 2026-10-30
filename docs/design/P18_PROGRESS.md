@@ -17,6 +17,7 @@
 | P18-06 Dense/shared-shell harmonization | DONE | Intentional 4 RED / 1 inherited PASS → 5/5 GREEN; dense secondary marker; internal English chrome removed; provenance/chart/distribution de-carded; shared-shell tagline/glass blur removed; 78/78 regression PASS; build PASS |
 | P18-07 Perceptual/browser acceptance | DONE | Local browser harness restored; dedicated P18 browser 10/10 PASS; Dense E2E 2/2; responsive/theme screenshots 6/6; Dense visual 11/11; Web Vitals 6/6; frontend regression 87/87; security 7/7; contract 3/3; real 390px overflow found and fixed |
 | P18-08 Terminal acceptance | DONE | Frozen anti-slop rubric re-read; all 18 first-view screenshots manually reviewed via Home/Player/Dense contact sheets; motion source/runtime artifacts accepted; P18-only drift contains no backend/API/schema/parser/metric/dependency changes; development-checkout phase closed and handed to P19-00 |
+| P18-A1 Home preview amendment (2026-10-30) | IMPLEMENTED, browser-unverified | User amended §3/§6: Home preview = manual 2-slide carousel, 2D replay demo first (autoplay exception, reduced-motion still frame, anonymized names, no player links), M416 parts second with modal part analysis. "Official subject above fold" gate retargeted from weapon render to the replay map (thresholds unchanged). vitest 601/601; browser gate must run on the Docker candidate (local next dev blocked by SWC cache ACL) |
 
 ## Frozen findings
 

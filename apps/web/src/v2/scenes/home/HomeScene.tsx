@@ -6,7 +6,7 @@ import { useSceneEntrance } from "@/motion/v2";
 import { LOBBY_MAPS, resolveMap } from "@/v2/assets/registry";
 import { Button, Label } from "@/v2/foundation/primitives";
 import { PlatformSelect } from "@/v2/shell/PlatformSelect";
-import { HomeDemo } from "@/v2/scenes/home/HomeDemo";
+import { HomePreview } from "@/v2/scenes/home/HomePreview";
 import { HomeHub, type HomeHubProps } from "@/v2/scenes/home/HomeHub";
 import styles from "@/v2/scenes/home/home.module.css";
 import type { Notice } from "@/api/notices";
@@ -108,9 +108,9 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
           ) : null}
         </div>
 
-        <section className={styles.subject} aria-label={t('기능 시연: M416 분석 스테이지')} data-v2-enter>
-          <HomeDemo />
-        </section>
+        <div className={styles.subject} data-v2-enter>
+          <HomePreview />
+        </div>
       </section>
 
       <section className={styles.maps} aria-label={t('전장')} data-v2-enter>

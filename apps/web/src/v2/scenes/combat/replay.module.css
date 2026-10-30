@@ -320,3 +320,15 @@
 .link:hover {
   text-decoration: underline;
 }
+
+/* Home demo (P18 §3 amendment): map only, not pannable, so page scroll and touch stay free */
+.replay[data-demo] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.replay[data-demo] .map {
+  pointer-events: none;
+  width: min(100%, 560px, calc(100dvh - 280px));
+}
+.replay[data-demo] .controls {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}

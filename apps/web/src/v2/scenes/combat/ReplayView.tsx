@@ -49,20 +49,32 @@ export function zoneAt<Z extends { t: number }>(zones: readonly Z[], t: number):
   return found;
 }
 
+/** Home demo playback speed (a whole match in about 90 s). */
+const DEMO_SPEED = 16;
+
 /**
  * 2D replay: every player's ground route over the official map, zone circles, and fights as
  * they happen. Starts paused (and never autoplays); the timeline is a native range input.
+ *
+ * `demo` (Home preview, P18 §3 amendment 2026-10-30): map only, no panning/zoom (page scroll stays
+ * free), no player links; autoplays and loops while visible unless reduced motion is set, in which
+ * case it shows a still frame of a live fight. Pressing pause ends the autoplay.
  */
-export function ReplayView({ replay }: { replay: MatchReplay | null | undefined }) {
+export function ReplayView({ replay, demo = false }: { replay: MatchReplay | null | undefined; demo?: boolean }) {
     const tr = useTranslations();
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(8);
+  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(demo ? DEMO_SPEED : 8);
   const [follow, setFollow] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
   const [reduced, setReduced] = useState(false);
   useEffect(() => setReduced(prefersReducedMotion()), []);
   const tRef = useRef(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  // demo: the visitor paused by hand, so visibility no longer starts playback
+  const heldRef = useRef(false);
+  // demo: loops restart at the drop, not at an empty pre-landing map
+  const loopStartRef = useRef(0);
   // dragging / zooming by hand takes over from follow mode
   const stopFollow = useCallback(() => setFollow(false), []);
   const viewport = useMapViewport(undefined, stopFollow);
@@ -79,6 +91,27 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
     const last = Math.max(0, ...players.flatMap((p) => (p.route ?? []).map((r) => r.t)), ...(replay?.events ?? []).map((e) => e.elapsed_seconds ?? 0));
     return Math.max(replay?.duration_seconds ?? 0, Math.ceil(last));
   }, [players, replay]);
+
+  // demo: start at the drop (autoplay) or on the first fight involving the subject's team (still frame)
+  const ready = demo && players.length > 0;
+  useEffect(() => {
+    if (!ready) return;
+    const drop = Math.min(...players.map((p) => p.route?.[0]?.t ?? Infinity));
+    loopStartRef.current = Number.isFinite(drop) ? drop : 0;
+    const teamIds = new Set(players.filter((p) => myTeam != null && p.team_id === myTeam).map((p) => p.account_id));
+    const fight = (replay?.events ?? []).find((e) => teamIds.has(e.attacker_account_id ?? "") || teamIds.has(e.victim_account_id ?? ""));
+    setT(prefersReducedMotion() ? (fight?.elapsed_seconds ?? duration / 2) : Number.isFinite(drop) ? drop : 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per loaded replay
+  }, [ready]);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!ready || !el || prefersReducedMotion() || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!heldRef.current) setPlaying(!!entry?.isIntersecting);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ready]);
 
   // follow mode: keep the followed player centred (at the current zoom, or FOLLOW_SIZE from full view)
   const { setBox, box: currentBox } = viewport;
@@ -107,15 +140,20 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
         acc = 0;
         setT(next);
         if (next >= duration) {
-          setPlaying(false);
-          return;
+          if (demo) {
+            setT(loopStartRef.current);
+            tRef.current = loopStartRef.current;
+          } else {
+            setPlaying(false);
+            return;
+          }
         }
       }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [playing, speed, duration]);
+  }, [playing, speed, duration, demo]);
 
   if (replay === undefined) return <p className={styles.note}>{tr("리플레이를 불러오는 중…")}</p>;
   if (replay === null) return <p className={styles.note}>{tr("리플레이를 불러오지 못했습니다.")}</p>;
@@ -140,15 +178,20 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
   const boost = Math.min(1.6, 1 + 0.25 * Math.log2(VIEW / box.size));
 
   return (
-    <div className={styles.replay}>
+    <div ref={rootRef} className={styles.replay} data-demo={demo || undefined}>
       <div className={styles.stage}>
         <svg
           className={styles.map}
           viewBox={viewBox}
-          role="application"
-          aria-roledescription={tr("확대 가능한 지도")}
-          aria-label={tr("2D 리플레이 {v0} / {v1}, 생존 {v2}명. 휠, 드래그, 두 손가락으로 확대하거나 이동, 키보드 + − 0 및 방향키", { v0: clock(t), v1: clock(duration), v2: alive })}
           {...viewport.bind}
+          role={demo ? "img" : "application"}
+          aria-roledescription={demo ? undefined : tr("확대 가능한 지도")}
+          aria-label={
+            demo
+              ? tr("2D 리플레이 시연 {v0} / {v1}, 생존 {v2}명", { v0: clock(t), v1: clock(duration), v2: alive })
+              : tr("2D 리플레이 {v0} / {v1}, 생존 {v2}명. 휠, 드래그, 두 손가락으로 확대하거나 이동, 키보드 + − 0 및 방향키", { v0: clock(t), v1: clock(duration), v2: alive })
+          }
+          tabIndex={demo ? -1 : 0}
         >
           <MapTiles stem={map.stem} base={map.art.src} box={box} widthPx={viewport.widthPx} className={styles.art} />
           {zone?.white && zone.white_radius ? (
@@ -209,6 +252,7 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
             className={styles.play}
             onClick={() => {
               if (t >= duration) setT(0);
+              heldRef.current = playing;
               setPlaying((v) => !v);
             }}
             aria-label={playing ? tr("일시정지") : tr("재생")}
@@ -229,21 +273,26 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
           <span className={styles.time}>
             {clock(t)} / {clock(duration)}
           </span>
-          <div className={styles.speeds} role="group" aria-label={tr("재생 속도")}>
-            {SPEEDS.map((v) => (
-              <button key={v} type="button" aria-pressed={v === speed} onClick={() => setSpeed(v)}>
-                {v}×
+          {demo ? null : (
+            <>
+              <div className={styles.speeds} role="group" aria-label={tr("재생 속도")}>
+                {SPEEDS.map((v) => (
+                  <button key={v} type="button" aria-pressed={v === speed} onClick={() => setSpeed(v)}>
+                    {v}×
+                  </button>
+                ))}
+              </div>
+              <button type="button" className={styles.follow} aria-pressed={follow} onClick={() => setFollow((f) => !f)} disabled={!followPos && !follow}>
+                {follow ? tr("따라가기 끄기") : tr("따라가기")}
               </button>
-            ))}
-          </div>
-          <button type="button" className={styles.follow} aria-pressed={follow} onClick={() => setFollow((f) => !f)} disabled={!followPos && !follow}>
-            {follow ? tr("따라가기 끄기") : tr("따라가기")}
-          </button>
-          <MapZoomControls viewport={viewport} className={`${combatStyles.zoomControls} ${styles.zoom}`} />
+              <MapZoomControls viewport={viewport} className={`${combatStyles.zoomControls} ${styles.zoom}`} />
+            </>
+          )}
         </div>
-        {reduced ? <p className={styles.hint}>{tr("동작 줄이기 설정이 켜져 있어 자동 재생하지 않습니다. 재생 위치를 직접 옮겨 보세요.")}</p> : null}
+        {reduced && !demo ? <p className={styles.hint}>{tr("동작 줄이기 설정이 켜져 있어 자동 재생하지 않습니다. 재생 위치를 직접 옮겨 보세요.")}</p> : null}
       </div>
 
+      {demo ? null : (
       <aside className={styles.side}>
         <dl className={styles.facts}>
           <div>
@@ -316,6 +365,7 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
             <i data-zone="white" /> {tr("다음 안전 구역")}</li>
         </ul>
       </aside>
+      )}
     </div>
   );
 }

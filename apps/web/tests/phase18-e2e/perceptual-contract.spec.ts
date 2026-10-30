@@ -72,9 +72,11 @@ test.describe("P18 perceptual contract", () => {
   test("Home exposes a real official PUBG subject above fold", async ({ page }) => {
     await page.goto("/");
     const vp = await viewport(page);
-    const officialRich = page.locator('img[src*="/assets/weapons/rich/"]:visible').first();
+    // P18 §3 amendment 2026-10-30: the subject is the 2D replay demo over the official map art
+    const officialRich = page.getByRole("img", { name: /2D 리플레이 시연/ });
 
     await expect(officialRich, "Home needs a real official PUBG subject above fold").toBeVisible();
+    await expect(officialRich.locator('image[href*="/assets/"]').first()).toBeAttached();
     const subjectBox = await box(officialRich);
     console.log("P18_HOME_SUBJECT_GEOMETRY", {
       width: subjectBox.width,

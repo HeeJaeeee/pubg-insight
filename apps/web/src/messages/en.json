@@ -1182,5 +1182,18 @@
   "표에서 같은 종류를 2~4개 고르면 비교표가 열립니다．": "Pick 2 to 4 items of the same kind in the tables to open the comparison.",
   "하나 더 고르면 비교표가 열립니다．": "Pick one more to open the comparison.",
   "파츠를 누르면 장착 시 순위를 볼 수 있습니다．": "Select a part to see placement when equipped.",
-  "전적 수집 완료": "Records fully loaded"
+  "전적 수집 완료": "Records fully loaded",
+  "무기와 파츠 분석": "Weapon · Attachment Analysis",
+  "슬라이드": "slide",
+  "기능 시연": "Feature demo",
+  "이전 시연": "Previous demo",
+  "다음 시연": "Next demo",
+  "실제 경기를 익명 처리한 예시입니다．": "A real match with every player anonymized.",
+  "모든 플레이어의 이동, 자기장, 교전을 경기 그대로": "Every player's movement, zone and fight, as it happened",
+  "2D 리플레이 시연 {v0} / {v1}, 생존 {v2}명": "2D replay demo {v0} / {v1}, {v2} alive",
+  "검색 전에 보여 주는 예시 데이터입니다．": "Example data shown before you search.",
+  "파츠를 눌러 분석 보기": "Tap a part to see its analysis",
+  "{v0} 파츠 분석": "{v0} attachment analysis",
+  "M416 장착 시 기록": "Record when equipped on M416",
+  "검색하면 내 최근 32경기로 같은 분석을 보여 줍니다．": "Search your name to see the same analysis from your last 32 matches."
 }

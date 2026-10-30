@@ -344,7 +344,7 @@ export function LoadoutBench({
   );
 }
 
-function AttachmentDetail({ choice, weapon }: { choice: AttachmentChoice; weapon: LoadoutWeapon }) {
+export function AttachmentDetail({ choice, weapon }: { choice: AttachmentChoice; weapon: LoadoutWeapon }) {
     const t = useTranslations();
   const delta =
     choice.averagePlacement != null && weapon.averagePlacement != null
