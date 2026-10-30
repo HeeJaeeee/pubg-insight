@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-30T17:52:38.479723+00:00",
+  "created_at": "2026-10-30T18:07:42.014673+00:00",
   "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-scope",
-  "summary": "patch notes released e83bcec; follow-ups blocked on user choice",
+  "current_step_id": "pnf-secfix",
+  "summary": "Trivy installed and live images scanned; security release pending approval",
   "evidence": [
-    ".agent/evidence/2026-10-31-patch-notes-release.md"
+    ".agent/evidence/2026-10-31-trivy-scan.md"
   ],
   "manifest": {
     ".agent/task.yaml": "8893b8838c37b4c15ea9a57cc0575cf53ffc91d27ca223a2893328bedf2bfb9c",
-    ".agent/workplan.json": "4e4ae65dd5269532b469770890e0cd2c2e5d9de01d48ffe4276a786f70b78472",
+    ".agent/workplan.json": "6207d141b36a852d605c415ad30c02ce8f694cea0729ce9291926c7b648759bb",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11692,5 +11692,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "02bdd31eb9547a101d9ef0d357d2bc726f349f77bfea733d486b7c4a0fabdea5"
+  "manifest_digest": "c723da542be2ae9d2cccc091256bf01dd4fda690e3407d5e7c8d9c22057e2f6a"
 }

@@ -19,7 +19,7 @@ This file records only versions and package identities verified against the acti
 `.node-version` and `.python-version` must match the Node/Python pins above. Because a stale WinGet Node 24.13.1 installation still owns the bare `pnpm` shim on this host, repository package-manager commands use `corepack pnpm`; fresh evidence confirms that path runs pnpm 10.18.0 under Node 24.14.0.
 
 ## Frontend/runtime pins
-- `next`: `16.3.4`
+- `next`: `16.4.1` (security update 2026-10-31, was 16.3.4)
 - `react`: `19.2.0`
 - `react-dom`: `19.2.0`
 - `typescript`: `5.9.3` — protocol-approved fallback; see ADR 0001
@@ -75,12 +75,12 @@ This file records only versions and package identities verified against the acti
 - Phase 3 approved dependency delta materialized 2026-09-12 KST without other dependency drift:
   - frontend runtime: `@better-auth/redis-storage@1.7.3`, `ioredis@5.11.1`, `nodemailer@10.0.7`;
   - frontend dev: `auth@1.7.3` (Better Auth CLI identity; binaries `auth`/`better-auth`);
-  - backend runtime: `PyJWT[crypto]==2.13.0`;
+  - backend runtime: `PyJWT[crypto]==2.14.0` (security update 2026-10-31, was 2.13.0);
   - canonical `pnpm-lock.yaml` SHA-256: `20ee76278ce48d575951ec14a46849625f0f7b36d1d944b50bdb108e42b2b8ac`;
   - canonical `backend/uv.lock` SHA-256: `d86fe9dae0d2b9082c02136dd049fd9afb1a1ecf2a79a0374ebb7cf18df18f22`.
 - Phase 3 delta compatibility gates: frozen pnpm/uv installs, frontend typecheck/build, backend pytest/Ruff/strict-mypy, and Better Auth CLI help all pass.
-- Next.js 16.3.4 declares Node `>=20.9.0`; local Node 24.14.0 satisfies it.
-- Next.js 16.3.4 accepts React 19.
+- Next.js 16.4.1 declares Node `>=20.9.0`; local Node 24.14.0 satisfies it.
+- Next.js 16.4.1 accepts React 19.
 - Better Auth 1.7.3 declares Next `^14 || ^15 || ^16`, React `^18 || ^19`, and optional Vitest peer `^2 || ^3 || ^4`; Phase 0 therefore pins Vitest 4.1.11 rather than incompatible Vitest 5.
 - Astryx `@astryxdesign/core@0.5.2` requires React/ReactDOM `>=19.0.0` and StyleX `^0.19.0`.
 - Motion 13.2.0 accepts React/ReactDOM 18 or 19.
@@ -126,3 +126,13 @@ Phase 0 itself remains PARTIAL pending Docker-backed Local Fast and Parity verif
 | `@gsap/react` | 2.1.2 (exact) | apps/web dependency | `useGSAP` scoped cleanup for React 19 |
 
 Vendored fonts (not npm): Pretendard 1.3.9 variable dynamic subset (`apps/web/public/fonts/pretendard/`, SIL OFL 1.1) and Barlow Condensed 500/600/700 latin (`apps/web/src/v2/fonts/`, SIL OFL 1.1, via fontsource 5.2.5 files).
+
+## Security update 2026-10-31
+
+Trivy 0.76.1 (`--ignore-unfixed`, HIGH/CRITICAL) on the live images flagged advisories published after the 2026-09-27 review:
+- PyJWT 2.13.0 → 2.14.0 (direct).
+- certifi → 2026.10.23 (lock, via httpx).
+- next 16.3.4 → 16.4.1.
+- sharp 0.35.4 → 0.35.5 (lock).
+- The runtime backend image no longer keeps the base image's own `pip`. Its vendored certifi, msgpack and urllib3 were the remaining findings, and the app runs only from `/app/.venv`.
+- Lock side effect: dev-only `rolldown` under `vite` re-resolved 1.2.7 → 1.2.16. It is test and Storybook tooling and is not in the runtime image.

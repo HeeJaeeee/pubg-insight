@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-scope",
+  "current_step_id": "pnf-secfix",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -591,14 +591,34 @@
       "status": "blocked",
       "steps": [
         {
-          "id": "pnf-scope",
-          "title": "User decides which follow-ups to do",
+          "id": "pnf-trivy",
+          "title": "Install Trivy on host and scan live images",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-31-trivy-scan.md"
+        },
+        {
+          "id": "pnf-secfix",
+          "title": "Dependency security release (PyJWT, certifi, msgpack, urllib3, next, sharp)",
           "status": "blocked",
-          "evidence": "waiting for user to choose follow-ups",
-          "blocker": "user decision pending"
+          "blocker": "dependency baseline change needs user approval"
+        },
+        {
+          "id": "pnf-badge",
+          "title": "Loadout buff/nerf badge (weapon name -> registry id mapping)",
+          "status": "pending"
+        },
+        {
+          "id": "pnf-renders",
+          "title": "Weapon renders on /patch-notes",
+          "status": "pending"
+        },
+        {
+          "id": "pnf-beforeafter",
+          "title": "Before/after patch usage stats",
+          "status": "pending"
         }
       ],
-      "blocker": "user has not chosen which follow-ups to do"
+      "blocker": "security release approval"
     }
   ]
 }

@@ -1,13 +1,11 @@
-task_id: patch-notes
+task_id: security-deps-2026-10-31
 issued_by: user
 issued_at: 2026-10-31
-scope: (1) Ship the home arrow alignment (commit, push, web deploy, live check). (2) Start implementing patch-note ingest + rules-only summary + buff/nerf detection per docs/plans/2026-10-30-patch-notes-plan.md (D1 rules-only, D2 auto-publish validated / rest to admin review, D3 weapons+attachments).
-authorization: User 2026-10-31 "둘 다 승인, 배포하고 패치노트 구현 시작해". Covers commit/push/web deploy of the arrow change (OCI host/key per memory oci-ssh-access) and starting patch-note implementation. Backend/DB deploy approved by the user 2026-10-31 after reviewing the pre-deploy report ("승인, 배포 진행"): backend-release.sh (migration 20261031_0009), then web release, then install the patch-note timer and run one sync. User confirmed admin (2FA) access works.
+scope: Dependency security release for the Trivy findings in .agent/evidence/2026-10-31-trivy-scan.md - backend PyJWT 2.14.0, certifi 2026.10.18, msgpack 1.2.3, urllib3 2.8.0; web next 16.4.1, sharp 0.35.5. Test, deploy backend + web, rescan. Then continue follow-ups (loadout badge, weapon renders).
+authorization: User 2026-10-31 chose "전부 올리고 배포 (권장)" after the scan report. Covers these version bumps (dependency baseline update), commit/push, backend release (backend-release.sh, no migration) and web release on OCI (host/key per memory oci-ssh-access, auto-rollback armed).
 required_docs:
   - AGENTS.md
-  - docs/plans/2026-10-30-patch-notes-plan.md
-  - docs/ARCHITECTURE.md
-  - docs/DATA_DEFINITIONS.md
+  - docs/DEPENDENCY_BASELINE.md
+  - docs/quality/SECURITY_QA.md
 constraints:
-  - No new dependencies (stdlib html.parser, existing httpx). Do not weaken tests. Do not stage tools/week6_lab.db.
-  - Additive Alembic only on app schema. Never republish full patch-note text.
+  - Only the listed packages change (plus what their upgrade strictly requires). No new dependencies. Do not weaken tests or the Trivy policy. Do not stage tools/week6_lab.db.

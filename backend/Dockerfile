@@ -20,7 +20,10 @@ WORKDIR /app
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get purge -y libsqlite3-0 libncursesw6 \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    # the app runs from /app/.venv; the base image's own pip (with its vendored certifi, msgpack,
+    # urllib3) is never used at runtime and only adds scanner findings
+    && python -m pip uninstall -y pip
 
 COPY --from=build /app/.venv /app/.venv
 COPY --from=build /app/src /app/src
