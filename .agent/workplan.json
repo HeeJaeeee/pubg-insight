@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "patch-notes",
-  "current_step_id": "pn-adr",
+  "current_step_id": "pn-backend",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -543,17 +543,20 @@
         {
           "id": "pn-adr",
           "title": "ADR-0005 + DATA_DEFINITIONS (PatchChange, stat polarity)",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "docs/adr/0005-patch-notes-ingest.md; DATA_DEFINITIONS patch-note section"
         },
         {
           "id": "pn-golden",
           "title": "Golden set from 43.1/42.3 + HTML fixtures",
-          "status": "pending"
+          "status": "done",
+          "evidence": "backend/tests/support/patchnotes/{11057,10885,11136}.html (weapon region only, tools/capture_patch_note_fixtures.py); tests/test_patchnote_extract.py 5/5; extractor pubg_insight/patchnotes/extract.py mypy strict + ruff clean"
         },
         {
           "id": "pn-backend",
           "title": "Fetch/parse/extract/validate/DB/API",
-          "status": "pending"
+          "status": "in_progress",
+          "evidence": "extractor done; remaining: fetch job (Steam discovery + pubg.com fetch with allowlist), Alembic tables, repository, API, admin review"
         },
         {
           "id": "pn-ui",

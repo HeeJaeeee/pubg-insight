@@ -92,5 +92,24 @@ FastAPI must not duplicate password, OAuth token, Better Auth session, or auth-t
 
 Direct cross-schema write coupling is prohibited.
 
+## Patch-note changes (extractor `1.0.0`, ADR-0005)
+
+- Source is the official Korean notice only. A `PatchChange` carries:
+  - `group`: the official section title.
+  - `items`: weapon names, or a weapon class such as `LMG`.
+  - `stat`.
+  - `before`: present only when the notice states it.
+  - `after`: value or relative change, with qualifiers such as 약, 최대 and 최소 preserved verbatim.
+  - `direction`.
+  - `source_line`: the exact visible line.
+- `direction` is decided by a fixed polarity table, checked in order:
+  - A time unit (초) always means lower is better.
+  - Higher is better: 반동 제어, 피해량, 데미지, 발사 속도, 연사, 탄속, 장탄.
+  - Lower is better: 반동, 탄 퍼짐, 재장전, 전환 시간.
+- Availability changes (스폰) are always `adjusted`. Any stat not in the table is `adjusted`.
+- New-weapon spec lines are `new`.
+- Scope (D3): buff/nerf only for weapons and attachments. Vehicles, maps and systems appear only as section titles.
+- Unstructured weapon-region lines block auto-publish. Developer comments are excluded from extraction and review.
+
 ## Change rule
 This document freezes Phase 1 metric semantics. Later phases may extend outputs, but any change to an existing formula, eligibility, evidence, duplicate/partial/unknown semantics, or window semantics requires a `metric_definition_version` increment and fresh deterministic evidence.

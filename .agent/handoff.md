@@ -1,5 +1,6 @@
-# Home preview polish released; patch notes awaiting D1
-Status: PARTIAL (home-preview-polish DONE; patch-notes pending decision)
-Web 10501f8 live (anchored part card, map-width replay demo, hint copy removed). Live Edge check passed; README screenshots refreshed.
-Patch notes: D2 approved, D3 adopted. D1 open: user asked for free built-in AI with guaranteed-accurate summaries. Chrome Summarizer API rejected (no Korean, desktop/high-spec only, unverifiable per-visitor output). Recommended: deterministic template summary from rule-extracted changes + official Korean section headings, $0. See docs/plans/2026-10-30-patch-notes-plan.md.
-NEXT EXACT STEP: user confirms D1 (deterministic summary) and asks to implement; then ADR-0005 + DATA_DEFINITIONS + golden set.
+# Patch notes implementation (in progress)
+Status: PARTIAL
+Web 8cf1517 live (replay-slide arrows aligned to map, live-checked).
+Done: ADR-0005, DATA_DEFINITIONS patch-note section, rules-only extractor backend/src/pubg_insight/patchnotes/extract.py with golden fixtures + tests (5/5, mypy strict, ruff).
+NEXT EXACT STEP: pn-backend - fetch module (Steam discovery, pubg.com/ko fetch, host allowlist, size cap), Alembic 0009 app.patch_notes + app.patch_note_changes, repository, RQ periodic job, GET /api/v1/patch-notes, admin review endpoint.
+Backend/DB deploy NOT approved yet: write backend release + rollback procedure and ask.

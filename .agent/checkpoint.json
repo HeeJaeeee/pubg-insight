@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-30T16:41:13.745315+00:00",
+  "created_at": "2026-10-30T16:56:30.596966+00:00",
   "current_task_id": "patch-notes",
-  "current_step_id": "pn-adr",
-  "summary": "D1 decided (rules-only); home arrows aligned to map width (local)",
+  "current_step_id": "pn-backend",
+  "summary": "patch-notes: ADR-0005, data defs, extractor + golden tests",
   "evidence": [
-    "docs/plans/2026-10-30-patch-notes-plan.md"
+    "docs/adr/0005-patch-notes-ingest.md"
   ],
   "manifest": {
-    ".agent/task.yaml": "b4605bc23666332c03bebc3ae62054c0ff7085e775876e8aad4e220a38fa4dff",
-    ".agent/workplan.json": "c852e9110c515e041679531ec2241606ba2225f68fdd690f17d1b59cde84484b",
+    ".agent/task.yaml": "4292aa3a132a8578ca4584c0b4e2737561e7045c6cf0e4ac7b91869caea07307",
+    ".agent/workplan.json": "6046704b26e5cd6d8998ef8c8b44cd729ee6e2f639f22d623d40bda7c25d0380",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11417,6 +11417,8 @@
     "backend/src/pubg_insight/jobs/ingestion.py": "fb178e5892afce497ae5ea10737b363442555ad356b70a3fe282d0a7dc8750ec",
     "backend/src/pubg_insight/jobs/queue.py": "2be43cbae5fd6d68b38e2812ef7d1ae974dc960b11e8ead02d9ee3fa0426b097",
     "backend/src/pubg_insight/observability.py": "739a0bd3d356d733d2e153eb77ac4a4d3a525204b5b3294eaab6e49e0a917d54",
+    "backend/src/pubg_insight/patchnotes/__init__.py": "758fdc56f2c5e21e91b5fab9550824104d3dce23f6d3471fbcb4ea4d6cabd02b",
+    "backend/src/pubg_insight/patchnotes/extract.py": "8cb42e2c23ce5bac63cb3159d8e4b89a5a2ff107b0c8d577168cc51fd0dbaa23",
     "backend/src/pubg_insight/pubg/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "backend/src/pubg_insight/pubg/__init__.py": "d20b5060ef7d5b035b6c7f3c43376fd683b196eaaa514f8cf14e75b5f5187270",
     "backend/src/pubg_insight/pubg/budget.py": "f3b124a70d84e73ac4db7269fb79a633cfa9e10680c7e6fdff1a53a2a071b243",
@@ -11453,6 +11455,9 @@
     "backend/src/pubg_insight/telemetry/state.py": "b68d89df2bd65193a42be20444e46520969f63074d516408d081289f79cfdc83",
     "backend/tests/__init__.py": "f0ffa33abc9685729ecd52881599b7943463274d54cbd6d4648ce5a9298acba9",
     "backend/tests/support/__init__.py": "437f4ffb80a50c66f324c756076b878dbc66a032a84babe903386b052380f277",
+    "backend/tests/support/patchnotes/10885.html": "e7e616b11949b720cadc13d5a3e980d66c0e971afbfe047e88860708324b041a",
+    "backend/tests/support/patchnotes/11057.html": "25d7a91fb60cab5ff623fcb8c89d73d7e497de5ceff24a115b49fe1c845cb576",
+    "backend/tests/support/patchnotes/11136.html": "dc51470fdd27ac763f14018f3ce16edc5e483b9bf0a2b7989819b954f5b0dce6",
     "backend/tests/support/phase9_capacity_harness.py": "24a56d9940988ffa5136cd6615e812653db0ead4a854316b461dda79193dbe6a",
     "backend/tests/support/pubg_fixture_transport.py": "3e145d063df8b137e59c547ca3d76779f943977ea77a4086eac331c0748d39bf",
     "backend/tests/test_account_persistence_migration.py": "63eed230b5215ecd6f5380a35ddc6b45867491197625236117762d967339fc48",
@@ -11473,6 +11478,7 @@
     "backend/tests/test_metrics.py": "643084eb3fd07f1eda0e7edb218adb1c49099bd0edbcfdb182cd048881e55ac7",
     "backend/tests/test_notices.py": "85de5dbcc968ee874620cdc73e3ec6e7ff419f9d8c8c6caf186bc3468589fdd9",
     "backend/tests/test_observability.py": "d9264431a3f55fa205212572a72d63a9b00f14c6a5497b015000d52d54484148",
+    "backend/tests/test_patchnote_extract.py": "ae65dd5fb75b80166dfe0b7dfd03da01c7974061fad8d0d2afcda2a7f9e7e7f9",
     "backend/tests/test_phase11_season_summaries.py": "76b4a381149eaf31ae42cf827bcdb6e0761e57f44d7341a4931d2780c5241803",
     "backend/tests/test_phase5_vertical_slice.py": "7c13601fc1def075575d74589853422bcb207a79eaed9a57ce607bb237db244c",
     "backend/tests/test_phase7_saved_comparison_migration.py": "07ea09a0ab7bea62efbe9cb7cf48ac1c15d06acd13c1afd103901e4e2556ca36",
@@ -11507,7 +11513,7 @@
     "contracts/openapi.json": "b0a60b26c9c8c86f9f83aa9b19e76fd3d2513e446917e690ee9cd271fd4dabc9",
     "docs/API_CONTRACT.md": "d2fe32a8e1faaf9c13a67d3b0bd1715ce439a2a0f513c5631da4c618f43f5948",
     "docs/ARCHITECTURE.md": "2aaa0425199d2411ad9196dce716847645a8c4148203143abef05599c6eb75d4",
-    "docs/DATA_DEFINITIONS.md": "70bbde69e2b1b7c427cc58acb288b112c61ac537161819007fd21dac88c1c081",
+    "docs/DATA_DEFINITIONS.md": "8b5620bb6b98ee2a4a1eefc0df47583eb9136c664e54cbfe7828e978b4f9687e",
     "docs/DEPENDENCY_BASELINE.md": "b612f88db8f1aaeb11607af05e974e03393281ab629a739e906276bac98652b5",
     "docs/ENVIRONMENT.md": "07534587a67e2ed292c3de9f4095e3bb415afdeb725412968883e6fe576812cf",
     "docs/PRODUCT.md": "a0c4f4cfc95662ac91326920a124a503b7d7375be25a553911380b979a653565",
@@ -11517,6 +11523,7 @@
     "docs/adr/0002-season-ranked-lifetime-contract.md": "35c0c9b0ab126b0b46edee9a2b449aa97bf6d0df9bd3b49c0e417f1581ca1ad1",
     "docs/adr/0003-frontend-v2-armory-track.md": "93c4544238f2b6c310413f8a5c8753ab96d83aa669671803b511c1d1a85ea58c",
     "docs/adr/0004-ai-tell-polish.md": "e3176ed749a68a30e62256ce8aeae6249a80711832b801319378951c6d32d39f",
+    "docs/adr/0005-patch-notes-ingest.md": "8297420ad09ece08fa033716ce8d9b2ce1125701b8ed92b0e67b1a354eb4175f",
     "docs/design/ANTI_GENERIC_RULES.md": "277b8647837a3c48687489f70ebc943d6840a27bb99377ae7c22b98b6f54f45a",
     "docs/design/MOTION_SYSTEM.md": "41d523dc4e9770481031ae04174f6c24df3ba3651d68d8bf38304b0cc876cf0a",
     "docs/design/P18_PROGRESS.md": "81ec91f1c74e451deb3007711665f762404ef0ff69f6f8235915b6b9809d28d3",
@@ -11650,6 +11657,7 @@
     "tools/build_map_tiles.mjs": "8877277c822c2cd3b553061a6fe17ba50a884276349b63c47346060ee5188c18",
     "tools/capture_lab_combat.py": "d425e7dae94dcab04de3bfac15f30bae273c3187932ea55e456176f67f4298d2",
     "tools/capture_lab_fixtures.mjs": "932c43c773a0d396ea87802dfb0e60c1aeac96ed9a6b4e11a205eb97ecb1e99e",
+    "tools/capture_patch_note_fixtures.py": "bc52054eb5c1ae13b6dd6f7cfc201d92b7e1dbbd2f4441159540e2123a25114d",
     "tools/contact_sheet.mjs": "ed6dacef58c9d54d3633b35ce85fda432b34a998cd28677fbd3b0aa3b275cb5a",
     "tools/enrich_lab_matches.py": "a833e4298d736b524938264cfdf330b15066e425bd705fd70ae266c51f415979",
     "tools/import_api_assets.mjs": "c10dd52c0476affd4f626d6ec54f28c82493bb6a90c73d0e15b5f9b983271301",
@@ -11668,5 +11676,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "70bc9b15f6901ee2776739e6acf28d202e7678994a6d2b74ae4eed223990fe1f"
+  "manifest_digest": "f2743ec0fe75dde54d5c64bd50aa15485d19dc7cab99f0f37f9f648865ca8600"
 }
