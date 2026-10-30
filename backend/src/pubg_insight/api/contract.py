@@ -573,6 +573,38 @@ class NoticeWriteRequest(BaseModel):
     published: bool = False
 
 
+PatchDirection = Literal["buff", "nerf", "adjusted", "new"]
+
+
+class PatchChangeItem(BaseModel):
+    """One weapon/attachment change copied from the official Korean patch note (ADR-0005)."""
+
+    group: str
+    items: list[str]
+    stat: str
+    before: str | None = None
+    after: str
+    direction: PatchDirection
+    source_line: str
+
+
+class PatchNoteItem(BaseModel):
+    news_id: str
+    version: str
+    title: str
+    source_url: str
+    published_on: str
+    status: Literal["published", "review"]
+    sections: list[str] = Field(default_factory=list)
+    changes: list[PatchChangeItem] = Field(default_factory=list)
+    # administrator view only: official lines the rules could not structure
+    unparsed: list[str] = Field(default_factory=list)
+
+
+class PatchNotesResponse(BaseModel):
+    items: list[PatchNoteItem] = Field(default_factory=list)
+
+
 PubgLimitSource = Literal["override", "observed", "configured"]
 
 

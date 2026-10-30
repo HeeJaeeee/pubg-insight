@@ -464,6 +464,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/patch-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Patch Notes */
+        get: operations["list_patch_notes_api_v1_patch_notes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/patch-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin List Patch Notes */
+        get: operations["admin_list_patch_notes_api_v1_admin_patch_notes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/patch-notes/{news_id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Admin Approve Patch Note */
+        post: operations["admin_approve_patch_note_api_v1_admin_patch_notes__news_id__approve_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -940,6 +991,58 @@ export interface components {
             kills: number;
             /** Damage */
             damage: number;
+        };
+        /**
+         * PatchChangeItem
+         * @description One weapon/attachment change copied from the official Korean patch note (ADR-0005).
+         */
+        PatchChangeItem: {
+            /** Group */
+            group: string;
+            /** Items */
+            items: string[];
+            /** Stat */
+            stat: string;
+            /** Before */
+            before?: string | null;
+            /** After */
+            after: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "buff" | "nerf" | "adjusted" | "new";
+            /** Source Line */
+            source_line: string;
+        };
+        /** PatchNoteItem */
+        PatchNoteItem: {
+            /** News Id */
+            news_id: string;
+            /** Version */
+            version: string;
+            /** Title */
+            title: string;
+            /** Source Url */
+            source_url: string;
+            /** Published On */
+            published_on: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "published" | "review";
+            /** Sections */
+            sections?: string[];
+            /** Changes */
+            changes?: components["schemas"]["PatchChangeItem"][];
+            /** Unparsed */
+            unparsed?: string[];
+        };
+        /** PatchNotesResponse */
+        PatchNotesResponse: {
+            /** Items */
+            items?: components["schemas"]["PatchNoteItem"][];
         };
         /**
          * PlayerCombatResponse
@@ -2694,6 +2797,90 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PubgUsageResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_patch_notes_api_v1_patch_notes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchNotesResponse"];
+                };
+            };
+        };
+    };
+    admin_list_patch_notes_api_v1_admin_patch_notes_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchNotesResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_approve_patch_note_api_v1_admin_patch_notes__news_id__approve_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string | null;
+            };
+            path: {
+                news_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PatchNoteItem"];
                 };
             };
             /** @description Validation Error */

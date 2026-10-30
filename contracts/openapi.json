@@ -1971,6 +1971,134 @@
         }
       }
     },
+    "/api/v1/patch-notes": {
+      "get": {
+        "tags": [
+          "patch-notes"
+        ],
+        "summary": "List Patch Notes",
+        "operationId": "list_patch_notes_api_v1_patch_notes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchNotesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/patch-notes": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin List Patch Notes",
+        "operationId": "admin_list_patch_notes_api_v1_admin_patch_notes_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchNotesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/patch-notes/{news_id}/approve": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Approve Patch Note",
+        "operationId": "admin_approve_patch_note_api_v1_admin_patch_notes__news_id__approve_post",
+        "parameters": [
+          {
+            "name": "news_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "News Id"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchNoteItem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health/live": {
       "get": {
         "tags": [
@@ -3476,6 +3604,141 @@
           "damage"
         ],
         "title": "ParticipantWeaponSummary"
+      },
+      "PatchChangeItem": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "title": "Group"
+          },
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "stat": {
+            "type": "string",
+            "title": "Stat"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          },
+          "after": {
+            "type": "string",
+            "title": "After"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "buff",
+              "nerf",
+              "adjusted",
+              "new"
+            ],
+            "title": "Direction"
+          },
+          "source_line": {
+            "type": "string",
+            "title": "Source Line"
+          }
+        },
+        "type": "object",
+        "required": [
+          "group",
+          "items",
+          "stat",
+          "after",
+          "direction",
+          "source_line"
+        ],
+        "title": "PatchChangeItem",
+        "description": "One weapon/attachment change copied from the official Korean patch note (ADR-0005)."
+      },
+      "PatchNoteItem": {
+        "properties": {
+          "news_id": {
+            "type": "string",
+            "title": "News Id"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "published_on": {
+            "type": "string",
+            "title": "Published On"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "published",
+              "review"
+            ],
+            "title": "Status"
+          },
+          "sections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sections"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/PatchChangeItem"
+            },
+            "type": "array",
+            "title": "Changes"
+          },
+          "unparsed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unparsed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "news_id",
+          "version",
+          "title",
+          "source_url",
+          "published_on",
+          "status"
+        ],
+        "title": "PatchNoteItem"
+      },
+      "PatchNotesResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PatchNoteItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "PatchNotesResponse"
       },
       "PlayerCombatResponse": {
         "properties": {

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "patch-notes",
-  "current_step_id": "pn-backend",
+  "current_step_id": "pn-ui",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -555,13 +555,13 @@
         {
           "id": "pn-backend",
           "title": "Fetch/parse/extract/validate/DB/API",
-          "status": "in_progress",
-          "evidence": "extractor done; remaining: fetch job (Steam discovery + pubg.com fetch with allowlist), Alembic tables, repository, API, admin review"
+          "status": "done",
+          "evidence": "patchnotes/source.py (Steam discovery, pubg.com/ko fetch, host allowlist, no redirects, 4 MB cap), services/patch_notes.py (sync, 7-day recheck, hash/extractor re-extract, approval kept only if unchanged), Alembic 20261031_0009 app.patch_notes, routes GET /api/v1/patch-notes + admin list/approve, CLI python -m pubg_insight.patchnotes.sync; tests 10/10 (test_patch_notes + extract); mypy clean on new modules (30 pre-existing errors elsewhere); contract regenerated"
         },
         {
           "id": "pn-ui",
           "title": "/patch-notes, home strip, loadout badge",
-          "status": "pending"
+          "status": "in_progress"
         },
         {
           "id": "pn-release",

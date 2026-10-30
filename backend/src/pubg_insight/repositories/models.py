@@ -437,3 +437,33 @@ class NoticeModel(Base):
     author_subject: Mapped[str] = mapped_column(String(64), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+class PatchNoteModel(Base):
+    """Official patch note (ADR-0005): rules-only extraction, auto-published or waiting for review.
+
+    ``raw_html`` is private (re-extraction when PUBG edits a note or the extractor changes) and is
+    never served.
+    """
+
+    __tablename__ = "patch_notes"
+    __table_args__ = (
+        CheckConstraint("status IN ('published', 'review')", name="ck_patch_notes_status"),
+        Index("ix_patch_notes_published_on", "published_on"),
+        {"schema": "app"},
+    )
+
+    news_id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    version: Mapped[str] = mapped_column(String(20), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    source_url: Mapped[str] = mapped_column(String(200), nullable=False)
+    published_on: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    sections: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    changes: Mapped[list[dict[str, object]]] = mapped_column(JSON, nullable=False)
+    unparsed: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    extractor_version: Mapped[str] = mapped_column(String(16), nullable=False)
+    raw_html: Mapped[str] = mapped_column(Text, nullable=False)
+    reviewed_by: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

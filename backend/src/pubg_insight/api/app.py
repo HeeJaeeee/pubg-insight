@@ -17,6 +17,8 @@ from pubg_insight.api.comparison_routes import router as comparison_router
 from pubg_insight.api.contract import AnalysisProvenance, AttachmentAnalytics, WeaponAnalytics
 from pubg_insight.api.notice_routes import admin_router as notice_admin_router
 from pubg_insight.api.notice_routes import public_router as notice_public_router
+from pubg_insight.api.patch_note_routes import admin_router as patch_note_admin_router
+from pubg_insight.api.patch_note_routes import public_router as patch_note_public_router
 from pubg_insight.api.pubg_usage_routes import admin_usage_router
 from pubg_insight.api.routes import router as product_router
 from pubg_insight.observability import emit_event, new_request_id
@@ -186,6 +188,8 @@ app.include_router(comparison_router)
 app.include_router(notice_public_router)
 app.include_router(notice_admin_router)
 app.include_router(admin_usage_router)
+app.include_router(patch_note_public_router)
+app.include_router(patch_note_admin_router)
 
 
 def custom_openapi() -> dict[str, object]:

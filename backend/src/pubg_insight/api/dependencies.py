@@ -16,6 +16,7 @@ from pubg_insight.repositories.ingestion import IngestionRepository
 from pubg_insight.services.account import AccountService
 from pubg_insight.services.comparison import ComparisonService
 from pubg_insight.services.notices import NoticeService
+from pubg_insight.services.patch_notes import PatchNoteService
 from pubg_insight.services.product import ProductService
 from pubg_insight.settings import load_settings
 
@@ -144,5 +145,11 @@ def get_notice_service(
     session: Annotated[Session, Depends(get_db_session)],
 ) -> NoticeService:
     return NoticeService(session=session)
+
+
+def get_patch_note_service(
+    session: Annotated[Session, Depends(get_db_session)],
+) -> PatchNoteService:
+    return PatchNoteService(session=session)
 
 
