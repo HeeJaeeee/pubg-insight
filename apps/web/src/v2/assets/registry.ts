@@ -561,3 +561,28 @@ function prettifyId(id: string): string {
     .replace(/_C$/, "")
     .replace(/_/g, " ");
 }
+
+
+const compact = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/**
+ * Weapon ids an official patch-note item refers to: a class token ("LMG") means every weapon of that
+ * class, otherwise the item must equal a weapon's official English or Korean name (case and
+ * punctuation ignored, e.g. "M249", "DP-28" = "DP28"). Unknown items match nothing.
+ */
+export function weaponIdsForPatchItem(item: string): string[] {
+  const ids = Object.keys(WEAPON_CLASS_BY_ID).filter((id) => !SAME_WEAPON_AS[id]);
+  if (item in WEAPON_CLASS_LABEL) return ids.filter((id) => WEAPON_CLASS_BY_ID[id] === item);
+  const key = compact(item);
+  if (!key) return [];
+  return ids.filter((id) => {
+    const w = resolveWeapon(id);
+    return compact(w.nameEn ?? "") === key || compact(w.name) === key;
+  });
+}
+
+/** True when the patch item refers to the weapon (aliases such as M416 = HK416 included). */
+export function patchItemMatchesWeapon(item: string, weaponId: string): boolean {
+  const base = SAME_WEAPON_AS[weaponId] ?? weaponId;
+  return weaponIdsForPatchItem(item).some((id) => (SAME_WEAPON_AS[id] ?? id) === base);
+}

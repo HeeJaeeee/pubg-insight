@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "@/i18n/useTranslations";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 import { useSceneEntrance } from "@/motion/v2";
 import type { AttachmentAnalyticsCollection } from "@/api/product";
@@ -20,6 +20,8 @@ export interface LoadoutSceneProps {
   onSelectAttachment?: (attachmentId: string | null) => void;
   /** Context carried from a Match ("이 경기에서 사용"). */
   contextLabel?: string | null;
+  /** Recent patch badge for the selected weapon (player page only). */
+  weaponBadge?: (weaponId: string) => ReactNode;
 }
 
 /** Film-strip thumbnails show the whole render (contain, no zoom); the fly-over starts at this visual scale. */
@@ -33,6 +35,7 @@ export function LoadoutScene({
   selectedAttachmentId,
   onSelectAttachment,
   contextLabel,
+  weaponBadge,
 }: LoadoutSceneProps) {
     const t = useTranslations();
   const scope = useRef<HTMLElement>(null);
@@ -84,6 +87,7 @@ export function LoadoutScene({
         <span className={styles.weaponName} aria-live="polite">
           {t(identity.name)}
         </span>
+        {weaponBadge?.(identity.id)}
       </div>
 
       <div data-v2-enter>

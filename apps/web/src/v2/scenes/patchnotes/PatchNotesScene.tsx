@@ -4,6 +4,7 @@ import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 import type { PatchChange, PatchNote } from "@/api/patchNotes";
+import { patchItemMatchesWeapon, resolveWeapon, weaponIdsForPatchItem } from "@/v2/assets/registry";
 import { noticeDate } from "@/v2/scenes/notices/NoticesScene";
 import base from "@/v2/scenes/notices/notices.module.css";
 import styles from "@/v2/scenes/patchnotes/patchnotes.module.css";
@@ -18,6 +19,27 @@ export const DIRECTION_LABEL: Record<PatchChange["direction"], { mark: string; l
 
 function value(c: PatchChange): string {
   return c.before ? `${c.before} → ${c.after}` : c.after;
+}
+
+/** Official weapon art for every weapon a section touches (class tokens expand to the class). */
+function SectionWeapons({ rows }: { rows: readonly PatchChange[] }) {
+  const t = useTranslations();
+  const ids = [...new Set(rows.flatMap((c) => c.items.flatMap(weaponIdsForPatchItem)))];
+  const weapons = ids.map(resolveWeapon).filter((w) => w.render ?? w.icon);
+  if (weapons.length === 0) return null;
+  return (
+    <ul className={styles.weapons} aria-label={t("변경된 무기")}>
+      {weapons.map((w) => {
+        const image = (w.render ?? w.icon)!;
+        return (
+          <li key={w.id}>
+            <img src={image.src} alt="" loading="lazy" decoding="async" />
+            <span>{t(w.name)}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
 }
 
 /** Changes grouped by the official section title, in source order. */
@@ -39,6 +61,7 @@ export function PatchChanges({ note }: { note: PatchNote }) {
       {bySection(note.changes).map(([section, rows]) => (
         <section key={section} className={styles.section}>
           <h3 className={styles.sectionTitle}>{section}</h3>
+          <SectionWeapons rows={rows} />
           <ul className={styles.rows}>
             {rows.map((c, i) => {
               const d = DIRECTION_LABEL[c.direction];
@@ -136,5 +159,38 @@ export function PatchNoteStrip({ note, href }: { note: PatchNote | null | undefi
         {noticeDate(note.published_on, locale)}
       </time>
     </aside>
+  );
+}
+
+/** A patch older than this is history, not a current change worth flagging on a loadout. */
+const BADGE_MAX_AGE_DAYS = 60;
+
+/** Newest recent published patch that changed this weapon, summarised as one direction. */
+export function latestPatchFor(
+  weaponId: string,
+  notes: readonly PatchNote[] | null | undefined,
+  now: number = Date.now(),
+): { note: PatchNote; direction: PatchChange["direction"] } | null {
+  for (const note of notes ?? []) {
+    if (now - new Date(note.published_on).getTime() > BADGE_MAX_AGE_DAYS * 86_400_000) continue;
+    const hits = note.changes.filter((c) => c.items.some((item) => patchItemMatchesWeapon(item, weaponId)));
+    if (hits.length === 0) continue;
+    const dirs = new Set(hits.map((c) => c.direction));
+    const direction = dirs.size === 1 ? hits[0]!.direction : dirs.has("new") ? "new" : "adjusted";
+    return { note, direction };
+  }
+  return null;
+}
+
+/** Loadout nameplate badge, e.g. "▼ 43.1 너프", linking to that update's rows. */
+export function PatchBadge({ weaponId, notes, href }: { weaponId: string; notes: readonly PatchNote[] | null | undefined; href: (newsId: string) => string }) {
+  const t = useTranslations();
+  const hit = latestPatchFor(weaponId, notes);
+  if (!hit) return null;
+  const d = DIRECTION_LABEL[hit.direction];
+  return (
+    <Link href={href(hit.note.news_id)} className={styles.patchBadge} data-direction={hit.direction}>
+      <span aria-hidden="true">{d.mark}</span> {hit.note.version} {t(d.label)}
+    </Link>
   );
 }

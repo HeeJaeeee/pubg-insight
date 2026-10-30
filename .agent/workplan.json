@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-badge",
+  "current_step_id": "pnf-renders",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -605,12 +605,14 @@
         {
           "id": "pnf-badge",
           "title": "Loadout buff/nerf badge (weapon name -> registry id mapping)",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "registry weaponIdsForPatchItem/patchItemMatchesWeapon, PatchBadge on loadout nameplate (latest published patch within 60 days, mixed directions -> adjusted); tests/v2/patch-badge.test.ts 2/2"
         },
         {
           "id": "pnf-renders",
           "title": "Weapon renders on /patch-notes",
-          "status": "pending"
+          "status": "in_progress",
+          "evidence": "SectionWeapons: official render/icon per weapon a section touches (class tokens expand); tsc 0, vitest 603/603; not deployed (awaiting approval, no local browser)"
         },
         {
           "id": "pnf-beforeafter",

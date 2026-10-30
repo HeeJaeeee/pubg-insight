@@ -6,14 +6,16 @@ import { useEffect, useState } from "react";
 
 import { BusyScreen } from "@/v2/scenes/system/BusyScreen";
 import { isBusyError, matchCombatQueryOptions, playerSummaryInFlight, recentMatchesQueryOptions, type RecentMatchesMode } from "@/api/product";
+import { patchNotesQueryOptions } from "@/api/patchNotes";
 import { productQueryKeys } from "@/api/queryKeys";
 import { syncStatusOf } from "@/v2/data/syncStatus";
 import { ANALYSIS_MAX_WAIT_MS, ANALYSIS_STALL_MS, ETA_FORCE_AFTER_MS, estimateRemainingSeconds, evaluateLoadGate, fallbackRemainingSeconds, nextEtaDeadline, type EtaDeadline, type EtaSample } from "@/v2/data/loadGate";
-import { comparePath, matchPath } from "@/v2/data/paths";
+import { comparePath, matchPath, V2_ROUTES } from "@/v2/data/paths";
 import { usePlayerAccount, usePlayerData } from "@/v2/data/usePlayerData";
 import { Button } from "@/v2/foundation/primitives";
 import { PlayerExperience, type PlayerView } from "@/v2/scenes/player/PlayerExperience";
 import { PlayerLoading } from "@/v2/scenes/player/PlayerLoading";
+import { PatchBadge } from "@/v2/scenes/patchnotes/PatchNotesScene";
 import { RefreshControl } from "@/v2/scenes/player/RefreshControl";
 import { AccountLinks } from "@/v2/shell/AccountLinks";
 import { CompareLauncher } from "@/v2/shell/CompareLauncher";
@@ -206,6 +208,7 @@ export default function V2PlayerPage() {
   const account = usePlayerAccount(platform, playerName, data.player.data?.account_id ?? undefined);
   // per-mode recent form: the selected mode card's newest 32 from the server's stored history
   const [formMode, setFormMode] = useState<RecentMatchesMode | null>(null);
+  const patchNotes = useQuery(patchNotesQueryOptions());
   const modeMatches = useQuery({
     ...recentMatchesQueryOptions(platform, playerName, formMode),
     enabled: Boolean(formMode && data.player.data),
@@ -324,6 +327,9 @@ export default function V2PlayerPage() {
           view={view}
           selectedWeaponId={data.weaponId}
           onSelectWeapon={(id) => router.replace(href({ weapon: id }), { scroll: false })}
+          weaponBadge={(weaponId) => (
+            <PatchBadge weaponId={weaponId} notes={patchNotes.data?.items} href={(id) => `${V2_ROUTES.patchNotes}?id=${encodeURIComponent(id)}`} />
+          )}
           matchHref={(id) => `${matchPath(platform, playerName, id)}${view === "detail" ? "?view=detail" : ""}`}
           actions={
             <>

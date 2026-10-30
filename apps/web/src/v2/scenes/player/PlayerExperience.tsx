@@ -39,6 +39,8 @@ export interface PlayerExperienceProps {
   onSelectWeapon: (weaponId: string) => void;
   matchHref: (matchId: string) => string;
   actions?: ReactNode;
+  /** Recent patch badge for the selected loadout weapon. */
+  weaponBadge?: (weaponId: string) => ReactNode;
   displayName?: string;
   /** Detail-mode combat analytics: undefined = loading, null = unavailable. */
   combat?: PlayerCombat | null;
@@ -146,6 +148,7 @@ export function PlayerExperience(props: PlayerExperienceProps) {
                 attachmentsFor={attachmentsFor}
                 selectedWeaponId={selectedWeaponId}
                 onSelectWeapon={onSelectWeapon}
+                weaponBadge={props.weaponBadge}
               />
             </>
           )}
