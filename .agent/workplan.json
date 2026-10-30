@@ -568,7 +568,7 @@
           "id": "pn-release",
           "title": "Backend release + rollback procedure; deploy",
           "status": "in_progress",
-          "evidence": "infra/release/backend-release.sh (build, OCI backup, forward-only alembic, api+worker swap, smoke, auto-rollback), infra/systemd/pubg-insight-patchnotes.{service,timer}; awaiting user deploy approval"
+          "evidence": "infra/release/backend-release.sh (build, OCI backup, forward-only alembic, api+worker swap, smoke, auto-rollback), infra/systemd/pubg-insight-patchnotes.{service,timer}; awaiting user deploy approval; pre-approval review: prod backend source == local except unreleased case-insensitive player lookup (made duplicate-safe + test); prod alembic 20260929_0008 asserted; live dry-run of first sync: 43.2 auto (none), 43.1 auto (11 rows verified), 42.3 review; attribution fixes (weapon reset per stat label, no section title as weapon) + tests 12/12; script: backup ConditionResult/ExecMainStatus, anon 401 checks; contract check 0. Admin 2FA status unknown (runbook: Google-only admin cannot enable 2FA) -> ask user"
         }
       ]
     },

@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Backend (api + worker) production release with a forward-only additive migration and automatic
 # rollback. Run on the OCI host. Inputs under $REL (default /tmp/backend-release): sha (full git
-# SHA), alembic_head (expected head after migrating), src/ (git archive of that SHA),
-# smoke.txt (optional "NAME URL" lines that must return 200).
+# SHA), alembic_before / alembic_head (expected head before and after migrating), src/ (git archive
+# of that SHA), smoke.txt (optional "NAME URL" lines that must return 200), anon401.txt (optional
+# "NAME URL" admin endpoints that must refuse an anonymous caller with 401).
+# Copy from a Windows checkout? Strip CR first: tr -d '\r' < backend-release.sh > run.sh
 # PostgreSQL/Redis are never recreated, nothing is downgraded, and a fresh OCI backup is taken
 # before the migration. Rollback restarts the previous backend image: additive migrations keep the
 # old image working (it ignores new tables).
@@ -10,6 +12,7 @@ set -euo pipefail
 REL=${REL:-/tmp/backend-release}
 NEW=$(cat "$REL/sha")
 HEAD=$(cat "$REL/alembic_head")
+EXPECT_BEFORE=$(cat "$REL/alembic_before")
 SRC=$REL/src
 ENVF=/etc/pubg-insight/production.env
 cd /opt/pubg-insight
@@ -40,6 +43,7 @@ REDIS_ID="$(sudo docker inspect pubg-insight-redis-1 --format '{{.Id}}|{{range .
 WEB_ID="$(sudo docker inspect pubg-insight-web-1 --format '{{.Id}}')"
 BEFORE_HEAD="$(psqlq 'SELECT version_num FROM app.alembic_version;')"
 echo "ALEMBIC_BEFORE=$BEFORE_HEAD"
+test "$BEFORE_HEAD" = "$EXPECT_BEFORE"
 test -f "$SRC/backend/alembic/versions/${HEAD}"_*.py
 
 echo '===BUILD==='
@@ -48,8 +52,13 @@ echo '===BUILD==='
 test "$(sudo docker image inspect "pubg-insight-backend:$NEW" --format '{{.Architecture}}|{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "arm64|$NEW"
 
 echo '===BACKUP==='
+SINCE="$(date '+%Y-%m-%d %H:%M:%S')"
 sudo systemctl start pubg-insight-backup-daily.service
+# a skipped oneshot (failed ConditionPathExists) also reports Result=success: check it really ran
 test "$(systemctl show pubg-insight-backup-daily.service --property=Result --value)" = success
+test "$(systemctl show pubg-insight-backup-daily.service --property=ConditionResult --value)" = yes
+test "$(systemctl show pubg-insight-backup-daily.service --property=ExecMainStatus --value)" = 0
+sudo journalctl -u pubg-insight-backup-daily.service --since "$SINCE" --no-pager | tail -n 5
 
 echo '===MIGRATE==='
 PUBG_INSIGHT_IMAGE_TAG="$NEW" sudo -E "${COMPOSE[@]}" run --rm --no-deps -v "$SRC/backend:/migration:ro" -w /migration \
@@ -72,6 +81,13 @@ if [ -f "$REL/smoke.txt" ]; then
   while read -r name url; do [ -n "$name" ] && smoke "$name" "$url"; done < "$REL/smoke.txt" || rollback
 else
   smoke READY https://pubginsight.com/health/ready || rollback
+fi
+if [ -f "$REL/anon401.txt" ]; then
+  while read -r name url; do
+    [ -n "$name" ] || continue
+    c="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$url")"; printf '%s=%s\n' "$name" "$c"
+    test "$c" = 401 || rollback
+  done < "$REL/anon401.txt"
 fi
 
 echo '===STATE_AFTER==='

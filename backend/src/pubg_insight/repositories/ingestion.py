@@ -230,11 +230,17 @@ class IngestionRepository:
     def load_player_by_name(self, platform: str, player_name: str) -> PlayerSnapshot | None:
         """Load a player snapshot by platform and case-insensitive player name."""
         from sqlalchemy import func
-        stmt = select(PlayerModel).where(
-            PlayerModel.platform == platform,
-            func.lower(PlayerModel.player_name) == player_name.lower(),
+        stmt = (
+            select(PlayerModel)
+            .where(
+                PlayerModel.platform == platform,
+                func.lower(PlayerModel.player_name) == player_name.lower(),
+            )
+            # rows that differ only by case must not raise: the exact spelling wins
+            .order_by((PlayerModel.player_name == player_name).desc())
+            .limit(1)
         )
-        model = self._session.execute(stmt).scalar_one_or_none()
+        model = self._session.execute(stmt).scalars().first()
         if model is None:
             return None
         refs = self.load_player_match_refs(platform, model.account_id)

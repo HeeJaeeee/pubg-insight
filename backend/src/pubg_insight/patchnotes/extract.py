@@ -54,7 +54,7 @@ _POLARITY: tuple[tuple[str, int], ...] = (
     ("장탄", +1),
 )
 # availability, not strength: reported but never judged
-_NEUTRAL = ("스폰",)
+_NEUTRAL = ("스폰", "받는")
 
 
 @dataclass(frozen=True)
@@ -210,7 +210,12 @@ def extract(html: str) -> PatchExtraction:
 
         arrow = _ARROW.match(text)
         if arrow:
-            who = [w.strip() for w in arrow["who"].split(",")] if arrow["who"] else weapons or [_class_of(group) or group]
+            klass = _class_of(group)
+            who = [w.strip() for w in arrow["who"].split(",")] if arrow["who"] else weapons or ([klass] if klass else [])
+            if not who:
+                # never publish a section title as if it were a weapon
+                block.lines.append(text)
+                continue
             unit_a, unit_b = arrow["ua"], arrow["ub"] or arrow["ua"]
             changes.append(
                 PatchChange(
@@ -230,13 +235,17 @@ def extract(html: str) -> PatchExtraction:
         if percent:
             subject = percent["stat"]
             named = _NAME_RE.findall(subject)
-            klass = _class_of(subject)
+            klass = _class_of(subject) or (None if weapons else _class_of(group))
+            items = named or ([klass] if klass else weapons)
+            if not items:
+                block.lines.append(text)
+                continue
             stat_name = re.sub(r"^.*?(?:\)|(?:" + _NAME + r"))\s*의\s*", "", subject).strip()
             qualifier = f"{percent['q']} " if percent["q"] else ""
             changes.append(
                 PatchChange(
                     group=group,
-                    items=tuple(named or ([klass] if klass else weapons or [_class_of(group) or group])),
+                    items=tuple(items),
                     stat=stat_name,
                     before=None,
                     after=f"{qualifier}{percent['n']}% {percent['dir']}",
@@ -265,7 +274,8 @@ def extract(html: str) -> PatchExtraction:
 
         if len(text) <= 20 and not re.search(r"\d", text) and not text.endswith(_SENTENCE_END):
             close_block()
-            stat = text
+            # a new stat label starts a new subject: weapons named under the previous one end here
+            stat, weapons = text, []
             continue
         block.lines.append(text)
 

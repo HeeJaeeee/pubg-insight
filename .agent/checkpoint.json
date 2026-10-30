@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-30T17:21:24.292339+00:00",
+  "created_at": "2026-10-30T17:27:56.674791+00:00",
   "current_task_id": "patch-notes",
   "current_step_id": "pn-release",
-  "summary": "patch-notes implemented locally (backend, web, release script); awaiting deploy approval",
+  "summary": "patch-notes pre-deploy review fixes; awaiting deploy approval",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "4292aa3a132a8578ca4584c0b4e2737561e7045c6cf0e4ac7b91869caea07307",
-    ".agent/workplan.json": "46e27473623271f62b84355b3017e4c3546db99444b5cabce53f04ed31306b6d",
+    ".agent/workplan.json": "aa8df70bc529e96f2c8272a01436b0871fc47cce3305b5534bdf27e94da751c2",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11424,7 +11424,7 @@
     "backend/src/pubg_insight/jobs/queue.py": "2be43cbae5fd6d68b38e2812ef7d1ae974dc960b11e8ead02d9ee3fa0426b097",
     "backend/src/pubg_insight/observability.py": "739a0bd3d356d733d2e153eb77ac4a4d3a525204b5b3294eaab6e49e0a917d54",
     "backend/src/pubg_insight/patchnotes/__init__.py": "758fdc56f2c5e21e91b5fab9550824104d3dce23f6d3471fbcb4ea4d6cabd02b",
-    "backend/src/pubg_insight/patchnotes/extract.py": "8cb42e2c23ce5bac63cb3159d8e4b89a5a2ff107b0c8d577168cc51fd0dbaa23",
+    "backend/src/pubg_insight/patchnotes/extract.py": "c87b2a1c58c117024985f8253877b59b4db35ab34d64bb29f2f518c406fe82da",
     "backend/src/pubg_insight/patchnotes/source.py": "a9fbbeec9002635aaac4700a048f4c16eeee09b3f18e915ff64ca75fa416e23c",
     "backend/src/pubg_insight/patchnotes/sync.py": "853c61af65d4a89963bb6d3d208dffe0a9cfb4b5414781021805ad8e401b37aa",
     "backend/src/pubg_insight/pubg/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11442,7 +11442,7 @@
     "backend/src/pubg_insight/repositories/account.py": "d8f36c43e1c506e1dc8f720b4a3280faefd320e46a79943af3948222de3b81d4",
     "backend/src/pubg_insight/repositories/comparison.py": "5c666436a431645506755837bba8e685b5325a5e5440ac05fc9f1e2fd8e3ec4b",
     "backend/src/pubg_insight/repositories/database.py": "5e3bfea8bcbd3cca61396eaec7fac438f8ad6a02aa7154a4c644765aff21f3e0",
-    "backend/src/pubg_insight/repositories/ingestion.py": "a857d693256313c622934807c6134dd0efdc3bd2794c613fa9a2bcbdb369f21b",
+    "backend/src/pubg_insight/repositories/ingestion.py": "187bdf26a4a37e38e350b8af57305b53e32b9ce9af5f2b1bf19ce24fa134cf16",
     "backend/src/pubg_insight/repositories/models.py": "9d28f930e2f61eb7c6b885cf27a6815618692f0db75e896ca9b7ec83c6d2de81",
     "backend/src/pubg_insight/security.py": "12127210c43ddd22a0253c5e0b2b97eb9b56e0035d61fc5351412d844593deab",
     "backend/src/pubg_insight/services/__init__.py": "84e20e9a7165968444a750c951c8d8e53f2c61b00557ee14aefaf570fc33ebe4",
@@ -11488,7 +11488,7 @@
     "backend/tests/test_notices.py": "85de5dbcc968ee874620cdc73e3ec6e7ff419f9d8c8c6caf186bc3468589fdd9",
     "backend/tests/test_observability.py": "d9264431a3f55fa205212572a72d63a9b00f14c6a5497b015000d52d54484148",
     "backend/tests/test_patch_notes.py": "d5edc8bf3512299d3ea37553a511d95a8b2b87252a55c42d401d469519fa08ca",
-    "backend/tests/test_patchnote_extract.py": "ae65dd5fb75b80166dfe0b7dfd03da01c7974061fad8d0d2afcda2a7f9e7e7f9",
+    "backend/tests/test_patchnote_extract.py": "a7b8be6eed0ad6e6f1512d3e93c74c6c8dc139f9ac9f92fbca53ae0f67d25f1f",
     "backend/tests/test_phase11_season_summaries.py": "76b4a381149eaf31ae42cf827bcdb6e0761e57f44d7341a4931d2780c5241803",
     "backend/tests/test_phase5_vertical_slice.py": "7c13601fc1def075575d74589853422bcb207a79eaed9a57ce607bb237db244c",
     "backend/tests/test_phase7_saved_comparison_migration.py": "07ea09a0ab7bea62efbe9cb7cf48ac1c15d06acd13c1afd103901e4e2556ca36",
@@ -11497,6 +11497,7 @@
     "backend/tests/test_phase7_saved_comparison_routes.py": "622a4112aebd3c2186b67ce2551e239467af3a941b2ca899b65f96c1d82cd270",
     "backend/tests/test_phase9_security_abuse.py": "0d9648c478673004efb77b60dc0a71c8b9d0c97c82b8bf44cee07613a7057167",
     "backend/tests/test_phase9_worker_capacity.py": "e777057e7e1fee081f67c761b92c1ba8ce4d05266140dc95430b4c1d3ddf85fb",
+    "backend/tests/test_player_name_lookup.py": "41072dab6f6c9bd0fdd7617e32590cbaa434ebf9e994dc0368e128774c9a219f",
     "backend/tests/test_player_refresh.py": "6524a1d7c4a10f6a9e6ab3fd3f1c8871570f5f7fbc75f803c17c9ee09aea8bd0",
     "backend/tests/test_product_contract.py": "59818217e2d686182191dc6f69c7e95a3bc3ea065bc36107f8ef2e58f0ad8f08",
     "backend/tests/test_product_routes.py": "18f353e0a2957f3a023b842fefe46da10cc09041638bd21d28c3f1785f3a8b20",
@@ -11631,7 +11632,7 @@
     "infra/compose.parity.yaml": "19f339b29ffae2d7361f30af7ee3523f59404415d4075819be5fd33fa2eaf2f5",
     "infra/compose.production.yaml": "242a5379eb72731379d71f852ed3722c0d73da92d3fa31a06d55a58d1ea52c2f",
     "infra/compose.yaml": "2691b62760dfd27a69b15e782847048c20461a3651a4a937d354f43730e4f140",
-    "infra/release/backend-release.sh": "24422aff4535ba35e8a6288b9b6f084c45af121378eeb05944072c44b67dbc2c",
+    "infra/release/backend-release.sh": "17702e07653857cfb81d4760187a5b07c896344ae70398cebad87ce5747f9147",
     "infra/release/smoke.txt": "31e75d0d9fc77f70a2865fa090d961f531bb83deccad57e40c5e77db76bfe900",
     "infra/release/web-release.sh": "c1168f7add7bdc3b265d81c65dcbc04c87af5e27397980f3f53caa7786fcca4a",
     "infra/systemd/pubg-insight-backup-daily.service": "e1506c75d91bbab7923ad826a591c8574b2ff41b631a000eb5d678a422556230",
@@ -11689,5 +11690,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "be61db0b02f3c5c3618f062f413255dd763d211325518e84570737db75fd2f5b"
+  "manifest_digest": "444bd65d36655ee1e7c7819d95206b98f9a2d43401e0728f6c5b6d250d070217"
 }

@@ -77,3 +77,20 @@ def test_renamed_weapon_section_is_not_reported_as_no_change() -> None:
     result = extract(_note("11057").replace("건 플레이", "무기 조정"))
     assert result.changes == ()
     assert result.needs_review
+
+
+def _note_html(*lines: str, heading: str = "총기 밸런스 조정") -> str:
+    body = "".join(f"<p>{line}</p>" for line in lines)
+    return f"<html><head><title>패치 노트 - 업데이트 99.1 - 뉴스</title></head><body><h2>건 플레이</h2><h3>{heading}</h3>{body}<h1>월드</h1></body></html>"
+
+
+def test_weapons_do_not_leak_into_the_next_stat_label() -> None:
+    result = extract(_note_html("사격 반동", "MG3", "서서 사격 시 반동 제어 효과 15% 감소", "스폰 변경", "월드 스폰량이 30% 감소했습니다."))
+    assert [c.items for c in result.changes] == [("MG3",)]
+    assert result.needs_review and "월드 스폰량이 30% 감소했습니다." in result.unparsed
+
+
+def test_a_section_title_is_never_published_as_a_weapon() -> None:
+    result = extract(_note_html("조준 속도", "0.30초 → 0.37초"))
+    assert result.changes == ()
+    assert result.unparsed == ("0.30초 → 0.37초",)
