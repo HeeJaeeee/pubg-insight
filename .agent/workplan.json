@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "home-preview-release",
-  "current_step_id": "hr-commit",
+  "current_step_id": "hr-repo",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -445,27 +445,31 @@
         {
           "id": "hr-commit",
           "title": "Commit home-preview-carousel",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "bacc1ab"
         },
         {
           "id": "hr-deploy",
           "title": "Deploy web via web-release.sh (includes 414f696); live probe; evidence",
-          "status": "pending"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-10-30-home-preview-release.md"
         },
         {
           "id": "hr-secrets",
           "title": "Secret/size audit of full git history before publishing",
-          "status": "pending"
+          "status": "done",
+          "evidence": "git log --all -G scan (private keys, JWT, Resend/GitHub/AWS/Google/Turnstile secret patterns): only test fixtures, placeholder .env.example, public server IP, tsbuildinfo false positives; no .env ever tracked; largest file 5 MB"
         },
         {
           "id": "hr-readme",
           "title": "Portfolio-grade README (architecture, features, ops, quality gates)",
-          "status": "pending"
+          "status": "done",
+          "evidence": "README.md rewritten as portfolio (architecture, design decisions, gates, ops, agent protocol); docs/readme/*.png live screenshots (anonymized demo only; player/match/leaderboard shots dropped for third-party names)"
         },
         {
           "id": "hr-repo",
           "title": "Create private GitHub repo, push full history, set description/topics",
-          "status": "pending"
+          "status": "in_progress"
         },
         {
           "id": "hr-checkpoint",
