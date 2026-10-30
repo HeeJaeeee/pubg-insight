@@ -1,10 +1,9 @@
-task_id: replay-zoom-polish
+task_id: replay-marker-tune
 issued_by: user
 issued_at: 2026-10-30
-scope: 2D replay. (1) Allow zooming in further than the current max. (2) When zoomed in, the own-player icon and name label are too small; make them readable (scale with zoom / minimum screen size). Then commit and deploy web to OCI.
-authorization: User said "해결이 완료되면 커밋과 배포까지 함께 진행하라" (2026-10-30). Commit and web deploy are authorized for this task only (OCI host/key per memory oci-ssh-access); auto-rollback armed. The deploy ships the already-finished, uncommitted loadscreen-polish work too (committed separately first); report this to the user.
+scope: 2D replay markers: own marker was too large. Make own and teammate markers/names only slightly larger than the original; keep others unchanged.
+authorization: User said "나만 너무 크잖아. 팀원과 나를 기존보다 조금만 크게 해." (2026-10-30). Commit allowed implicitly with code change; deploy NOT authorized, ask first.
 required_docs:
   - AGENTS.md
 constraints:
-  - No new dependencies. Do not weaken tests. Legacy UI stays untouched. Do not stage tools/week6_lab.db.
-  - Web-only change; preserve API/auth/DB semantics. Honor prefers-reduced-motion.
+  - No new dependencies. Do not weaken tests. Do not stage tools/week6_lab.db.

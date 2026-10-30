@@ -375,6 +375,19 @@
      "evidence": "checkpoint"
     }
    ]
+  },
+  {
+   "id": "replay-marker-tune",
+   "title": "Tune own/team replay marker size",
+   "status": "done",
+   "steps": [
+    {
+     "id": "rm-impl",
+     "title": "Reduce own marker, enlarge team slightly; tsc+vitest; commit",
+     "status": "done",
+     "evidence": "ReplayView.tsx: me r6.5, team r5 (boost cap 1.6), others unchanged; tsc 0, vitest tests/v2 143 pass"
+    }
+   ]
   }
  ]
 }

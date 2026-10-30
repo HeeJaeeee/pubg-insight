@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-30T02:40:27.971316+00:00",
+  "created_at": "2026-10-30T02:45:13.241329+00:00",
   "current_task_id": null,
   "current_step_id": null,
-  "summary": "replay-zoom-polish released",
-  "evidence": [
-    ".agent/evidence/2026-10-30-replay-loadscreen-release.md"
-  ],
+  "summary": "replay-marker-tune done",
+  "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "99741910ecec9a587ef329809b0d37b4064b22ebe365529f04b7aded1b09cd1f",
-    ".agent/workplan.json": "5e99e0f31af1def8e55206a3afeb7ea08574d119232d6c3c03c25b6af496bd7f",
+    ".agent/task.yaml": "505a6228e3bc36d647352abcf31d2851af1fcf52532b7e4dc48827ab45287cee",
+    ".agent/workplan.json": "074adef613bb1a14aeccdd5db3ab9fa982f6b07614740b8745780aee0c3efb34",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11126,7 +11124,7 @@
     "apps/web/src/v2/scenes/combat/CombatMap.tsx": "43fe988289ec110cb4017d0f240e4949175c3c8275fc5dd244e569d9cc10b5f6",
     "apps/web/src/v2/scenes/combat/MatchCombat.tsx": "a19648c2605f0ef813bb2ac4470d3f8bb2c5346083a1bb9164717fc4f05d4832",
     "apps/web/src/v2/scenes/combat/PlayerCombat.tsx": "7b8989781ad383071a0132784e3f65f685ebfe08dab0d4ed0cffe663d2ca47b1",
-    "apps/web/src/v2/scenes/combat/ReplayView.tsx": "37b1b111c84c0e2bff1117bc03042e6225ee8b9a1f35f2c9255c1c4046723607",
+    "apps/web/src/v2/scenes/combat/ReplayView.tsx": "cc0acd49b6376909e777bbd3ba91bdd03c1c474dcc8e4f482d1dccda201fb61f",
     "apps/web/src/v2/scenes/combat/combat.module.css": "bac6dc6fa2cb6c8abd18239e47934f92ff348e32943a02d0dd55004a0f143cdd",
     "apps/web/src/v2/scenes/combat/mapViewport.tsx": "d972984277e5c465cfbbf0d69d47b19c72fad8ddf9ff70b7abe393f4fa52973b",
     "apps/web/src/v2/scenes/combat/replay.module.css": "6a5e9644427c61e0ba51ab700c9e241baef419bc7ab21bab99f2d6c4b46b2d36",
@@ -11659,5 +11657,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "a14fe10c18385563d9ad086628b1fe650131081d994f962d0600003917bbb44e"
+  "manifest_digest": "a79fbbfd4f50282e53c6532fccea2d390f803cafbab8ec2a00c43a04aa4aca9b"
 }

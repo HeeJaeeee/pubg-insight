@@ -137,7 +137,7 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
   // Markers are sized in screen pixels (px = plot units per pixel) and grow a little as the map
   // zooms in, so the player icon and name stay readable at high magnification.
   const px = box.size / Math.max(1, viewport.widthPx);
-  const boost = Math.min(2.2, 1 + 0.35 * Math.log2(VIEW / box.size));
+  const boost = Math.min(1.6, 1 + 0.25 * Math.log2(VIEW / box.size));
 
   return (
     <div className={styles.replay}>
@@ -183,8 +183,8 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
             const x = s(at.x);
             const y = s(at.y);
             const mine = role === "me";
-            // only the own marker is enlarged; teammates and others keep their on-screen size
-            const r = (mine ? 9 * boost : role === "team" ? 4.5 : 3) * px;
+            // own and teammate markers are slightly enlarged (and grow a little with zoom); others keep their size
+            const r = (mine ? 6.5 : role === "team" ? 5 : 3) * (role === "other" ? 1 : boost) * px;
             return (
               <g key={p.account_id} className={styles.player} data-role={role} data-dead={dead || undefined} data-focus={p.account_id === focusId || undefined}>
                 <title>{`${p.player_name}${dead ? tr(" (사망)") : ""}`}</title>
@@ -194,7 +194,7 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
                   <circle cx={x} cy={y} r={r} strokeWidth={1.5 * px} />
                 )}
                 {role !== "other" && !dead ? (
-                  <text x={x + r + 3 * px} y={y + (mine ? 5 * boost : 3) * px} fontSize={(mine ? 15 * boost : 9) * px} strokeWidth={(mine ? 4 * boost : 3) * px}>
+                  <text x={x + r + 3 * px} y={y + (mine ? 4 : 3.5) * boost * px} fontSize={(mine ? 12 : 10.5) * boost * px} strokeWidth={3.5 * px}>
                     {p.player_name}
                   </text>
                 ) : null}

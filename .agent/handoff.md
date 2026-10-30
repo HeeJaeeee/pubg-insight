@@ -1,4 +1,3 @@
-# Replay zoom polish
-Status: DONE
-Web 492f88f live (includes loadscreen-polish). Evidence: .agent/evidence/2026-10-30-replay-loadscreen-release.md
-NEXT: no pending step. Visual check by eye pending.
+# Replay marker tune
+Status: DONE (committed, NOT deployed)
+NEXT: user decides deploy.
