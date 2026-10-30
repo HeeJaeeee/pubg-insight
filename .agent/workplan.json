@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": null,
-  "current_step_id": null,
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-scope",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -588,12 +588,13 @@
     {
       "id": "patch-notes-followups",
       "title": "Patch-note follow-ups: loadout badge, weapon renders on /patch-notes (P18), Trivy on host, before/after usage stats",
-      "status": "pending",
+      "status": "blocked",
       "steps": [
         {
           "id": "pnf-scope",
           "title": "User decides which follow-ups to do",
-          "status": "pending"
+          "status": "blocked",
+          "evidence": "waiting for user to choose follow-ups"
         }
       ]
     }
