@@ -14,7 +14,7 @@ import styles from "@/v2/scenes/combat/replay.module.css";
 
 const VIEW = MAP_VIEW;
 /** Visible map width (plot units) when follow mode starts from the full map. */
-const FOLLOW_SIZE = 220;
+const FOLLOW_SIZE = 160;
 const SPEEDS = [1, 4, 8, 16] as const;
 /** How long a fight line / feed entry stays visible, in match seconds. */
 const EVENT_WINDOW = 8;
@@ -134,6 +134,10 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
   const box = viewport.box;
   const viewBox = boxToViewBox(box);
   const u = box.size / VIEW;
+  // Markers are sized in screen pixels (px = plot units per pixel) and grow a little as the map
+  // zooms in, so the player icon and name stay readable at high magnification.
+  const px = box.size / Math.max(1, viewport.widthPx);
+  const boost = Math.min(2.2, 1 + 0.35 * Math.log2(VIEW / box.size));
 
   return (
     <div className={styles.replay}>
@@ -178,17 +182,19 @@ export function ReplayView({ replay }: { replay: MatchReplay | null | undefined 
             const role = p.account_id === me ? "me" : myTeam != null && p.team_id === myTeam ? "team" : "other";
             const x = s(at.x);
             const y = s(at.y);
-            const r = (role === "me" ? 6 : role === "team" ? 4.6 : 3.4) * u;
+            const mine = role === "me";
+            // only the own marker is enlarged; teammates and others keep their on-screen size
+            const r = (mine ? 9 * boost : role === "team" ? 4.5 : 3) * px;
             return (
               <g key={p.account_id} className={styles.player} data-role={role} data-dead={dead || undefined} data-focus={p.account_id === focusId || undefined}>
                 <title>{`${p.player_name}${dead ? tr(" (사망)") : ""}`}</title>
                 {dead ? (
-                  <path d={`M${x - r},${y - r}L${x + r},${y + r}M${x + r},${y - r}L${x - r},${y + r}`} strokeWidth={1.2 * u} />
+                  <path d={`M${x - r},${y - r}L${x + r},${y + r}M${x + r},${y - r}L${x - r},${y + r}`} strokeWidth={2 * px} />
                 ) : (
-                  <circle cx={x} cy={y} r={r} strokeWidth={0.8 * u} />
+                  <circle cx={x} cy={y} r={r} strokeWidth={1.5 * px} />
                 )}
                 {role !== "other" && !dead ? (
-                  <text x={x + r + 3 * u} y={y + 3 * u} fontSize={10 * u} strokeWidth={3 * u}>
+                  <text x={x + r + 3 * px} y={y + (mine ? 5 * boost : 3) * px} fontSize={(mine ? 15 * boost : 9) * px} strokeWidth={(mine ? 4 * boost : 3) * px}>
                     {p.player_name}
                   </text>
                 ) : null}

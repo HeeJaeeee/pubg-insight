@@ -7,7 +7,7 @@ import tileIndex from "@/v2/assets/map-tiles.generated.json";
 /** Plot space: official map art spans 0..MAP_VIEW on both axes (telemetry origin top-left). */
 export const MAP_VIEW = 1000;
 /** Deepest magnification (map width / visible width). */
-export const MAX_MAGNIFICATION = 16;
+export const MAX_MAGNIFICATION = 24;
 const MIN_SIZE = MAP_VIEW / MAX_MAGNIFICATION;
 const STEP = 1.6;
 
