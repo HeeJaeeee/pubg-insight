@@ -1,4 +1,4 @@
-﻿# SEO indexing fix
+# Replay zoom polish
 Status: DONE
-Web 5909a48 live. Evidence: .agent/evidence/2026-10-12-seo-release.md
-NEXT: no pending step. Owner: Search Console sitemap submit + validate fixes.
+Web 492f88f live (includes loadscreen-polish). Evidence: .agent/evidence/2026-10-30-replay-loadscreen-release.md
+NEXT: no pending step. Visual check by eye pending.

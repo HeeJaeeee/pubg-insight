@@ -1,10 +1,10 @@
-task_id: seo-indexing-fix
+task_id: replay-zoom-polish
 issued_by: user
-issued_at: 2026-10-12
-scope: Fix Google Search Console indexing findings (duplicate-without-canonical, redirect, soft 404, crawled-not-indexed) and make Google show "PUBG Insight" as the site name instead of "pubginsight.com". Plan must be approved by the advisor before implementation.
-authorization: User said "task를 발급하고 수정계획을 Advisor에게 승인 받은 뒤 수행하라" (2026-10-12). Deploy is NOT authorized by this message; ask before releasing.
+issued_at: 2026-10-30
+scope: 2D replay. (1) Allow zooming in further than the current max. (2) When zoomed in, the own-player icon and name label are too small; make them readable (scale with zoom / minimum screen size). Then commit and deploy web to OCI.
+authorization: User said "해결이 완료되면 커밋과 배포까지 함께 진행하라" (2026-10-30). Commit and web deploy are authorized for this task only (OCI host/key per memory oci-ssh-access); auto-rollback armed. The deploy ships the already-finished, uncommitted loadscreen-polish work too (committed separately first); report this to the user.
 required_docs:
   - AGENTS.md
 constraints:
   - No new dependencies. Do not weaken tests. Legacy UI stays untouched. Do not stage tools/week6_lab.db.
-  - Web-only change; preserve API/auth/DB semantics.
+  - Web-only change; preserve API/auth/DB semantics. Honor prefers-reduced-motion.
