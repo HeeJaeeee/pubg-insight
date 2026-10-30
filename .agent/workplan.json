@@ -594,9 +594,11 @@
           "id": "pnf-scope",
           "title": "User decides which follow-ups to do",
           "status": "blocked",
-          "evidence": "waiting for user to choose follow-ups"
+          "evidence": "waiting for user to choose follow-ups",
+          "blocker": "user decision pending"
         }
-      ]
+      ],
+      "blocker": "user has not chosen which follow-ups to do"
     }
   ]
 }
