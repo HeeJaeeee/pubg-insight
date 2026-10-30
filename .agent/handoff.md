@@ -1,4 +1,5 @@
-# Patch notes released
-Status: DONE (e83bcec live, backend + web). Evidence: .agent/evidence/2026-10-31-patch-notes-release.md
-42.3 waits in /admin/patch-notes for admin approval.
-Follow-ups (not started, need user go-ahead): loadout badge, weapon renders on /patch-notes, Trivy, before/after usage stats.
+# Patch-note follow-ups
+Status: PARTIAL (items 1-3 done and live; item 4 blocked)
+Live: web 2a4aac1, backend dc87060. Trivy on host: 0/0. Loadout patch badge + weapon art on /patch-notes live-checked.
+Blocked: before/after usage stats wait for the next patch with weapon changes.
+User action pending: approve 42.3 in /admin/patch-notes.

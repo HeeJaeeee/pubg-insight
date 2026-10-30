@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-30T18:36:55.892877+00:00",
+  "created_at": "2026-10-30T19:13:19.734755+00:00",
   "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-renders",
-  "summary": "loadout patch badge + patch-notes weapon art implemented; deploy pending",
+  "current_step_id": "pnf-beforeafter",
+  "summary": "loadout badge + patch-notes weapon art live (2a4aac1)",
   "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "c46a162cdf602e815a4d90b2c8a856438c88c0224f6fbc2c19d31e589e13ff16",
-    ".agent/workplan.json": "5e7907011125d4de891306647503f3b6b4e7036740e87525e1c9ecafcb9d829b",
+    ".agent/task.yaml": "e850dc299c1553a33b92a691fb3d3b02a5d1d3974be9336b79f9510007b88a7b",
+    ".agent/workplan.json": "22ad3f1c9ff90b9fc83dc0af970d4249ce571ad2f567128d39ab40dc8209665c",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11158,7 +11158,7 @@
     "apps/web/src/v2/scenes/notices/NoticesScene.tsx": "c1cf7706c2e46164df0c84da795ebe503c8d516900c532a6a09a2fa5e780e35a",
     "apps/web/src/v2/scenes/notices/notices.module.css": "cc2a1a1e78c8f1c9d589aaa72db3e3a0a72788c6122233521ddd16d2163f9f09",
     "apps/web/src/v2/scenes/patchnotes/PatchNoteAdmin.tsx": "72dd89ce5fc14c1d50891ae96199ce56331196dca7c0917dbaa9a6b6693c784c",
-    "apps/web/src/v2/scenes/patchnotes/PatchNotesScene.tsx": "45fc370ca388298f92d9ea828f8f9e022770ff730904f6b538f23b0fa55a48c7",
+    "apps/web/src/v2/scenes/patchnotes/PatchNotesScene.tsx": "c5ebeccf075340113c37fded35464c4954735bdd2595eda3ef2d8154b1283ceb",
     "apps/web/src/v2/scenes/patchnotes/patchnotes.module.css": "46d48a38f6199c9180d058bf17fa7a83308edfe180d10c6a9f2f293e97555eab",
     "apps/web/src/v2/scenes/player/FormRibbon.tsx": "84a2a4861adf91c5701204e51fd6ce9f1fa181dfd911e6d8ae9d5557ea7ac682",
     "apps/web/src/v2/scenes/player/IdentityScene.tsx": "5bc344cbed2d10ebed5a2ba18b18f32fe0df99b48efb6983b47ee51bc444f3e8",
@@ -11355,7 +11355,7 @@
     "apps/web/tests/v2/mastery-missing.test.tsx": "cc0f9ae406f5271620f1db13e2da85b3bc68f4da844493f5aac9ec2b8aa589e5",
     "apps/web/tests/v2/model.test.ts": "ac8c5a4112b724533103aed78984f74a92fe8014a7f2910f1f9955bb71356bb8",
     "apps/web/tests/v2/notices.test.tsx": "71b259a52a41eb677d0bba3c993101ce124a7c8b1c0aa14452311faa22551b29",
-    "apps/web/tests/v2/patch-badge.test.ts": "b53cf8ef75cfcd70e609ee9fa054667d2a041ec124f7191dc821249a06e287af",
+    "apps/web/tests/v2/patch-badge.test.ts": "c3a5e912b3f2e56b2453defca7fb36e42e53d3d1655b0d0e9b212be5f7d51133",
     "apps/web/tests/v2/platform-select.test.tsx": "22dba77c84ffe420eabe043edf9d4c21da7447faaaac452abaebecf932c1ee9b",
     "apps/web/tests/v2/polish.test.ts": "93c2ac5234d97f3b676f59c02ad6e0f4ed7976f6d305b79336232b2719975d8f",
     "apps/web/tests/v2/pubg-usage.test.ts": "5b7f82730f7107b677fa20d69316f049a09f2c1f8c50b9f0c571a2171e128bdc",
@@ -11691,5 +11691,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "a2db2a724d22f1e18675885697937b2d15aca07c8a00a54004f9bf6b8b205793"
+  "manifest_digest": "97845a3b2062ca7dc7e9eaa68d390a53d6c1c3e959d405c16eece5352c2701d1"
 }

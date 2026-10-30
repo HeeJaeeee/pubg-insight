@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-renders",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -588,7 +588,7 @@
     {
       "id": "patch-notes-followups",
       "title": "Patch-note follow-ups: loadout badge, weapon renders on /patch-notes (P18), Trivy on host, before/after usage stats",
-      "status": "in_progress",
+      "status": "blocked",
       "steps": [
         {
           "id": "pnf-trivy",
@@ -611,15 +611,17 @@
         {
           "id": "pnf-renders",
           "title": "Weapon renders on /patch-notes",
-          "status": "in_progress",
-          "evidence": "SectionWeapons: official render/icon per weapon a section touches (class tokens expand); tsc 0, vitest 603/603; not deployed (awaiting approval, no local browser)"
+          "status": "done",
+          "evidence": "web 2a4aac1 live: /patch-notes 43.1 shows M249/MG3/DP-28/RPD official art (all loaded); loadout badge \"▼ 43.1 너프\" on M249 links to ?id=11057, none on HK416; neutral spawn change no longer dilutes nerf (fix + test)"
         },
         {
           "id": "pnf-beforeafter",
           "title": "Before/after patch usage stats",
-          "status": "pending"
+          "status": "blocked",
+          "blocker": "needs a patch with weapon changes after which matches are collected (user agreed to wait)"
         }
-      ]
+      ],
+      "blocker": "before/after stats wait for the next weapon patch"
     }
   ]
 }
