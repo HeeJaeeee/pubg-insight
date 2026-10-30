@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "home-preview-polish",
-  "current_step_id": "hpp-release",
+  "current_task_id": "patch-notes",
+  "current_step_id": "pn-decide",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -482,7 +482,7 @@
     {
       "id": "home-preview-polish",
       "title": "Home preview: drop hint copy, fit title/controls to map width, part popover anchored at the part",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "hpp-copy",
@@ -511,7 +511,8 @@
         {
           "id": "hpp-release",
           "title": "Commit, push, deploy web, live check, refresh README screenshot",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "10501f8 pushed + deployed (smoke 8x200 incl. DEMO, web healthy, backend untouched); live Edge check: replay title/map/controls x=684 w=560, card below top part / above bottom part and inside demo, 0 <dialog>, same-part & outside close, mobile overflow 0; README screenshots refreshed"
         }
       ]
     },
