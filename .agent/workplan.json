@@ -532,7 +532,7 @@
     {
       "id": "patch-notes",
       "title": "Patch note ingest, summary, buff/nerf detection",
-      "status": "pending",
+      "status": "in_progress",
       "steps": [
         {
           "id": "pn-decide",
