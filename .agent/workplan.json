@@ -744,7 +744,7 @@
     {
       "id": "patch-notes-by-weapon",
       "title": "Patch notes grouped per weapon with buff/nerf arrows at the top-left of each weapon image box",
-      "status": "pending",
+      "status": "in_progress",
       "steps": [
         {
           "id": "pw-ui",
