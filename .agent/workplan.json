@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "map-hotdrop",
-  "current_step_id": "mh-release",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -820,7 +820,7 @@
     {
       "id": "map-hotdrop",
       "title": "Per-map hot-drop and fights page (map strip tiles become links), backed by a cached aggregate endpoint",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "mh-plan",
@@ -849,7 +849,8 @@
         {
           "id": "mh-release",
           "title": "Backend + web release (needs fresh approval)",
-          "status": "pending"
+          "status": "done",
+          "evidence": "backend + web 64e08941 live; smoke 200; live map page and Home tiles verified"
         }
       ]
     }

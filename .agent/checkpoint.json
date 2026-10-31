@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T20:14:26.664968+00:00",
-  "current_task_id": "map-hotdrop",
-  "current_step_id": "mh-release",
-  "summary": "map hot-drop page implemented, release pending",
+  "created_at": "2026-10-31T20:23:28.672160+00:00",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
+  "summary": "map hot-drop page released (64e08941)",
   "evidence": [
     ".agent/evidence/2026-11-01-map-hotdrop.md"
   ],
   "manifest": {
     ".agent/task.yaml": "38a247ec9c963c3957b4ff3e3b58b37ab0b44521124150c0c896c18e112a860d",
-    ".agent/workplan.json": "ec1d9047dca86e16d00b7ecdb97bb7be405df5d8ebcdec77d7e39dd6beb2d496",
+    ".agent/workplan.json": "e1f8e7a90db51b0a23eddbaf6f591200d01759d026ad159422e3b8317c5485c0",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11704,5 +11704,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "c2914a0193aee4acc91357ca0c7da2027120f9c27e9af574080413015b921678"
+  "manifest_digest": "b557a92a1354321dfa0329659032555588eb67f299723e4cffd77a4e5dd377f6"
 }

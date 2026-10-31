@@ -12,3 +12,5 @@ patch-notes-by-weapon: UI done and committed, awaiting web release approval. Rep
 patch-notes-by-weapon: web 7c626990 live (per-weapon cards with arrows).
 
 home-demo-unify: web 109a42fe live (user confirmed smooth slide switch). Note: the built-in browser pane renders no frames when hidden, so timing/animation checks there are unreliable.
+
+map-hotdrop: backend + web 64e08941 live (/maps/<slug>, /api/v1/maps). Open: weapon icons missing for some weapons in the map table; Paramo/Karakin thin.
