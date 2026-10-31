@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T19:36:05.104056+00:00",
-  "current_task_id": "home-demo-unify",
-  "current_step_id": "hd-release",
-  "summary": "home demo unify implemented, release pending",
+  "created_at": "2026-10-31T19:47:35.148188+00:00",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
+  "summary": "home demo unify released (109a42fe), WAAPI follow-up discarded",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "fa029b02b75ca702c143888e4e74c7ae3301fc67285d68e25e007897c4d4e888",
-    ".agent/workplan.json": "0e67a84cf7f4d629fcd81b65aadb4e16b8944e3b4637e97ccdd02ff885f6ae73",
+    ".agent/workplan.json": "da1b11c1c99239b2ce05c41f38057ffde708c56b3a95086316619c2b0845e529",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11693,5 +11693,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "78e7d48fbcbf25fe0147bd6090d3a73e9febfe886ef170ac51fa02e5914d963e"
+  "manifest_digest": "ccb3e23dc82acc283866e5208f6533ede88d079a776a2d3f3666fe3039e2eff9"
 }

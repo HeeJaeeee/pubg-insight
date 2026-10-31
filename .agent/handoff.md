@@ -10,3 +10,5 @@ replay-verify: web c1b70703 live (living-player gaps interpolated). DB tests gre
 patch-notes-by-weapon: UI done and committed, awaiting web release approval. Replay maps: Deston verified; Paramo/Haven/event modes unverifiable (no matches in retention).
 
 patch-notes-by-weapon: web 7c626990 live (per-weapon cards with arrows).
+
+home-demo-unify: web 109a42fe live (user confirmed smooth slide switch). Note: the built-in browser pane renders no frames when hidden, so timing/animation checks there are unreliable.

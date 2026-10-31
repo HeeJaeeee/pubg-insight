@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "home-demo-unify",
-  "current_step_id": "hd-release",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -769,7 +769,7 @@
     {
       "id": "home-demo-unify",
       "title": "Home demo: drop sample box, replay follow/zoom/drag in the demo, unified carousel title, parts slide title, smooth layout transition between slides",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "hd-ui",
@@ -786,7 +786,8 @@
         {
           "id": "hd-release",
           "title": "Web release (needs approval)",
-          "status": "pending"
+          "status": "done",
+          "evidence": "109a42fe live (web, smoke 200 x9). User confirmed the slide switch already glides on production; my 'transition never started' reading came from a hidden pane that renders no frames, so the follow-up WAAPI change was discarded"
         }
       ]
     }
