@@ -14,3 +14,5 @@ patch-notes-by-weapon: web 7c626990 live (per-weapon cards with arrows).
 home-demo-unify: web 109a42fe live (user confirmed smooth slide switch). Note: the built-in browser pane renders no frames when hidden, so timing/animation checks there are unreliable.
 
 map-hotdrop: backend + web 64e08941 live (/maps/<slug>, /api/v1/maps). Open: weapon icons missing for some weapons in the map table; Paramo/Karakin thin.
+
+home-polish-3: web 25538c23 live (notices in top bar, strip gaps, map subtitle, RPD/JS9/Stun Gun icon fallback). Strip gap and mobile menu width not visually checked.

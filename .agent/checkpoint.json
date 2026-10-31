@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T20:38:23.841925+00:00",
-  "current_task_id": "home-polish-3",
-  "current_step_id": "hp3-gates",
-  "summary": "home polish 3 implemented (1ea7716), release pending",
+  "created_at": "2026-10-31T20:42:09.079867+00:00",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
+  "summary": "home polish 3 released (25538c23)",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "75bf59432200deb2309ee0fbd61276afbfcabd0c3cf249ff0e5b62991612db7e",
-    ".agent/workplan.json": "310dafbe9aec54109aae4b4bdebf9d20fed96e7ef8c4e426bacc2629461844e2",
+    ".agent/workplan.json": "752db964c42963c21a879a75261cee821f3d4e3ee07a4c1d33deb7efe5cd639e",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11703,5 +11703,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "415a2aa9811a232aca54496dd0f98d9ba557267fdae1585f5868db92dc692a3c"
+  "manifest_digest": "13f9efceff54f5c0f448ad04051fa44a964bff9ffd909a9d9e011813c2c4a616"
 }

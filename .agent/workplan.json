@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "home-polish-3",
-  "current_step_id": "hp3-gates",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -857,7 +857,7 @@
     {
       "id": "home-polish-3",
       "title": "Map table weapon icons, map page subtitle, notice/patch strip gaps and label, notices link in the top bar",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "hp3-icons",
@@ -886,8 +886,8 @@
         {
           "id": "hp3-gates",
           "title": "Tests, tsc, commit/push done (1ea7716); web release awaits approval",
-          "status": "in_progress",
-          "evidence": "tests/v2 167 pass (new shell-notices-nav.test.tsx), tsc clean"
+          "status": "done",
+          "evidence": "web 25538c23 live, smoke 200 x10; live: main menu 리더보드/플레이어 비교/패치노트/공지사항, footer only 개인정보 처리방침/이용약관, map subtitle changed, all 10 weapon rows on /maps/taego have an icon URL returning 200 (RPD via render)"
         }
       ]
     }
