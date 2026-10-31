@@ -3,7 +3,8 @@ import { Link } from "@/i18n/navigation";
 import { useTranslations } from "@/i18n/useTranslations";
 import { useRef, useState, type FormEvent } from "react";
 import { useSceneEntrance } from "@/motion/v2";
-import { LOBBY_MAPS, resolveMap } from "@/v2/assets/registry";
+import { LOBBY_MAPS, mapSlug, resolveMap } from "@/v2/assets/registry";
+import { mapPath } from "@/v2/data/paths";
 import { Button, Label } from "@/v2/foundation/primitives";
 import { PlatformSelect } from "@/v2/shell/PlatformSelect";
 import { HomePreview } from "@/v2/scenes/home/HomePreview";
@@ -29,6 +30,8 @@ export interface HomeSceneProps extends HomeHubProps {
   notice?: { item: Notice | null | undefined; href: string };
   /** Latest published patch note; shown as a one-line strip. */
   patchNote?: { item: PatchNote | null | undefined; href: string };
+  /** Collected matches per lobby map key (tile caption); a missing map just shows no count. */
+  mapMatches?: Readonly<Record<string, number>>;
 }
 
 const SHORTCUT_LABEL: Record<HomeShortcut["kind"], string> = {
@@ -37,7 +40,7 @@ const SHORTCUT_LABEL: Record<HomeShortcut["kind"], string> = {
   recent: "최근",
 };
 
-export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref, notice, patchNote }: HomeSceneProps) {
+export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref, notice, patchNote, mapMatches }: HomeSceneProps) {
     const t = useTranslations();
   const router = useRouter();
   const scope = useRef<HTMLDivElement>(null);
@@ -126,10 +129,24 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
             // lobby key art first, then the official in-game scene — never the flat minimap
             const image = map.selection ?? map.theme;
             if (!image) return null;
-            return (
-              <li key={key} className={styles.mapTile}>
+            const slug = mapSlug(key);
+            const count = mapMatches?.[key];
+            const tile = (
+              <>
                 <img src={image.src} alt="" loading="lazy" decoding="async" width={image.width ?? undefined} height={image.height ?? undefined} />
                 <span className={styles.mapName}>{t(map.name)}</span>
+                {count ? <span className={`${styles.mapCount} v2-num`}>{t("{v0}경기", { v0: count })}</span> : null}
+              </>
+            );
+            return (
+              <li key={key}>
+                {slug ? (
+                  <Link href={mapPath(slug)} className={styles.mapTile} aria-label={t("{v0} 지도 보기", { v0: t(map.nameKo) })}>
+                    {tile}
+                  </Link>
+                ) : (
+                  <div className={styles.mapTile}>{tile}</div>
+                )}
               </li>
             );
           })}

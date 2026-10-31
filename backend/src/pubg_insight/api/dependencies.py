@@ -15,9 +15,11 @@ from pubg_insight.repositories.database import get_session_factory
 from pubg_insight.repositories.ingestion import IngestionRepository
 from pubg_insight.services.account import AccountService
 from pubg_insight.services.comparison import ComparisonService
+from pubg_insight.services.map_overview import MapOverviewService
 from pubg_insight.services.notices import NoticeService
 from pubg_insight.services.patch_notes import PatchNoteService
 from pubg_insight.services.product import ProductService
+from pubg_insight.serving.response_cache import get_response_cache
 from pubg_insight.settings import load_settings
 
 
@@ -145,6 +147,12 @@ def get_notice_service(
     session: Annotated[Session, Depends(get_db_session)],
 ) -> NoticeService:
     return NoticeService(session=session)
+
+
+def get_map_overview_service(
+    session: Annotated[Session, Depends(get_db_session)],
+) -> MapOverviewService:
+    return MapOverviewService(session=session, cache=get_response_cache())
 
 
 def get_patch_note_service(

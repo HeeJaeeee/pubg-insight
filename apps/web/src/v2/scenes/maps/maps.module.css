@@ -1,0 +1,215 @@
+/* Map page: the map is the dominant object; the side column is plain text and one table. */
+.page {
+  display: grid;
+  gap: var(--v2-s6);
+  padding: var(--v2-s8) var(--v2-gutter);
+}
+.head {
+  display: grid;
+  gap: var(--v2-s2);
+}
+.title {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+.sub {
+  margin: 0;
+  font-size: 15px;
+  color: var(--v2-ink-2);
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(280px, 4fr);
+  gap: var(--v2-s8);
+  align-items: start;
+}
+.stage {
+  display: grid;
+  gap: var(--v2-s3);
+  margin: 0;
+  min-width: 0;
+}
+.map {
+  width: 100%;
+  max-height: calc(100dvh - 160px);
+  aspect-ratio: 1;
+  background: var(--v2-void);
+  box-shadow: 0 0 0 1px var(--v2-edge);
+}
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--v2-s3);
+  flex-wrap: wrap;
+}
+.layers {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--v2-void);
+  box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
+}
+.layers button {
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 var(--v2-s4);
+  border: 0;
+  background: transparent;
+  color: var(--v2-ink-3);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.layers button[aria-pressed="true"] {
+  background: var(--v2-steel-3);
+  color: var(--v2-ink);
+  box-shadow: inset 0 -2px 0 var(--v2-signal);
+}
+.layers button[data-layer="deaths"][aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 var(--v2-danger);
+}
+.zoom {
+  display: inline-flex;
+  gap: 2px;
+}
+.zoom button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: var(--v2-steel-3);
+  color: var(--v2-ink);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+.zoom button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* density cells: one hue per layer, more = more opaque (legend lists the step thresholds) */
+.cell {
+  fill: var(--v2-signal);
+  stroke: none;
+}
+g[data-layer="deaths"] .cell {
+  fill: var(--v2-danger);
+}
+.cell[data-step="1"] { fill-opacity: 0.16; }
+.cell[data-step="2"] { fill-opacity: 0.32; }
+.cell[data-step="3"] { fill-opacity: 0.5; }
+.cell[data-step="4"] { fill-opacity: 0.72; }
+.cell[data-step="5"] { fill-opacity: 0.95; }
+
+.side {
+  display: grid;
+  gap: var(--v2-s4);
+  align-content: start;
+  min-width: 0;
+}
+.basis,
+.cellNote {
+  margin: 0;
+  font-size: 13px;
+  color: var(--v2-ink-3);
+}
+.thin {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v2-warning, var(--v2-signal));
+}
+.note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--v2-ink-2);
+}
+.legend {
+  display: flex;
+  gap: var(--v2-s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--v2-ink-2);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  background: var(--v2-signal);
+  box-shadow: 0 0 0 1px var(--v2-edge-strong);
+}
+.legend[data-layer="deaths"] .swatch {
+  background: var(--v2-danger);
+}
+.swatch[data-step="1"] { opacity: 0.16; }
+.swatch[data-step="2"] { opacity: 0.32; }
+.swatch[data-step="3"] { opacity: 0.5; }
+.swatch[data-step="4"] { opacity: 0.72; }
+.swatch[data-step="5"] { opacity: 0.95; }
+.distance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v2-s2) var(--v2-s5);
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.weapons {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.weapons caption {
+  padding: 0 0 var(--v2-s2);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--v2-ink-2);
+}
+.weapons th,
+.weapons td {
+  padding: var(--v2-s2) var(--v2-s2);
+  text-align: right;
+  box-shadow: inset 0 -1px 0 var(--v2-edge);
+}
+.weapons thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--v2-ink-3);
+}
+.weapons th:first-child,
+.weapons thead th:first-child {
+  text-align: left;
+}
+.weapons tbody th {
+  font-weight: 600;
+}
+.weaponName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v2-s2);
+}
+.weapons img {
+  object-fit: contain;
+}
+@media (max-width: 1000px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}

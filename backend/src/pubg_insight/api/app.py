@@ -15,6 +15,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from pubg_insight.api.account_routes import router as account_router
 from pubg_insight.api.comparison_routes import router as comparison_router
 from pubg_insight.api.contract import AnalysisProvenance, AttachmentAnalytics, WeaponAnalytics
+from pubg_insight.api.map_routes import router as map_router
 from pubg_insight.api.notice_routes import admin_router as notice_admin_router
 from pubg_insight.api.notice_routes import public_router as notice_public_router
 from pubg_insight.api.patch_note_routes import admin_router as patch_note_admin_router
@@ -188,6 +189,7 @@ app.include_router(comparison_router)
 app.include_router(notice_public_router)
 app.include_router(notice_admin_router)
 app.include_router(admin_usage_router)
+app.include_router(map_router)
 app.include_router(patch_note_public_router)
 app.include_router(patch_note_admin_router)
 

@@ -36,6 +36,10 @@ EXPECTED_ENDPOINTS = {
     ("/api/v1/me/history", "GET"),
     ("/api/v1/me/comparisons", "GET"),
     ("/api/v1/notices", "GET"),
+    ("/api/v1/maps", "GET"),
+    ("/api/v1/maps/{map_name}", "GET"),
+    ("/api/v1/patch-notes", "GET"),
+    ("/api/v1/admin/patch-notes", "GET"),
     ("/api/v1/admin/notices", "GET"),
     ("/api/v1/admin/pubg-usage", "GET"),
 }

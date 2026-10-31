@@ -1971,6 +1971,69 @@
         }
       }
     },
+    "/api/v1/maps": {
+      "get": {
+        "tags": [
+          "maps"
+        ],
+        "summary": "List Maps",
+        "operationId": "list_maps_api_v1_maps_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maps/{map_name}": {
+      "get": {
+        "tags": [
+          "maps"
+        ],
+        "summary": "Map Overview",
+        "operationId": "map_overview_api_v1_maps__map_name__get",
+        "parameters": [
+          {
+            "name": "map_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Map Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapOverviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/patch-notes": {
       "get": {
         "tags": [
@@ -2936,6 +2999,114 @@
         ],
         "title": "LifetimeSummaryResponse"
       },
+      "MapCell": {
+        "properties": {
+          "x": {
+            "type": "integer",
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y",
+          "n"
+        ],
+        "title": "MapCell",
+        "description": "Count in one grid cell; (x, y) are cell indexes, cell size is `cell_cm` world units (cm)."
+      },
+      "MapListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MapSummaryItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "MapListResponse"
+      },
+      "MapOverviewResponse": {
+        "properties": {
+          "map_name": {
+            "type": "string",
+            "title": "Map Name"
+          },
+          "cell_cm": {
+            "type": "integer",
+            "title": "Cell Cm"
+          },
+          "thin": {
+            "type": "boolean",
+            "title": "Thin"
+          },
+          "sample": {
+            "$ref": "#/components/schemas/MapSample"
+          },
+          "landings": {
+            "items": {
+              "$ref": "#/components/schemas/MapCell"
+            },
+            "type": "array",
+            "title": "Landings"
+          },
+          "deaths": {
+            "items": {
+              "$ref": "#/components/schemas/MapCell"
+            },
+            "type": "array",
+            "title": "Deaths"
+          },
+          "weapons": {
+            "items": {
+              "$ref": "#/components/schemas/MapWeaponStat"
+            },
+            "type": "array",
+            "title": "Weapons"
+          },
+          "kill_distance_median_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kill Distance Median M"
+          },
+          "kill_distance_p90_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kill Distance P90 M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "map_name",
+          "cell_cm",
+          "thin",
+          "sample"
+        ],
+        "title": "MapOverviewResponse"
+      },
       "MapPoint": {
         "properties": {
           "x": {
@@ -2953,6 +3124,132 @@
           "y"
         ],
         "title": "MapPoint"
+      },
+      "MapSample": {
+        "properties": {
+          "matches": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Matches"
+          },
+          "landings": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Landings"
+          },
+          "deaths": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Deaths"
+          },
+          "first_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First At"
+          },
+          "last_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "matches",
+          "landings",
+          "deaths"
+        ],
+        "title": "MapSample",
+        "description": "What the numbers are based on: matches this site collected (not all of PUBG)."
+      },
+      "MapSummaryItem": {
+        "properties": {
+          "map_name": {
+            "type": "string",
+            "title": "Map Name"
+          },
+          "matches": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Matches"
+          },
+          "first_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First At"
+          },
+          "last_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "map_name",
+          "matches"
+        ],
+        "title": "MapSummaryItem"
+      },
+      "MapWeaponStat": {
+        "properties": {
+          "damage_causer": {
+            "type": "string",
+            "title": "Damage Causer"
+          },
+          "kills": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Kills"
+          },
+          "headshot_kills": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Headshot Kills"
+          },
+          "median_distance_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Distance M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "damage_causer",
+          "kills",
+          "headshot_kills"
+        ],
+        "title": "MapWeaponStat"
       },
       "MasteryStat": {
         "properties": {

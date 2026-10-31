@@ -17,6 +17,11 @@ export function comparePath(targets: readonly { platform: string; playerName: st
   return q ? `${V2_BASE}/compare?${q}` : `${V2_BASE}/compare`;
 }
 
+/** `/maps/<slug>`: the slug is the lower-case official map name (see `mapSlug` in the asset registry). */
+export function mapPath(slug: string): string {
+  return `${V2_BASE}/maps/${encodeURIComponent(slug)}`;
+}
+
 export function leaderboardPath(shard: string): string {
   return `${V2_BASE}/leaderboards?${new URLSearchParams({ shard }).toString()}`;
 }

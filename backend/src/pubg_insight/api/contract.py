@@ -607,6 +607,54 @@ class PatchNotesResponse(BaseModel):
     items: list[PatchNoteItem] = Field(default_factory=list)
 
 
+class MapCell(BaseModel):
+    """Count in one grid cell; (x, y) are cell indexes, cell size is `cell_cm` world units (cm)."""
+
+    x: int
+    y: int
+    n: int = Field(ge=0)
+
+
+class MapWeaponStat(BaseModel):
+    damage_causer: str
+    kills: int = Field(ge=0)
+    headshot_kills: int = Field(ge=0)
+    median_distance_m: float | None = None
+
+
+class MapSample(BaseModel):
+    """What the numbers are based on: matches this site collected (not all of PUBG)."""
+
+    matches: int = Field(ge=0)
+    landings: int = Field(ge=0)
+    deaths: int = Field(ge=0)
+    first_at: str | None = None
+    last_at: str | None = None
+
+
+class MapOverviewResponse(BaseModel):
+    map_name: str
+    cell_cm: int
+    thin: bool
+    sample: MapSample
+    landings: list[MapCell] = Field(default_factory=list)
+    deaths: list[MapCell] = Field(default_factory=list)
+    weapons: list[MapWeaponStat] = Field(default_factory=list)
+    kill_distance_median_m: float | None = None
+    kill_distance_p90_m: float | None = None
+
+
+class MapSummaryItem(BaseModel):
+    map_name: str
+    matches: int = Field(ge=0)
+    first_at: str | None = None
+    last_at: str | None = None
+
+
+class MapListResponse(BaseModel):
+    items: list[MapSummaryItem] = Field(default_factory=list)
+
+
 PubgLimitSource = Literal["override", "observed", "configured"]
 
 

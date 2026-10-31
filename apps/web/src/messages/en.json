@@ -1218,5 +1218,20 @@
   "변경된 무기": "Changed weapons",
   "무기별 변경": "Changes by weapon",
   "계열 공통": "Class-wide",
-  "PUBG INSIGHT 만의 기능": "Only on PUBG INSIGHT"
+  "PUBG INSIGHT 만의 기능": "Only on PUBG INSIGHT",
+  "어디에 내리고, 어디서 죽는지": "Where players land and where they die",
+  "지도 데이터를 불러오는 중…": "Loading map data…",
+  "이 사이트가 수집한 {v0}경기 기준 ({v1} ~ {v2})": "Based on {v0} matches collected by this site ({v1} to {v2})",
+  "칸당 횟수": "Count per cell",
+  "킬 상위 무기": "Top weapons by kills",
+  "중앙 거리": "Median distance",
+  "{v0} 지도 보기": "View {v0} map",
+  "지도 데이터를 불러오지 못했습니다． 잠시 뒤 다시 시도하세요．": "Could not load the map data. Please try again shortly.",
+  "{v0}: {v1}． 휠, 드래그, 두 손가락으로 확대하거나 이동, 키보드 + − 0 및 방향키": "{v0}: {v1}. Wheel, drag or two fingers to zoom and pan; keyboard + − 0 and arrow keys",
+  "아직 수집된 경기가 없습니다．": "No matches collected yet.",
+  "표본 부족: 수집된 경기가 적어 참고용입니다．": "Small sample: few matches were collected, so treat this as a rough guide.",
+  "표시할 위치 데이터가 없습니다．": "No position data to show.",
+  "한 칸은 100 m × 100 m 입니다．": "Each cell is 100 m × 100 m.",
+  "킬 거리 중앙값 {v0} m": "Median kill distance {v0} m",
+  "상위 10% {v1} m": "Top 10% {v1} m"
 }

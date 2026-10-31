@@ -464,6 +464,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/maps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Maps */
+        get: operations["list_maps_api_v1_maps_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/maps/{map_name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Map Overview */
+        get: operations["map_overview_api_v1_maps__map_name__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/patch-notes": {
         parameters: {
             query?: never;
@@ -794,12 +828,87 @@ export interface components {
             /** Game Modes */
             game_modes?: components["schemas"]["SeasonGameModeSummary"][];
         };
+        /**
+         * MapCell
+         * @description Count in one grid cell; (x, y) are cell indexes, cell size is `cell_cm` world units (cm).
+         */
+        MapCell: {
+            /** X */
+            x: number;
+            /** Y */
+            y: number;
+            /** N */
+            n: number;
+        };
+        /** MapListResponse */
+        MapListResponse: {
+            /** Items */
+            items?: components["schemas"]["MapSummaryItem"][];
+        };
+        /** MapOverviewResponse */
+        MapOverviewResponse: {
+            /** Map Name */
+            map_name: string;
+            /** Cell Cm */
+            cell_cm: number;
+            /** Thin */
+            thin: boolean;
+            sample: components["schemas"]["MapSample"];
+            /** Landings */
+            landings?: components["schemas"]["MapCell"][];
+            /** Deaths */
+            deaths?: components["schemas"]["MapCell"][];
+            /** Weapons */
+            weapons?: components["schemas"]["MapWeaponStat"][];
+            /** Kill Distance Median M */
+            kill_distance_median_m?: number | null;
+            /** Kill Distance P90 M */
+            kill_distance_p90_m?: number | null;
+        };
         /** MapPoint */
         MapPoint: {
             /** X */
             x: number;
             /** Y */
             y: number;
+        };
+        /**
+         * MapSample
+         * @description What the numbers are based on: matches this site collected (not all of PUBG).
+         */
+        MapSample: {
+            /** Matches */
+            matches: number;
+            /** Landings */
+            landings: number;
+            /** Deaths */
+            deaths: number;
+            /** First At */
+            first_at?: string | null;
+            /** Last At */
+            last_at?: string | null;
+        };
+        /** MapSummaryItem */
+        MapSummaryItem: {
+            /** Map Name */
+            map_name: string;
+            /** Matches */
+            matches: number;
+            /** First At */
+            first_at?: string | null;
+            /** Last At */
+            last_at?: string | null;
+        };
+        /** MapWeaponStat */
+        MapWeaponStat: {
+            /** Damage Causer */
+            damage_causer: string;
+            /** Kills */
+            kills: number;
+            /** Headshot Kills */
+            headshot_kills: number;
+            /** Median Distance M */
+            median_distance_m?: number | null;
         };
         /** MasteryStat */
         MasteryStat: {
@@ -2799,6 +2908,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PubgUsageResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_maps_api_v1_maps_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MapListResponse"];
+                };
+            };
+        };
+    };
+    map_overview_api_v1_maps__map_name__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                map_name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MapOverviewResponse"];
                 };
             };
             /** @description Validation Error */

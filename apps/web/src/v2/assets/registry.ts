@@ -438,6 +438,16 @@ export function resolveMap(key: string): MapIdentity {
   };
 }
 
+/** URL slug of a lobby map ("Tiger_Main" -> "taego"), or null when the map has no page. */
+export function mapSlug(key: string): string | null {
+  return LOBBY_MAPS.includes(key) ? (resolveMap(key).stem?.toLowerCase().replace("_", "-") ?? null) : null;
+}
+
+/** Inverse of `mapSlug`: the telemetry map key for a slug in the URL. */
+export function mapKeyFromSlug(slug: string): string | null {
+  return LOBBY_MAPS.find((key) => mapSlug(key) === slug.toLowerCase()) ?? null;
+}
+
 /** Maps that have selection art, in lobby order (Home strip). */
 export const LOBBY_MAPS: readonly string[] = [
   "Baltic_Main",

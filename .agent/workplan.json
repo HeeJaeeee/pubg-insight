@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "map-hotdrop",
-  "current_step_id": "mh-plan",
+  "current_step_id": "mh-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -825,22 +825,26 @@
         {
           "id": "mh-plan",
           "title": "Concrete implementation plan (advisor)",
-          "status": "pending"
+          "status": "done",
+          "evidence": "advisor plan (bins in 100 m, exclusions, per-layer single hue, copy/P18 rules)"
         },
         {
           "id": "mh-backend",
           "title": "Aggregate endpoint: landing/kill density bins, top weapons, kill distance, sample size; tests; contract",
-          "status": "pending"
+          "status": "done",
+          "evidence": "services/map_overview.py + api/map_routes.py + contract; tests/test_map_overview.py 4 pass on throwaway Postgres"
         },
         {
           "id": "mh-web",
           "title": "Map page + tile links + sample/thin-map labels; tests",
-          "status": "pending"
+          "status": "done",
+          "evidence": "api/maps.ts, maps/[map]/page.tsx, MapScene, Home tile links; tests/v2/map-scene.test.tsx; tests/v2 164 pass"
         },
         {
           "id": "mh-gates",
           "title": "Gates, evidence, checkpoint",
-          "status": "pending"
+          "status": "done",
+          "evidence": "tsc clean, ruff clean, verify-contract 3/3, full backend 374 pass (2 pre-existing unrelated failures); evidence .agent/evidence/2026-11-01-map-hotdrop.md"
         },
         {
           "id": "mh-release",
