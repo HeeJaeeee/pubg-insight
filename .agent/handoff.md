@@ -6,3 +6,5 @@ Resume: patch-notes-followups / pnf-beforeafter (blocked on the next weapon patc
 Demo repair: web 01d413eb live (demo replay dies at first death, revives ~542 s). Backend stays 38f1e958.
 
 replay-verify: web c1b70703 live (living-player gaps interpolated). DB tests green on a throwaway Postgres.
+
+patch-notes-by-weapon: UI done and committed, awaiting web release approval. Replay maps: Deston verified; Paramo/Haven/event modes unverifiable (no matches in retention).

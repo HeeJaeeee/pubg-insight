@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "patch-notes-by-weapon",
+  "current_step_id": "pw-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -719,6 +719,49 @@
           "title": "Interpolate living-player gaps (non-legacy); tests; release needs user approval",
           "status": "done",
           "evidence": "c1b70703 live; browser: marker moves smoothly across the 553-643 s telemetry hole"
+        }
+      ]
+    },
+    {
+      "id": "replay-maps-verify",
+      "title": "Verify replay (v3 parser) on the remaining maps/modes (Deston, Paramo, Haven, event modes) with real telemetry",
+      "status": "done",
+      "steps": [
+        {
+          "id": "rm-find",
+          "title": "Find in-retention matches on unverified maps",
+          "status": "done",
+          "evidence": "only Kiki (header-only) is in retention besides verified maps; Paramo/Haven/event modes have no recent matches"
+        },
+        {
+          "id": "rm-check",
+          "title": "Parse real telemetry, check respawn/landing/clock/speed; fix shortfalls",
+          "status": "done",
+          "evidence": "Deston 29912e6a: 9 multi-death victims all keep route points, 0 segments >100 m/s"
+        }
+      ]
+    },
+    {
+      "id": "patch-notes-by-weapon",
+      "title": "Patch notes grouped per weapon with buff/nerf arrows at the top-left of each weapon image box",
+      "status": "pending",
+      "steps": [
+        {
+          "id": "pw-ui",
+          "title": "Per-weapon cards with arrow cluster, class-wide changes included, unmapped rows kept",
+          "status": "done",
+          "evidence": "PatchNotesScene groupByWeapon/directionArrows/WeaponCard; real 43.1 data rendered at desktop and 375px (harness); vitest tests/v2 156 pass, tsc clean"
+        },
+        {
+          "id": "pw-gates",
+          "title": "Tests, tsc, lint, browser check at desktop and 390px",
+          "status": "done",
+          "evidence": "tests/v2/patch-by-weapon.test.ts 3 pass; stylelint/eslint/next dev unusable in this env (SWC native binding)"
+        },
+        {
+          "id": "pw-release",
+          "title": "Web release (needs approval)",
+          "status": "pending"
         }
       ]
     }

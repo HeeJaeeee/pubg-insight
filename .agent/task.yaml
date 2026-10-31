@@ -1,8 +1,8 @@
-task_id: replay-verify
+task_id: patch-notes-by-weapon
 issued_by: user
-issued_at: 2026-10-31
-scope: Verify the accuracy of new (v3) replays beyond what is proven (DB-backed tests, maps/modes beyond Erangel/Taego/Savage, real browser playback) and fix shortfalls. Old (pre-v3) matches stay as they are (user decision).
-authorization: User 2026-10-31 "1 그대로 두고, 검증 못한 최신 리플레이의 정확성을 검증하고 부족하다면 해결하라". Read-only production queries are approved; fixes may be implemented and gated; any deploy or production write needs a separate approval unless it is the same release path already approved for this task family.
+issued_at: 2026-11-01
+scope: (1) /patch-notes shows changes grouped per weapon, each weapon image box with a buff/nerf arrow cluster in its top-left corner (arrows, not colour alone). (2) Verify the 2D replay parser on the remaining maps with real telemetry (task replay-maps-verify) and fix shortfalls.
+authorization: User 2026-11-01 "다른 맵 리플레이도 검증하고, 패치노트 변경사항을 무기별로 묶어서 보여주게 수정해..." covers implementation, tests, commit/push. Telemetry downloads and any deploy need their own approval. UI follows docs/design/P18_UI_UX_CONTRACT.md.
 required_docs:
   - AGENTS.md
   - docs/DEPENDENCY_BASELINE.md

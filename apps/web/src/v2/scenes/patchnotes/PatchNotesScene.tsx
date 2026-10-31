@@ -21,32 +21,93 @@ function value(c: PatchChange): string {
   return c.before ? `${c.before} → ${c.after}` : c.after;
 }
 
-/** Official weapon art for every weapon a section touches (class tokens expand to the class). */
-function SectionWeapons({ rows }: { rows: readonly PatchChange[] }) {
-  const t = useTranslations();
-  const ids = [...new Set(rows.flatMap((c) => c.items.flatMap(weaponIdsForPatchItem)))];
-  const weapons = ids.map(resolveWeapon).filter((w) => w.render ?? w.icon);
-  if (weapons.length === 0) return null;
-  return (
-    <ul className={styles.weapons} aria-label={t("변경된 무기")}>
-      {weapons.map((w) => {
-        const image = (w.render ?? w.icon)!;
-        return (
-          <li key={w.id}>
-            <img src={image.src} alt="" loading="lazy" decoding="async" />
-            <span>{t(w.name)}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
+export interface WeaponChanges {
+  id: string;
+  rows: { change: PatchChange; shared: boolean }[];
 }
 
-/** Changes grouped by the official section title, in source order. */
-function bySection(changes: readonly PatchChange[]): [string, PatchChange[]][] {
-  const groups = new Map<string, PatchChange[]>();
-  for (const c of changes) groups.set(c.group, [...(groups.get(c.group) ?? []), c]);
-  return [...groups.entries()];
+/**
+ * Changes grouped per weapon, in order of first appearance. A class token ("LMG") puts the change on every
+ * weapon of the class and marks it `shared`; changes that name no known weapon (parts, modes) stay `rest`.
+ */
+export function groupByWeapon(changes: readonly PatchChange[]): { weapons: WeaponChanges[]; rest: PatchChange[] } {
+  const byId = new Map<string, WeaponChanges>();
+  const rest: PatchChange[] = [];
+  for (const change of changes) {
+    const hits = new Map<string, boolean>();
+    for (const item of change.items) {
+      const ids = weaponIdsForPatchItem(item);
+      for (const id of ids) hits.set(id, (hits.get(id) ?? false) || ids.length > 1);
+    }
+    if (hits.size === 0) {
+      rest.push(change);
+      continue;
+    }
+    for (const [id, shared] of hits) {
+      const entry = byId.get(id) ?? { id, rows: [] };
+      entry.rows.push({ change, shared });
+      byId.set(id, entry);
+    }
+  }
+  return { weapons: [...byId.values()], rest };
+}
+
+const MAX_ARROWS = 3;
+
+/** Buff / nerf arrows for a weapon: one per change (up to three each), ▲ before ▼; neutral changes only when nothing else. */
+export function directionArrows(rows: readonly { change: PatchChange }[]): { mark: string; direction: PatchChange["direction"] }[] {
+  const count = (d: PatchChange["direction"]) => rows.filter((r) => r.change.direction === d).length;
+  const out: { mark: string; direction: PatchChange["direction"] }[] = [];
+  for (const d of ["buff", "nerf"] as const) for (let i = 0; i < Math.min(MAX_ARROWS, count(d)); i++) out.push({ mark: DIRECTION_LABEL[d].mark, direction: d });
+  if (out.length === 0) for (const d of ["new", "adjusted"] as const) if (count(d) > 0) out.push({ mark: DIRECTION_LABEL[d].mark, direction: d });
+  return out;
+}
+
+function WeaponCard({ entry }: { entry: WeaponChanges }) {
+  const t = useTranslations();
+  const w = resolveWeapon(entry.id);
+  const image = w.render ?? w.icon;
+  const arrows = directionArrows(entry.rows);
+  const tally = (["buff", "nerf", "new", "adjusted"] as const)
+    .map((d) => [d, entry.rows.filter((r) => r.change.direction === d).length] as const)
+    .filter(([, n]) => n > 0)
+    .map(([d, n]) => `${t(DIRECTION_LABEL[d].label)} ${n}`)
+    .join(", ");
+  return (
+    <li className={styles.weapon}>
+      <div className={styles.art}>
+        {image ? <img src={image.src} alt="" loading="lazy" decoding="async" /> : null}
+        <span className={styles.arrows} role="img" aria-label={tally}>
+          {arrows.map((a, i) => (
+            <span key={i} data-direction={a.direction} aria-hidden="true">
+              {a.mark}
+            </span>
+          ))}
+        </span>
+      </div>
+      <h3 className={styles.weaponName}>
+        {t(w.name)}
+        {w.classLabel ? <span className={styles.weaponClass}>{t(w.classLabel)}</span> : null}
+      </h3>
+      <ul className={styles.lines}>
+        {entry.rows.map(({ change: c, shared }, i) => (
+          <li key={i} data-direction={c.direction}>
+            <span className={styles.mark} aria-hidden="true">
+              {DIRECTION_LABEL[c.direction].mark}
+            </span>
+            <span className={styles.stat}>
+              {c.stat}
+              {shared ? <span className={styles.shared}>{t("계열 공통")}</span> : null}
+            </span>
+            <span className={`${styles.value} v2-num`}>
+              <span className="v2-sr-only">{t(DIRECTION_LABEL[c.direction].label)} </span>
+              {value(c)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
 }
 
 export function PatchChanges({ note }: { note: PatchNote }) {
@@ -56,14 +117,21 @@ export function PatchChanges({ note }: { note: PatchNote }) {
   if (note.changes.length === 0 && others.length === 0) {
     return <p className={base.note}>{t("이번 업데이트에는 무기 밸런스 변경이 없습니다．")}</p>;
   }
+  const { weapons, rest } = groupByWeapon(note.changes);
   return (
     <div className={styles.changes}>
-      {bySection(note.changes).map(([section, rows]) => (
-        <section key={section} className={styles.section}>
-          <h3 className={styles.sectionTitle}>{section}</h3>
-          <SectionWeapons rows={rows} />
+      {weapons.length > 0 ? (
+        <ul className={styles.weaponGrid} aria-label={t("무기별 변경")}>
+          {weapons.map((entry) => (
+            <WeaponCard key={entry.id} entry={entry} />
+          ))}
+        </ul>
+      ) : null}
+      {rest.length > 0 ? (
+        <section className={styles.section}>
+          <h3 className={styles.sectionTitle}>{t("그 밖의 변경")}</h3>
           <ul className={styles.rows}>
-            {rows.map((c, i) => {
+            {rest.map((c, i) => {
               const d = DIRECTION_LABEL[c.direction];
               return (
                 <li key={i} className={styles.row} data-direction={c.direction}>
@@ -78,7 +146,7 @@ export function PatchChanges({ note }: { note: PatchNote }) {
             })}
           </ul>
         </section>
-      ))}
+      ) : null}
       {others.length > 0 ? (
         <p className={base.note}>
           {t("그 밖의 변경")}: {others.join(", ")}
