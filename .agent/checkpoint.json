@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T10:19:28.153670+00:00",
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
-  "summary": "replay accuracy released: 38f1e958 live, 80 matches re-parsed",
-  "evidence": [
-    ".agent/evidence/2026-10-31-replay-accuracy.md"
-  ],
+  "created_at": "2026-10-31T10:24:17.898506+00:00",
+  "current_task_id": "demo-replay-repair",
+  "current_step_id": "dr-release",
+  "summary": "demo replay repaired, release pending",
+  "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "8b5cce31e799744b389a7753278d861c2e002ea3a27c262e4ea062b1ac314c19",
-    ".agent/workplan.json": "71286db90d2360c38b2e4499c94dc80a8734b169eaef6891599cf64e36898c62",
+    ".agent/task.yaml": "c607f7ccaff520e02b081b1ce4f9ea436be5c8fad2467fa5ce83cb56ee9b9030",
+    ".agent/workplan.json": "9a66164baa5c52cc83d4f04556c43f192342d6423a574397921370e3cc526c3a",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -10768,7 +10766,7 @@
     "apps/web/public/assets/weapons/rich/vector.webp": "3d28ff48c2d2a009f0cbd293dfbf68f3cf8c6149ae55fdebe364ef106b82d7aa",
     "apps/web/public/assets/weapons/rich/vss.webp": "6336e7059b7dff3853a63d372dcaa47abb8309b4e846d9ebb7851c1334cb8961",
     "apps/web/public/assets/weapons/rich/win94.webp": "71becd2419b41f1919c31ceae86cdf769ef2256adaad494998939a0490c35c63",
-    "apps/web/public/demo/replay-demo.json": "09550a5d7fd0446d7040ddd266cb44e21c181aa1054f5b388af4aea0e15f87ae",
+    "apps/web/public/demo/replay-demo.json": "511031714eb0f18c69cbd6f6ed7b0afc441474a478e4316900b262e91b81b161",
     "apps/web/public/fonts/pretendard/LICENSE.txt": "8a2aba6114145294edbbce5998eab74320e7e07ce39999cc9f95ae2967d2eb9e",
     "apps/web/public/fonts/pretendard/PretendardVariable.subset.0.woff2": "8713e83342c3f5ed316bf22bf50a3d991a5b5dd16c0c45c54a6ad81f62be7df3",
     "apps/web/public/fonts/pretendard/PretendardVariable.subset.1.woff2": "b1c51b35964614cf67d44166752af0c6cf3a2a4a50daf304af2a7327611242ae",
@@ -11345,6 +11343,7 @@
     "apps/web/tests/v2/combat.test.ts": "7c2fe27c7659f4798614ab96cc34d20568cfbea17d6d7e9f88d9bdbcbafbdb6c",
     "apps/web/tests/v2/compare-selection.test.tsx": "f34df55e2cef7acf5d4bd2eee82d530d56e5149564fa3d0d02d26387b69c99e2",
     "apps/web/tests/v2/coverage.test.ts": "273ca42a562043c7e234b2fa44bcb05df67725dd9eceb717089f0b5b0fb9536e",
+    "apps/web/tests/v2/demo-replay.test.ts": "306647ef3375e319e8f6f408599b6a52ac7de9ef13d7614a5293cd59329cd1c0",
     "apps/web/tests/v2/dynamic-locale.test.tsx": "cc119c141bc2c348da7a63eac1cc01c18a1101f7d51b6573758c85d8d3affc5b",
     "apps/web/tests/v2/english-display-followup.test.tsx": "1e3f0e4257ed8e9324fdec60c3f118ae4ee2c2b517371376fe2bc4fb9c1226b0",
     "apps/web/tests/v2/eta-deadline.test.ts": "0193240efe6375400b672d120c33c8d7618e5826bc1836a2622a1027ec037561",
@@ -11682,7 +11681,7 @@
     "tools/import_news_item_art.mjs": "1055bfe6322cdcc12443da55f4f5f2a955c9af4ada01f073eda7d09324930fd2",
     "tools/import_platform_icons.mjs": "5005334387aa8bba3855b3fe6786fe202af7d0fffddb845fa186e492b6b03ea6",
     "tools/import_pubg_catalog.mjs": "5309b22f5f6b1e532364e0b95315cd7212e1d6a72171047cac615cd702f96c7f",
-    "tools/make_home_demo_replay.py": "1fa553c1cb96ab64821d779f45effc5dbaaa5068a0a5dd61cbfb597e6229ec86",
+    "tools/make_home_demo_replay.py": "1c014cdef78704fb7c560c8aa499ee16d4ab2890fc14049644229ef961e9da19",
     "tools/ops/backup.py": "37b597ac8cb01e3175b0cd723ad9d46913879b58ca8b68c6f9038f712fb44fbd",
     "tools/ops/capacity.py": "5fbbf39851113eea7a8ff0d3fe9420ac3fa028a119c81d16eab3845ff657c81f",
     "tools/ops/common.py": "257e440f6d8d7d86bd41a20da89980bf97a68942ac84578b2f443811a6e1f1b1",
@@ -11693,5 +11692,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "09f886e13157c543146bc22bf86be5f9b5c3cda7053a4ca490532e46bc8f4350"
+  "manifest_digest": "4e548db6369b317870f03496e6678f2f9daef25f4a4b37dcc77f6fd104b7430a"
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "demo-replay-repair",
+  "current_step_id": "dr-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -663,6 +663,30 @@
           "title": "Backend + web release (needs separate user approval), verify with speed query",
           "status": "done",
           "evidence": "38f1e958 live (backend+web), 80/80 recent matches re-parsed to v3; acceptance queries in .agent/evidence/2026-10-31-replay-accuracy.md"
+        }
+      ]
+    },
+    {
+      "id": "demo-replay-repair",
+      "title": "Home demo replay: derive death_times and drop corpse/re-deploy samples from the captured data",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "dr-build",
+          "title": "Repair make_home_demo_replay.py and regenerate replay-demo.json",
+          "status": "done",
+          "evidence": "make_home_demo_replay.py: death_times from kill events + repair_route drops corpse/re-deploy samples; YOU dies 171.4 s, revives ~542 s; fast segments 27 -> 19, none within 120 s after a death"
+        },
+        {
+          "id": "dr-gates",
+          "title": "Tests + tsc + checkpoint",
+          "status": "done",
+          "evidence": "vitest demo-replay/home-preview/round6 14 pass; tsc clean"
+        },
+        {
+          "id": "dr-release",
+          "title": "Web release (user approved 2026-10-31)",
+          "status": "pending"
         }
       ]
     }

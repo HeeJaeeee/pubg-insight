@@ -1,8 +1,8 @@
-task_id: replay-accuracy
+task_id: demo-replay-repair
 issued_by: user
 issued_at: 2026-10-31
-scope: 2D replay accuracy - markers move abnormally (respawn flights drawn as ground movement, route/zone clock (elapsedTime) drifts up to ~37 s from the event clock (_D - LogMatchStart), 10 s gate drops samples, last-death-only death_seconds). Fix parser (telemetry/combat.py, TELEMETRY_VERSION 3), API (death_times, cache key), web ReplayView/CombatMap. Evidence from read-only prod DB queries and a public telemetry file (match e5153a9d).
-authorization: User 2026-10-31 "진행해" covers implementation, tests and checkpoint. Production DB read-only queries approved. Backend/web deploy needs separate approval.
+scope: Home demo replay (apps/web/public/demo/replay-demo.json, built by tools/make_home_demo_replay.py from a captured pre-v3 match): derive death_times from kill events and drop corpse and respawn re-deploy samples so the marker dies at the first death and revives at the re-deploy. Then web release.
+authorization: User 2026-10-31 "데모 수리해서 배포해" covers the repair, tests, commit/push and the web release on OCI (host/key per memory oci-ssh-access, auto-rollback armed).
 required_docs:
   - AGENTS.md
   - docs/DEPENDENCY_BASELINE.md
