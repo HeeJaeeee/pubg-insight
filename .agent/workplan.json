@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-by-weapon",
-  "current_step_id": "pw-release",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -744,7 +744,7 @@
     {
       "id": "patch-notes-by-weapon",
       "title": "Patch notes grouped per weapon with buff/nerf arrows at the top-left of each weapon image box",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "pw-ui",
@@ -761,7 +761,8 @@
         {
           "id": "pw-release",
           "title": "Web release (needs approval)",
-          "status": "pending"
+          "status": "done",
+          "evidence": "web 7c626990 live; smoke 200 x9; /patch-notes 43.1 shows M249/MG3/DP-28/RPD cards with arrows and official art"
         }
       ]
     }

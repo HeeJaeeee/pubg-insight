@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T17:18:00.386969+00:00",
-  "current_task_id": "patch-notes-by-weapon",
-  "current_step_id": "pw-release",
-  "summary": "patch notes per weapon UI + Deston replay verification",
-  "evidence": [
-    ".agent/evidence/2026-10-31-replay-accuracy.md"
-  ],
+  "created_at": "2026-10-31T19:13:32.613529+00:00",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
+  "summary": "patch notes per weapon released (7c626990)",
+  "evidence": [],
   "manifest": {
     ".agent/task.yaml": "6b7d9e7547434f952409ef61c94a8e4a3f5ac11c2b624606b48810fa101970bc",
-    ".agent/workplan.json": "a97f0330661918cb76d24202bc04cc52a057c8eafd247d4fbbec1d40809dc88a",
+    ".agent/workplan.json": "94e61f571da17292e3051a409889c30a9c5c092475f953c9f64dabe3ebfac172",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11695,5 +11693,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "e50985c09a0139e2cbe93dd71d4dff599f0a70d403463bd05114d4d9e2dfedff"
+  "manifest_digest": "55ad3c5ea9ef20ef91d27c0f2ea188d2d387d2592aaf7d22b1c4d7a8ba28c26c"
 }
