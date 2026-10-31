@@ -94,7 +94,11 @@ from pubg_insight.serving.response_cache import (
 )
 from pubg_insight.serving.single_flight import SingleFlight, get_single_flight
 from pubg_insight.settings import load_settings
-from pubg_insight.telemetry.combat import TELEMETRY_VERSION
+from pubg_insight.telemetry.combat import (
+    MIN_SERVED_TELEMETRY_VERSION,
+    REPARSE_RETENTION_DAYS,
+    TELEMETRY_VERSION,
+)
 
 
 def validate_mode_filter(match_type: str | None, game_mode: str | None) -> tuple[str | None, str | None]:
@@ -128,6 +132,23 @@ class PlayerNotFoundError(Exception):
 
 class MatchNotFoundError(Exception):
     """Raised when a requested match cannot be found in persistence."""
+
+
+def telemetry_serving(version: int | None, created_at: str | None) -> tuple[bool, bool, bool]:
+    """(servable, fresh, reparse) for a match's spatial telemetry.
+
+    Rows older than the current parser stay servable; they are re-parsed only while PUBG still has the match.
+    """
+    servable = version is not None and version >= MIN_SERVED_TELEMETRY_VERSION
+    fresh = version is not None and version >= TELEMETRY_VERSION
+    try:
+        born = datetime.fromisoformat(created_at) if created_at else None
+        if born is not None and born.tzinfo is None:
+            born = born.replace(tzinfo=UTC)
+    except ValueError:
+        born = None
+    in_retention = born is not None and datetime.now(UTC) - born < timedelta(days=REPARSE_RETENTION_DAYS)
+    return servable, fresh, (not servable) or (not fresh and in_retention)
 
 
 class ProductService:
@@ -1189,10 +1210,10 @@ class ProductService:
         if persisted is None:
             raise MatchNotFoundError(f"Match '{match_id}' not found on platform '{platform}'")
         telemetry_version = self._telemetry_versions([match_id]).get(match_id)
-        current = telemetry_version is not None and telemetry_version >= TELEMETRY_VERSION
+        current, fresh, reparse = telemetry_serving(telemetry_version, persisted.match.created_at)
         participants = persisted.match.participants
         me = next((p for p in participants if p.account_id == account_id), None) if account_id else None
-        if persisted.status in ("complete", HEADER_ONLY_STATUS) and not current:
+        if persisted.status in ("complete", HEADER_ONLY_STATUS) and reparse:
             owner = me or next(iter(participants), None)
             if owner is not None:
                 self._enqueue_match(platform, match_id, owner.account_id)
@@ -1235,7 +1256,7 @@ class ProductService:
             self._response_cache.set(
                 cache_key,
                 response.model_dump(mode="json"),
-                TTL_MATCH_DETAIL_FINAL if state == "ready" else TTL_MATCH_DETAIL_PROGRESS,
+                TTL_ANALYTICS if state == "ready" and not fresh and reparse else TTL_MATCH_DETAIL_FINAL if state == "ready" else TTL_MATCH_DETAIL_PROGRESS,
             )
         return response
 
@@ -1254,9 +1275,9 @@ class ProductService:
         if persisted is None:
             raise MatchNotFoundError(f"Match '{match_id}' not found on platform '{platform}'")
         telemetry_version = self._telemetry_versions([match_id]).get(match_id)
-        current = telemetry_version is not None and telemetry_version >= TELEMETRY_VERSION
+        current, fresh, reparse = telemetry_serving(telemetry_version, persisted.match.created_at)
         participants = persisted.match.participants
-        if persisted.status in ("complete", HEADER_ONLY_STATUS) and not current:
+        if persisted.status in ("complete", HEADER_ONLY_STATUS) and reparse:
             owner = next((p for p in participants if p.account_id == account_id), None) or next(iter(participants), None)
             if owner is not None:
                 self._enqueue_match(platform, match_id, owner.account_id)
@@ -1264,8 +1285,11 @@ class ProductService:
         events = self._repository.load_combat_events([match_id]) if current else []
         tracks = {t.account_id: t for t in self._repository.load_player_tracks([match_id])} if current else {}
         zones = self._repository.load_match_zones(match_id) if current else []
-        deaths = {e.victim_account_id: e.elapsed_seconds for e in events if e.kind == "kill" and e.elapsed_seconds is not None}
-        players = [combat.replay_player(p, tracks.get(p.account_id), deaths.get(p.account_id)) for p in participants]
+        deaths: dict[str, list[float]] = {}
+        for e in events:
+            if e.kind == "kill" and e.elapsed_seconds is not None:
+                deaths.setdefault(e.victim_account_id, []).append(e.elapsed_seconds)
+        players = [combat.replay_player(p, tracks.get(p.account_id), deaths.get(p.account_id, []), legacy=not fresh) for p in participants]
 
         state: ServingState = "ready" if persisted.status == "complete" and current else "pending" if persisted.status != "failed" else "partial"
         response = MatchReplayResponse(
@@ -1283,7 +1307,7 @@ class ProductService:
             self._response_cache.set(
                 cache_key,
                 response.model_dump(mode="json"),
-                TTL_MATCH_DETAIL_FINAL if state == "ready" else TTL_MATCH_DETAIL_PROGRESS,
+                TTL_ANALYTICS if state == "ready" and not fresh and reparse else TTL_MATCH_DETAIL_FINAL if state == "ready" else TTL_MATCH_DETAIL_PROGRESS,
             )
         return response
 
@@ -1305,11 +1329,11 @@ class ProductService:
         refs = player.match_ids[:32]
         headers = self._load_headers(refs, player.account_id)
         versions = self._telemetry_versions(refs)
-        analyzed = [m for m in refs if (versions.get(m) or 0) >= TELEMETRY_VERSION]
+        analyzed = [m for m in refs if (versions.get(m) or 0) >= MIN_SERVED_TELEMETRY_VERSION]
         # layer 3 (async): complete matches without spatial telemetry get a re-parse job
         for m in refs:
             h = headers.get(m)
-            if h is not None and h.status == "complete" and (versions.get(m) or 0) < TELEMETRY_VERSION:
+            if h is not None and h.status == "complete" and (versions.get(m) or 0) < MIN_SERVED_TELEMETRY_VERSION:
                 self._enqueue_match(platform, m, player.account_id)
 
         events = self._repository.load_combat_events(analyzed, player.account_id)

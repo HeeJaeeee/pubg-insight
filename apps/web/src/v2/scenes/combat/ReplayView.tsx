@@ -9,7 +9,7 @@ import { resolveDamageCauser, resolveMap } from "@/v2/assets/registry";
 import { prefersReducedMotion } from "@/motion/v2";
 import combatStyles from "@/v2/scenes/combat/combat.module.css";
 import { clock } from "@/v2/scenes/combat/MatchCombat";
-import { MAP_VIEW, MapTiles, MapZoomControls, boxToViewBox, useMapViewport } from "@/v2/scenes/combat/mapViewport";
+import { MAP_VIEW, MAX_INTERPOLATION_GAP, MapTiles, MapZoomControls, boxToViewBox, useMapViewport } from "@/v2/scenes/combat/mapViewport";
 import styles from "@/v2/scenes/combat/replay.module.css";
 
 const VIEW = MAP_VIEW;
@@ -35,8 +35,39 @@ export function positionAt(route: readonly Pt[], t: number): { x: number; y: num
   }
   const a = route[lo]!;
   const b = route[hi]!;
+  if (b.t - a.t > MAX_INTERPOLATION_GAP) return { x: a.x, y: a.y };
   const f = b.t === a.t ? 0 : (t - a.t) / (b.t - a.t);
   return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+}
+
+/**
+ * Every death time of a replay player (respawn modes revive players). Payloads without `death_times`
+ * (older fixtures, the home demo) only carry the last death and their routes still hold corpse samples,
+ * so they are `legacy`: dead from that time on, for good.
+ */
+export function deathTimesOf(p: { death_times?: readonly number[] | null; death_seconds?: number | null }): { times: readonly number[]; legacy: boolean } {
+  if (p.death_times) return { times: p.death_times, legacy: false };
+  return { times: p.death_seconds != null ? [p.death_seconds] : [], legacy: true };
+}
+
+/**
+ * Where a player is at time t and whether they are dead. A player is dead from a death until their next
+ * ground sample (the respawn landing); the marker then sits where they died.
+ */
+export function playerStateAt(
+  route: readonly Pt[],
+  { times: deaths, legacy }: { times: readonly number[]; legacy: boolean },
+  t: number,
+  deathPosition?: (deathTime: number) => { x: number; y: number } | null,
+): { pos: { x: number; y: number } | null; dead: boolean } {
+  let d = -1;
+  for (const x of deaths) if (x <= t && x > d) d = x;
+  if (legacy) return d >= 0 ? { pos: positionAt(route, d), dead: true } : { pos: positionAt(route, t), dead: false };
+  if (d >= 0 && !route.some((r) => r.t > d && r.t <= t)) {
+    const before = route.filter((r) => r.t <= d).pop();
+    return { pos: deathPosition?.(d) ?? (before ? { x: before.x, y: before.y } : null), dead: true };
+  }
+  return { pos: positionAt(route, t), dead: false };
 }
 
 /** Latest zone sample at or before t. */
@@ -87,6 +118,14 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
   const myTeam = players.find((p) => p.account_id === me)?.team_id ?? null;
   const map = resolveMap(replay?.map_name ?? "");
   const scale = map.worldSize ? VIEW / map.worldSize : null;
+  // a victim's exact position at each death, from the kill events
+  const deathPosition = useCallback(
+    (accountId: string) => (at: number) => {
+      const e = (replay?.events ?? []).find((k) => k.kind === "kill" && k.victim_account_id === accountId && k.elapsed_seconds === at);
+      return e?.victim_position ?? null;
+    },
+    [replay],
+  );
   const duration = useMemo(() => {
     const last = Math.max(0, ...players.flatMap((p) => (p.route ?? []).map((r) => r.t)), ...(replay?.events ?? []).map((e) => e.elapsed_seconds ?? 0));
     return Math.max(replay?.duration_seconds ?? 0, Math.ceil(last));
@@ -118,12 +157,12 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
   useEffect(() => {
     if (!follow || !scale) return;
     const target = players.find((p) => p.account_id === (focusId ?? me));
-    const pos = target ? positionAt(target.route ?? [], target.death_seconds != null ? Math.min(t, target.death_seconds) : t) : null;
+    const pos = target ? playerStateAt(target.route ?? [], deathTimesOf(target), t, deathPosition(target.account_id)).pos : null;
     if (!pos) return;
     const size = currentBox.size < VIEW - 0.5 ? currentBox.size : FOLLOW_SIZE;
     setBox({ x: pos.x * scale - size / 2, y: pos.y * scale - size / 2, size });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- re-centre on time/target changes, not on our own box updates
-  }, [follow, t, focusId, me, players, scale, setBox]);
+  }, [follow, t, focusId, me, players, scale, setBox, deathPosition]);
 
   useEffect(() => {
     if (!playing) return;
@@ -165,10 +204,10 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
   const s = (v: number) => v * scale;
   const zone = zoneAt(replay.zones ?? [], t);
   const recent = (replay.events ?? []).filter((e) => e.elapsed_seconds != null && e.elapsed_seconds <= t && e.elapsed_seconds > t - EVENT_WINDOW);
-  const alive = players.filter((p) => p.death_seconds == null || t < p.death_seconds).length;
+  const alive = players.filter((p) => !playerStateAt(p.route ?? [], deathTimesOf(p), t).dead).length;
 
   const followed = players.find((p) => p.account_id === (focusId ?? me));
-  const followPos = followed ? positionAt(followed.route ?? [], t) : null;
+  const followPos = followed ? playerStateAt(followed.route ?? [], deathTimesOf(followed), t, deathPosition(followed.account_id)).pos : null;
   const box = viewport.box;
   const viewBox = boxToViewBox(box);
   const u = box.size / VIEW;
@@ -219,8 +258,7 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
           })}
           {players.map((p) => {
             const route = p.route ?? [];
-            const dead = p.death_seconds != null && t >= p.death_seconds;
-            const at = positionAt(route, dead ? p.death_seconds! : t);
+            const { pos: at, dead } = playerStateAt(route, deathTimesOf(p), t, deathPosition(p.account_id));
             if (!at) return null;
             const role = p.account_id === me ? "me" : myTeam != null && p.team_id === myTeam ? "team" : "other";
             const x = s(at.x);

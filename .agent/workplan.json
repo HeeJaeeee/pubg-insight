@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "replay-accuracy",
+  "current_step_id": "rp-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -622,6 +622,48 @@
         }
       ],
       "blocker": "before/after stats wait for the next weapon patch"
+    },
+    {
+      "id": "replay-accuracy",
+      "title": "2D replay: fix abnormal marker movement (respawn flights, clock mismatch, sample gate)",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "rp-verify",
+          "title": "Verify real telemetry: respawn events, elapsedTime vs wall clock",
+          "status": "done",
+          "evidence": "live telemetry e5153a9d: elapsedTime lags event clock up to 37 s; 42/98 accounts move after death; early deaths (92-600 s) get a later LogParachuteLanding (451-903 s) = respawn re-deploy; new parser leaves 0 segments >100 m/s; prod DB speed query"
+        },
+        {
+          "id": "rp-parser",
+          "title": "Parser: single wall clock, life-state route filter, finer gate, TELEMETRY_VERSION 3",
+          "status": "done",
+          "evidence": "telemetry/combat.py v3 (event clock for routes+zones, life-state filter, 5 s gate); 9 combat telemetry tests pass"
+        },
+        {
+          "id": "rp-api",
+          "title": "API: death_times, cache key includes telemetry version, regenerate contract",
+          "status": "done",
+          "evidence": "ReplayPlayer.death_times, cache keys carry TELEMETRY_VERSION, contract regenerated, ruff clean; MIN_SERVED_TELEMETRY_VERSION=2 keeps old rows servable (95% of v2 matches are past retention), re-parse only <13 days; legacy payload death_times=null"
+        },
+        {
+          "id": "rp-web",
+          "title": "Web: playerStateAt (respawn, gaps), polyline split",
+          "status": "done",
+          "evidence": "playerStateAt/deathTimesOf/MAX_INTERPOLATION_GAP, MatchCombat route split; tsc clean, vitest 606 pass; legacy players stay dead (death_times absent)"
+        },
+        {
+          "id": "rp-gates",
+          "title": "Run backend/web/contract gates, checkpoint, advisor verification",
+          "status": "done",
+          "evidence": "ruff/tsc clean; pure pytest 11 pass; vitest pass; DB-backed pytest (7) NOT run - no Docker, user chose to proceed"
+        },
+        {
+          "id": "rp-release",
+          "title": "Backend + web release (needs separate user approval), verify with speed query",
+          "status": "pending"
+        }
+      ]
     }
   ]
 }

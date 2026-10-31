@@ -100,8 +100,10 @@ def track_summaries(rows: Iterable[Any], route_accounts: set[str]) -> list[Playe
     return sorted(out, key=lambda t: (t.account_id not in route_accounts, t.account_id))
 
 
-def replay_player(participant: Any, track: Any | None, death_seconds: float | None) -> ReplayPlayer:
+def replay_player(participant: Any, track: Any | None, death_times: Sequence[float] = (), *, legacy: bool = False) -> ReplayPlayer:
+    """`legacy` rows (parsed before v3) carry corpse samples in their routes, so only the last death is sent."""
     route = [RoutePoint(t=max(0, int(p[0])), x=float(p[1]), y=float(p[2])) for p in (track.route if track else [])]
+    times = sorted(t for t in death_times if t >= 0)
     return ReplayPlayer(
         account_id=participant.account_id,
         player_name=participant.player_name,
@@ -109,7 +111,8 @@ def replay_player(participant: Any, track: Any | None, death_seconds: float | No
         placement=participant.placement,
         landing=_point(track.landing_x, track.landing_y) if track else None,
         route=route,
-        death_seconds=death_seconds if death_seconds is None or death_seconds >= 0 else None,
+        death_seconds=times[-1] if times else None,
+        death_times=None if legacy else times,
     )
 
 

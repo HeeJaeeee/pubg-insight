@@ -4920,6 +4920,20 @@
               }
             ],
             "title": "Death Seconds"
+          },
+          "death_times": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Death Times"
           }
         },
         "type": "object",

@@ -16,6 +16,7 @@ from typing import Any, Protocol
 
 from pubg_insight.observability import emit_event
 from pubg_insight.settings import load_settings
+from pubg_insight.telemetry.combat import TELEMETRY_VERSION
 
 KEY_PREFIX = "cache:serve:v1"
 
@@ -55,12 +56,13 @@ def recent_matches_key(
 
 def match_combat_key(platform: str, match_id: str, account_id: str | None) -> str:
     who = hashlib.sha256((account_id or "-").encode("utf-8")).hexdigest()[:16]
-    return f"{KEY_PREFIX}:combat:{platform.strip().lower()}:{match_id.strip()}:{who}"
+    # the telemetry version in the key keeps a parser change from serving cached old routes for the TTL
+    return f"{KEY_PREFIX}:combat:v{TELEMETRY_VERSION}:{platform.strip().lower()}:{match_id.strip()}:{who}"
 
 
 def player_combat_key(platform: str, player_name: str) -> str:
     digest = hashlib.sha256(player_name.strip().lower().encode("utf-8")).hexdigest()[:24]
-    return f"{KEY_PREFIX}:pcombat:{platform.strip().lower()}:{digest}"
+    return f"{KEY_PREFIX}:pcombat:v{TELEMETRY_VERSION}:{platform.strip().lower()}:{digest}"
 
 
 def weapon_analytics_key(platform: str, account_id: str, fingerprint: str) -> str:

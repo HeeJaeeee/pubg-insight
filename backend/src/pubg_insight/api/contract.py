@@ -366,7 +366,9 @@ class ReplayPlayer(BaseModel):
     placement: int | None = None
     landing: MapPoint | None = None
     route: list[RoutePoint] = Field(default_factory=list)
+    # last death, kept for older clients; `death_times` lists every death (respawn modes revive players)
     death_seconds: float | None = Field(default=None, ge=0)
+    death_times: list[float] | None = None
 
 
 class MatchReplayResponse(BaseModel):

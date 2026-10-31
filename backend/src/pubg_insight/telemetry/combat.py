@@ -13,11 +13,15 @@ from datetime import datetime
 from typing import Any
 
 # Bumped whenever this parser starts producing new spatial data; matches below it are re-parsed.
-TELEMETRY_VERSION = 2
+TELEMETRY_VERSION = 3
+# Older rows stay servable (their replay routes carry the v2 flaws): PUBG keeps match data ~14 days, so
+# matches past REPARSE_RETENTION_DAYS can never be re-parsed and must not be hidden or retried forever.
+MIN_SERVED_TELEMETRY_VERSION = 2
+REPARSE_RETENTION_DAYS = 13
 
-# Movement route cadence per player (LogPlayerPosition arrives roughly every 10 s). 10 s keeps the
-# 2D replay smooth; a 35-minute match stays under ROUTE_MAX_POINTS per player.
-ROUTE_INTERVAL_SECONDS = 10.0
+# Movement route cadence per player. LogPlayerPosition arrives about every 10 s with jitter, so the
+# gate sits at half that: a 9.9 s sample must survive. A 35-minute match stays under ROUTE_MAX_POINTS.
+ROUTE_INTERVAL_SECONDS = 5.0
 ROUTE_MAX_POINTS = 240
 ZONE_MAX_POINTS = 240
 
@@ -124,6 +128,22 @@ def _loads(item: dict[str, Any] | str) -> dict[str, Any] | None:
     return parsed if isinstance(parsed, dict) else None
 
 
+def _is_on_ground(at: datetime | None, landings: list[datetime], deaths: list[datetime]) -> bool:
+    """True when a position sample belongs to a living player on the ground.
+
+    Alive runs from a landing until the next death; the flight and the dead time between a death and the
+    next landing (respawn re-deploy) are not ground movement, and everything after the final death is
+    a corpse. A player with no landing at all counts as alive from their first sample.
+    """
+    if at is None:
+        return True
+    last_land = max((l for l in landings if l <= at), default=None)
+    last_death = max((d for d in deaths if d <= at), default=None)
+    if last_death is not None and (last_land is None or last_land < last_death):
+        return False
+    return last_land is not None or not landings
+
+
 def parse_combat_telemetry(raw_events: list[dict[str, Any]] | list[str]) -> CombatTelemetry:
     payloads = [p for p in (_loads(e) for e in raw_events) if p is not None]
 
@@ -142,6 +162,9 @@ def parse_combat_telemetry(raw_events: list[dict[str, Any]] | list[str]) -> Comb
 
     events: dict[str, CombatEvent] = {}
     landings: dict[str, tuple[float | None, float | None, datetime | None]] = {}
+    # Every landing (first drop and each respawn re-deploy) and every death, per account.
+    all_landings: dict[str, list[datetime]] = {}
+    deaths: dict[str, set[datetime]] = {}
     positions: dict[str, list[tuple[float, float, float, datetime | None]]] = {}
     zones: list[ZoneState] = []
 
@@ -172,6 +195,8 @@ def parse_combat_telemetry(raw_events: list[dict[str, Any]] | list[str]) -> Comb
             v_id, v_name, vx, vy = _character(p, "victim")
             reason = _str((info or {}).get("damageReason"))
             fp = _fingerprint("kill", p.get("attackId"), v_id, p.get("_D"))
+            if v_id and (died_at := _timestamp(p.get("_D"))) is not None:
+                deaths.setdefault(v_id, set()).add(died_at)
             events.setdefault(
                 fp,
                 CombatEvent(
@@ -186,11 +211,15 @@ def parse_combat_telemetry(raw_events: list[dict[str, Any]] | list[str]) -> Comb
             )
         elif kind == "LogParachuteLanding":
             c_id, _, x, y = _character(p, "character")
+            landed = _timestamp(p.get("_D"))
+            if c_id and landed is not None:
+                all_landings.setdefault(c_id, []).append(landed)
             if c_id and c_id not in landings:
-                landings[c_id] = (x, y, _timestamp(p.get("_D")))
+                landings[c_id] = (x, y, landed)
         elif kind == "LogGameStatePeriodic":
             state = _as_dict(p.get("gameState")) or {}
-            t = _num(state.get("elapsedTime"))
+            # event clock (wall time since LogMatchStart): the game's elapsedTime drifts up to ~40 s behind it
+            t = elapsed(p)
             if t is None:
                 continue
             blue = _as_dict(state.get("safetyZonePosition")) or {}
@@ -209,21 +238,21 @@ def parse_combat_telemetry(raw_events: list[dict[str, Any]] | list[str]) -> Comb
                 zones.append(zone)
         elif kind == "LogPlayerPosition":
             c_id, _, x, y = _character(p, "character")
-            t = _num(p.get("elapsedTime"))
+            t = elapsed(p)
             if c_id and x is not None and y is not None and t is not None:
                 positions.setdefault(c_id, []).append((t, x, y, _timestamp(p.get("_D"))))
 
     tracks: list[PlayerTrack] = []
     for account_id in sorted(set(landings) | set(positions)):
-        lx, ly, landed_at = landings.get(account_id, (None, None, None))
+        lx, ly, _ = landings.get(account_id, (None, None, None))
         route: list[tuple[int, int, int]] = []
         last_t: float | None = None
         samples = sorted(positions.get(account_id, []), key=lambda s: s[0])
-        for i, (t, x, y, at) in enumerate(samples):
-            # ground route only: skip plane/parachute samples before this player's landing
-            if landed_at is not None and at is not None and at < landed_at:
-                continue
-            is_last = i == len(samples) - 1
+        lands = sorted(all_landings.get(account_id, []))
+        died = sorted(deaths.get(account_id, ()))
+        kept = [s for s in samples if _is_on_ground(s[3], lands, died)]
+        for i, (t, x, y, _) in enumerate(kept):
+            is_last = i == len(kept) - 1
             if last_t is None or t - last_t >= ROUTE_INTERVAL_SECONDS or is_last:
                 route.append((int(t), int(x), int(y)))
                 last_t = t

@@ -224,7 +224,9 @@ class PlayerTrackModel(Base):
     account_id: Mapped[str] = mapped_column(String(64), primary_key=True)
     landing_x: Mapped[float | None] = mapped_column(Float, nullable=True)
     landing_y: Mapped[float | None] = mapped_column(Float, nullable=True)
-    # [[elapsed_s, x, y], ...] in world units; ≤ ROUTE_MAX_POINTS entries
+    # [[elapsed_s, x, y], ...] in world units; ≤ ROUTE_MAX_POINTS entries. telemetry_version >= 3 rows use the
+    # event clock (seconds since LogMatchStart) and hold living ground movement only; v2 rows use the game's
+    # elapsedTime (up to ~40 s behind) and include corpse and respawn-flight samples.
     route: Mapped[list[list[int]]] = mapped_column(JSON, nullable=False)
 
 

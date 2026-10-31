@@ -1412,6 +1412,8 @@ export interface components {
             route?: components["schemas"]["RoutePoint"][];
             /** Death Seconds */
             death_seconds?: number | null;
+            /** Death Times */
+            death_times?: number[] | null;
         };
         /** RoutePoint */
         RoutePoint: {

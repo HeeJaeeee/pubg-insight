@@ -52,7 +52,10 @@ def main() -> None:
             for t in parsed.tracks
         ]
         by_account = {t.account_id: t for t in tracks}
-        deaths = {e.victim_account_id: e.elapsed_seconds for e in events if e.kind == "kill" and e.elapsed_seconds is not None}
+        deaths: dict[str, list[float]] = {}
+        for e in events:
+            if e.kind == "kill" and e.elapsed_seconds is not None:
+                deaths.setdefault(e.victim_account_id, []).append(e.elapsed_seconds)
         dealt = sum(d.damage for d in bundle.events.damage if me and d.attacker_account_id == me.account_id and d.victim_account_id != me.account_id)
         taken = sum(d.damage for d in bundle.events.damage if me and d.victim_account_id == me.account_id)
         combat = MatchCombatResponse(
@@ -74,7 +77,7 @@ def main() -> None:
             map_name=bundle.match.map_name,
             duration_seconds=bundle.match.duration_seconds,
             account_id=me.account_id if me else None,
-            players=[read_models.replay_player(p, by_account.get(p.account_id), deaths.get(p.account_id)) for p in participants],
+            players=[read_models.replay_player(p, by_account.get(p.account_id), deaths.get(p.account_id, [])) for p in participants],
             events=[read_models.event_summary(e) for e in events],
             zones=[read_models.zone_sample([z.t, z.blue_x, z.blue_y, z.blue_r, z.white_x, z.white_y, z.white_r]) for z in parsed.zones],
         )

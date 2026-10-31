@@ -9,6 +9,7 @@ import { resolveDamageCauser } from "@/v2/assets/registry";
 import { fmt } from "@/v2/model/player";
 import { CombatMap, MapLegend, type MapLine, type MapMarker, type MapRoute } from "@/v2/scenes/combat/CombatMap";
 import styles from "@/v2/scenes/combat/combat.module.css";
+import { MAX_INTERPOLATION_GAP } from "@/v2/scenes/combat/mapViewport";
 
 type Layer = "route" | "kills" | "deaths" | "team" | "all";
 const LAYERS: { key: Layer; label: string }[] = [
@@ -58,8 +59,16 @@ export function MatchCombat({ combat, accountId }: { combat: MatchCombatData | n
       const isMe = t.account_id === me;
       const isTeam = !isMe && team.has(t.account_id);
       if ((isMe && layers.route) || (isTeam && layers.team)) {
-        const route = t.route ?? [];
-        if (route.length > 1) routes.push({ id: `r-${t.account_id}`, points: route, variant: isMe ? "me" : "team" });
+        // one line per life: a long gap in the samples (death and respawn flight) is not a path
+        const pieces: NonNullable<typeof t.route>[] = [];
+        for (const pt of t.route ?? []) {
+          const cur = pieces[pieces.length - 1];
+          if (cur && pt.t - cur[cur.length - 1]!.t <= MAX_INTERPOLATION_GAP) cur.push(pt);
+          else pieces.push([pt]);
+        }
+        pieces.forEach((points, k) => {
+          if (points.length > 1) routes.push({ id: `r-${t.account_id}-${k}`, points, variant: isMe ? "me" : "team" });
+        });
       }
       if (isMe && layers.route && t.landing) markers.push({ id: `land-${t.account_id}`, at: t.landing, variant: "landing", label: tr("착지 지점") });
     }
