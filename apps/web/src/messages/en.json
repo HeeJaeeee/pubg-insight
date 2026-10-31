@@ -916,7 +916,6 @@
   "수정": "Edit",
   "'{v0}' 공지를 삭제할까요?": "Delete the announcement ''{v0}''?",
   "공지사항을 불러오는 중…": "Loading announcements…",
-  "고정 공지": "Pinned Announcement",
   "공지": "Announcement",
   "중위권": "Middle of the Pack",
   "하위권": "Lower Placements",
@@ -1219,7 +1218,6 @@
   "무기별 변경": "Changes by weapon",
   "계열 공통": "Class-wide",
   "PUBG INSIGHT 만의 기능": "Only on PUBG INSIGHT",
-  "어디에 내리고, 어디서 죽는지": "Where players land and where they die",
   "지도 데이터를 불러오는 중…": "Loading map data…",
   "이 사이트가 수집한 {v0}경기 기준 ({v1} ~ {v2})": "Based on {v0} matches collected by this site ({v1} to {v2})",
   "칸당 횟수": "Count per cell",
@@ -1233,5 +1231,6 @@
   "표시할 위치 데이터가 없습니다．": "No position data to show.",
   "한 칸은 100 m × 100 m 입니다．": "Each cell is 100 m × 100 m.",
   "킬 거리 중앙값 {v0} m": "Median kill distance {v0} m",
-  "상위 10% {v1} m": "Top 10% {v1} m"
+  "상위 10% {v1} m": "Top 10% {v1} m",
+  "착지/사망 및 무기 통계": "Landings, deaths and weapon stats"
 }

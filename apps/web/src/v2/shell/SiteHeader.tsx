@@ -12,10 +12,11 @@ export interface SiteNav {
   leaderboard: string;
   compare: string;
   patchNotes?: string;
+  notices?: string;
 }
 
 /** Real product routes. */
-export const V2_NAV: SiteNav = { leaderboard: "/leaderboards", compare: "/compare", patchNotes: "/patch-notes" };
+export const V2_NAV: SiteNav = { leaderboard: "/leaderboards", compare: "/compare", patchNotes: "/patch-notes", notices: "/notices" };
 /** Lab mirrors (fixtures only). */
 export const LAB_NAV: SiteNav = { leaderboard: "/lab/leaderboard", compare: "/lab/compare" };
 
@@ -48,6 +49,11 @@ export function SiteHeader({ homeHref = "/", center, utility, nav = V2_NAV }: Si
           {nav.patchNotes ? (
             <Link href={nav.patchNotes} aria-current={current(nav.patchNotes)}>
               {t("패치노트")}
+            </Link>
+          ) : null}
+          {nav.notices ? (
+            <Link href={nav.notices} aria-current={current(nav.notices)}>
+              {t("공지사항")}
             </Link>
           ) : null}
         </nav>
@@ -90,7 +96,6 @@ export function SiteFooter() {
           <Link href={V2_ROUTES.privacy} className={styles.privacyLink}>
             {t('개인정보 처리방침')}</Link>
           <Link href={V2_ROUTES.terms}>{t('이용약관')}</Link>
-          <Link href={V2_ROUTES.notices}>{t('공지사항')}</Link>
         </nav>
         <div className={styles.languageSelector}>
           <GlobeIcon className={styles.globeIcon} aria-hidden="true" />

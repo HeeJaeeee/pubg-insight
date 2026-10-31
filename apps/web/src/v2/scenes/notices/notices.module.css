@@ -107,7 +107,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--v2-s2) var(--v2-s3);
-  margin: 0 var(--v2-gutter);
+  /* a gap below every strip: notice | patch | leaderboard and compare hub */
+  margin: 0 var(--v2-gutter) var(--v2-s4);
   padding: var(--v2-s3) var(--v2-s4);
   background: var(--v2-steel-1);
   box-shadow: inset 2px 0 0 var(--v2-signal), 0 0 0 1px var(--v2-edge);

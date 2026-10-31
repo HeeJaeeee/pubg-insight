@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "home-polish-3",
+  "current_step_id": "hp3-gates",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -851,6 +851,43 @@
           "title": "Backend + web release (needs fresh approval)",
           "status": "done",
           "evidence": "backend + web 64e08941 live; smoke 200; live map page and Home tiles verified"
+        }
+      ]
+    },
+    {
+      "id": "home-polish-3",
+      "title": "Map table weapon icons, map page subtitle, notice/patch strip gaps and label, notices link in the top bar",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "hp3-icons",
+          "title": "Find why some weapons have no icon in the map table and fill them",
+          "status": "done",
+          "evidence": "live check: all 17 map-table causers have a valid icon file (earlier gaps were lazy-load timing in the hidden pane); only RPD/JS9/Stun Gun had no small icon, now fall back to the official render in resolveDamageCauser"
+        },
+        {
+          "id": "hp3-copy",
+          "title": "Map page subtitle -> 착지/사망 및 무기 통계",
+          "status": "done",
+          "evidence": "subtitle 착지/사망 및 무기 통계"
+        },
+        {
+          "id": "hp3-gaps",
+          "title": "Gap between notice and patch strips, and between hub and patch strip; rename 고정 공지 -> 공지",
+          "status": "done",
+          "evidence": "strip margin-bottom 16px (notice|patch|hub); strip tag always 공지"
+        },
+        {
+          "id": "hp3-nav",
+          "title": "Move the notices link from the footer to the top bar",
+          "status": "done",
+          "evidence": "공지사항 link in the main menu, removed from the footer"
+        },
+        {
+          "id": "hp3-gates",
+          "title": "Tests, tsc, commit/push; release needs approval",
+          "status": "done",
+          "evidence": "tests/v2 167 pass (new shell-notices-nav.test.tsx), tsc clean"
         }
       ]
     }

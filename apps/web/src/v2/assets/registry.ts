@@ -337,7 +337,8 @@ export function resolveDamageCauser(causer: string): DamageCauserIdentity {
   const mapped = CAUSER_TO_ITEM[causer] ?? (/^Weap(.+)$/.exec(causer) ? `Item_Weapon_${causer.slice(4)}` : null);
   if (mapped) {
     const w = resolveWeapon(mapped);
-    if (w.known) return { causer, name: w.name, weaponId: w.id, icon: w.icon ?? w.hud };
+    // small icon, else the HUD art, else the official render (a few weapons such as RPD ship only that)
+    if (w.known) return { causer, name: w.name, weaponId: w.id, icon: w.icon ?? w.hud ?? w.render };
   }
   const english = (DAMAGE_CAUSER_NAMES as Record<string, string>)[causer];
   return { causer, name: CAUSER_KO[causer] ?? english ?? (causer ? causer : "알 수 없음"), weaponId: null };

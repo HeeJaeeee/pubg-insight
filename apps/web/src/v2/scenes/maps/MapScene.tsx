@@ -57,7 +57,7 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
         <h1 id="v2-map-title" className={styles.title}>
           {t(map.nameKo)}
         </h1>
-        <p className={styles.sub}>{t("어디에 내리고, 어디서 죽는지")}</p>
+        <p className={styles.sub}>{t("착지/사망 및 무기 통계")}</p>
       </header>
 
       {overview === undefined ? (

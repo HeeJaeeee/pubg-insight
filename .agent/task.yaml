@@ -1,8 +1,8 @@
-task_id: map-hotdrop
+task_id: home-polish-3
 issued_by: user
 issued_at: 2026-11-01
-scope: Make the Home map strip functional (option A): each map tile links to a per-map page with landing density, fight density, top weapons by kills and kill distance, from data already stored (player_tracks, combat_events, matches). Cached aggregate backend endpoint (no migration, no new dependency), contract regenerated, web page + tile links. Samples labelled as this site's collected matches; ai.* accounts and non-BR modes excluded; thin maps marked.
-authorization: User 2026-11-01 chose option A. Implementation, tests, commit/push covered. Backend and web deploys each need a fresh approval. Read-only production DB queries (already approved earlier in this session) may be used to size the data.
+scope: Map table: fill missing weapon icons; map page subtitle "착지/사망 및 무기 통계"; Home: gaps between the notice strip and the patch strip and between the leaderboard/compare hub and the patch strip, rename "고정 공지" to "공지"; notices link moves from the footer to the top bar.
+authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
 required_docs:
   - AGENTS.md
   - docs/DEPENDENCY_BASELINE.md
