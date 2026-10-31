@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T10:51:28.743947+00:00",
-  "current_task_id": "replay-verify",
-  "current_step_id": "rv-fix",
-  "summary": "replay-verify: gap interpolation for living players, DB tests green",
+  "created_at": "2026-10-31T16:34:39.443388+00:00",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
+  "summary": "replay-verify released (c1b70703)",
   "evidence": [
     ".agent/evidence/2026-10-31-replay-accuracy.md"
   ],
   "manifest": {
     ".agent/task.yaml": "869feb7f82e293100748c5351957f51094d4c86e9326bb32625d5920be639f0e",
-    ".agent/workplan.json": "0bf6117f09dbe9db87b5a31eae2b2786c7205a62b0fadbe255e93ddfc51746bd",
+    ".agent/workplan.json": "8636f8caa19e974fc25b9e03d403e4d2a937e5f8a3fb74fd06824e4138fdd5b8",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11694,5 +11694,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "909384c6e799e33e07d1382a8771a75464b75e54abdf7374d2fd4d39a2c823d6"
+  "manifest_digest": "c6efc1cbda6b305441baa72033d450436b8e29d7b6c45273897fc05367f47a30"
 }

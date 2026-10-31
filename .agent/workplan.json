@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "replay-verify",
-  "current_step_id": "rv-fix",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -694,7 +694,7 @@
     {
       "id": "replay-verify",
       "title": "Verify latest (v3) replay accuracy: DB-backed tests, other maps/modes, real browser playback; fix what falls short",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "rv-db",
@@ -717,7 +717,8 @@
         {
           "id": "rv-fix",
           "title": "Interpolate living-player gaps (non-legacy); tests; release needs user approval",
-          "status": "pending"
+          "status": "done",
+          "evidence": "c1b70703 live; browser: marker moves smoothly across the 553-643 s telemetry hole"
         }
       ]
     }

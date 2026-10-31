@@ -4,3 +4,5 @@ Known limits: matches older than ~13 days (95% of v2) keep v2 routes (re-deploy 
 Resume: patch-notes-followups / pnf-beforeafter (blocked on the next weapon patch). User action pending: approve 42.3 in /admin/patch-notes.
 
 Demo repair: web 01d413eb live (demo replay dies at first death, revives ~542 s). Backend stays 38f1e958.
+
+replay-verify: web c1b70703 live (living-player gaps interpolated). DB tests green on a throwaway Postgres.
