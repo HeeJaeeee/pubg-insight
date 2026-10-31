@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T19:47:35.148188+00:00",
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
-  "summary": "home demo unify released (109a42fe), WAAPI follow-up discarded",
+  "created_at": "2026-10-31T19:54:54.587634+00:00",
+  "current_task_id": "home-polish-2",
+  "current_step_id": "hp-mapstrip",
+  "summary": "home: late shortcuts entrance fix, hub gap",
   "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "fa029b02b75ca702c143888e4e74c7ae3301fc67285d68e25e007897c4d4e888",
-    ".agent/workplan.json": "da1b11c1c99239b2ce05c41f38057ffde708c56b3a95086316619c2b0845e529",
+    ".agent/task.yaml": "42932a0ba4a1b0350badf29dd0cfb9682a14b983676ad0b0b18305d20236ecfb",
+    ".agent/workplan.json": "5457434479d1b855f10fbf6f4d59c529cb6151a0060a51f8d11fd46ea7b86310",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11142,10 +11142,10 @@
     "apps/web/src/v2/scenes/home/HomeDemo.tsx": "c5f314998dfed0c3ad6f28a4c8d622e29e640137fa436fc447017bde2bf8706c",
     "apps/web/src/v2/scenes/home/HomeHub.tsx": "dad117ea161ff467c7fd7977c62573e87312b9ce7bb9eea0672b42fbe87507de",
     "apps/web/src/v2/scenes/home/HomePreview.tsx": "a95225406f549ab7e98579144ce94c165ed08c1a23339773f3e5049e8c4047a4",
-    "apps/web/src/v2/scenes/home/HomeScene.tsx": "92d45657643dfb5ca789a028833d2da8bc18953849e61a61bf12fb8842fb3ba1",
+    "apps/web/src/v2/scenes/home/HomeScene.tsx": "6edcf5362a90b1929fc6cf241da9cd69c90e1243ed5d3daf15183f6b4a17ba61",
     "apps/web/src/v2/scenes/home/demo-m416.json": "1229fac8befdb10fb1d335926f4d260880b62226e25fdae42d0ff32656e8a943",
     "apps/web/src/v2/scenes/home/home.module.css": "4aadd3b4c7d00da9af8127ed505a52a933503f2d0a64b951dda97a4ff502d312",
-    "apps/web/src/v2/scenes/home/hub.module.css": "995eab957e9ce8662391636075cc6e22619a4665827914a1d0a661e0a8add74c",
+    "apps/web/src/v2/scenes/home/hub.module.css": "763ba3764b86eee0a6bf1a88a17a3ae1f7e9147e2d19d480f153aafcd5b58b6d",
     "apps/web/src/v2/scenes/leaderboard/LeaderboardScene.tsx": "3a1fee8c128da12035036e47aec6944b7ef5ab55e4cbb60c7883e006ff5dc4f9",
     "apps/web/src/v2/scenes/leaderboard/leaderboard.module.css": "2be045a0371c87a33c05420016c06956c000506d8cbfb7a8fd189ba94ae7edba",
     "apps/web/src/v2/scenes/legal/LegalDocument.tsx": "c39174cb9f1b4d160d17198ffae879bc3a3f2d642d212d083ed54ed65fde74a3",
@@ -11347,6 +11347,7 @@
     "apps/web/tests/v2/dynamic-locale.test.tsx": "cc119c141bc2c348da7a63eac1cc01c18a1101f7d51b6573758c85d8d3affc5b",
     "apps/web/tests/v2/english-display-followup.test.tsx": "1e3f0e4257ed8e9324fdec60c3f118ae4ee2c2b517371376fe2bc4fb9c1226b0",
     "apps/web/tests/v2/eta-deadline.test.ts": "0193240efe6375400b672d120c33c8d7618e5826bc1836a2622a1027ec037561",
+    "apps/web/tests/v2/home-late-entrance.test.tsx": "b9d967f8ec68ae5cb5a0fb282fc8c557029fb832ed6509c697abe10bf1df4c87",
     "apps/web/tests/v2/home-preview.test.tsx": "510b19f13100e5b5c5ae17fa977c4357cd42a59da3a40d92778133d0916b6f47",
     "apps/web/tests/v2/i18n-regression.test.tsx": "94ddda8a91b917ad3a2ecc30d66eca0e52afe0e22f19765ebb00cbdf23c3b50f",
     "apps/web/tests/v2/i18n-routing.test.ts": "49fdb9ca6855112a1147acc69246baef6eeba8100b199b347c21456ef7fdd9ab",
@@ -11693,5 +11694,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "ccb3e23dc82acc283866e5208f6533ede88d079a776a2d3f3666fe3039e2eff9"
+  "manifest_digest": "66d107d099b83bf384df01ebb1bee4cb868792198653c886987bbb92599a7311"
 }

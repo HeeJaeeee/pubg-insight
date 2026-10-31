@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "home-polish-2",
+  "current_step_id": "hp-mapstrip",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -788,6 +788,30 @@
           "title": "Web release (needs approval)",
           "status": "done",
           "evidence": "109a42fe live (web, smoke 200 x9). User confirmed the slide switch already glides on production; my 'transition never started' reading came from a hidden pane that renders no frames, so the follow-up WAAPI change was discarded"
+        }
+      ]
+    },
+    {
+      "id": "home-polish-2",
+      "title": "Home: signed-in shortcuts not showing, hub gap, map strip proposal",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "hp-shortcuts",
+          "title": "Find why signed-in shortcuts/search do not show on Home and fix",
+          "status": "done",
+          "evidence": "root cause: HomeScene called useSceneEntrance(scope) with no dependencies, so shortcut/notice/patch blocks mounting after sign-in data kept the pre-entrance CSS opacity:0; fixed with dependencies; tests/v2/home-late-entrance.test.tsx fails without the fix, passes with it"
+        },
+        {
+          "id": "hp-gap",
+          "title": "Widen the gap between the leaderboard and compare boxes (hub.module.css gap 2px -> 24px)",
+          "status": "done",
+          "evidence": "hub.module.css .hub gap var(--v2-s6); also applies to the stacked layout"
+        },
+        {
+          "id": "hp-mapstrip",
+          "title": "Advisor proposal for a functional map strip (options A hot-drop page, B personal per-map record); user picks",
+          "status": "pending"
         }
       ]
     }

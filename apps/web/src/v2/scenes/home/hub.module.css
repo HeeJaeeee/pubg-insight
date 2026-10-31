@@ -2,7 +2,7 @@
 .hub {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 2px;
+  gap: var(--v2-s6);
   padding: 0 var(--v2-gutter) var(--v2-s6);
 }
 

@@ -45,7 +45,9 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  useSceneEntrance(scope);
+  // Blocks that arrive after sign-in / data (shortcuts, notice and patch strips) enter when they mount; the
+  // pre-entrance CSS keeps `[data-v2-enter]` invisible until the hook has run for them.
+  useSceneEntrance(scope, shortcuts.length > 0, Boolean(notice?.item), Boolean(patchNote?.item));
 
   function submit(event: FormEvent) {
     event.preventDefault();
