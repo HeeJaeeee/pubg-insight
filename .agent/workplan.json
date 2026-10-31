@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "demo-replay-repair",
-  "current_step_id": "dr-release",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -669,7 +669,7 @@
     {
       "id": "demo-replay-repair",
       "title": "Home demo replay: derive death_times and drop corpse/re-deploy samples from the captured data",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "dr-build",
@@ -686,7 +686,8 @@
         {
           "id": "dr-release",
           "title": "Web release (user approved 2026-10-31)",
-          "status": "pending"
+          "status": "done",
+          "evidence": "web 01d413eb live; smoke 200 x9; live replay-demo.json has death_times [171.4,1071.5] and no samples between 168 and 542 for YOU"
         }
       ]
     }
