@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "home-polish-2",
-  "current_step_id": "hp-mapstrip",
+  "current_task_id": "map-hotdrop",
+  "current_step_id": "mh-plan",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -794,7 +794,7 @@
     {
       "id": "home-polish-2",
       "title": "Home: signed-in shortcuts not showing, hub gap, map strip proposal",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "hp-shortcuts",
@@ -811,6 +811,40 @@
         {
           "id": "hp-mapstrip",
           "title": "Advisor proposal for a functional map strip (options A hot-drop page, B personal per-map record); user picks",
+          "status": "done",
+          "evidence": "advisor proposal; user chose option A (per-map hot drop + fights page)"
+        }
+      ],
+      "evidence": "web a88e0012 live (smoke 200 x9): late shortcuts entrance fix + hub gap 24px; the Home signed-in view itself not observable from the agent"
+    },
+    {
+      "id": "map-hotdrop",
+      "title": "Per-map hot-drop and fights page (map strip tiles become links), backed by a cached aggregate endpoint",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "mh-plan",
+          "title": "Concrete implementation plan (advisor)",
+          "status": "pending"
+        },
+        {
+          "id": "mh-backend",
+          "title": "Aggregate endpoint: landing/kill density bins, top weapons, kill distance, sample size; tests; contract",
+          "status": "pending"
+        },
+        {
+          "id": "mh-web",
+          "title": "Map page + tile links + sample/thin-map labels; tests",
+          "status": "pending"
+        },
+        {
+          "id": "mh-gates",
+          "title": "Gates, evidence, checkpoint",
+          "status": "pending"
+        },
+        {
+          "id": "mh-release",
+          "title": "Backend + web release (needs fresh approval)",
           "status": "pending"
         }
       ]

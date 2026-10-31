@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T19:54:54.587634+00:00",
-  "current_task_id": "home-polish-2",
-  "current_step_id": "hp-mapstrip",
-  "summary": "home: late shortcuts entrance fix, hub gap",
+  "created_at": "2026-10-31T20:02:46.252623+00:00",
+  "current_task_id": "map-hotdrop",
+  "current_step_id": "mh-plan",
+  "summary": "home polish deployed (a88e0012); map-hotdrop started",
   "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "42932a0ba4a1b0350badf29dd0cfb9682a14b983676ad0b0b18305d20236ecfb",
-    ".agent/workplan.json": "5457434479d1b855f10fbf6f4d59c529cb6151a0060a51f8d11fd46ea7b86310",
+    ".agent/task.yaml": "38a247ec9c963c3957b4ff3e3b58b37ab0b44521124150c0c896c18e112a860d",
+    ".agent/workplan.json": "689664d5325945312b9a2354ef11970b53bf0385a7162eaf25020b816c73da5e",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11694,5 +11694,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "66d107d099b83bf384df01ebb1bee4cb868792198653c886987bbb92599a7311"
+  "manifest_digest": "b5ecd4df4cfa88b2c99a5a255e574c8b387512c7f711a78a4f753f4c0b286906"
 }

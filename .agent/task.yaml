@@ -1,8 +1,8 @@
-task_id: home-polish-2
+task_id: map-hotdrop
 issued_by: user
 issued_at: 2026-11-01
-scope: Home screen: (1) signed-in user does not see the search box / nickname shortcuts (default, favourites, recent); (2) wider gap between the leaderboard and compare boxes; (3) advisor proposal for making the map strip functional.
-authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploys need a fresh approval each time. Production log reads are not authorized.
+scope: Make the Home map strip functional (option A): each map tile links to a per-map page with landing density, fight density, top weapons by kills and kill distance, from data already stored (player_tracks, combat_events, matches). Cached aggregate backend endpoint (no migration, no new dependency), contract regenerated, web page + tile links. Samples labelled as this site's collected matches; ai.* accounts and non-BR modes excluded; thin maps marked.
+authorization: User 2026-11-01 chose option A. Implementation, tests, commit/push covered. Backend and web deploys each need a fresh approval. Read-only production DB queries (already approved earlier in this session) may be used to size the data.
 required_docs:
   - AGENTS.md
   - docs/DEPENDENCY_BASELINE.md
