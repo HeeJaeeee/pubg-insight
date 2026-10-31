@@ -48,6 +48,7 @@ A component library, color, radius, or font is not prohibited by itself. Failure
 - Default Player / Favorites / Recent Search remain compact task-oriented utilities.
 - No giant slogan, three-column marketing explainer, autoplay carousel, parallax, decorative looping motion or glass showcase panel.
 - Amendment 2026-10-30 (user decision): the Home preview is a manual two-slide carousel (never auto-rotates). Slide 1 is the 2D replay demo, the product's differentiator; slide 2 is the M416 attachment stage. The replay demo is the one permitted autoplay: it plays a real (trimmed, name-anonymized) match at fixed speed while visible, pauses off-screen, stops autoplaying once the visitor presses pause, and does not autoplay under reduced motion (it shows a still frame of a live fight instead). Its map art counts as the official PUBG subject image above the fold. Demo names never link to player pages.
+- Amendment 2026-11-01 (user decision): both carousel slides share the bar title "PUBG INSIGHT 만의 기능" (no "예시" sample box). The replay slide offers follow, zoom (+/−/fit, double-click, pinch, Ctrl/⌘ + wheel) and drag; a plain wheel and an unzoomed touch swipe still scroll the page. The parts slide is titled "무기와 파츠 분석". Switching slides glides the bar width and stage height (≤ 280 ms, none under reduced motion).
 - Desktop composition deliberately uses available canvas; it must not collapse into the current narrow centered document pattern.
 
 ## 4. Player Overview — TL;DR competitive state

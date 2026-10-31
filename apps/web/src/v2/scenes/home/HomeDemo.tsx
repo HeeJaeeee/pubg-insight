@@ -122,9 +122,7 @@ export function HomeDemo() {
     <div ref={rootRef} className={styles.demo}>
       <div className={styles.demoHead}>
         <div>
-          <span className={styles.demoName}>{t(weapon.identity.name)}</span>
-          <span className={styles.demoClass}>{t(weapon.identity.classLabel ?? "")}</span>
-          <span className={styles.demoSample} title={t("검색 전에 보여 주는 예시 데이터입니다．")}>{t("예시")}</span>
+          <span className={styles.demoName}>{t("무기와 파츠 분석")}</span>
         </div>
       </div>
 

@@ -131,7 +131,7 @@ export interface MapViewport {
  * pointer, drag to pan, +/−/0 and arrow keys, all clamped to the map. `onUserMove` fires when the
  * user takes control (e.g. to stop "follow" in the replay).
  */
-export function useMapViewport(initial: MapBox = FULL_BOX, onUserMove?: () => void): MapViewport {
+export function useMapViewport(initial: MapBox = FULL_BOX, onUserMove?: () => void, wheelNeedsModifier = false): MapViewport {
   const ref = useRef<SVGSVGElement | null>(null);
   const [box, setBoxState] = useState<MapBox>(() => clampBox(initial));
   const boxRef = useRef(box);
@@ -170,6 +170,8 @@ export function useMapViewport(initial: MapBox = FULL_BOX, onUserMove?: () => vo
     ro?.observe(el);
 
     const onWheel = (e: WheelEvent) => {
+      // embedded map (Home demo): a plain wheel keeps scrolling the page, Ctrl/⌘ + wheel zooms the map
+      if (wheelNeedsModifier && !(e.ctrlKey || e.metaKey)) return;
       e.preventDefault();
       const p = toPlot(e.clientX, e.clientY);
       const factor = Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0022));
@@ -234,7 +236,7 @@ export function useMapViewport(initial: MapBox = FULL_BOX, onUserMove?: () => vo
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onUp);
     };
-  }, [setBox, toPlot]);
+  }, [setBox, toPlot, wheelNeedsModifier]);
 
   const centre = () => ({ x: boxRef.current.x + boxRef.current.size / 2, y: boxRef.current.y + boxRef.current.size / 2 });
   const zoomIn = () => {

@@ -1,8 +1,8 @@
-task_id: patch-notes-by-weapon
+task_id: home-demo-unify
 issued_by: user
 issued_at: 2026-11-01
-scope: (1) /patch-notes shows changes grouped per weapon, each weapon image box with a buff/nerf arrow cluster in its top-left corner (arrows, not colour alone). (2) Verify the 2D replay parser on the remaining maps with real telemetry (task replay-maps-verify) and fix shortfalls.
-authorization: User 2026-11-01 "다른 맵 리플레이도 검증하고, 패치노트 변경사항을 무기별로 묶어서 보여주게 수정해..." covers implementation, tests, commit/push. Telemetry downloads and any deploy need their own approval. UI follows docs/design/P18_UI_UX_CONTRACT.md.
+scope: Home preview carousel (P18 section 3 amendment 2026-10-30): remove the "예시" sample box; give the replay demo follow, zoom and drag; carousel bar title "PUBG INSIGHT 만의 기능" on both slides; parts slide title "무기와 파츠 분석" without the class subtitle; animate the layout change between slides. Also answer how patch-note updates are detected.
+authorization: User 2026-11-01 request items 1-4 cover implementation, tests, commit/push. Web release needs its own approval.
 required_docs:
   - AGENTS.md
   - docs/DEPENDENCY_BASELINE.md

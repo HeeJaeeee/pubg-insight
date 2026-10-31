@@ -114,7 +114,7 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
   const loopStartRef = useRef(0);
   // dragging / zooming by hand takes over from follow mode
   const stopFollow = useCallback(() => setFollow(false), []);
-  const viewport = useMapViewport(undefined, stopFollow);
+  const viewport = useMapViewport(undefined, stopFollow, demo);
   useEffect(() => {
     tRef.current = t;
   }, [t]);
@@ -229,14 +229,14 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
           className={styles.map}
           viewBox={viewBox}
           {...viewport.bind}
-          role={demo ? "img" : "application"}
-          aria-roledescription={demo ? undefined : tr("확대 가능한 지도")}
+          role="application"
+          aria-roledescription={tr("확대 가능한 지도")}
           aria-label={
             demo
               ? tr("2D 리플레이 시연 {v0} / {v1}, 생존 {v2}명", { v0: clock(t), v1: clock(duration), v2: alive })
               : tr("2D 리플레이 {v0} / {v1}, 생존 {v2}명. 휠, 드래그, 두 손가락으로 확대하거나 이동, 키보드 + − 0 및 방향키", { v0: clock(t), v1: clock(duration), v2: alive })
           }
-          tabIndex={demo ? -1 : 0}
+          tabIndex={0}
         >
           <MapTiles stem={map.stem} base={map.art.src} box={box} widthPx={viewport.widthPx} className={styles.art} />
           {zone?.white && zone.white_radius ? (
@@ -318,20 +318,18 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
             {clock(t)} / {clock(duration)}
           </span>
           {demo ? null : (
-            <>
-              <div className={styles.speeds} role="group" aria-label={tr("재생 속도")}>
-                {SPEEDS.map((v) => (
-                  <button key={v} type="button" aria-pressed={v === speed} onClick={() => setSpeed(v)}>
-                    {v}×
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={styles.follow} aria-pressed={follow} onClick={() => setFollow((f) => !f)} disabled={!followPos && !follow}>
-                {follow ? tr("따라가기 끄기") : tr("따라가기")}
-              </button>
-              <MapZoomControls viewport={viewport} className={`${combatStyles.zoomControls} ${styles.zoom}`} />
-            </>
+            <div className={styles.speeds} role="group" aria-label={tr("재생 속도")}>
+              {SPEEDS.map((v) => (
+                <button key={v} type="button" aria-pressed={v === speed} onClick={() => setSpeed(v)}>
+                  {v}×
+                </button>
+              ))}
+            </div>
           )}
+          <button type="button" className={styles.follow} aria-pressed={follow} onClick={() => setFollow((f) => !f)} disabled={!followPos && !follow}>
+            {follow ? tr("따라가기 끄기") : tr("따라가기")}
+          </button>
+          <MapZoomControls viewport={viewport} className={`${combatStyles.zoomControls} ${styles.zoom}`} />
         </div>
         {reduced && !demo ? <p className={styles.hint}>{tr("동작 줄이기 설정이 켜져 있어 자동 재생하지 않습니다. 재생 위치를 직접 옮겨 보세요.")}</p> : null}
       </div>

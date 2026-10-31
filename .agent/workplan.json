@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "home-demo-unify",
+  "current_step_id": "hd-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -763,6 +763,30 @@
           "title": "Web release (needs approval)",
           "status": "done",
           "evidence": "web 7c626990 live; smoke 200 x9; /patch-notes 43.1 shows M249/MG3/DP-28/RPD cards with arrows and official art"
+        }
+      ]
+    },
+    {
+      "id": "home-demo-unify",
+      "title": "Home demo: drop sample box, replay follow/zoom/drag in the demo, unified carousel title, parts slide title, smooth layout transition between slides",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "hd-ui",
+          "title": "Implement demo changes (HomePreview, HomeDemo, ReplayView demo controls, viewport wheel modifier, CSS transitions)",
+          "status": "done",
+          "evidence": "HomePreview/HomeDemo/ReplayView demo/viewport wheel modifier/CSS transitions; P18 contract amendment 2026-11-01"
+        },
+        {
+          "id": "hd-gates",
+          "title": "Tests, tsc, browser check (desktop + mobile)",
+          "status": "done",
+          "evidence": "vitest tests/v2 156 pass (home-preview extended), tsc clean; browser check deferred to live (next dev unusable here)"
+        },
+        {
+          "id": "hd-release",
+          "title": "Web release (needs approval)",
+          "status": "pending"
         }
       ]
     }

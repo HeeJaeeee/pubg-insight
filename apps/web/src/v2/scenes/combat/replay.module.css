@@ -321,14 +321,35 @@
   text-decoration: underline;
 }
 
-/* Home demo (P18 §3 amendment): map only, not pannable, so page scroll and touch stay free */
+/* Home demo (P18 §3 amendment 2026-11-01): map with follow, zoom and drag; a plain wheel still scrolls the page
+   (Ctrl/⌘ + wheel zooms) and touch scrolls the page until the map is zoomed */
 .replay[data-demo] {
   grid-template-columns: minmax(0, 1fr);
 }
 .replay[data-demo] .map {
-  pointer-events: none;
   width: 100%;
 }
 .replay[data-demo] .controls {
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: 44px minmax(0, 1fr) max-content;
+  grid-template-areas:
+    "play scrub time"
+    "follow follow zoom";
+}
+.replay[data-demo] .play {
+  grid-area: play;
+}
+.replay[data-demo] .scrub {
+  grid-area: scrub;
+  min-width: 0;
+}
+.replay[data-demo] .time {
+  grid-area: time;
+}
+.replay[data-demo] .follow {
+  grid-area: follow;
+  justify-self: start;
+}
+.replay[data-demo] .zoom {
+  grid-area: zoom;
+  justify-self: end;
 }
