@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "replay-accuracy",
-  "current_step_id": "rp-release",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -626,7 +626,7 @@
     {
       "id": "replay-accuracy",
       "title": "2D replay: fix abnormal marker movement (respawn flights, clock mismatch, sample gate)",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "rp-verify",
@@ -661,7 +661,8 @@
         {
           "id": "rp-release",
           "title": "Backend + web release (needs separate user approval), verify with speed query",
-          "status": "pending"
+          "status": "done",
+          "evidence": "38f1e958 live (backend+web), 80/80 recent matches re-parsed to v3; acceptance queries in .agent/evidence/2026-10-31-replay-accuracy.md"
         }
       ]
     }

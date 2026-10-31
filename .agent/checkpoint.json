@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T10:07:01.319942+00:00",
-  "current_task_id": "replay-accuracy",
-  "current_step_id": "rp-release",
-  "summary": "replay accuracy verified on Erangel/Taego/Savage telemetry; release pending approval",
+  "created_at": "2026-10-31T10:19:28.153670+00:00",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
+  "summary": "replay accuracy released: 38f1e958 live, 80 matches re-parsed",
   "evidence": [
     ".agent/evidence/2026-10-31-replay-accuracy.md"
   ],
   "manifest": {
     ".agent/task.yaml": "8b5cce31e799744b389a7753278d861c2e002ea3a27c262e4ea062b1ac314c19",
-    ".agent/workplan.json": "c69d431efe99f758b81ca41b329a7c18911f4b3a09fcf970a2e78cabf1198c8f",
+    ".agent/workplan.json": "71286db90d2360c38b2e4499c94dc80a8734b169eaef6891599cf64e36898c62",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11693,5 +11693,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "5af87ea286c86b7fbbd3e217e23c58cf362d6347d255617808e8a538f201b120"
+  "manifest_digest": "09f886e13157c543146bc22bf86be5f9b5c3cda7053a4ca490532e46bc8f4350"
 }
