@@ -885,8 +885,8 @@
         },
         {
           "id": "hp3-gates",
-          "title": "Tests, tsc, commit/push; release needs approval",
-          "status": "done",
+          "title": "Tests, tsc, commit/push done (1ea7716); web release awaits approval",
+          "status": "in_progress",
           "evidence": "tests/v2 167 pass (new shell-notices-nav.test.tsx), tsc clean"
         }
       ]
