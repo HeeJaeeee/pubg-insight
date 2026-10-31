@@ -22,7 +22,7 @@ const EVENT_WINDOW = 8;
 type Pt = { t: number; x: number; y: number };
 
 /** Position at time t by linear interpolation along a time-sorted route (null before the first sample). */
-export function positionAt(route: readonly Pt[], t: number): { x: number; y: number } | null {
+export function positionAt(route: readonly Pt[], t: number, maxGap = MAX_INTERPOLATION_GAP): { x: number; y: number } | null {
   if (route.length === 0 || t < route[0]!.t) return null;
   const last = route[route.length - 1]!;
   if (t >= last.t) return { x: last.x, y: last.y };
@@ -35,7 +35,7 @@ export function positionAt(route: readonly Pt[], t: number): { x: number; y: num
   }
   const a = route[lo]!;
   const b = route[hi]!;
-  if (b.t - a.t > MAX_INTERPOLATION_GAP) return { x: a.x, y: a.y };
+  if (b.t - a.t > maxGap) return { x: a.x, y: a.y };
   const f = b.t === a.t ? 0 : (t - a.t) / (b.t - a.t);
   return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
 }
@@ -52,7 +52,8 @@ export function deathTimesOf(p: { death_times?: readonly number[] | null; death_
 
 /**
  * Where a player is at time t and whether they are dead. A player is dead from a death until their next
- * ground sample (the respawn landing); the marker then sits where they died.
+ * ground sample (the respawn landing); the marker then sits where they died. Legacy rows (corpse samples in
+ * the route) keep the 60 s hold across sample gaps.
  */
 export function playerStateAt(
   route: readonly Pt[],
@@ -67,7 +68,12 @@ export function playerStateAt(
     const before = route.filter((r) => r.t <= d).pop();
     return { pos: deathPosition?.(d) ?? (before ? { x: before.x, y: before.y } : null), dead: true };
   }
-  return { pos: positionAt(route, t), dead: false };
+  // Alive: the route holds living movement only, so a long gap is missing telemetry (the vehicle kept going)
+  // and is interpolated, except across a death that falls inside the segment.
+  const next = route.find((r) => r.t > t);
+  const prev = route.filter((r) => r.t <= t).pop();
+  if (prev && next && deaths.some((x) => x > prev.t && x <= next.t)) return { pos: { x: prev.x, y: prev.y }, dead: false };
+  return { pos: positionAt(route, t, Infinity), dead: false };
 }
 
 /** Latest zone sample at or before t. */

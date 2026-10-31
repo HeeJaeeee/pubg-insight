@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T10:26:05.746195+00:00",
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
-  "summary": "demo replay repair released (01d413eb)",
-  "evidence": [],
+  "created_at": "2026-10-31T10:51:28.743947+00:00",
+  "current_task_id": "replay-verify",
+  "current_step_id": "rv-fix",
+  "summary": "replay-verify: gap interpolation for living players, DB tests green",
+  "evidence": [
+    ".agent/evidence/2026-10-31-replay-accuracy.md"
+  ],
   "manifest": {
-    ".agent/task.yaml": "c607f7ccaff520e02b081b1ce4f9ea436be5c8fad2467fa5ce83cb56ee9b9030",
-    ".agent/workplan.json": "ae4781959b01824db4791ee99f137ffaf36863851c98a43cfa33fa92ce4089cf",
+    ".agent/task.yaml": "869feb7f82e293100748c5351957f51094d4c86e9326bb32625d5920be639f0e",
+    ".agent/workplan.json": "0bf6117f09dbe9db87b5a31eae2b2786c7205a62b0fadbe255e93ddfc51746bd",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11128,7 +11130,7 @@
     "apps/web/src/v2/scenes/combat/CombatMap.tsx": "43fe988289ec110cb4017d0f240e4949175c3c8275fc5dd244e569d9cc10b5f6",
     "apps/web/src/v2/scenes/combat/MatchCombat.tsx": "553b0ef0cb3261c1c230c8b3bec143ef63f1a90d5f1a35668124960cb3369e9d",
     "apps/web/src/v2/scenes/combat/PlayerCombat.tsx": "7b8989781ad383071a0132784e3f65f685ebfe08dab0d4ed0cffe663d2ca47b1",
-    "apps/web/src/v2/scenes/combat/ReplayView.tsx": "438874b48b767563b551d77a5d5f6ac46a026954351635433cae033aa2cc787d",
+    "apps/web/src/v2/scenes/combat/ReplayView.tsx": "adfe13b98492b51a1e0701ca97cae7ef7da2d2f3119648681254fca8c4ef80d5",
     "apps/web/src/v2/scenes/combat/combat.module.css": "bac6dc6fa2cb6c8abd18239e47934f92ff348e32943a02d0dd55004a0f143cdd",
     "apps/web/src/v2/scenes/combat/mapViewport.tsx": "fef7143d3fa795e62688076c304bf86f228326e8fbc42a8b2a6b4618725e4d12",
     "apps/web/src/v2/scenes/combat/replay.module.css": "46697eb6abc55f6478d761db23521c66bd2677c091405d5c31ff19b16a7d43c5",
@@ -11361,7 +11363,7 @@
     "apps/web/tests/v2/polish.test.ts": "93c2ac5234d97f3b676f59c02ad6e0f4ed7976f6d305b79336232b2719975d8f",
     "apps/web/tests/v2/pubg-usage.test.ts": "5b7f82730f7107b677fa20d69316f049a09f2c1f8c50b9f0c571a2171e128bdc",
     "apps/web/tests/v2/registry.test.ts": "d2a9c7f89c23c1150798603f10179ee7d59f451cf1f48f410bed45a3dd17ddcf",
-    "apps/web/tests/v2/round6.test.ts": "736b7e397871bc5193a5f57a9e34192124a3b59e23bdd69ea224db6698583887",
+    "apps/web/tests/v2/round6.test.ts": "9ea002d3464cdb90eef793cd83825ebdc2a880fc0f95eb2c1b63d2c741e302a2",
     "apps/web/tests/v2/round8.test.ts": "ab31292fac185acf87a80a82cd9be18dad4c9a63017fba0a840abc57e1ad54fd",
     "apps/web/tests/v2/seo.test.ts": "a3db322f5b2bcebcda8dbba5dc02a8407c789f3d88d5858d854289317b0baa11",
     "apps/web/tests/v2/sync-status.test.ts": "628937ff637745758d8db28a1892b98397ca51a4d625dc97aa4dc6c89b5e1642",
@@ -11692,5 +11694,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "393a463d0a1f6a885f79bb4bdde832003621b889124f09867aa0a21204ad515f"
+  "manifest_digest": "909384c6e799e33e07d1382a8771a75464b75e54abdf7374d2fd4d39a2c823d6"
 }

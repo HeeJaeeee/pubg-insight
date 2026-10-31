@@ -39,6 +39,13 @@ describe("2D replay math", () => {
     expect(state(105)).toEqual({ pos: { x: 5, y: 0 }, dead: false });
     expect(state(135)).toEqual({ pos: { x: 10, y: 0 }, dead: true });
   });
+  it("interpolates a long gap of a living player but holds before a death inside the segment", () => {
+    const veh = [{ t: 100, x: 0, y: 0 }, { t: 190, x: 1800, y: 0 }, { t: 200, x: 2000, y: 0 }];
+    const alive = { times: [] as number[], legacy: false };
+    expect(playerStateAt(veh, alive, 145)).toEqual({ pos: { x: 900, y: 0 }, dead: false });
+    expect(playerStateAt(veh, { times: [150], legacy: false }, 120)).toEqual({ pos: { x: 0, y: 0 }, dead: false });
+    expect(playerStateAt(veh, { times: [], legacy: true }, 145)).toEqual({ pos: { x: 0, y: 0 }, dead: false });
+  });
   it("falls back to death_seconds for older payloads", () => {
     expect(deathTimesOf({ death_seconds: 40 })).toEqual({ times: [40], legacy: true });
     expect(deathTimesOf({ death_seconds: null })).toEqual({ times: [], legacy: true });

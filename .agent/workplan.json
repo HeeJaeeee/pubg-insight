@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "replay-verify",
+  "current_step_id": "rv-fix",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -688,6 +688,36 @@
           "title": "Web release (user approved 2026-10-31)",
           "status": "done",
           "evidence": "web 01d413eb live; smoke 200 x9; live replay-demo.json has death_times [171.4,1071.5] and no samples between 168 and 542 for YOU"
+        }
+      ]
+    },
+    {
+      "id": "replay-verify",
+      "title": "Verify latest (v3) replay accuracy: DB-backed tests, other maps/modes, real browser playback; fix what falls short",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "rv-db",
+          "title": "Run the DB-backed pytest (Postgres)",
+          "status": "done",
+          "evidence": "24 DB-backed telemetry/repo tests pass on throwaway Postgres; full suite 369 pass, 3 unrelated failures"
+        },
+        {
+          "id": "rv-maps",
+          "title": "Per-map/mode quality of v3 routes in production data",
+          "status": "done",
+          "evidence": "80 prod v3 replays simulated: 0 dead/alive inconsistencies; 8 raw-telemetry holes (70-190 s) found"
+        },
+        {
+          "id": "rv-browser",
+          "title": "Play a v3 replay in the browser and check markers",
+          "status": "done",
+          "evidence": "prod replay rendered; hold-then-jump reproduced on 6280ba87 at 600-700 s"
+        },
+        {
+          "id": "rv-fix",
+          "title": "Interpolate living-player gaps (non-legacy); tests; release needs user approval",
+          "status": "pending"
         }
       ]
     }

@@ -1,8 +1,8 @@
-task_id: demo-replay-repair
+task_id: replay-verify
 issued_by: user
 issued_at: 2026-10-31
-scope: Home demo replay (apps/web/public/demo/replay-demo.json, built by tools/make_home_demo_replay.py from a captured pre-v3 match): derive death_times from kill events and drop corpse and respawn re-deploy samples so the marker dies at the first death and revives at the re-deploy. Then web release.
-authorization: User 2026-10-31 "데모 수리해서 배포해" covers the repair, tests, commit/push and the web release on OCI (host/key per memory oci-ssh-access, auto-rollback armed).
+scope: Verify the accuracy of new (v3) replays beyond what is proven (DB-backed tests, maps/modes beyond Erangel/Taego/Savage, real browser playback) and fix shortfalls. Old (pre-v3) matches stay as they are (user decision).
+authorization: User 2026-10-31 "1 그대로 두고, 검증 못한 최신 리플레이의 정확성을 검증하고 부족하다면 해결하라". Read-only production queries are approved; fixes may be implemented and gated; any deploy or production write needs a separate approval unless it is the same release path already approved for this task family.
 required_docs:
   - AGENTS.md
   - docs/DEPENDENCY_BASELINE.md
