@@ -1132,6 +1132,12 @@
           "title": "Reorder strips and grid rows",
           "status": "done",
           "evidence": "notice slot first in .scene (rows auto | 1fr | auto), weapon alert before patch strip; tsc clean, tests/v2 173 pass; not seen in a browser, not deployed"
+        },
+        {
+          "id": "hso-release",
+          "title": "Web release ddb1332",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-01-home-strip-order.md"
         }
       ]
     }

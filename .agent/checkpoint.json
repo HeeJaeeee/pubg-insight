@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-01T13:16:42.841343+00:00",
+  "created_at": "2026-11-01T13:28:31.983198+00:00",
   "current_task_id": "member-features-123",
   "current_step_id": "mf-timer",
-  "summary": "home strip order; continuation stays on mf-timer",
-  "evidence": [],
+  "summary": "home strip order released",
+  "evidence": [
+    ".agent/evidence/2026-11-01-home-strip-order.md"
+  ],
   "manifest": {
     ".agent/task.yaml": "8bfd0eae60529c53063cc37e7ea8f8e6a3c91b0d67b6d823b3e73e5c4d48ff69",
-    ".agent/workplan.json": "3defc300b81231ed4d4287e8fad4a9c70ac50aa5af70482bb0793c77311522a3",
+    ".agent/workplan.json": "6e04b41f25171a2c9494557147e7ae82564fe03c2fae01adcbd376d77134bf3c",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11719,5 +11721,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "575a2b449afb504d9ba37c7ffa96ac121ee6e45ba752af2eaa8b7bd6f3f1fc53"
+  "manifest_digest": "b16f0885730bff1ba7cbd786c769c4e859fe4bfdb5460a42379f3f676c4f9c9e"
 }
