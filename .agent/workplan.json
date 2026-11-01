@@ -1013,6 +1013,12 @@
           "title": "Replace text with Korean particle fixes (를->을, 가->이, 와->과); URL /leaderboards and English strings unchanged; docs/ and .agent/ history untouched",
           "status": "done",
           "evidence": "git grep 리더보드 in apps and README: none left; tsc clean; vitest 623+ pass (asset-cache-policy file cannot load SWC on this PC)"
+        },
+        {
+          "id": "rlr-release",
+          "title": "Web release 113faeae (with the sync ring fix)",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-01-ranking-rename.md"
         }
       ]
     }
