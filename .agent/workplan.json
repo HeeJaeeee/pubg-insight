@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "member-features-123",
-  "current_step_id": "mf-timer",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1069,7 +1069,7 @@
     {
       "id": "member-features-123",
       "title": "Member features: auto match archive, weapon patch alert, rank history graph (+ scrollbar fix release)",
-      "status": "blocked",
+      "status": "done",
       "steps": [
         {
           "id": "mf-backend",
@@ -1115,12 +1115,11 @@
         },
         {
           "id": "mf-timer",
-          "title": "Install the archive timer on the host and run the first sweep",
-          "status": "blocked",
-          "blocker": "the auto-mode classifier refused installing the systemd archive timer and running the first sweep on the host; the user must run the commands in docs/quality/RELEASE_RUNBOOK.md (Member archive sweep) or allow them"
+          "title": "Archive timer installed, first sweep run",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-01-member-features.md (timer next 00:40 KST; sweep errors 0; no ranked data for the only tracked player, so 0 snapshots)"
         }
-      ],
-      "blocker": "the auto-mode classifier refused installing the systemd archive timer and running the first sweep on the host; the user must run the commands in docs/quality/RELEASE_RUNBOOK.md (Member archive sweep) or allow them"
+      ]
     },
     {
       "id": "home-strip-order",
