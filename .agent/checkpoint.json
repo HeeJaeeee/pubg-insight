@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-10-31T20:42:09.079867+00:00",
+  "created_at": "2026-11-01T09:38:16.591367+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "home polish 3 released (25538c23)",
+  "summary": "home polish 4: list gaps, loading reveal, insignia cap",
   "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "75bf59432200deb2309ee0fbd61276afbfcabd0c3cf249ff0e5b62991612db7e",
-    ".agent/workplan.json": "752db964c42963c21a879a75261cee821f3d4e3ee07a4c1d33deb7efe5cd639e",
+    ".agent/task.yaml": "a78e8ce178a0e165c6385201b735ea5e4b400550c0858fcfde1a262fb23236ab",
+    ".agent/workplan.json": "85ad1824004b192afeb66ceca420db7bec0f81418ca3bae0fb98725aa0c76603",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11160,7 +11160,7 @@
     "apps/web/src/v2/scenes/match/match.module.css": "2028cea6a223e47ccbf23d9f40eacf38e28a1b2b5ceb18c9969f0de093eedb0d",
     "apps/web/src/v2/scenes/notices/NoticeAdmin.tsx": "c29ebc665cd5f95f0978bdbf688b71d7d3bbcde848a5b771a66e7bb1d5358726",
     "apps/web/src/v2/scenes/notices/NoticesScene.tsx": "99c9699d5342e5c4b41b4ba479d0d5e84fdb4a021631f7f3ccc4186c1c26f3fe",
-    "apps/web/src/v2/scenes/notices/notices.module.css": "8783573dee11d06a674e2969a448d8321f8b469413bdfbbfaf02e43d984d3e5a",
+    "apps/web/src/v2/scenes/notices/notices.module.css": "7bc42adc75e14f92cc922f701c1554525f91a8dc12a28e43a3d08e714278bcad",
     "apps/web/src/v2/scenes/patchnotes/PatchNoteAdmin.tsx": "72dd89ce5fc14c1d50891ae96199ce56331196dca7c0917dbaa9a6b6693c784c",
     "apps/web/src/v2/scenes/patchnotes/PatchNotesScene.tsx": "829bab3b8be66af6f8790d79a0ef2942594b0668aac8e9ab5eb095d19514eb8c",
     "apps/web/src/v2/scenes/patchnotes/patchnotes.module.css": "44fbb7fed9dd7169b766b9779abf166b99e17e60f14d228f96e14af10c19ad26",
@@ -11169,11 +11169,11 @@
     "apps/web/src/v2/scenes/player/LoadoutBench.tsx": "4bab617a898b66a14ea4f2c4b8b26696e206d43b74c507584ba573f38545e3af",
     "apps/web/src/v2/scenes/player/LoadoutScene.tsx": "e5f98952b7027b5d1d6b4bf9c5f9e1f9bf383c728f24ef44584cb59eeca0605c",
     "apps/web/src/v2/scenes/player/PlayerExperience.tsx": "1dca12c91cea64ac6887897886b91d6676b86154bbd8118941297131323139c6",
-    "apps/web/src/v2/scenes/player/PlayerLoading.tsx": "4b562f17dea80c0a9549522dd0346dfc8de62fa0fb0850ea3f89cb3037aa7756",
+    "apps/web/src/v2/scenes/player/PlayerLoading.tsx": "185055de7e67907d12f077fb6c8685794cf76ab4db7c014cf9ed092cdc0d0f50",
     "apps/web/src/v2/scenes/player/RefreshControl.tsx": "65687947f8de8385d9c903bfe3c8f3e95b6e65ea7eb679394fcba97a6e035f3a",
     "apps/web/src/v2/scenes/player/form.module.css": "627b83ba504a4f4e6869c262c68ef77c5cbbf27e9425b7c386da9c0abfbbe37d",
-    "apps/web/src/v2/scenes/player/identity.module.css": "99ce7605f65544ceee51eb991ffbe99b82801f1c7992dd9d3672309219bb7b86",
-    "apps/web/src/v2/scenes/player/loading.module.css": "255df986f8b8742abd088f22826282e797671455c008230be97f2739da69cc78",
+    "apps/web/src/v2/scenes/player/identity.module.css": "6e9aae1fa8c19d0cd62c5d92144626f7cfe6050f42e2a7960fe72506aec64e87",
+    "apps/web/src/v2/scenes/player/loading.module.css": "33bdcbf00774de0e09e5c309da22c2a16ceb3bf30804f07fb35e5bab8ad4e761",
     "apps/web/src/v2/scenes/player/loadout.module.css": "e98d68ee90738f92c1705389b1cb79fac2d7478f680d97f2449e04fcb6825fb0",
     "apps/web/src/v2/scenes/player/refresh.module.css": "bec91a50c2132e939320d2521746bb829cc808fc4a236da99a951b273f09fb57",
     "apps/web/src/v2/scenes/system/BusyScreen.tsx": "1e595245d87ebb52d59772f86d4f8e564a81fcc78b2abf0bd57f591366288700",
@@ -11703,5 +11703,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "13f9efceff54f5c0f448ad04051fa44a964bff9ffd909a9d9e011813c2c4a616"
+  "manifest_digest": "e6d29e4d8ee54858fb8a49293e3ca7bc1627f5fe5a533c0918eebf5e16b4a8a4"
 }

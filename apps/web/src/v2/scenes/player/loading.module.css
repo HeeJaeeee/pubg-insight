@@ -40,25 +40,50 @@
   width: min(560px, 100%);
 }
 .count {
-  animation: etaIn 600ms var(--v2-ease-out) both;
   margin: 0;
   font-size: 14px;
   color: var(--v2-ink-2);
   font-variant-numeric: tabular-nums;
+}
+/*
+ * Count row and time panel stay mounted and open from 0 to their height (grid 0fr -> 1fr), so the
+ * block that .screen centres grows frame by frame instead of snapping when the analysis starts.
+ */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 420ms var(--v2-ease-out), opacity 320ms var(--v2-ease-out);
+}
+.reveal[data-shown] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.reveal > * {
+  min-height: 0;
+  overflow: hidden;
+}
+/* room for the panel's outer 1px ring, which the clip would cut */
+.etaClip {
+  padding: 1px;
+  margin: -1px;
+}
+/* stacked layout: the row gap appears with the panel instead of leaving a permanent hole */
+@media (max-width: 899px) {
+  .etaSlot {
+    margin-top: calc(-1 * var(--v2-s8));
+    transition: grid-template-rows 420ms var(--v2-ease-out), opacity 320ms var(--v2-ease-out), margin-top 420ms var(--v2-ease-out);
+  }
+  .etaSlot[data-shown] {
+    margin-top: 0;
+  }
 }
 .slow {
   margin: 0;
   font-size: 14px;
   color: var(--v2-signal-hot);
 }
-@keyframes etaIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
 .eta {
-  animation: etaIn 600ms var(--v2-ease-out) both;
   padding: var(--v2-s6) var(--v2-s8);
   background: var(--v2-steel-1);
   box-shadow: inset 3px 0 0 var(--v2-signal), 0 0 0 1px var(--v2-edge);
@@ -134,26 +159,6 @@
 .steps li[data-failed] .dot {
   background: var(--v2-danger);
 }
-.analysis {
-  display: grid;
-  gap: var(--v2-s2);
-  padding: var(--v2-s4);
-  background: var(--v2-steel-1);
-  box-shadow: inset 2px 0 0 var(--v2-signal);
-}
-.eta {
-  margin: 0;
-  font-size: 15px;
-  color: var(--v2-ink-2);
-  font-variant-numeric: tabular-nums;
-}
-.eta strong {
-  color: var(--v2-ink);
-  font-weight: 700;
-}
-.eta span {
-  color: var(--v2-ink-3);
-}
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -169,9 +174,8 @@
   .bar span {
     transition: none;
   }
-  .eta,
-  .count {
-    animation: none;
+  .reveal {
+    transition: none;
   }
 }
 

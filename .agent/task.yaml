@@ -1,7 +1,7 @@
-task_id: home-polish-3
+task_id: home-polish-4
 issued_by: user
 issued_at: 2026-11-01
-scope: Map table: fill missing weapon icons; map page subtitle "착지/사망 및 무기 통계"; Home: gaps between the notice strip and the patch strip and between the leaderboard/compare hub and the patch strip, rename "고정 공지" to "공지"; notices link moves from the footer to the top bar.
+scope: Notice/patch-note list gaps; loading screen smooth layout reveal; Crystal/Survivor insignia sharpness; platform avatar feasibility (report only).
 authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
 required_docs:
   - AGENTS.md

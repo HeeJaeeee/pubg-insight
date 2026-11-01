@@ -890,6 +890,31 @@
           "evidence": "web 25538c23 live, smoke 200 x10; live: main menu 리더보드/플레이어 비교/패치노트/공지사항, footer only 개인정보 처리방침/이용약관, map subtitle changed, all 10 weapon rows on /maps/taego have an icon URL returning 200 (RPD via render)"
         }
       ]
+    },
+    {
+      "id": "home-polish-4",
+      "title": "List gaps, loading-screen smooth reveal, Crystal/Survivor insignia sharpness",
+      "status": "done",
+      "steps": [
+        {
+          "id": "hp4-gaps",
+          "title": "List item gaps on /notices and /patch-notes",
+          "status": "done",
+          "evidence": "real 12px gap + per-item ring (notices.module.css)"
+        },
+        {
+          "id": "hp4-loading",
+          "title": "Loading screen: count row and time panel glide in (grid 0fr->1fr) so the centred block does not snap",
+          "status": "done",
+          "evidence": "tsc clean, tests/v2 167 pass; motion not sampled in a browser (next dev fails: SWC native cache DACL error on this host)"
+        },
+        {
+          "id": "hp4-insignia",
+          "title": "Crystal/Survivor insignia blur",
+          "status": "done",
+          "evidence": "only official source is the 170px crop in news 8722/8725 (checked 12 official images); display cap 180->150px; no upscale; platform avatars not feasible, reported"
+        }
+      ]
     }
   ]
 }

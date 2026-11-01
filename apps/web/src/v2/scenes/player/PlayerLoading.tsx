@@ -94,11 +94,13 @@ export function PlayerLoading({
             <p className={styles.slow} role="status">
               {t("접속자가 많아 평소보다 오래 걸리고 있습니다. 창을 닫지 않으면 이어서 불러옵니다.")}</p>
           ) : null}
-          {showEta && analysis!.total > 0 ? (
-            <p className={styles.count}>
-              {t("경기 분석")}{" "}{analysis!.ready}/{analysis!.total}
-            </p>
-          ) : null}
+          <div className={styles.reveal} data-shown={(showEta && analysis!.total > 0) || undefined} aria-hidden={!(showEta && analysis!.total > 0)}>
+            <div>
+              <p className={styles.count}>
+                {t("경기 분석")}{" "}{analysis?.ready ?? 0}/{analysis?.total ?? 0}
+              </p>
+            </div>
+          </div>
           {hasFailure ? (
             <div className={styles.actions}>
               {onRetry ? (
@@ -112,45 +114,49 @@ export function PlayerLoading({
             </div>
           ) : null}
         </div>
-        {showStalled ? (
-          <aside className={styles.eta} data-stalled="" role="alert" aria-atomic="true">
-            <p>
-              {t("분석이")}<br />
-              <strong className={styles.etaTime}>{t('평소보다 오래 걸리고 있습니다')}</strong>
-            </p>
-            <p className={styles.stalledBody}>
-              {analysis && analysis.total > 0 ? t("{v0}경기 중 {v1}경기를 분석했습니다. ", { v0: analysis.total, v1: analysis.ready }) : ""}
-              {t("분석된 전적을 먼저 볼 수 있고, 남은 경기는 페이지에서 이어서 반영됩니다.")}</p>
-            <div className={styles.actions}>
-              {onShowAvailable ? (
-                <Button variant="primary" onClick={onShowAvailable}>
-                  {t("분석된 전적 먼저 보기")}</Button>
-              ) : null}
-              {onKeepWaiting ? (
-                <Button variant="quiet" onClick={onKeepWaiting}>
-                  {t("계속 기다리기")}</Button>
-              ) : null}
-            </div>
-          </aside>
-        ) : null}
-        {showEta ? (
-          <aside className={styles.eta} aria-live="polite" aria-atomic="true">
-            {analysis!.etaSeconds == null ? (
-              <p>
-                {t("분석 완료까지 남은 시간을")}<br />
-                <strong className={styles.etaTime}>{t('계산하는 중')}</strong>
-              </p>
-            ) : analysis!.etaSeconds === 0 ? (
-              <p>
-                {t("분석을")}<br />
-                <strong className={styles.etaTime}>{t('마무리하는 중')}</strong>{t("입니다")}</p>
-            ) : (
-              <p>
-                {t("분석 완료까지")}<br />
-                <strong className={styles.etaTime}>{formatRemaining(analysis!.etaSeconds, locale)}</strong> {t("남았습니다")}</p>
-            )}
-          </aside>
-        ) : null}
+        <div className={`${styles.reveal} ${styles.etaSlot}`} data-shown={showStalled || showEta || undefined} aria-hidden={!(showStalled || showEta)}>
+          <div className={styles.etaClip}>
+            {showStalled ? (
+              <aside className={styles.eta} data-stalled="" role="alert" aria-atomic="true">
+                <p>
+                  {t("분석이")}<br />
+                  <strong className={styles.etaTime}>{t('평소보다 오래 걸리고 있습니다')}</strong>
+                </p>
+                <p className={styles.stalledBody}>
+                  {analysis && analysis.total > 0 ? t("{v0}경기 중 {v1}경기를 분석했습니다. ", { v0: analysis.total, v1: analysis.ready }) : ""}
+                  {t("분석된 전적을 먼저 볼 수 있고, 남은 경기는 페이지에서 이어서 반영됩니다.")}</p>
+                <div className={styles.actions}>
+                  {onShowAvailable ? (
+                    <Button variant="primary" onClick={onShowAvailable}>
+                      {t("분석된 전적 먼저 보기")}</Button>
+                  ) : null}
+                  {onKeepWaiting ? (
+                    <Button variant="quiet" onClick={onKeepWaiting}>
+                      {t("계속 기다리기")}</Button>
+                  ) : null}
+                </div>
+              </aside>
+            ) : null}
+            {showEta ? (
+              <aside className={styles.eta} aria-live="polite" aria-atomic="true">
+                {analysis!.etaSeconds == null ? (
+                  <p>
+                    {t("분석 완료까지 남은 시간을")}<br />
+                    <strong className={styles.etaTime}>{t('계산하는 중')}</strong>
+                  </p>
+                ) : analysis!.etaSeconds === 0 ? (
+                  <p>
+                    {t("분석을")}<br />
+                    <strong className={styles.etaTime}>{t('마무리하는 중')}</strong>{t("입니다")}</p>
+                ) : (
+                  <p>
+                    {t("분석 완료까지")}<br />
+                    <strong className={styles.etaTime}>{formatRemaining(analysis!.etaSeconds, locale)}</strong> {t("남았습니다")}</p>
+                )}
+              </aside>
+            ) : null}
+          </div>
+        </div>
       </div>
     </section>
   );
