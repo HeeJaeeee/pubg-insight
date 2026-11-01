@@ -28,14 +28,6 @@
   height: auto;
   filter: drop-shadow(0 18px 30px rgb(0 0 0 / 70%)) drop-shadow(0 0 40px rgb(255 226 160 / 12%));
 }
-/* Crystal/Survivor come from a 170px official screen crop (no larger official art exists): never show them above ~150 CSS px so they stay sharp on 1x-1.25x screens; soften the card edge. */
-.insignia[src*="/news-art/"] {
-  max-width: 150px;
-  border-radius: var(--v2-radius-2);
-  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
-  box-shadow: none;
-}
 .insignia[data-ranked="false"] {
   opacity: 0.35;
   filter: grayscale(1) drop-shadow(0 18px 30px rgb(0 0 0 / 70%));

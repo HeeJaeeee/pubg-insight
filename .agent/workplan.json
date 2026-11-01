@@ -910,9 +910,9 @@
         },
         {
           "id": "hp4-insignia",
-          "title": "Crystal/Survivor insignia blur",
+          "title": "Crystal/Survivor insignia 512px",
           "status": "done",
-          "evidence": "only official source is the 170px crop in news 8722/8725 (checked 12 official images); display cap 180->150px; no upscale; platform avatars not feasible, reported"
+          "evidence": "found 600px transparent renders on s-pubg.op.gg (Crystal-1..5, Survivor-1); imported via tools/import_news_item_art.mjs to 512 webp; registry resolves Crystal-N; CSS crop/mask workaround removed; platform avatars dropped by user; tsc clean, tests/v2 167 pass"
         }
       ]
     }

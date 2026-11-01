@@ -1,6 +1,6 @@
 {
   "schema": "pubg-insight.v2.news-art/1",
-  "accessed_at": "2026-09-27",
+  "accessed_at": "2026-11-01",
   "runtime_hotlinking": false,
   "items": {
     "Item_Weapon_CoverStructDropHandFlare_C": {
@@ -63,45 +63,89 @@
       "bytes": 12152,
       "sha256": "3b82f8baac2224bfd142c95a75850bc821deef7425fb648dcc163b39f6e6e7e3"
     },
-    "Insignia_Crystal": {
-      "id": "Insignia_Crystal",
-      "name_ko": "크리스탈",
-      "kind": "scene",
-      "source_page": "https://pubg.com/en/news/8722",
-      "source_section": "Dev Letter: Ranked Revamp / tiers (also Patch Notes 36.1, news 8725)",
-      "source_url": "https://wstatic-prod-boc.krafton.com/common/news/20250604/aqs1bGfy.jpg",
-      "crop": {
-        "left": 983,
-        "top": 300,
-        "width": 170,
-        "height": 150
-      },
-      "source_sha256": "3ed91a1b27728ad33d4f0ef06c201a3b47e8002d4e020b92c4350a0b7cd434ac",
-      "local_path": "/assets/v2/news-art/Insignia_Crystal.webp",
-      "width": 170,
-      "height": 150,
-      "bytes": 4624,
-      "sha256": "74f08ed378c6459566f75f3a2f471bb69ec1f4cfeb458a98ebe424191dd16b9a"
+    "Insignia_Crystal-1": {
+      "id": "Insignia_Crystal-1",
+      "name_ko": "크리스탈 1",
+      "kind": "render",
+      "source_page": "https://pubg.op.gg/leaderboard",
+      "source_section": "tier insignia (community tracker)",
+      "source_url": "https://s-pubg.op.gg/images/tier/competitive/Crystal-1.png",
+      "source_sha256": "a66c10655dd1e266eac283997622f973db9d6354374201aff2b6c801448f27da",
+      "local_path": "/assets/v2/news-art/Insignia_Crystal-1.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 65986,
+      "sha256": "7371e70316a9ade4ab9f911e7a53d5c326a1a991586c33a637ae36d720bbc912"
+    },
+    "Insignia_Crystal-2": {
+      "id": "Insignia_Crystal-2",
+      "name_ko": "크리스탈 2",
+      "kind": "render",
+      "source_page": "https://pubg.op.gg/leaderboard",
+      "source_section": "tier insignia (community tracker)",
+      "source_url": "https://s-pubg.op.gg/images/tier/competitive/Crystal-2.png",
+      "source_sha256": "957aecde462f9fbf9479d02352f7d9e4d2c032ea4e3ee8fa4c180c576e63493b",
+      "local_path": "/assets/v2/news-art/Insignia_Crystal-2.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 67158,
+      "sha256": "689b3a2aa92703579be8f96ee53a754c6c8240f45739c70c824ef5fd2c582f91"
+    },
+    "Insignia_Crystal-3": {
+      "id": "Insignia_Crystal-3",
+      "name_ko": "크리스탈 3",
+      "kind": "render",
+      "source_page": "https://pubg.op.gg/leaderboard",
+      "source_section": "tier insignia (community tracker)",
+      "source_url": "https://s-pubg.op.gg/images/tier/competitive/Crystal-3.png",
+      "source_sha256": "4676e820a4293c962453e38fc8e733780cc1b522da78ac213078f1b6b5f8aeb0",
+      "local_path": "/assets/v2/news-art/Insignia_Crystal-3.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 65692,
+      "sha256": "04c96189e52287d4062761132ad0dd4f7d7ce078ef59380d74f636573c092112"
+    },
+    "Insignia_Crystal-4": {
+      "id": "Insignia_Crystal-4",
+      "name_ko": "크리스탈 4",
+      "kind": "render",
+      "source_page": "https://pubg.op.gg/leaderboard",
+      "source_section": "tier insignia (community tracker)",
+      "source_url": "https://s-pubg.op.gg/images/tier/competitive/Crystal-4.png",
+      "source_sha256": "7cd8863130854404bb2f8cb435c5fdb128c8d34f15b6db60f1fc2042b6e6c162",
+      "local_path": "/assets/v2/news-art/Insignia_Crystal-4.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 66156,
+      "sha256": "c244beb2eaca11c7088199c2e7799374c4da237ce3c76895e340dadcad8264b3"
+    },
+    "Insignia_Crystal-5": {
+      "id": "Insignia_Crystal-5",
+      "name_ko": "크리스탈 5",
+      "kind": "render",
+      "source_page": "https://pubg.op.gg/leaderboard",
+      "source_section": "tier insignia (community tracker)",
+      "source_url": "https://s-pubg.op.gg/images/tier/competitive/Crystal-5.png",
+      "source_sha256": "61d0e78b1050e8a8424161b43b2008f5b8f7072966bcf986538f8c272453a825",
+      "local_path": "/assets/v2/news-art/Insignia_Crystal-5.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 67814,
+      "sha256": "5188a0894d01590a0eaeb101957a978daa5d056e0db43a4cd6ecabf91c453634"
     },
     "Insignia_Survivor": {
       "id": "Insignia_Survivor",
       "name_ko": "서바이버",
-      "kind": "scene",
-      "source_page": "https://pubg.com/en/news/8722",
-      "source_section": "Dev Letter: Ranked Revamp / tiers (also Patch Notes 36.1, news 8725)",
-      "source_url": "https://wstatic-prod-boc.krafton.com/common/news/20250604/aqs1bGfy.jpg",
-      "crop": {
-        "left": 1645,
-        "top": 300,
-        "width": 170,
-        "height": 150
-      },
-      "source_sha256": "3ed91a1b27728ad33d4f0ef06c201a3b47e8002d4e020b92c4350a0b7cd434ac",
+      "kind": "render",
+      "source_page": "https://pubg.op.gg/leaderboard",
+      "source_section": "tier insignia (community tracker)",
+      "source_url": "https://s-pubg.op.gg/images/tier/competitive/Survivor-1.png",
+      "source_sha256": "abd6b69683f5714f2764e31c5af71b538718fa6d0b81c2625df971fb01352ade",
       "local_path": "/assets/v2/news-art/Insignia_Survivor.webp",
-      "width": 170,
-      "height": 150,
-      "bytes": 7206,
-      "sha256": "89c711f584c31a4f564d3ba5bed66aa94d747de0d2dc9fea17cce6592522c2d2"
+      "width": 512,
+      "height": 512,
+      "bytes": 99216,
+      "sha256": "fd8e70e83cf3d87f4ab991448d19b312078018b9be99d8191cbec504b22249d6"
     }
   }
 }

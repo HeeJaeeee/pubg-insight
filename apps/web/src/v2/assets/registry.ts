@@ -509,11 +509,13 @@ export function resolveRank(rankTier: string | null | undefined, tier?: string |
   const name = match[1]!.charAt(0).toUpperCase() + match[1]!.slice(1).toLowerCase();
   const sub = match[2] ? Number(match[2]) : null;
   const stem = sub ? `${name}-${sub}` : name;
-  // api-assets covers Bronze–Master; Crystal/Survivor (Update 36.1) come from the official ranked screen crop.
+  // api-assets covers Bronze–Master; Crystal/Survivor (Update 36.1) come from tools/import_news_item_art.mjs (600px community renders).
   const insignia =
     asImage(groupOf("insignias")[stem]) ??
     (sub ? undefined : asImage(groupOf("insignias")[name])) ??
-    newsArtImage(`Insignia_${name}`);
+    newsArtImage(`Insignia_${stem}`) ??
+    newsArtImage(`Insignia_${name}`) ??
+    newsArtImage(`Insignia_${name}-1`);
   return {
     ranked: true,
     tier: name,

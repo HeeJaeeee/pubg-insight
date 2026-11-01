@@ -51,24 +51,23 @@ const MANIFEST = [
     source_url: "https://clan.akamai.steamstatic.com/images/27971017/a335c9801cefd6f46402bfef570ff5aa5bd89ae2.png",
     crop: { left: 230, top: 180, width: 1510, height: 640 },
   },
-  // Tier insignias added in Update 36.1 (absent from pubg/api-assets): official "How Ranked Works" screen.
-  {
-    id: "Insignia_Crystal",
-    name_ko: "크리스탈",
-    kind: "scene",
-    source_page: "https://pubg.com/en/news/8722",
-    source_section: "Dev Letter: Ranked Revamp / tiers (also Patch Notes 36.1, news 8725)",
-    source_url: "https://wstatic-prod-boc.krafton.com/common/news/20250604/aqs1bGfy.jpg",
-    crop: { left: 983, top: 300, width: 170, height: 150 },
-  },
+  // Tier insignias added in Update 36.1 (absent from pubg/api-assets and larger than the 170px official screen crop):
+  // transparent 600px renders served by pubg.op.gg. Third-party host, downloaded once at import time (no runtime hotlinking).
+  ...[1, 2, 3, 4, 5].map((n) => ({
+    id: `Insignia_Crystal-${n}`,
+    name_ko: `크리스탈 ${n}`,
+    kind: "render",
+    source_page: "https://pubg.op.gg/leaderboard",
+    source_section: "tier insignia (community tracker)",
+    source_url: `https://s-pubg.op.gg/images/tier/competitive/Crystal-${n}.png`,
+  })),
   {
     id: "Insignia_Survivor",
     name_ko: "서바이버",
-    kind: "scene",
-    source_page: "https://pubg.com/en/news/8722",
-    source_section: "Dev Letter: Ranked Revamp / tiers (also Patch Notes 36.1, news 8725)",
-    source_url: "https://wstatic-prod-boc.krafton.com/common/news/20250604/aqs1bGfy.jpg",
-    crop: { left: 1645, top: 300, width: 170, height: 150 },
+    kind: "render",
+    source_page: "https://pubg.op.gg/leaderboard",
+    source_section: "tier insignia (community tracker)",
+    source_url: "https://s-pubg.op.gg/images/tier/competitive/Survivor-1.png",
   },
 ];
 
@@ -84,7 +83,8 @@ await mkdir(IMG_OUT, { recursive: true });
 const items = {};
 for (const entry of MANIFEST) {
   const original = await get(entry.source_url);
-  const buf = await sharp(original).extract(entry.crop).resize({ width: 512, height: 512, fit: "inside", withoutEnlargement: true }).webp({ quality: 86 }).toBuffer();
+  const base = entry.crop ? sharp(original).extract(entry.crop) : sharp(original);
+  const buf = await base.resize({ width: 512, height: 512, fit: "inside", withoutEnlargement: true }).webp({ quality: entry.crop ? 86 : 92 }).toBuffer();
   const meta = await sharp(buf).metadata();
   await writeFile(join(IMG_OUT, `${entry.id}.webp`), buf);
   items[entry.id] = {

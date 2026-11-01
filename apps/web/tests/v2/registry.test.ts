@@ -91,7 +91,7 @@ describe("v2 asset registry — attachments, maps, ranks, modes", () => {
     expect(unknown.art).toBeUndefined();
   });
 
-  it("resolves rank insignias; Crystal/Survivor use their own official 36.1 crops, never a borrowed tier", () => {
+  it("resolves rank insignias; Crystal/Survivor use their own 36.1 art, never a borrowed tier", () => {
     const plat = resolveRank("Platinum-3");
     expect(plat.ranked).toBe(true);
     expect(plat.label).toBe("PLATINUM III");
@@ -101,7 +101,8 @@ describe("v2 asset registry — attachments, maps, ranks, modes", () => {
     const crystal = resolveRank("Crystal-2");
     expect(crystal.ranked).toBe(true);
     expect(crystal.labelKo).toBe("크리스탈 2");
-    expect(crystal.insignia?.src).toMatch(/news-art\/Insignia_Crystal\.webp/);
+    expect(crystal.insignia?.src).toMatch(/news-art\/Insignia_Crystal-2\.webp/);
+    expect(resolveRank("Crystal").insignia?.src).toMatch(/news-art\/Insignia_Crystal-1\.webp/);
     // backend label for single-division tiers is the bare tier name
     const survivor = resolveRank("Survivor", "Survivor");
     expect(survivor.labelKo).toBe("서바이버");
