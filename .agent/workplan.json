@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "member-features-123",
-  "current_step_id": "mf-release",
+  "current_step_id": "mf-timer",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1069,7 +1069,7 @@
     {
       "id": "member-features-123",
       "title": "Member features: auto match archive, weapon patch alert, rank history graph (+ scrollbar fix release)",
-      "status": "in_progress",
+      "status": "blocked",
       "steps": [
         {
           "id": "mf-backend",
@@ -1109,10 +1109,18 @@
         },
         {
           "id": "mf-release",
-          "title": "Backend (migration) + web release with the scrollbar fix, push",
-          "status": "in_progress"
+          "title": "Backend (migration) + web release af90a8c8 with the scrollbar fix",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-01-member-features.md"
+        },
+        {
+          "id": "mf-timer",
+          "title": "Install the archive timer on the host and run the first sweep",
+          "status": "blocked",
+          "blocker": "the auto-mode classifier refused installing the systemd archive timer and running the first sweep on the host; the user must run the commands in docs/quality/RELEASE_RUNBOOK.md (Member archive sweep) or allow them"
         }
-      ]
+      ],
+      "blocker": "the auto-mode classifier refused installing the systemd archive timer and running the first sweep on the host; the user must run the commands in docs/quality/RELEASE_RUNBOOK.md (Member archive sweep) or allow them"
     }
   ]
 }

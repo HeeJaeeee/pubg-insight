@@ -419,3 +419,11 @@ Production runs `dc87060d12fd028a4e4c8d4f495ff95b9e48a5b9` (backend and web).
 - PyJWT 2.14.0, certifi 2026.10.23, next 16.4.1, sharp 0.35.5. The backend runtime image drops the base image's unused `pip`.
 - Trivy (`--ignore-unfixed`, HIGH/CRITICAL, vuln + secret): web 0, backend 0.
 - Rollback: backend and web `e83bcec9dc605a83502a1d6d95dc432990e5b7d3` (no schema change).
+
+## Member archive sweep (2026-11-01)
+- Unit files: `infra/systemd/pubg-insight-archive.{timer,service}` (every 6 h, runs `python -m pubg_insight.archive.sweep` inside `pubg-insight-worker-1`).
+- Install (host, after the backend release; strip CR from files copied from Windows):
+  `sudo install -m 644 pubg-insight-archive.timer pubg-insight-archive.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now pubg-insight-archive.timer`
+- First run by hand and check: `sudo docker exec pubg-insight-worker-1 /app/.venv/bin/python -m pubg_insight.archive.sweep` must print `errors: 0` and `snapshots` > 0 when members track a player; then `SELECT count(*), max(snapshot_date) FROM app.rank_snapshots;` and `systemctl list-timers pubg-insight-archive.timer`.
+- Rollback: `sudo systemctl disable --now pubg-insight-archive.timer`; `app.rank_snapshots` can stay (older images ignore it).
+- Limits: members are capped at the default player + 10 newest favourites; discovery is by nickname (a renamed player stops archiving until the name is updated).
