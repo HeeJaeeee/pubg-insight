@@ -1043,9 +1043,11 @@
           "id": "ppp-release",
           "title": "Backend + web release",
           "status": "blocked",
-          "evidence": "commit 097345b not deployed: the auto-mode classifier denied the production backend release (backup + container recreate); needs the user to run or explicitly allow it"
+          "evidence": "commit 097345b not deployed: the auto-mode classifier denied the production backend release (backup + container recreate); needs the user to run or explicitly allow it",
+          "blocker": "production backend release (backup, container recreate) was denied by the auto-mode classifier; needs the user to run it or add a permission rule"
         }
-      ]
+      ],
+      "blocker": "production backend release (backup, container recreate) was denied by the auto-mode classifier; needs the user to run it or add a permission rule"
     }
   ]
 }
