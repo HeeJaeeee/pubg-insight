@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-01T10:52:48.170155+00:00",
+  "created_at": "2026-11-01T10:57:58.541640+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "map drag fix, loadout copy, parts loading UX",
-  "evidence": [],
+  "summary": "map drag release",
+  "evidence": [
+    ".agent/evidence/2026-11-01-map-drag-loadout-ux.md"
+  ],
   "manifest": {
     ".agent/task.yaml": "7e80be471b4aee5b6c87e3ab70151a6c2b322f4b51cf5a298e8a5869ebba8466",
-    ".agent/workplan.json": "eba540702f314e692d2d54b3814773158e9f1c3defcbdf5e20ee563f2ac5c60c",
+    ".agent/workplan.json": "9c3e9678540687a7419ef05b3305cb424217ab0d134bdc32a9a5f48af1667631",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11708,5 +11710,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "61d2e5a5f0c570f219768db95e691c4c0ad8675ba478a5ffbddf4170209953b0"
+  "manifest_digest": "d04a755316711d5038d709e1d6e4acd4be6e339be55bc90dd42bc0066251170a"
 }

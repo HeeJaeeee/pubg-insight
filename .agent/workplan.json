@@ -975,6 +975,12 @@
           "title": "Parts-loading UX: on-stage status with spinner and ghost chips; quiet note when unavailable or none",
           "status": "done",
           "evidence": "LoadoutBench stageStatus; animations bounded (art-direction test)"
+        },
+        {
+          "id": "mdl-release",
+          "title": "Web release 90b52ff8",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-01-map-drag-loadout-ux.md"
         }
       ]
     }
