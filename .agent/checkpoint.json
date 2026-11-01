@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-01T11:35:49.621323+00:00",
+  "created_at": "2026-11-01T11:48:24.623074+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "privacy-protected fix: release blocked",
-  "evidence": [],
+  "summary": "privacy-protected fix released",
+  "evidence": [
+    ".agent/evidence/2026-11-01-privacy-protected.md"
+  ],
   "manifest": {
     ".agent/task.yaml": "9dd976f42153f089881a438e184ed1f5647906c041dbe8941aa3f0e08bd14863",
-    ".agent/workplan.json": "f3dcff5291ea4d86138fcb4c1cb892b4db9d3d86103654d05666d5a225b72c1d",
+    ".agent/workplan.json": "5fefff8af87846efbb9f9abdc195ecd570fe15f10cfb00e2e30b45a53e91dc17",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11709,5 +11711,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "b1d8f2eda06c2f73f13d44c95192966e97b5ae5ad8430f177cfe761e73efc9dc"
+  "manifest_digest": "a7cd6cd42cb03e295241fd38f5422565dfe7a185963668406afe26ff5b74223a"
 }

@@ -1025,7 +1025,7 @@
     {
       "id": "player-privacy-protected",
       "title": "Player page 500 for IIlIlIIllIIlIl",
-      "status": "blocked",
+      "status": "done",
       "steps": [
         {
           "id": "ppp-cause",
@@ -1042,12 +1042,10 @@
         {
           "id": "ppp-release",
           "title": "Backend + web release",
-          "status": "blocked",
-          "evidence": "commit 097345b not deployed: the auto-mode classifier denied the production backend release (backup + container recreate); needs the user to run or explicitly allow it",
-          "blocker": "production backend release (backup, container recreate) was denied by the auto-mode classifier; needs the user to run it or add a permission rule"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-01-privacy-protected.md (backend + web f6670dee)"
         }
-      ],
-      "blocker": "production backend release (backup, container recreate) was denied by the auto-mode classifier; needs the user to run it or add a permission rule"
+      ]
     }
   ]
 }
