@@ -944,6 +944,12 @@
           "title": "Map layer switch fades cells, legend swatch colour transition",
           "status": "done",
           "evidence": "keyed <g> + cellsIn animation"
+        },
+        {
+          "id": "hp5-release",
+          "title": "Web release 934e0c30",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-01-home-polish-5.md"
         }
       ]
     }
