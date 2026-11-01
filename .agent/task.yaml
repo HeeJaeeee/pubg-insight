@@ -1,7 +1,7 @@
-task_id: player-privacy-protected
+task_id: scrollbar-shift-member-plan
 issued_by: user
 issued_at: 2026-11-01
-scope: Privacy-protected PUBG accounts returned 500 on the player page; answer 403 with an explanation. User 2026-11-01.
+scope: Fix the sideways layout shift when a scrollbar appears; propose member-only features (plan only). User 2026-11-01. Deploy/push not requested.
 authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
 required_docs:
   - AGENTS.md

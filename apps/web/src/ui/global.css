@@ -4,6 +4,11 @@
 @import "./tokens.css";
 @import "./typography.css";
 
+html {
+  /* a classic scrollbar appearing (content grew past the viewport) must not narrow the layout and shove every element sideways */
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   min-height: 100%;

@@ -1046,6 +1046,25 @@
           "evidence": ".agent/evidence/2026-11-01-privacy-protected.md (backend + web f6670dee)"
         }
       ]
+    },
+    {
+      "id": "scrollbar-shift-member-plan",
+      "title": "Scrollbar layout shift fix; member-feature candidates (plan only)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "ssm-scroll",
+          "title": "Layout shifts sideways when a classic scrollbar appears",
+          "status": "done",
+          "evidence": "measured with a forced 17px classic scrollbar on the live site: client width 888 (short) -> 871 (tall), header 888 -> 871; with scrollbar-gutter: stable it stays 871. Rule in ui/global.css; gutter strip colour fixed to the v2 canvas (#0b0e10, body was #101214). tsc clean, tests/v2 169 pass. Not deployed."
+        },
+        {
+          "id": "ssm-plan",
+          "title": "Member-feature candidates",
+          "status": "done",
+          "evidence": "docs/plans/2026-11-01-member-features.md (advisor-reviewed, nothing built; user picks)"
+        }
+      ]
     }
   ]
 }

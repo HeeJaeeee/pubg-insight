@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-01T11:48:24.623074+00:00",
+  "created_at": "2026-11-01T12:02:41.156285+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "privacy-protected fix released",
-  "evidence": [
-    ".agent/evidence/2026-11-01-privacy-protected.md"
-  ],
+  "summary": "scrollbar gutter fix, member feature plan",
+  "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "9dd976f42153f089881a438e184ed1f5647906c041dbe8941aa3f0e08bd14863",
-    ".agent/workplan.json": "5fefff8af87846efbb9f9abdc195ecd570fe15f10cfb00e2e30b45a53e91dc17",
+    ".agent/task.yaml": "44270b4048b743147396e84a472966d6c9c9a64a6b50d991e998e578b45eab9c",
+    ".agent/workplan.json": "9ac9bc59d5b2e5e1308e65a363da7a6157ffbbc367d637b2cd48ebadaebb73e8",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11022,7 +11020,7 @@
     "apps/web/src/ui/compositions/WeaponVisualStage.tsx": "1845ed8aacffaf4fb8d7cee50b019075d1d922b6650711f74b73005d4fd057e4",
     "apps/web/src/ui/compositions/compositions.module.css": "e0964c6aca4deca56abcb352d79ee0138496650628ef748cdfaf496d105b41ca",
     "apps/web/src/ui/compositions/weaponRegistry.ts": "e007040431c5d9f1c7e545f5a2bce1de681ace8be532e6533596cb1eda41a434",
-    "apps/web/src/ui/global.css": "2ddbb609ca4b00940259e494b1b626bfcfb4d9e741700dfa31dbbcf2c96238e6",
+    "apps/web/src/ui/global.css": "0d20f059dff18a921970029c5e80906b354b98e1567527692b2abfce920b724e",
     "apps/web/src/ui/index.ts": "0bde89d85a5428284c16e989c6d6f89c9c8c877c934f373f4f7154bd6c03e4d3",
     "apps/web/src/ui/navigation/AppShell.tsx": "2503c3881b858675d9e5ee29c4fcb615ee51e31c690c231ced3324a86f64e57f",
     "apps/web/src/ui/navigation/SecondaryShell.tsx": "b1a8a669dd307a27efab673ebc24cf2230f285196fe8842a942977bbadc6644c",
@@ -11106,7 +11104,7 @@
     "apps/web/src/v2/foundation/pretendard.css": "9ebadea84644a13919dcf95f43865e2f0bf345f5305c563847ce6c3c1f971186",
     "apps/web/src/v2/foundation/primitives.module.css": "5ccc18a52c0362f522f7fe32107d43c65e4f3332be682e8fe1b9de9f921ea6b4",
     "apps/web/src/v2/foundation/primitives.tsx": "e65c4f583feb0f683b2f12a5880f58c0d9614dbc8a75b50d85f7a4fbf3c75a65",
-    "apps/web/src/v2/foundation/tokens.css": "d2521ddef10b56b6e25edead6aa8a9969ba0c0a5323ca77603adb3f8d0781313",
+    "apps/web/src/v2/foundation/tokens.css": "32fffdd3272bdcbad69b8f12dcc55e6af35c7768eb824e11c5020810b2654302",
     "apps/web/src/v2/lab/combatFixtures.ts": "8477d7192d21712f988cb7f93f9a9baf11767f45b339693eee12283c09399146",
     "apps/web/src/v2/lab/fixtures.ts": "fff1f3ae27cd024e01e99bc4314ab2a9791ed6875cd80d41954e2f680699119c",
     "apps/web/src/v2/lab/fixtures/combat/438030e4-f9ef-403c-bdfc-23227207dfd2.json": "9b657c27310be878b8e4f04dbe3410310d416b59ec387164db42e2d26d9b9f57",
@@ -11569,6 +11567,7 @@
     "docs/design/v2/PROGRESS.md": "25e73e5f2a9cec6c2cf4b97089bc99c5f42efd37f2deb39ae517f40331b46550",
     "docs/plans/2026-10-08-post-unprefix-proposal.md": "50467cb97fabe6f49a529c6137d5ab8cade8200b96d3144c495bdabd3c2b7ca7",
     "docs/plans/2026-10-30-patch-notes-plan.md": "ea9a5805e970b6bac46c0bbc14ef7e8f9d4ad3599431f1189009ad032e0711b7",
+    "docs/plans/2026-11-01-member-features.md": "54023ee537745b7868ded62d1ad01b6da52e9c9e8e25566c8dde65884c9ede80",
     "docs/quality/ACCESSIBILITY_QA.md": "299edbdf3b07d66e0f6ee33648197ec8f0cf7ab10e7a27906ead00c4cef67f2c",
     "docs/quality/DEAD_CODE_XVERIFY.md": "715b83f0e1fdd1cb9eaaaee507a7ffaeb121de568123dc302a4ae44a0618e610",
     "docs/quality/EXECUTION_PROTOCOL.md": "81d14670f65a26c48e03085c542c353a10802453f6bb6f457426f6b7d5c5b991",
@@ -11711,5 +11710,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "a7cd6cd42cb03e295241fd38f5422565dfe7a185963668406afe26ff5b74223a"
+  "manifest_digest": "de7ef398df7865d924ec7e82f9e8f312a9db11dffe542196e5c32914d6cd790d"
 }
