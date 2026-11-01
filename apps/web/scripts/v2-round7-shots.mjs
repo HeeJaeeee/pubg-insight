@@ -29,10 +29,10 @@ for (const [vp, size] of [
   await page.goto(`${origin}/lab/home`, { waitUntil: "networkidle", timeout: 120_000 });
   await page.waitForTimeout(600);
   const nav = page.getByRole("navigation", { name: "주요 메뉴" });
-  check(await nav.getByRole("link", { name: /리더보드/ }).isVisible(), `${vp} home nav leaderboard visible`);
+  check(await nav.getByRole("link", { name: /랭킹/ }).isVisible(), `${vp} home nav leaderboard visible`);
   check(await nav.getByRole("link", { name: /비교/ }).isVisible(), `${vp} home nav compare visible`);
   await page.screenshot({ path: join(out, `r7-home-${vp}.png`) });
-  const hub = page.getByRole("region", { name: "리더보드와 플레이어 비교" });
+  const hub = page.getByRole("region", { name: "랭킹과 플레이어 비교" });
   await hub.scrollIntoViewIfNeeded();
   check((await hub.getByRole("listitem").count()) === 5, `${vp} home leaderboard shows top 5`);
   await hub.getByRole("button", { name: "듀오 1인칭" }).click().catch(() => undefined);

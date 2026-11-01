@@ -43,7 +43,7 @@ export function SiteHeader({ homeHref = "/", center, utility, nav = V2_NAV }: Si
       {nav ? (
         <nav className={styles.nav} aria-label={t('주요 메뉴')}>
           <Link href={nav.leaderboard} aria-current={current(nav.leaderboard)}>
-            {t("리더보드")}</Link>
+            {t("랭킹")}</Link>
           <Link href={nav.compare} aria-current={current(nav.compare)}>
             <span className={styles.navLong}>{t('플레이어')}{' '}</span>{t("비교")}</Link>
           {nav.patchNotes ? (

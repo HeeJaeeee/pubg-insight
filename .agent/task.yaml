@@ -1,7 +1,7 @@
-task_id: sync-spinner-stop
+task_id: rename-leaderboard-ranking
 issued_by: user
 issued_at: 2026-11-01
-scope: Fix the yellow sync ring stopping while the status line still says loading. User 2026-11-01.
+scope: Rename 리더보드 to 랭킹 in the UI copy. User 2026-11-01 authorized implement, commit, deploy, push.
 authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
 required_docs:
   - AGENTS.md

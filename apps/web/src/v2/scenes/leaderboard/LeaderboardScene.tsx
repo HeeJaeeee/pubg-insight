@@ -124,7 +124,7 @@ export function LeaderboardScene({ data, shard, onChange, playerHref }: Leaderbo
       <Stage className={styles.hero} floor={false} vignette={false} spotlight={false}>
         <div className={styles.heroInner}>
           <h1 id="v2-lb-title" className={styles.title} data-v2-enter>
-            {t("리더보드")}{" "}<span>{regionLabel ? `${regionLabel.group} ${t(regionLabel.label)}` : shard}</span>
+            {t("랭킹")}{" "}<span>{regionLabel ? `${regionLabel.group} ${t(regionLabel.label)}` : shard}</span>
           </h1>
           <div className={styles.controls} data-v2-enter>
             <label className={styles.control}>
@@ -176,7 +176,7 @@ export function LeaderboardScene({ data, shard, onChange, playerHref }: Leaderbo
         <div className={styles.tools}>
           <label className={styles.search}>
             <span className="v2-sr-only">{t('플레이어 찾기')}</span>
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('리더보드에서 닉네임 찾기')} spellCheck={false} />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('랭킹에서 닉네임 찾기')} spellCheck={false} />
           </label>
           <span className={styles.meta}>
             {data
@@ -185,11 +185,11 @@ export function LeaderboardScene({ data, shard, onChange, playerHref }: Leaderbo
           </span>
         </div>
         {data === undefined ? (
-          <p className={styles.note}>{t('리더보드를 불러오는 중…')}</p>
+          <p className={styles.note}>{t('랭킹을 불러오는 중…')}</p>
         ) : data === null ? (
-          <p className={styles.note}>{t('리더보드를 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.')}</p>
+          <p className={styles.note}>{t('랭킹을 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.')}</p>
         ) : entries.length === 0 ? (
-          <p className={styles.note}>{t('이 지역에는 이번 시즌 랭크 리더보드가 없습니다.')}</p>
+          <p className={styles.note}>{t('이 지역에는 이번 시즌 랭킹이 없습니다.')}</p>
         ) : (
           <>
             <div className={detail.scroll}>

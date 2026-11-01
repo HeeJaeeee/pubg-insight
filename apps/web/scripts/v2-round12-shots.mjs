@@ -20,7 +20,7 @@ const json = (body, status = 200) => ({ status, contentType: "application/json",
 const now = new Date().toISOString();
 const notices = [
   { notice_id: "n1", title: "9월 29일 서버 점검 안내", body: "09:00 ~ 10:00 동안 전적 갱신이 잠시 멈춥니다.\n점검 후 자동으로 다시 반영됩니다.", pinned: true, published: true, published_at: now, created_at: now, updated_at: now },
-  { notice_id: "n2", title: "리더보드 개편", body: "지역별 랭크 리더보드를 새로 정리했습니다.", pinned: false, published: true, published_at: now, created_at: now, updated_at: now },
+  { notice_id: "n2", title: "랭킹 개편", body: "지역별 랭킹를 새로 정리했습니다.", pinned: false, published: true, published_at: now, created_at: now, updated_at: now },
 ];
 const admin = { id: "u1", name: "운영자", email: "admin@example.com", emailVerified: true, role: "admin", twoFactorEnabled: true, createdAt: now, updatedAt: now, termsVersion: "2026-10-01", ageConfirmed: true, termsAcceptedAt: now };
 const board = {
@@ -74,7 +74,7 @@ for (const [vp, size] of [["1440", { width: 1440, height: 900 }], ["390", { widt
   check((await overflow(page)) <= 0, `${vp} home no overflow`);
 
   await page.goto(`${origin}/v2/notices?id=n2`, { waitUntil: "networkidle" });
-  check((await page.locator("details[open] summary").innerText()).includes("리더보드 개편"), `${vp} notices open by id`);
+  check((await page.locator("details[open] summary").innerText()).includes("랭킹 개편"), `${vp} notices open by id`);
   await page.screenshot({ path: join(out, `r12-notices-${vp}.png`), fullPage: true });
   check((await overflow(page)) <= 0, `${vp} notices no overflow`);
 

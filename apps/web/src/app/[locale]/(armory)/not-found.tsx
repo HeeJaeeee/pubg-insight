@@ -21,7 +21,7 @@ export default function V2NotFound() {
               <Link href="/" className={systemStyles.primary}>
                 {t("홈으로")}</Link>
               <Link href="/leaderboards" className={systemStyles.secondary}>
-                {t("리더보드 보기")}</Link>
+                {t("랭킹 보기")}</Link>
             </>
           }
         />

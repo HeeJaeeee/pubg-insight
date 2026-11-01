@@ -1002,6 +1002,19 @@
           "evidence": "iterations 240 -> 4500 (1 h upper bound; element unmounts with the status); stage spinner and ghost chips likewise; tests/v2/sync-spinner-lifetime.test.ts ties the CSS to SERVING_MAX_POLLS"
         }
       ]
+    },
+    {
+      "id": "rename-leaderboard-ranking",
+      "title": "리더보드 -> 랭킹 everywhere in the app and README",
+      "status": "done",
+      "steps": [
+        {
+          "id": "rlr-copy",
+          "title": "Replace text with Korean particle fixes (를->을, 가->이, 와->과); URL /leaderboards and English strings unchanged; docs/ and .agent/ history untouched",
+          "status": "done",
+          "evidence": "git grep 리더보드 in apps and README: none left; tsc clean; vitest 623+ pass (asset-cache-policy file cannot load SWC on this PC)"
+        }
+      ]
     }
   ]
 }

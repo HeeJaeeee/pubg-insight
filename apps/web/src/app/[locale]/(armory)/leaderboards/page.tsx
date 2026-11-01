@@ -43,7 +43,7 @@ export default function V2LeaderboardsPage() {
     <>
       <SiteHeader homeHref="/" center={<V2Search />} utility={<AccountLinks />} />
       <main id="main-content">
-        <Suspense fallback={<p style={{ padding: "96px var(--v2-gutter)", margin: 0, color: "var(--v2-ink-3)" }}>{t('리더보드를 불러오는 중…')}</p>}>
+        <Suspense fallback={<p style={{ padding: "96px var(--v2-gutter)", margin: 0, color: "var(--v2-ink-3)" }}>{t('랭킹을 불러오는 중…')}</p>}>
           <Leaderboards />
         </Suspense>
       </main>

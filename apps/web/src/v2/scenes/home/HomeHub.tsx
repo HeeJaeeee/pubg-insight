@@ -37,7 +37,7 @@ export function HomeHub({ leaderboard, compareHref }: HomeHubProps) {
     const t = useTranslations();
   if (!leaderboard && !compareHref) return null;
   return (
-    <section className={styles.hub} aria-label={t('리더보드와 플레이어 비교')} data-v2-enter>
+    <section className={styles.hub} aria-label={t('랭킹과 플레이어 비교')} data-v2-enter>
       {leaderboard ? <LeaderboardPreview {...leaderboard} /> : null}
       {compareHref ? <CompareEntry compareHref={compareHref} /> : null}
     </section>
@@ -53,22 +53,22 @@ function LeaderboardPreview({ data, shard, href, playerHref }: HomeLeaderboard) 
       <header className={styles.head}>
         <div>
           <h2 id="v2-home-lb" className={styles.title}>
-            {t("리더보드 TOP")}{" "}{TOP}
+            {t("랭킹 TOP")}{" "}{TOP}
           </h2>
           <p className={styles.sub}>
             {leaderboardRegionLabel(shard, t)}
           </p>
         </div>
         <Link href={href} className={styles.more}>
-          {t("전체 리더보드 →")}</Link>
+          {t("전체 랭킹 →")}</Link>
       </header>
       {data === undefined ? (
         <p className={styles.note} aria-busy="true">
-          {t('리더보드를 불러오는 중…')}</p>
+          {t('랭킹을 불러오는 중…')}</p>
       ) : data === null ? (
-        <p className={styles.note}>{t('리더보드를 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.')}</p>
+        <p className={styles.note}>{t('랭킹을 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.')}</p>
       ) : top.length === 0 ? (
-        <p className={styles.note}>{t('이 지역에는 이번 시즌 랭크 리더보드가 없습니다.')}</p>
+        <p className={styles.note}>{t('이 지역에는 이번 시즌 랭킹이 없습니다.')}</p>
       ) : (
         <ol className={styles.board}>
           {top.map((e) => {

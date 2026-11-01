@@ -62,7 +62,7 @@ export function termsOfService(op: LegalOperator, locale = "ko"): LegalDocumentM
             kind: "list",
             ordered: true,
             items: [
-              "서비스는 KRAFTON이 제공하는 PUBG 공식 개발자 API의 데이터를 바탕으로 플레이어 전적, 경기 기록, 무기·파츠 분석, 교전·2D 리플레이, 리더보드, 플레이어 비교를 제공합니다.",
+              "서비스는 KRAFTON이 제공하는 PUBG 공식 개발자 API의 데이터를 바탕으로 플레이어 전적, 경기 기록, 무기·파츠 분석, 교전·2D 리플레이, 랭킹, 플레이어 비교를 제공합니다.",
               "회원은 추가로 즐겨찾기, 최근 검색, 기본 플레이어, 비교 저장 기능을 이용할 수 있습니다.",
               "서비스는 무료로 제공되며, 운영자는 이용자에게 요금을 청구하지 않습니다.",
             ],

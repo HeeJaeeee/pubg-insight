@@ -42,7 +42,7 @@ describe("localized home data hydration", () => {
 
 function CopyProbe() {
   const t = useTranslations();
-  return <p>{t("리더보드를 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.")}</p>;
+  return <p>{t("랭킹을 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.")}</p>;
 }
 
 describe("source-copy translation catalogs", () => {
