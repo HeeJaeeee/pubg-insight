@@ -67,6 +67,9 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
 
   return (
     <div ref={scope} className={styles.scene}>
+      <div className="v2-reveal" data-shown={Boolean(notice?.item) || undefined} aria-hidden={!notice?.item}>
+        <div>{notice ? <NoticeStrip notice={notice.item} href={notice.href} /> : null}</div>
+      </div>
       <section className={styles.lobby} aria-labelledby="v2-home-title">
         <div className={styles.copy}>
           <h1 id="v2-home-title" className={styles.title} data-v2-enter>
@@ -159,16 +162,13 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
         </ul>
       </section>
 
-      <div className="v2-reveal" data-shown={Boolean(notice?.item) || undefined} aria-hidden={!notice?.item}>
-        <div>{notice ? <NoticeStrip notice={notice.item} href={notice.href} /> : null}</div>
-      </div>
-      <div className="v2-reveal" data-shown={Boolean(patchNote?.item) || undefined} aria-hidden={!patchNote?.item}>
-        <div>{patchNote ? <PatchNoteStrip note={patchNote.item} href={patchNote.href} /> : null}</div>
-      </div>
       <div className="v2-reveal" data-shown={Boolean(weaponAlerts?.items.length) || undefined} aria-hidden={!weaponAlerts?.items.length}>
         <div>{weaponAlerts?.items.length ? <WeaponPatchAlertStrip alerts={weaponAlerts.items} href={weaponAlerts.href} /> : null}</div>
       </div>
 
+      <div className="v2-reveal" data-shown={Boolean(patchNote?.item) || undefined} aria-hidden={!patchNote?.item}>
+        <div>{patchNote ? <PatchNoteStrip note={patchNote.item} href={patchNote.href} /> : null}</div>
+      </div>
       <HomeHub leaderboard={leaderboard} compareHref={compareHref} />
     </div>
   );

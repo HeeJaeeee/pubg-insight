@@ -1,7 +1,7 @@
-task_id: member-features-123
+task_id: home-strip-order
 issued_by: user
 issued_at: 2026-11-01
-scope: Member-only features approved by the user 2026-11-01: (1) auto match archive for default player and favourites, (2) weapon patch alert, (3) rank/tier history graph; release together with the scrollbar gutter fix. Plan docs/plans/2026-11-01-member-features.md. Authorization: implement, commit, deploy (backend with additive migration + web), push.
+scope: Home strip order: notice at the very top under the top bar, 내 무기 above 패치. User 2026-11-01. Deploy/push not requested.
 authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
 required_docs:
   - AGENTS.md

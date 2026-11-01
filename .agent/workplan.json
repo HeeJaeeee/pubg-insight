@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "member-features-123",
-  "current_step_id": "mf-timer",
+  "current_task_id": "home-strip-order",
+  "current_step_id": "hso-order",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1121,6 +1121,19 @@
         }
       ],
       "blocker": "the auto-mode classifier refused installing the systemd archive timer and running the first sweep on the host; the user must run the commands in docs/quality/RELEASE_RUNBOOK.md (Member archive sweep) or allow them"
+    },
+    {
+      "id": "home-strip-order",
+      "title": "Home: notice first under the top bar; 내 무기 above 패치",
+      "status": "done",
+      "steps": [
+        {
+          "id": "hso-order",
+          "title": "Reorder strips and grid rows",
+          "status": "done",
+          "evidence": "notice slot first in .scene (rows auto | 1fr | auto), weapon alert before patch strip; tsc clean, tests/v2 173 pass; not seen in a browser, not deployed"
+        }
+      ]
     }
   ]
 }
