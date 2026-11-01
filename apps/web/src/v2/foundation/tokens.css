@@ -130,6 +130,33 @@
   }
 }
 
+/*
+ * Reveal slot: content that arrives after first paint (fetched strips, shortcuts, status lines) opens from 0 to its
+ * height (grid 0fr -> 1fr) instead of popping in and shoving what is below it. The slot stays mounted; set data-shown.
+ */
+.v2-root .v2-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 420ms var(--v2-ease-out), opacity 320ms var(--v2-ease-out);
+}
+.v2-root .v2-reveal[data-shown] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.v2-root .v2-reveal > * {
+  min-height: 0;
+  overflow: hidden;
+  /* room for outlines and rings the clip would cut */
+  padding: 3px;
+  margin: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-root .v2-reveal {
+    transition: none;
+  }
+}
+
 /* Official news-image crops (opaque in-game scenes, not transparent renders): framed so they read as photos. */
 .v2-root img[src*="/assets/v2/news-art/"] {
   border-radius: var(--v2-radius-1);

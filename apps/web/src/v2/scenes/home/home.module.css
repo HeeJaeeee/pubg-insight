@@ -22,6 +22,19 @@
   max-width: 560px;
 }
 
+/* empty slot must not leave the copy grid's row gap behind; the gap opens with the shortcuts */
+.shortcutSlot {
+  transition: grid-template-rows 420ms var(--v2-ease-out), opacity 320ms var(--v2-ease-out), margin-top 420ms var(--v2-ease-out);
+}
+.shortcutSlot:not([data-shown]) {
+  margin-top: calc(-1 * var(--v2-s6));
+}
+@media (prefers-reduced-motion: reduce) {
+  .shortcutSlot {
+    transition: none;
+  }
+}
+
 .title {
   margin: 0;
   font-family: var(--v2-font-display);

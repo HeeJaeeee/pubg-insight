@@ -210,7 +210,7 @@ export function PatchNoteStrip({ note, href }: { note: PatchNote | null | undefi
   if (!note) return null;
   const counts = (["buff", "nerf"] as const).map((d) => [d, note.changes.filter((c) => c.direction === d).length] as const);
   return (
-    <aside className={base.strip} aria-label={t("최신 패치노트")} data-v2-enter>
+    <aside className={base.strip} aria-label={t("최신 패치노트")}>
       <span className={base.stripTag}>{t("패치")}</span>
       <Link href={href} className={base.stripLink}>
         {t("업데이트 {v0}", { v0: note.version })}

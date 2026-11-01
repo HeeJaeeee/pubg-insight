@@ -921,6 +921,31 @@
           "evidence": ".agent/evidence/2026-11-01-home-polish-4.md"
         }
       ]
+    },
+    {
+      "id": "home-polish-5",
+      "title": "Smooth reveal for late-arriving blocks (remaining loading-screen candidates)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "hp5-reveal",
+          "title": "Shared .v2-reveal slot (grid 0fr->1fr): Home notice/patch strips, signed-in shortcuts, Identity sync line",
+          "status": "done",
+          "evidence": "tsc clean, tests/v2 167 pass (late-entrance test now asserts the slot); asset-cache-policy test cannot load SWC on this PC (pre-existing)"
+        },
+        {
+          "id": "hp5-details",
+          "title": "details open/close glide via ::details-content (progressive)",
+          "status": "done",
+          "evidence": "@supports selector(::details-content) in notices.module.css"
+        },
+        {
+          "id": "hp5-map",
+          "title": "Map layer switch fades cells, legend swatch colour transition",
+          "status": "done",
+          "evidence": "keyed <g> + cellsIn animation"
+        }
+      ]
     }
   ]
 }

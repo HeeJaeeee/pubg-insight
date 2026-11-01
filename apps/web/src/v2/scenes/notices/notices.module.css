@@ -48,6 +48,25 @@
   background: var(--v2-steel-1);
   box-shadow: 0 0 0 1px var(--v2-edge);
 }
+/* details open/close glides (progressive: browsers without ::details-content just toggle) */
+@supports selector(::details-content) {
+  .item {
+    interpolate-size: allow-keywords;
+  }
+  .item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 280ms var(--v2-ease-out), content-visibility 280ms allow-discrete;
+  }
+  .item[open]::details-content {
+    block-size: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .item::details-content {
+      transition: none;
+    }
+  }
+}
 .item summary {
   display: flex;
   flex-wrap: wrap;

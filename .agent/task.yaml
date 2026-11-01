@@ -1,7 +1,7 @@
-task_id: home-polish-4
+task_id: home-polish-5
 issued_by: user
 issued_at: 2026-11-01
-scope: Notice/patch-note list gaps; loading screen smooth layout reveal; Crystal/Survivor insignia sharpness; platform avatar feasibility (report only).
+scope: Smooth reveal for late-arriving blocks (strips, shortcuts, sync line, details, map layer). User 2026-11-01 authorized implement, commit, deploy, push.
 authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
 required_docs:
   - AGENTS.md

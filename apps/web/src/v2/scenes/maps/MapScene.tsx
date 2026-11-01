@@ -86,7 +86,7 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
                 </clipPath>
               </defs>
               <MapTiles stem={map.stem} base={map.art.src} box={viewport.box} widthPx={viewport.widthPx} className={styles.art} />
-              <g clipPath={`url(#${clipId})`} data-layer={layer}>
+              <g key={layer} clipPath={`url(#${clipId})`} data-layer={layer} className={styles.cells}>
                 {cells.map((c) => (
                   <rect key={`${c.x}:${c.y}`} x={c.x} y={c.y} width={c.size} height={c.size} className={styles.cell} data-step={densityStep(c.n, max)}>
                     <title>{`${layerLabel} ${fmt.int(c.n)}`}</title>

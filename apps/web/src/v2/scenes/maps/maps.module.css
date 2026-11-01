@@ -92,6 +92,20 @@
   cursor: default;
 }
 
+/* switching layer: the new cells fade in over the map instead of swapping at once */
+.cells {
+  animation: cellsIn 320ms var(--v2-ease-out) both;
+}
+@keyframes cellsIn {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cells {
+    animation: none;
+  }
+}
 /* density cells: one hue per layer, more = more opaque (legend lists the step thresholds) */
 .cell {
   fill: var(--v2-signal);
@@ -148,6 +162,7 @@ g[data-layer="deaths"] .cell {
   height: 16px;
   background: var(--v2-signal);
   box-shadow: 0 0 0 1px var(--v2-edge-strong);
+  transition: background-color 240ms var(--v2-ease-out);
 }
 .legend[data-layer="deaths"] .swatch {
   background: var(--v2-danger);

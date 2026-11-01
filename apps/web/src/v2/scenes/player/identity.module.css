@@ -65,6 +65,10 @@
 }
 
 /* Collection status: text colour carries the state (yellow still arriving, green complete, red failed). */
+.syncSlot:not([data-shown]) {
+  /* an empty slot must not add a flex gap */
+  margin-inline-start: calc(-1 * var(--v2-s4));
+}
 .sync {
   display: grid;
   gap: 2px;

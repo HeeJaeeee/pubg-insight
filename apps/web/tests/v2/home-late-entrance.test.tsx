@@ -13,7 +13,7 @@ vi.mock("@/i18n/navigation", () => ({ Link: (p: React.ComponentProps<"a">) => <a
 afterEach(cleanup);
 
 describe("Home entrance for late blocks", () => {
-  it("reveals the shortcuts that arrive after the first render (signed-in user)", () => {
+  it("opens the shortcut slot when shortcuts arrive after the first render (signed-in user)", () => {
     const ui = (shortcuts: { label: string; href: string; kind: "default" | "favorite" | "recent" }[]) => (
       <NextIntlProvider locale="ko" messages={ko}>
         <HomeScene searchHref={() => "/"} shortcuts={shortcuts} />
@@ -22,9 +22,12 @@ describe("Home entrance for late blocks", () => {
     const { rerender, container } = render(ui([]));
     expect(container.querySelector("ul[aria-label]")).toBeNull();
     rerender(ui([{ label: "Me", href: "/p/me", kind: "default" }]));
-    const list = container.querySelector<HTMLElement>('ul[data-v2-enter]')!;
+    const list = container.querySelector<HTMLElement>("ul[aria-label]")!;
     expect(list).toBeTruthy();
-    // without the hook re-running for it, the pre-entrance CSS would keep it at opacity 0 forever
-    expect(list.hasAttribute("data-v2-entered")).toBe(true);
+    // the slot opens (CSS grid 0fr -> 1fr) and is no longer hidden from assistive tech; it needs no entrance hook
+    const slot = list.closest<HTMLElement>(".v2-reveal")!;
+    expect(slot.hasAttribute("data-shown")).toBe(true);
+    expect(slot.getAttribute("aria-hidden")).toBe("false");
+    expect(list.hasAttribute("data-v2-enter")).toBe(false);
   });
 });

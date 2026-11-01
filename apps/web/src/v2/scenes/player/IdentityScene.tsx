@@ -133,7 +133,9 @@ export function IdentityScene({ playerName, platform, model, sync, actions, sele
       <div className={styles.identity}>
         <div className={styles.meta} data-v2-enter>
           <PlatformBadge platform={platform} />
-          {sync ? <SyncLine tone={sync} /> : null}
+          <div className={`v2-reveal ${styles.syncSlot}`} data-shown={sync ? "" : undefined} aria-hidden={!sync}>
+            <div>{sync ? <SyncLine tone={sync} /> : null}</div>
+          </div>
         </div>
         <h1 id="v2-identity-name" className={styles.name} data-size={nameSize} data-v2-enter>
           {playerName}

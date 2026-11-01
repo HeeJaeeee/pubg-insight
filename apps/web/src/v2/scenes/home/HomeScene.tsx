@@ -103,8 +103,10 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
             </p>
           ) : null}
 
+          <div className={`v2-reveal ${styles.shortcutSlot}`} data-shown={shortcuts.length > 0 || undefined} aria-hidden={shortcuts.length === 0}>
+            <div>
           {shortcuts.length > 0 ? (
-            <ul className={styles.shortcuts} aria-label={t('빠른 이동')} data-v2-enter>
+            <ul className={styles.shortcuts} aria-label={t('빠른 이동')}>
               {shortcuts.slice(0, 5).map((s) => (
                 <li key={`${s.kind}-${s.href}`}>
                   <Link href={s.href}>
@@ -115,6 +117,8 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
               ))}
             </ul>
           ) : null}
+            </div>
+          </div>
         </div>
 
         <div className={styles.subject} data-v2-enter>
@@ -153,8 +157,12 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
         </ul>
       </section>
 
-      {notice ? <NoticeStrip notice={notice.item} href={notice.href} /> : null}
-      {patchNote ? <PatchNoteStrip note={patchNote.item} href={patchNote.href} /> : null}
+      <div className="v2-reveal" data-shown={Boolean(notice) || undefined} aria-hidden={!notice}>
+        <div>{notice ? <NoticeStrip notice={notice.item} href={notice.href} /> : null}</div>
+      </div>
+      <div className="v2-reveal" data-shown={Boolean(patchNote) || undefined} aria-hidden={!patchNote}>
+        <div>{patchNote ? <PatchNoteStrip note={patchNote.item} href={patchNote.href} /> : null}</div>
+      </div>
 
       <HomeHub leaderboard={leaderboard} compareHref={compareHref} />
     </div>

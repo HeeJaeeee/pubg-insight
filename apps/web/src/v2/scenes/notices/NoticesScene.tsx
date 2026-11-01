@@ -54,7 +54,7 @@ export function NoticeStrip({ notice, href }: { notice: Notice | null | undefine
   const locale = useLocale();
   if (!notice) return null;
   return (
-    <aside className={styles.strip} aria-label={t('최신 공지사항')} data-v2-enter>
+    <aside className={styles.strip} aria-label={t('최신 공지사항')}>
       <span className={styles.stripTag}>{t("공지")}</span>
       <Link href={href} className={styles.stripLink}>
         {t(notice.title)}
