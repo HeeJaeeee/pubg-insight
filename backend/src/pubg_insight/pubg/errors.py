@@ -36,6 +36,10 @@ class PubgPermanentError(PubgError):
     """Raised on non-retryable 4xx client errors other than 401/404/429."""
 
 
+class PubgPrivacyProtectedError(PubgPermanentError):
+    """Upstream knows the player but hides the account (no id, no matches): `isPrivacyProtected` is set."""
+
+
 class PubgNormalizationError(PubgPermanentError):
     """Raised when upstream JSON document is missing required identity fields or malformed."""
 

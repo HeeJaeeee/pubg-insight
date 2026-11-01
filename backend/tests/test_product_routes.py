@@ -9,7 +9,7 @@ from pubg_insight.api.app import app
 from pubg_insight.api.contract import PlayerSummaryResponse
 from pubg_insight.api.dependencies import get_product_service
 from pubg_insight.pubg.errors import PubgValidationError
-from pubg_insight.services.product import PlayerNotFoundError, ProductService
+from pubg_insight.services.product import PlayerNotFoundError, PlayerPrivacyProtectedError, ProductService
 
 
 @pytest.fixture
@@ -54,6 +54,15 @@ class TestPlayerSummaryRoute:
         assert response.status_code == 404
         data = response.json()
         assert data["detail"]["code"] == "PLAYER_NOT_FOUND"
+
+    def test_privacy_protected_player_is_403_not_500(self, client: TestClient, mock_service: MagicMock) -> None:
+        mock_service.resolve_player.side_effect = PlayerPrivacyProtectedError("hidden")
+        mock_service.recent_matches.side_effect = PlayerPrivacyProtectedError("hidden")
+
+        for path in ("/api/v1/players/steam/Hidden", "/api/v1/players/steam/Hidden/matches"):
+            response = client.get(path)
+            assert response.status_code == 403, path
+            assert response.json()["detail"]["code"] == "PLAYER_PRIVACY_PROTECTED"
 
     def test_get_player_summary_invalid_platform(self, client: TestClient, mock_service: MagicMock) -> None:
         mock_service.resolve_player.side_effect = PubgValidationError("Invalid platform")

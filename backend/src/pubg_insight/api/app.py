@@ -23,6 +23,7 @@ from pubg_insight.api.patch_note_routes import public_router as patch_note_publi
 from pubg_insight.api.pubg_usage_routes import admin_usage_router
 from pubg_insight.api.routes import router as product_router
 from pubg_insight.observability import emit_event, new_request_id
+from pubg_insight.services.product import PlayerPrivacyProtectedError
 from pubg_insight.security import (
     AbuseControlUnavailable,
     ApiAdmissionLimiter,
@@ -181,6 +182,16 @@ async def apply_api_cache_policy(
         _PUBLIC_PRODUCT_CACHE_CONTROL if is_cacheable else "no-store"
     )
     return response
+
+
+@app.exception_handler(PlayerPrivacyProtectedError)
+async def _player_privacy_protected(_request: Request, exc: PlayerPrivacyProtectedError) -> JSONResponse:
+    """Every player route shares this answer: the account exists but PUBG hides it (not a 500, not a 404)."""
+    return JSONResponse(
+        status_code=status.HTTP_403_FORBIDDEN,
+        content={"detail": {"code": "PLAYER_PRIVACY_PROTECTED", "message": str(exc)}},
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 app.include_router(product_router)

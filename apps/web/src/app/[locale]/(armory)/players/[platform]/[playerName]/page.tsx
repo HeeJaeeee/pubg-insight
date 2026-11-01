@@ -178,6 +178,7 @@ type ApiError = { status?: number; detail?: { code?: string; message?: string; r
 function errorCopy(err: unknown): string {
   const e = err as ApiError | null;
   const code = e?.detail?.code;
+  if (code === "PLAYER_PRIVACY_PROTECTED") return "이 플레이어는 PUBG 개인정보 보호 설정으로 전적이 공개되지 않습니다.";
   if (code === "PLAYER_NOT_FOUND" || e?.status === 404) return "플레이어를 찾을 수 없습니다. 플랫폼과 닉네임을 확인하세요.";
   if (code === "RATE_LIMITED" || e?.status === 429) {
     const wait = e?.detail?.retry_after;
@@ -266,7 +267,7 @@ export default function V2PlayerPage() {
         <main id="main-content" style={{ padding: "96px var(--v2-gutter)", display: "grid", gap: 16, maxWidth: 720 }}>
           <h1 style={{ margin: 0, fontSize: 40 }}>{playerName}</h1>
           <p role="alert" style={{ margin: 0, color: "var(--v2-ink-2)" }}>
-            {errorCopy(data.player.error)}
+            {t(errorCopy(data.player.error))}
           </p>
           <div>
             <Button variant="primary" onClick={() => data.player.refetch()}>

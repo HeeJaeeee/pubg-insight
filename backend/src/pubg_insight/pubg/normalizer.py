@@ -17,6 +17,7 @@ from pubg_insight.domain.ingestion import (
 from pubg_insight.pubg.errors import (
     PubgNormalizationError,
     PubgNotFoundError,
+    PubgPrivacyProtectedError,
 )
 from pubg_insight.telemetry.combat import parse_combat_telemetry
 from pubg_insight.telemetry.events import parse_telemetry_events
@@ -43,6 +44,10 @@ def normalize_player_document(
 
     account_id = entry.get("id")
     if not isinstance(account_id, str) or not account_id.strip():
+        attrs = entry.get("attributes")
+        if isinstance(attrs, dict) and attrs.get("isPrivacyProtected") is True:
+            # the upstream returns a stub without id and matches for privacy-protected accounts
+            raise PubgPrivacyProtectedError("Player account is privacy protected upstream")
         raise PubgNormalizationError("Player document missing valid 'id'")
 
     attributes = entry.get("attributes")

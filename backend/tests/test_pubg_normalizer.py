@@ -13,7 +13,7 @@ from pubg_insight.domain.ingestion import (
     ParticipantSnapshot,
     PlayerSnapshot,
 )
-from pubg_insight.pubg.errors import PubgNormalizationError
+from pubg_insight.pubg.errors import PubgNormalizationError, PubgPrivacyProtectedError
 from pubg_insight.pubg.normalizer import (
     normalize_match_bundle,
     normalize_match_document,
@@ -57,6 +57,17 @@ def test_normalize_player_bounds_match_ids_to_window() -> None:
     assert len(player.match_ids) == 32
     assert player.match_ids[0] == "match-000"
     assert player.match_ids[31] == "match-031"
+
+
+def test_privacy_protected_stub_without_id_is_its_own_error() -> None:
+    # live shape for a protected account: no id, no matches, isPrivacyProtected set
+    stub = {"data": [{"type": "player", "attributes": {"name": "Hidden", "shardId": "steam", "isPrivacyProtected": True}}]}
+    with pytest.raises(PubgPrivacyProtectedError):
+        normalize_player_document(stub)
+    # without the flag a missing id is still a malformed document
+    stub["data"][0]["attributes"]["isPrivacyProtected"] = False
+    with pytest.raises(PubgNormalizationError):
+        normalize_player_document(stub)
 
 
 def test_normalize_player_malformed_identity_fails() -> None:

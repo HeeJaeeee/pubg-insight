@@ -48,6 +48,7 @@ from pubg_insight.observability import emit_event
 from pubg_insight.pubg.client import LEADERBOARD_SHARDS, PubgClient
 from pubg_insight.pubg.errors import (
     PubgNotFoundError,
+    PubgPrivacyProtectedError,
     PubgTransientError,
     PubgValidationError,
 )
@@ -124,6 +125,10 @@ def _has_real_issues(issues: Any) -> bool:
 def _ranked_payload_predates_tier_fix(payload: dict[str, Any]) -> bool:
     modes = payload.get("game_modes")
     return isinstance(modes, list) and any(isinstance(m, dict) and "sub_tier" not in m for m in modes)
+
+
+class PlayerPrivacyProtectedError(Exception):
+    """The player exists but PUBG hides the account (privacy protection): nothing can be shown."""
 
 
 class PlayerNotFoundError(Exception):
@@ -216,6 +221,10 @@ class ProductService:
                 partial_match_count=0,
                 updated_at=datetime.now(UTC).isoformat(),
             )
+        except PubgPrivacyProtectedError as exc:
+            raise PlayerPrivacyProtectedError(
+                f"Player '{player_name}' is privacy protected on platform '{platform}'"
+            ) from exc
         except PubgNotFoundError as exc:
             raise PlayerNotFoundError(
                 f"Player '{player_name}' not found on platform '{platform}'"
@@ -250,6 +259,10 @@ class ProductService:
                 lambda: self._lookup_player(platform, player_name),
                 lambda: self._repository.load_player_by_name(platform, player_name),
             )
+        except PubgPrivacyProtectedError as exc:
+            raise PlayerPrivacyProtectedError(
+                f"Player '{player_name}' is privacy protected on platform '{platform}'"
+            ) from exc
         except PubgNotFoundError as exc:
             raise PlayerNotFoundError(
                 f"Player '{player_name}' not found on platform '{platform}'"
