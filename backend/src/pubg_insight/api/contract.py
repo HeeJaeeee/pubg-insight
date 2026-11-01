@@ -692,3 +692,34 @@ class PubgLimitOverrideRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     limit_per_minute: int | None = Field(default=None, ge=1, le=100000)
+
+
+class ArchivedPlayerItem(BaseModel):
+    platform: str
+    account_id: str
+    player_name: str
+    kind: Literal["default", "favorite"]
+    archived_matches: int = Field(ge=0, description="Stored matches (ingestion complete)")
+    last_checked_at: str | None = None
+
+
+class ArchiveStatusResponse(BaseModel):
+    items: list[ArchivedPlayerItem] = Field(default_factory=list)
+    favorites_cap: int = Field(ge=0, description="Most favourites the sweep keeps up to date per member")
+
+
+class RankHistoryPoint(BaseModel):
+    date: str
+    game_mode: str
+    rank_point: float | None = None
+    tier: str | None = None
+    sub_tier: str | None = None
+    rounds_played: int | None = None
+
+
+class RankHistoryResponse(BaseModel):
+    platform: str
+    account_id: str
+    player_name: str
+    season_id: str | None = None
+    points: list[RankHistoryPoint] = Field(default_factory=list)

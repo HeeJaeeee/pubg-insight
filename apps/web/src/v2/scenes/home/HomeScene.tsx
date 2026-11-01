@@ -13,7 +13,7 @@ import styles from "@/v2/scenes/home/home.module.css";
 import type { Notice } from "@/api/notices";
 import { NoticeStrip } from "@/v2/scenes/notices/NoticesScene";
 import type { PatchNote } from "@/api/patchNotes";
-import { PatchNoteStrip } from "@/v2/scenes/patchnotes/PatchNotesScene";
+import { PatchNoteStrip, WeaponPatchAlertStrip, type WeaponPatchAlert } from "@/v2/scenes/patchnotes/PatchNotesScene";
 import { useRouter } from "@/i18n/navigation";
 
 export interface HomeShortcut {
@@ -30,6 +30,8 @@ export interface HomeSceneProps extends HomeHubProps {
   notice?: { item: Notice | null | undefined; href: string };
   /** Latest published patch note; shown as a one-line strip. */
   patchNote?: { item: PatchNote | null | undefined; href: string };
+  /** Member-only: the member's most used weapons that a recent patch changed. */
+  weaponAlerts?: { items: readonly WeaponPatchAlert[]; href: (newsId: string) => string };
   /** Collected matches per lobby map key (tile caption); a missing map just shows no count. */
   mapMatches?: Readonly<Record<string, number>>;
 }
@@ -40,7 +42,7 @@ const SHORTCUT_LABEL: Record<HomeShortcut["kind"], string> = {
   recent: "최근",
 };
 
-export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref, notice, patchNote, mapMatches }: HomeSceneProps) {
+export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref, notice, patchNote, weaponAlerts, mapMatches }: HomeSceneProps) {
     const t = useTranslations();
   const router = useRouter();
   const scope = useRef<HTMLDivElement>(null);
@@ -157,11 +159,14 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
         </ul>
       </section>
 
-      <div className="v2-reveal" data-shown={Boolean(notice) || undefined} aria-hidden={!notice}>
+      <div className="v2-reveal" data-shown={Boolean(notice?.item) || undefined} aria-hidden={!notice?.item}>
         <div>{notice ? <NoticeStrip notice={notice.item} href={notice.href} /> : null}</div>
       </div>
-      <div className="v2-reveal" data-shown={Boolean(patchNote) || undefined} aria-hidden={!patchNote}>
+      <div className="v2-reveal" data-shown={Boolean(patchNote?.item) || undefined} aria-hidden={!patchNote?.item}>
         <div>{patchNote ? <PatchNoteStrip note={patchNote.item} href={patchNote.href} /> : null}</div>
+      </div>
+      <div className="v2-reveal" data-shown={Boolean(weaponAlerts?.items.length) || undefined} aria-hidden={!weaponAlerts?.items.length}>
+        <div>{weaponAlerts?.items.length ? <WeaponPatchAlertStrip alerts={weaponAlerts.items} href={weaponAlerts.href} /> : null}</div>
       </div>
 
       <HomeHub leaderboard={leaderboard} compareHref={compareHref} />

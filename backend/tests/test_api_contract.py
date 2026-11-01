@@ -34,6 +34,8 @@ EXPECTED_ENDPOINTS = {
     ("/api/v1/me/preferences", "GET"),
     ("/api/v1/me/favorites", "GET"),
     ("/api/v1/me/history", "GET"),
+    ("/api/v1/me/archive", "GET"),
+    ("/api/v1/me/rank-history", "GET"),
     ("/api/v1/me/comparisons", "GET"),
     ("/api/v1/notices", "GET"),
     ("/api/v1/maps", "GET"),

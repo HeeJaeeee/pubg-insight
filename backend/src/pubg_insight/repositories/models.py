@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
     JSON,
     BigInteger,
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Float,
     ForeignKeyConstraint,
@@ -469,3 +470,30 @@ class PatchNoteModel(Base):
     reviewed_by: Mapped[str | None] = mapped_column(String(64), nullable=True)
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class RankSnapshotModel(Base):
+    """One ranked reading per player, season, mode and day, written by the member archive sweep."""
+
+    __tablename__ = "rank_snapshots"
+    __table_args__ = (
+        PrimaryKeyConstraint("platform", "account_id", "season_id", "game_mode", "snapshot_date"),
+        ForeignKeyConstraint(
+            ["platform", "account_id"],
+            ["app.players.platform", "app.players.account_id"],
+            ondelete="CASCADE",
+        ),
+        {"schema": "app"},
+    )
+
+    platform: Mapped[str] = mapped_column(String(32), primary_key=True)
+    account_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    season_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    game_mode: Mapped[str] = mapped_column(String(32), primary_key=True)
+    snapshot_date: Mapped[date] = mapped_column(Date, primary_key=True)
+    rank_point: Mapped[float | None] = mapped_column(Float, nullable=True)
+    tier: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    sub_tier: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    rounds_played: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    wins: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

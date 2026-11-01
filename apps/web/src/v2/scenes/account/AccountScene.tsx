@@ -20,6 +20,7 @@ import { ProviderLogo, type OAuthProvider } from "@/ui/auth/ProviderLogo";
 import { playerPath, V2_ROUTES } from "@/v2/data/paths";
 import { Button, Label } from "@/v2/foundation/primitives";
 import { platformOption } from "@/v2/shell/platforms";
+import { ArchiveBlock, RankHistoryBlock } from "@/v2/scenes/account/MemberArchive";
 import styles from "@/v2/scenes/account/account.module.css";
 import { fetchPlayerSummary } from "@/api/product";
 import { PlatformSelect } from "@/v2/shell/PlatformSelect";
@@ -95,6 +96,8 @@ function PasswordInput({ label, value, onChange, autoComplete = "current-passwor
 const SECTIONS = [
   ["profile", "프로필"],
   ["players", "내 플레이어"],
+  ["archive", "경기 자동 보관"],
+  ["rank", "랭크 변화"],
   ["comparisons", "저장한 비교"],
   ["security", "보안"],
   ["connections", "로그인 연결"],
@@ -431,6 +434,9 @@ export function AccountScene() {
               )}
             </div>
           </Block>
+
+          <ArchiveBlock enabled={signedIn} />
+          <RankHistoryBlock enabled={signedIn} />
 
           {/* ----------------------------------------------------------- comparisons */}
           <Block id="comparisons" eyebrow="Saved" title={t('저장한 비교')}>

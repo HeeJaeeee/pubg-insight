@@ -1382,6 +1382,138 @@
         }
       }
     },
+    "/api/v1/me/archive": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Archive Status",
+        "description": "Players the member archive keeps up to date (default player + newest favourites).",
+        "operationId": "archive_status_api_v1_me_archive_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArchiveStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/rank-history": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Rank History",
+        "description": "Daily ranked snapshots of a player the member tracks (only tracked players have history).",
+        "operationId": "rank_history_api_v1_me_rank_history_get",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 32,
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "account_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "title": "Account Id"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 365,
+              "minimum": 7,
+              "default": 120,
+              "title": "Days"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RankHistoryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/comparisons": {
       "get": {
         "tags": [
@@ -2345,6 +2477,78 @@
         ],
         "title": "AnalysisProvenance",
         "type": "object"
+      },
+      "ArchiveStatusResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ArchivedPlayerItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "favorites_cap": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Favorites Cap",
+            "description": "Most favourites the sweep keeps up to date per member"
+          }
+        },
+        "type": "object",
+        "required": [
+          "favorites_cap"
+        ],
+        "title": "ArchiveStatusResponse"
+      },
+      "ArchivedPlayerItem": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "default",
+              "favorite"
+            ],
+            "title": "Kind"
+          },
+          "archived_matches": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Archived Matches",
+            "description": "Stored matches (ingestion complete)"
+          },
+          "last_checked_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Checked At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id",
+          "player_name",
+          "kind",
+          "archived_matches"
+        ],
+        "title": "ArchivedPlayerItem"
       },
       "AttachmentAnalytics": {
         "properties": {
@@ -4607,6 +4811,109 @@
         ],
         "title": "PubgUsageResponse",
         "description": "Administrator view of the shared PUBG request budget."
+      },
+      "RankHistoryPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "game_mode": {
+            "type": "string",
+            "title": "Game Mode"
+          },
+          "rank_point": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank Point"
+          },
+          "tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier"
+          },
+          "sub_tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sub Tier"
+          },
+          "rounds_played": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rounds Played"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "game_mode"
+        ],
+        "title": "RankHistoryPoint"
+      },
+      "RankHistoryResponse": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "player_name": {
+            "type": "string",
+            "title": "Player Name"
+          },
+          "season_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Season Id"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/RankHistoryPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "account_id",
+          "player_name"
+        ],
+        "title": "RankHistoryResponse"
       },
       "RankedGameModeSummary": {
         "properties": {

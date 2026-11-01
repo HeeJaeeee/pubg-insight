@@ -341,6 +341,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Archive Status
+         * @description Players the member archive keeps up to date (default player + newest favourites).
+         */
+        get: operations["archive_status_api_v1_me_archive_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/rank-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Rank History
+         * @description Daily ranked snapshots of a player the member tracks (only tracked players have history).
+         */
+        get: operations["rank_history_api_v1_me_rank_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/comparisons": {
         parameters: {
             query?: never;
@@ -629,6 +669,37 @@ export interface components {
             parser_version: string;
             /** Metric Definition Version */
             metric_definition_version: string;
+        };
+        /** ArchiveStatusResponse */
+        ArchiveStatusResponse: {
+            /** Items */
+            items?: components["schemas"]["ArchivedPlayerItem"][];
+            /**
+             * Favorites Cap
+             * @description Most favourites the sweep keeps up to date per member
+             */
+            favorites_cap: number;
+        };
+        /** ArchivedPlayerItem */
+        ArchivedPlayerItem: {
+            /** Platform */
+            platform: string;
+            /** Account Id */
+            account_id: string;
+            /** Player Name */
+            player_name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "default" | "favorite";
+            /**
+             * Archived Matches
+             * @description Stored matches (ingestion complete)
+             */
+            archived_matches: number;
+            /** Last Checked At */
+            last_checked_at?: string | null;
         };
         /** AttachmentAnalytics */
         AttachmentAnalytics: {
@@ -1365,6 +1436,34 @@ export interface components {
              * @description Last 24 UTC hours, oldest first
              */
             hourly?: components["schemas"]["PubgUsageHour"][];
+        };
+        /** RankHistoryPoint */
+        RankHistoryPoint: {
+            /** Date */
+            date: string;
+            /** Game Mode */
+            game_mode: string;
+            /** Rank Point */
+            rank_point?: number | null;
+            /** Tier */
+            tier?: string | null;
+            /** Sub Tier */
+            sub_tier?: string | null;
+            /** Rounds Played */
+            rounds_played?: number | null;
+        };
+        /** RankHistoryResponse */
+        RankHistoryResponse: {
+            /** Platform */
+            platform: string;
+            /** Account Id */
+            account_id: string;
+            /** Player Name */
+            player_name: string;
+            /** Season Id */
+            season_id?: string | null;
+            /** Points */
+            points?: components["schemas"]["RankHistoryPoint"][];
         };
         /** RankedGameModeSummary */
         RankedGameModeSummary: {
@@ -2550,6 +2649,72 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AccountOperationStatus"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    archive_status_api_v1_me_archive_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ArchiveStatusResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rank_history_api_v1_me_rank_history_get: {
+        parameters: {
+            query: {
+                platform: string;
+                account_id: string;
+                days?: number;
+            };
+            header?: {
+                Authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RankHistoryResponse"];
                 };
             };
             /** @description Validation Error */

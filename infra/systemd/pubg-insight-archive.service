@@ -1,0 +1,10 @@
+[Unit]
+Description=PUBG Insight member archive sweep (docs/plans/2026-11-01-member-features.md)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/bin/docker exec pubg-insight-worker-1 /app/.venv/bin/python -m pubg_insight.archive.sweep

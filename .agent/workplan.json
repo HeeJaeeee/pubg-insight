@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "member-features-123",
+  "current_step_id": "mf-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1063,6 +1063,54 @@
           "title": "Member-feature candidates",
           "status": "done",
           "evidence": "docs/plans/2026-11-01-member-features.md (advisor-reviewed, nothing built; user picks)"
+        }
+      ]
+    },
+    {
+      "id": "member-features-123",
+      "title": "Member features: auto match archive, weapon patch alert, rank history graph (+ scrollbar fix release)",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "mf-backend",
+          "title": "Migration 0010 rank_snapshots, services/archive.py (tracked players, snapshots, history, status), sweep job + systemd timer, /me/archive and /me/rank-history routes, tests",
+          "status": "done",
+          "evidence": "migration 20261101_0010 (offline SQL renders), archive/store.py + sweep.py (two passes), routes /me/archive + /me/rank-history, systemd archive timer/service, tests test_member_archive.py (4) + endpoint inventory; 62+41+19 backend tests pass; DB-backed suites cannot run here (no Postgres/Docker)"
+        },
+        {
+          "id": "mf-contract",
+          "title": "Regenerate OpenAPI contract + web types",
+          "status": "done",
+          "evidence": "generate-contract run; verify-contract 3/3"
+        },
+        {
+          "id": "mf-web-account",
+          "title": "Account page: 경기 자동 보관 status block + 랭크 변화 graph",
+          "status": "done",
+          "evidence": "MemberArchive.tsx (ArchiveBlock, RankChart, RankHistoryBlock) wired into AccountScene"
+        },
+        {
+          "id": "mf-web-patch",
+          "title": "Home: 주무기 패치 알림 for members (default player's weapons x latest patch changes)",
+          "status": "done",
+          "evidence": "weaponPatchAlerts + WeaponPatchAlertStrip on Home for members"
+        },
+        {
+          "id": "mf-privacy",
+          "title": "Privacy policy + i18n for the new member data",
+          "status": "done",
+          "evidence": "advisor: editing legal text in place contradicts the policy's own notice rules; rows reverted, question left to the operator (existing public-data row already covers stored matches and rank statistics)"
+        },
+        {
+          "id": "mf-gates",
+          "title": "tsc, vitest, pytest, verify-contract; commit",
+          "status": "done",
+          "evidence": "tsc clean; tests/v2 173 pass; full web vitest 629 pass (asset-cache-policy cannot load SWC here)"
+        },
+        {
+          "id": "mf-release",
+          "title": "Backend (migration) + web release with the scrollbar fix, push",
+          "status": "in_progress"
         }
       ]
     }

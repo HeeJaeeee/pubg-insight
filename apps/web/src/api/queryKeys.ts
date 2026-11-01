@@ -47,5 +47,7 @@ export const accountQueryKeys = {
   favorites: () => [...accountQueryKeys.all, "favorites"] as const,
   history: () => [...accountQueryKeys.all, "history"] as const,
   comparisons: () => [...accountQueryKeys.all, "comparisons"] as const,
+  archive: () => [...accountQueryKeys.all, "archive"] as const,
+  rankHistory: (platform: string, accountId: string) => [...accountQueryKeys.all, "rank-history", platform, accountId] as const,
 };
 

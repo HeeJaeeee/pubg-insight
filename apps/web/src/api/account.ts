@@ -14,6 +14,10 @@ export type RecentPlayerSearch = components["schemas"]["RecentPlayerSearchItem"]
 export type RecentPlayerSearches = components["schemas"]["RecentPlayerSearchesResponse"];
 export type RecordSearchPayload = components["schemas"]["RecordSearchRequest"];
 export type AccountOperationStatus = components["schemas"]["AccountOperationStatus"];
+export type ArchiveStatus = components["schemas"]["ArchiveStatusResponse"];
+export type ArchivedPlayer = components["schemas"]["ArchivedPlayerItem"];
+export type RankHistory = components["schemas"]["RankHistoryResponse"];
+export type RankHistoryPoint = components["schemas"]["RankHistoryPoint"];
 
 export async function getPreferences(): Promise<AccountPreferences> {
   return withServiceToken(async (token) => {
@@ -206,6 +210,52 @@ export function historyQueryOptions(options?: { enabled?: boolean }) {
   return queryOptions({
     queryKey: accountQueryKeys.history(),
     queryFn: () => getHistory(),
+    enabled: options?.enabled,
+  });
+}
+
+
+async function getArchiveStatus(): Promise<ArchiveStatus> {
+  return withServiceToken(async (token) => {
+    const { data, error, response } = await apiClient.GET("/api/v1/me/archive", {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (error || !data) {
+      const err = new Error("Failed to fetch archive status");
+      (err as any).status = response?.status;
+      throw err;
+    }
+    return data;
+  });
+}
+
+async function getRankHistory(platform: string, accountId: string): Promise<RankHistory> {
+  return withServiceToken(async (token) => {
+    const { data, error, response } = await apiClient.GET("/api/v1/me/rank-history", {
+      headers: { Authorization: `Bearer ${token}` },
+      params: { query: { platform, account_id: accountId } },
+    });
+    if (error || !data) {
+      const err = new Error("Failed to fetch rank history");
+      (err as any).status = response?.status;
+      throw err;
+    }
+    return data;
+  });
+}
+
+export function archiveQueryOptions(options?: { enabled?: boolean }) {
+  return queryOptions({
+    queryKey: accountQueryKeys.archive(),
+    queryFn: () => getArchiveStatus(),
+    enabled: options?.enabled,
+  });
+}
+
+export function rankHistoryQueryOptions(platform: string, accountId: string, options?: { enabled?: boolean }) {
+  return queryOptions({
+    queryKey: accountQueryKeys.rankHistory(platform, accountId),
+    queryFn: () => getRankHistory(platform, accountId),
     enabled: options?.enabled,
   });
 }

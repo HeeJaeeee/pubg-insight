@@ -271,3 +271,52 @@ export function PatchBadge({ weaponId, notes, href }: { weaponId: string; notes:
     </Link>
   );
 }
+
+
+export interface WeaponPatchAlert {
+  weaponId: string;
+  name: string;
+  matches: number;
+  direction: PatchChange["direction"];
+  version: string;
+  newsId: string;
+}
+
+/** The member's most used weapons that a recent patch changed (most used first, at most `limit`). */
+export function weaponPatchAlerts(
+  weapons: readonly { weapon_item_id: string; usage_match_count: number }[] | null | undefined,
+  notes: readonly PatchNote[] | null | undefined,
+  limit = 3,
+  now: number = Date.now(),
+): WeaponPatchAlert[] {
+  const out: WeaponPatchAlert[] = [];
+  const used = [...(weapons ?? [])].filter((w) => w.usage_match_count > 0).sort((a, b) => b.usage_match_count - a.usage_match_count);
+  for (const w of used) {
+    const id = resolveWeapon(w.weapon_item_id).id;
+    if (out.some((o) => o.weaponId === id)) continue;
+    const hit = latestPatchFor(id, notes, now);
+    if (!hit) continue;
+    out.push({ weaponId: id, name: resolveWeapon(id).name, matches: w.usage_match_count, direction: hit.direction, version: hit.note.version, newsId: hit.note.news_id });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+/** Home strip for members: "your" weapons the latest patches changed. */
+export function WeaponPatchAlertStrip({ alerts, href }: { alerts: readonly WeaponPatchAlert[]; href: (newsId: string) => string }) {
+  const t = useTranslations();
+  if (alerts.length === 0) return null;
+  return (
+    <aside className={base.strip} aria-label={t("내 무기 패치 알림")}>
+      <span className={base.stripTag}>{t("내 무기")}</span>
+      {alerts.map((a) => {
+        const d = DIRECTION_LABEL[a.direction];
+        return (
+          <Link key={a.weaponId} href={href(a.newsId)} className={styles.patchBadge} data-direction={a.direction}>
+            <span aria-hidden="true">{d.mark}</span> {t(a.name)} {a.version} {t(d.label)}
+          </Link>
+        );
+      })}
+    </aside>
+  );
+}

@@ -7,10 +7,11 @@ import { useAuthSession } from "@/api/authQuery";
 import { noticesQueryOptions } from "@/api/notices";
 import { patchNotesQueryOptions } from "@/api/patchNotes";
 import { mapListQueryOptions } from "@/api/maps";
-import { leaderboardQueryOptions } from "@/api/product";
+import { leaderboardQueryOptions, weaponAnalyticsQueryOptions } from "@/api/product";
 import { SITE_ORIGIN } from "@/seo";
 import { comparePath, leaderboardPath, playerPath, V2_ROUTES } from "@/v2/data/paths";
 import { HomeScene, type HomeShortcut } from "@/v2/scenes/home/HomeScene";
+import { weaponPatchAlerts } from "@/v2/scenes/patchnotes/PatchNotesScene";
 import { LEADERBOARD_MODE } from "@/v2/scenes/leaderboard/LeaderboardScene";
 import { AccountLinks } from "@/v2/shell/AccountLinks";
 import { SiteFooter, SiteHeader } from "@/v2/shell/SiteHeader";
@@ -28,6 +29,13 @@ export default function V2HomePage() {
   const latest = notices.data?.items?.[0] ?? null;
   const patches = useQuery(patchNotesQueryOptions());
   const latestPatch = patches.data?.items?.[0] ?? null;
+  // member-only: the default player's most used weapons that a recent patch changed (stored analytics; a stale player may queue one background refresh)
+  const defaultPlayer = preferences.data?.default_player;
+  const myWeapons = useQuery({
+    ...weaponAnalyticsQueryOptions(defaultPlayer?.platform ?? "", defaultPlayer?.player_name ?? ""),
+    enabled: signedIn && Boolean(defaultPlayer?.player_name),
+  });
+  const alerts = weaponPatchAlerts(myWeapons.data?.weapons, patches.data?.items);
   const maps = useQuery(mapListQueryOptions());
   const mapMatches = Object.fromEntries((maps.data?.items ?? []).map((m) => [m.map_name, m.matches]));
 
@@ -70,6 +78,7 @@ export default function V2HomePage() {
             playerHref: playerPath,
           }}
           compareHref={comparePath}
+          weaponAlerts={{ items: alerts, href: (id) => `${V2_ROUTES.patchNotes}?id=${encodeURIComponent(id)}` }}
           mapMatches={mapMatches}
           notice={{ item: latest, href: latest ? `${V2_ROUTES.notices}?id=${encodeURIComponent(latest.notice_id)}` : V2_ROUTES.notices }}
           patchNote={{ item: latestPatch, href: latestPatch ? `${V2_ROUTES.patchNotes}?id=${encodeURIComponent(latestPatch.news_id)}` : V2_ROUTES.patchNotes }}

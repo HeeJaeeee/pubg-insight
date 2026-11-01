@@ -1,0 +1,11 @@
+[Unit]
+Description=Member archive sweep every 6 hours (new matches before PUBG drops them, daily rank snapshots)
+
+[Timer]
+OnCalendar=*-*-* 00/6:40:00 Asia/Seoul
+RandomizedDelaySec=10min
+Persistent=true
+Unit=pubg-insight-archive.service
+
+[Install]
+WantedBy=timers.target
