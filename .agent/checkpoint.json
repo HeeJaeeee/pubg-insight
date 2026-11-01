@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-01T09:53:43.964469+00:00",
+  "created_at": "2026-11-01T10:04:06.853859+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "home polish 4: 512px Crystal/Survivor insignia",
-  "evidence": [],
+  "summary": "home polish 4 released",
+  "evidence": [
+    ".agent/evidence/2026-11-01-home-polish-4.md"
+  ],
   "manifest": {
     ".agent/task.yaml": "a78e8ce178a0e165c6385201b735ea5e4b400550c0858fcfde1a262fb23236ab",
-    ".agent/workplan.json": "911c0af1c18df9b0a2ca13e0fba80190fda41fe4fb5d43dc45a3f4290ab321f9",
+    ".agent/workplan.json": "6d4af087f0269281c29c618dd1ee5cc364e305431b836b43db66b97d4f47ddeb",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11707,5 +11709,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "9012b3cb1e09881010b0ec7ef8314069db1466789f9fde4844a82e726d7ded0d"
+  "manifest_digest": "e6f7c42d2682a28f85fda9171a9731d058d2d11fb622580e8c08cad3971ec243"
 }

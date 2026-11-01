@@ -913,6 +913,12 @@
           "title": "Crystal/Survivor insignia 512px",
           "status": "done",
           "evidence": "found 600px transparent renders on s-pubg.op.gg (Crystal-1..5, Survivor-1); imported via tools/import_news_item_art.mjs to 512 webp; registry resolves Crystal-N; CSS crop/mask workaround removed; platform avatars dropped by user; tsc clean, tests/v2 167 pass"
+        },
+        {
+          "id": "hp4-release",
+          "title": "Web release 35778b2a",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-01-home-polish-4.md"
         }
       ]
     }
