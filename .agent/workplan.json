@@ -952,6 +952,31 @@
           "evidence": ".agent/evidence/2026-11-01-home-polish-5.md"
         }
       ]
+    },
+    {
+      "id": "map-drag-loadout-ux",
+      "title": "Map page drag, loadout heading text, parts-loading UX",
+      "status": "done",
+      "steps": [
+        {
+          "id": "mdl-drag",
+          "title": "Map page could not drag/wheel-zoom: useMapViewport attached listeners only if the svg existed at first effect (map page mounts it after data)",
+          "status": "done",
+          "evidence": "hook now tracks the svg via callback ref; tests/v2/map-viewport-late-mount.test.tsx fails without the fix, passes with it"
+        },
+        {
+          "id": "mdl-copy",
+          "title": "Heading text -> 총 및 파츠 분석",
+          "status": "done",
+          "evidence": "LoadoutScene + ko/en messages"
+        },
+        {
+          "id": "mdl-ux",
+          "title": "Parts-loading UX: on-stage status with spinner and ghost chips; quiet note when unavailable or none",
+          "status": "done",
+          "evidence": "LoadoutBench stageStatus; animations bounded (art-direction test)"
+        }
+      ]
     }
   ]
 }

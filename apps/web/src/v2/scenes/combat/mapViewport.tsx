@@ -1,6 +1,6 @@
 "use client";
 import { useTranslations } from "@/i18n/useTranslations";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 
 import tileIndex from "@/v2/assets/map-tiles.generated.json";
 
@@ -117,7 +117,7 @@ export interface MapViewport {
   widthPx: number;
   /** Spread onto the <svg>: pointer/wheel/keyboard handling + focusability. */
   bind: {
-    ref: RefObject<SVGSVGElement | null>;
+    ref: (node: SVGSVGElement | null) => void;
     tabIndex: 0;
     onKeyDown: (e: ReactKeyboardEvent<SVGSVGElement>) => void;
     onDoubleClick: (e: ReactMouseEvent<SVGSVGElement>) => void;
@@ -133,6 +133,12 @@ export interface MapViewport {
  */
 export function useMapViewport(initial: MapBox = FULL_BOX, onUserMove?: () => void, wheelNeedsModifier = false): MapViewport {
   const ref = useRef<SVGSVGElement | null>(null);
+  // The <svg> can mount after the hook (maps that wait for data first): the listeners attach when it appears.
+  const [svg, setSvg] = useState<SVGSVGElement | null>(null);
+  const bindRef = useCallback((node: SVGSVGElement | null) => {
+    ref.current = node;
+    setSvg(node);
+  }, []);
   const [box, setBoxState] = useState<MapBox>(() => clampBox(initial));
   const boxRef = useRef(box);
   const [widthPx, setWidthPx] = useState(800);
@@ -162,7 +168,7 @@ export function useMapViewport(initial: MapBox = FULL_BOX, onUserMove?: () => vo
   }, []);
 
   useEffect(() => {
-    const el = ref.current;
+    const el = svg;
     if (!el) return;
     const measure = () => setWidthPx(Math.min(el.getBoundingClientRect().width, el.getBoundingClientRect().height) || 800);
     measure();
@@ -236,7 +242,7 @@ export function useMapViewport(initial: MapBox = FULL_BOX, onUserMove?: () => vo
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onUp);
     };
-  }, [setBox, toPlot, wheelNeedsModifier]);
+  }, [svg, setBox, toPlot, wheelNeedsModifier]);
 
   const centre = () => ({ x: boxRef.current.x + boxRef.current.size / 2, y: boxRef.current.y + boxRef.current.size / 2 });
   const zoomIn = () => {
@@ -264,7 +270,7 @@ export function useMapViewport(initial: MapBox = FULL_BOX, onUserMove?: () => vo
     reset,
     widthPx,
     bind: {
-      ref,
+      ref: bindRef,
       tabIndex: 0,
       onKeyDown: (e) => {
         const b = boxRef.current;

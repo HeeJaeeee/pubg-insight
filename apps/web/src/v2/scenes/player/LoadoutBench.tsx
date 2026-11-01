@@ -294,6 +294,23 @@ export function LoadoutBench({
             ))}
           </div>
         ) : null}
+
+        {/* the weapon alone looks finished: say on the stage itself that the parts are still being analysed */}
+        {attachments === undefined ? (
+          <div key={`busy-${identity.id}`} className={styles.stageStatus} role="status" aria-live="polite">
+            <span className={styles.stageSpinner} aria-hidden="true" />
+            <span>{t("파츠 분석 중…")}</span>
+            <span className={styles.ghostChips} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+        ) : attachments === null || groups.length === 0 ? (
+          <p key={`none-${identity.id}`} className={`${styles.stageStatus} ${styles.partsIn}`} data-quiet="">
+            {attachments === null ? t("이 무기의 파츠 기록을 지금 불러올 수 없습니다.") : t("이 무기의 파츠 장착 기록이 없습니다.")}
+          </p>
+        ) : null}
       </Stage>
 
       <aside className={styles.readout} aria-label={t('선택한 무기 기록')} hidden={stageOnly}>

@@ -1,7 +1,7 @@
-task_id: home-polish-5
+task_id: map-drag-loadout-ux
 issued_by: user
 issued_at: 2026-11-01
-scope: Smooth reveal for late-arriving blocks (strips, shortcuts, sync line, details, map layer). User 2026-11-01 authorized implement, commit, deploy, push.
+scope: Map page drag fix, loadout heading copy, parts-loading UX. User 2026-11-01 request.
 authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
 required_docs:
   - AGENTS.md

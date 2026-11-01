@@ -78,7 +78,7 @@ export function LoadoutScene({
       <header className={styles.head} data-v2-enter>
         <div>
           <h2 id="v2-loadout-title" className={styles.title}>
-            {t("실제로 쓴 총과 파츠")}</h2>
+            {t("총 및 파츠 분석")}</h2>
         </div>
         {contextLabel ? <p className={styles.context}>{t(contextLabel)}</p> : null}
       </header>

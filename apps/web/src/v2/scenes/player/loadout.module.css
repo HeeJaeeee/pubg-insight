@@ -678,3 +678,68 @@
     animation: none;
   }
 }
+
+/* parts still loading / none to show: a status on the stage so the lone weapon is not read as "finished, empty" */
+.stageStatus {
+  position: absolute;
+  left: 50%;
+  bottom: var(--v2-s4);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--v2-s3);
+  margin: 0;
+  padding: var(--v2-s2) var(--v2-s4);
+  translate: -50% 0;
+  font-size: 14px;
+  color: var(--v2-ink-2);
+  background: rgb(0 0 0 / 55%);
+  box-shadow: inset 2px 0 0 var(--v2-signal);
+  animation: v2-parts-in 320ms var(--v2-ease-out) both;
+  white-space: nowrap;
+}
+.stageStatus[data-quiet] {
+  color: var(--v2-ink-3);
+  box-shadow: inset 2px 0 0 var(--v2-edge-strong);
+  white-space: normal;
+}
+.stageSpinner {
+  inline-size: 12px;
+  block-size: 12px;
+  border: 2px solid rgb(255 217 90 / 28%);
+  border-top-color: var(--v2-signal-hot);
+  border-radius: 50%;
+  animation: v2-stage-spin 800ms linear 0s 240; /* bounded like the wait it reflects */
+}
+@keyframes v2-stage-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.ghostChips {
+  display: inline-flex;
+  gap: 4px;
+}
+.ghostChips i {
+  inline-size: 28px;
+  block-size: 14px;
+  background: var(--v2-steel-3);
+  animation: v2-ghost 1.2s ease-in-out 0s 100;
+}
+.ghostChips i:nth-child(2) {
+  animation-delay: 150ms;
+}
+.ghostChips i:nth-child(3) {
+  animation-delay: 300ms;
+}
+@keyframes v2-ghost {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stageSpinner,
+  .ghostChips i {
+    animation: none;
+  }
+}
