@@ -1025,7 +1025,7 @@
     {
       "id": "player-privacy-protected",
       "title": "Player page 500 for IIlIlIIllIIlIl",
-      "status": "done",
+      "status": "blocked",
       "steps": [
         {
           "id": "ppp-cause",
