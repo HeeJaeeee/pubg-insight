@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-01T12:43:17.441598+00:00",
+  "created_at": "2026-11-01T13:16:42.841343+00:00",
   "current_task_id": "member-features-123",
   "current_step_id": "mf-timer",
-  "summary": "member features released; timer install blocked",
-  "evidence": [
-    ".agent/evidence/2026-11-01-member-features.md"
-  ],
+  "summary": "home strip order; continuation stays on mf-timer",
+  "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "4592f4cd0c9200e2e4799a0d93c2614d4ba5279cea2c3da92f37a554e10b29de",
-    ".agent/workplan.json": "58fac775cc18d71118438fc0675aa0539f0fc68c737cc33a5a4250226afd1196",
+    ".agent/task.yaml": "8bfd0eae60529c53063cc37e7ea8f8e6a3c91b0d67b6d823b3e73e5c4d48ff69",
+    ".agent/workplan.json": "3defc300b81231ed4d4287e8fad4a9c70ac50aa5af70482bb0793c77311522a3",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11151,9 +11149,9 @@
     "apps/web/src/v2/scenes/home/HomeDemo.tsx": "c5f314998dfed0c3ad6f28a4c8d622e29e640137fa436fc447017bde2bf8706c",
     "apps/web/src/v2/scenes/home/HomeHub.tsx": "e7e7e5e6c1bd796aeb5f9eb7c2f293858fb91b8ac5c1b0cc7d54673901fcd0a3",
     "apps/web/src/v2/scenes/home/HomePreview.tsx": "a95225406f549ab7e98579144ce94c165ed08c1a23339773f3e5049e8c4047a4",
-    "apps/web/src/v2/scenes/home/HomeScene.tsx": "1b9229714dae79645ba991811517e049a1857b542c97ff99a12c348ddce1ebb9",
+    "apps/web/src/v2/scenes/home/HomeScene.tsx": "227cb1b509d6793fa08b942f9c76c2916d79e52ab2661e0831fc4f724847a7c8",
     "apps/web/src/v2/scenes/home/demo-m416.json": "1229fac8befdb10fb1d335926f4d260880b62226e25fdae42d0ff32656e8a943",
-    "apps/web/src/v2/scenes/home/home.module.css": "05a3a298796c26f98235d0ad1f8a9976d0e31c03bd13fa35cd5db31cd21f67ad",
+    "apps/web/src/v2/scenes/home/home.module.css": "fb8d5998c70c1022772dd60edabc754b7c90cbc3405be8e99fd787b0ad134a3f",
     "apps/web/src/v2/scenes/home/hub.module.css": "763ba3764b86eee0a6bf1a88a17a3ae1f7e9147e2d19d480f153aafcd5b58b6d",
     "apps/web/src/v2/scenes/leaderboard/LeaderboardScene.tsx": "cc53f15209c7265550dfeb488322491aaf582aef625a4ba9840dadce7b6e2812",
     "apps/web/src/v2/scenes/leaderboard/leaderboard.module.css": "2be045a0371c87a33c05420016c06956c000506d8cbfb7a8fd189ba94ae7edba",
@@ -11166,8 +11164,8 @@
     "apps/web/src/v2/scenes/match/MatchScene.tsx": "7ea5e444056cd74132e5219f860c7f401cb149cef1eba06f76f3a11ec44456ba",
     "apps/web/src/v2/scenes/match/match.module.css": "2028cea6a223e47ccbf23d9f40eacf38e28a1b2b5ceb18c9969f0de093eedb0d",
     "apps/web/src/v2/scenes/notices/NoticeAdmin.tsx": "c29ebc665cd5f95f0978bdbf688b71d7d3bbcde848a5b771a66e7bb1d5358726",
-    "apps/web/src/v2/scenes/notices/NoticesScene.tsx": "44ed3c33697232c9a0366d5db864933229325b9ebc0ee29baed25520cb783778",
-    "apps/web/src/v2/scenes/notices/notices.module.css": "fedadbb8292b2605992c5154f681377dd6678d0d97926b07c2b57636fade4f59",
+    "apps/web/src/v2/scenes/notices/NoticesScene.tsx": "6753f3a6322a63a7dd204671925fcc1bd901790647ae7f04f36c6bea9f2ab3c0",
+    "apps/web/src/v2/scenes/notices/notices.module.css": "c440c5108cc2bbdf233e5292106a5f8cb8f13ba5e571b7eafbba6f4a49fb4cc0",
     "apps/web/src/v2/scenes/patchnotes/PatchNoteAdmin.tsx": "72dd89ce5fc14c1d50891ae96199ce56331196dca7c0917dbaa9a6b6693c784c",
     "apps/web/src/v2/scenes/patchnotes/PatchNotesScene.tsx": "bc5ab85762571a266a82796f824501bb695e246f450472a242a3337876846127",
     "apps/web/src/v2/scenes/patchnotes/patchnotes.module.css": "44fbb7fed9dd7169b766b9779abf166b99e17e60f14d228f96e14af10c19ad26",
@@ -11721,5 +11719,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "9a9d78e1299e1b73bad36bca223ed876cad3dfcedf20c61c46dfcb53e91faa56"
+  "manifest_digest": "575a2b449afb504d9ba37c7ffa96ac121ee6e45ba752af2eaa8b7bd6f3f1fc53"
 }

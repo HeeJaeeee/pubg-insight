@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "home-strip-order",
-  "current_step_id": "hso-order",
+  "current_task_id": "member-features-123",
+  "current_step_id": "mf-timer",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
