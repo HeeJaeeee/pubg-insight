@@ -1021,6 +1021,31 @@
           "evidence": ".agent/evidence/2026-11-01-ranking-rename.md"
         }
       ]
+    },
+    {
+      "id": "player-privacy-protected",
+      "title": "Player page 500 for IIlIlIIllIIlIl",
+      "status": "done",
+      "steps": [
+        {
+          "id": "ppp-cause",
+          "title": "Root cause",
+          "status": "done",
+          "evidence": "prod log: PubgNormalizationError 'Player document missing valid id' (services/product.py:273). Read-only probe in the api container: PUBG returns a stub for this name with no id, links.self '/players/', attributes.isPrivacyProtected=true, no matches. Not a ban (a ban returns a normal document); the account is rank 4 on pc-as with account.ef5c4b7b..."
+        },
+        {
+          "id": "ppp-fix",
+          "title": "Dedicated error -> 403 PLAYER_PRIVACY_PROTECTED on every player route; page explains it",
+          "status": "done",
+          "evidence": "normalizer + service + app exception handler + web errorCopy; backend tests 69 pass (normalizer, routes, service, contract, schema), verify-contract 3/3, web tsc clean, tests/v2 169 pass"
+        },
+        {
+          "id": "ppp-release",
+          "title": "Backend + web release",
+          "status": "blocked",
+          "evidence": "commit 097345b not deployed: the auto-mode classifier denied the production backend release (backup + container recreate); needs the user to run or explicitly allow it"
+        }
+      ]
     }
   ]
 }

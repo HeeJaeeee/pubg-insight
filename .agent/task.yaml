@@ -1,7 +1,7 @@
-task_id: rename-leaderboard-ranking
+task_id: player-privacy-protected
 issued_by: user
 issued_at: 2026-11-01
-scope: Rename 리더보드 to 랭킹 in the UI copy. User 2026-11-01 authorized implement, commit, deploy, push.
+scope: Privacy-protected PUBG accounts returned 500 on the player page; answer 403 with an explanation. User 2026-11-01.
 authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
 required_docs:
   - AGENTS.md
