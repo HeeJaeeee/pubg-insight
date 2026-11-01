@@ -101,8 +101,12 @@
   border: 2px solid rgb(255 217 90 / 28%);
   border-top-color: var(--v2-signal-hot);
   border-radius: 50%;
-  /* bounded like the polling it reflects (~3 min), never a decorative loop */
-  animation: v2-sync-spin 800ms linear 0s 240;
+  /*
+   * Lives exactly as long as the "loading" status (the element unmounts with it). Polling is counted in polls, not
+   * seconds (60 polls x 3 s + latency, paused while the tab is hidden), so a seconds-based cap stopped the ring while
+   * the line still said loading. The count below is only an upper bound (1 h), never what ends the spin.
+   */
+  animation: v2-sync-spin 800ms linear 0s 4500;
 }
 @keyframes v2-sync-spin {
   to {

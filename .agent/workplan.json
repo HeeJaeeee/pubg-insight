@@ -983,6 +983,25 @@
           "evidence": ".agent/evidence/2026-11-01-map-drag-loadout-ux.md"
         }
       ]
+    },
+    {
+      "id": "sync-spinner-stop",
+      "title": "Yellow sync ring stops while status still says loading",
+      "status": "done",
+      "steps": [
+        {
+          "id": "sss-cause",
+          "title": "Root cause",
+          "status": "done",
+          "evidence": "browser getAnimations() on the same CSS shape: scrolling away/back does not pause or stop it; it finishes exactly iterations x duration. .syncSpinner ran 240 x 800 ms = 192 s, but the loading status is bounded by poll COUNT (60 polls x 3 s partial interval + latency = >=180 s + response time, and polling pauses in a hidden tab), so it can outlive 192 s"
+        },
+        {
+          "id": "sss-fix",
+          "title": "Spinner lifetime follows the status",
+          "status": "done",
+          "evidence": "iterations 240 -> 4500 (1 h upper bound; element unmounts with the status); stage spinner and ghost chips likewise; tests/v2/sync-spinner-lifetime.test.ts ties the CSS to SERVING_MAX_POLLS"
+        }
+      ]
     }
   ]
 }

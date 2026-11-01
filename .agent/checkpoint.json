@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-01T10:57:58.541640+00:00",
+  "created_at": "2026-11-01T11:02:30.151485+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "map drag release",
-  "evidence": [
-    ".agent/evidence/2026-11-01-map-drag-loadout-ux.md"
-  ],
+  "summary": "sync spinner lifetime fix",
+  "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "7e80be471b4aee5b6c87e3ab70151a6c2b322f4b51cf5a298e8a5869ebba8466",
-    ".agent/workplan.json": "9c3e9678540687a7419ef05b3305cb424217ab0d134bdc32a9a5f48af1667631",
+    ".agent/task.yaml": "c6944d703f4941c795a05a97918a0fc5c51cb7ba7fba68c3a9fae4f7a7ecb830",
+    ".agent/workplan.json": "dab89eda08bf4de23ba65ebee533006854d3f0183e6dc28f621d8af53dd33a74",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11178,9 +11176,9 @@
     "apps/web/src/v2/scenes/player/PlayerLoading.tsx": "185055de7e67907d12f077fb6c8685794cf76ab4db7c014cf9ed092cdc0d0f50",
     "apps/web/src/v2/scenes/player/RefreshControl.tsx": "65687947f8de8385d9c903bfe3c8f3e95b6e65ea7eb679394fcba97a6e035f3a",
     "apps/web/src/v2/scenes/player/form.module.css": "627b83ba504a4f4e6869c262c68ef77c5cbbf27e9425b7c386da9c0abfbbe37d",
-    "apps/web/src/v2/scenes/player/identity.module.css": "2eb252b4372b2b3310215265f931b1a359e00408f6cbe94edda577cc1cb1a6ab",
+    "apps/web/src/v2/scenes/player/identity.module.css": "68d98be0423086f1375b35e644a6d114a93c99245fd7e5a536e494c8909036df",
     "apps/web/src/v2/scenes/player/loading.module.css": "33bdcbf00774de0e09e5c309da22c2a16ceb3bf30804f07fb35e5bab8ad4e761",
-    "apps/web/src/v2/scenes/player/loadout.module.css": "37b819961ca4eea03959cea4451b08fce604d66eaecafdf5aac7cbe1c142299b",
+    "apps/web/src/v2/scenes/player/loadout.module.css": "18703efc5d85e1f4e37486fb6514239fd9754f0c1f135e28f1d8c4fd66abd7fd",
     "apps/web/src/v2/scenes/player/refresh.module.css": "bec91a50c2132e939320d2521746bb829cc808fc4a236da99a951b273f09fb57",
     "apps/web/src/v2/scenes/system/BusyScreen.tsx": "1e595245d87ebb52d59772f86d4f8e564a81fcc78b2abf0bd57f591366288700",
     "apps/web/src/v2/scenes/system/SystemScreen.tsx": "38eb894ba78c75563946fceefce458f5ccbdc5dede6a8768b31ddbbef9e35339",
@@ -11379,6 +11377,7 @@
     "apps/web/tests/v2/round8.test.ts": "ab31292fac185acf87a80a82cd9be18dad4c9a63017fba0a840abc57e1ad54fd",
     "apps/web/tests/v2/seo.test.ts": "a3db322f5b2bcebcda8dbba5dc02a8407c789f3d88d5858d854289317b0baa11",
     "apps/web/tests/v2/shell-notices-nav.test.tsx": "cbfee2a41468e4750d0c6f4d681b52d39ae63d746cdf4c221842e1215dd3db46",
+    "apps/web/tests/v2/sync-spinner-lifetime.test.ts": "d4f56e9042d6a2857348fa7ec546965e019c66c95f67f91cf86d30fa2c2805b2",
     "apps/web/tests/v2/sync-status.test.ts": "628937ff637745758d8db28a1892b98397ca51a4d625dc97aa4dc6c89b5e1642",
     "apps/web/tests/v2/ui-copy.test.ts": "92e3425c96ece19d15e01195a70caa56e8143505114dd93ee07171ad59f49759",
     "apps/web/tests/visual/__snapshots__/foundation.spec.ts/foundation-1024-dark.png": "6a99774ebca309ed5ebadc0b5f8ba63cb1049156e4d59924a8ef52599b62eaa3",
@@ -11710,5 +11709,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "d04a755316711d5038d709e1d6e4acd4be6e339be55bc90dd42bc0066251170a"
+  "manifest_digest": "c0613296e3602a5bb2ee821bbe996686272c4c53d7fd752f304aa0f5391045a3"
 }

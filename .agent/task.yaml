@@ -1,7 +1,7 @@
-task_id: map-drag-loadout-ux
+task_id: sync-spinner-stop
 issued_by: user
 issued_at: 2026-11-01
-scope: Map page drag fix, loadout heading copy, parts-loading UX. User 2026-11-01 request.
+scope: Fix the yellow sync ring stopping while the status line still says loading. User 2026-11-01.
 authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
 required_docs:
   - AGENTS.md
