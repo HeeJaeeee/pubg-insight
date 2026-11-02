@@ -1338,7 +1338,7 @@
           "id": "pdf-border",
           "title": "Flare icon frame the user sees",
           "status": "done",
-          "evidence": "NOT reproduced: curl copy sha == recorded source_sha256; shipped 512px alpha bbox 44,32-485,490 inside the canvas, edge-band 46 antialias px only; live file sha == local; injected into live .utility CSS next to Pan, with and without filter: no frame. Asked user for URL / hard refresh."
+          "evidence": "ROOT CAUSE (found on the user's live page Latex_Stocking): global rule .v2-root img[src*='/assets/v2/news-art/'] in tokens.css added box-shadow 0 0 0 1px + radius to every news-art image, meant for opaque scene crops; the transparent flare (and the Insignia_* renders) got a frame. Fixed with :not(Insignia_/CoverStructDropHandFlare) + test. Live check: flare box-shadow none, same as Pan/Grenade/Apple/Smoke. (Earlier no-repro was because the lab-style test DOM lacked the global rule.)"
         }
       ]
     },
@@ -1351,7 +1351,7 @@
           "id": "esw-1",
           "title": "FOUND, NOT FIXED: extractor swaps stat and item for single-weapon lines",
           "status": "done",
-          "evidence": "extract.py: 'STAT: a -> b' under a weapon heading (Latin name via _NAME incl. new SLR, or _KO_WEAPONS) now yields items=[heading], stat=label; re-ran the 36-note corpus: SLR 42.1 buff, Mk12 40.1 nerf, MP5K 38.1 nerf, Panzerfaust 38.1 adjusted; golden test added; patchnote pytest 13 pass (DB-backed tests need Postgres). Backend NOT released (only affects future ingestion; production holds 43.x only)."
+          "evidence": "extract.py: 'STAT: a -> b' under a weapon heading (Latin name via _NAME incl. new SLR, or _KO_WEAPONS) now yields items=[heading], stat=label; re-ran the 36-note corpus: SLR 42.1 buff, Mk12 40.1 nerf, MP5K 38.1 nerf, Panzerfaust 38.1 adjusted; golden test added; patchnote pytest 13 pass (DB-backed tests need Postgres). Backend released 2026-11-02 (user-approved) (only affects future ingestion; production holds 43.x only)."
         }
       ]
     }

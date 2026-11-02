@@ -1,3 +1,6 @@
+# flare frame fix + backend release - 2026-11-02
+Live: web 496bcf09 (rollback 1c616752), backend api/workers 496bcf09 (rollback af90a8c8, no schema change, alembic 20261101_0010 unchanged, fresh OCI backup taken by the script). Extractor swap fix is now live; flare frame came from a global news-art box-shadow rule, fixed.
+
 # patch dictionary + extractor swap fix - 2026-11-02
 Live web 1c616752 (rollback ca72cac3): English patch-note dictionary from notes 31.1-43.2 (all-or-nothing, tests/v2/fixtures-patch-corpus.json). Extractor swap bug fixed in backend (extract.py) and committed, but the BACKEND IS NOT RELEASED (api/workers still af90a8c8); it only matters for notes ingested later. Flare icon frame the user reported: not reproducible (see ledger), waiting for the page URL.
 

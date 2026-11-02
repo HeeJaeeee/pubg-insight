@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T07:20:41.627535+00:00",
+  "created_at": "2026-11-02T07:33:04.274425+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "post-commit checkpoint",
+  "summary": "web+backend 496bcf09 released; flare frame fixed",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
-    ".agent/workplan.json": "5e16adca1d91b4e0376189a6566de06dc3693a3879fa704c8b6876f75900096d",
+    ".agent/workplan.json": "4a5a1c8efe3aacbe50182853ad07fd45622ec4f50429b29798398c9348939a88",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11289,7 +11289,7 @@
     "apps/web/src/v2/foundation/pretendard.css": "9ebadea84644a13919dcf95f43865e2f0bf345f5305c563847ce6c3c1f971186",
     "apps/web/src/v2/foundation/primitives.module.css": "5ccc18a52c0362f522f7fe32107d43c65e4f3332be682e8fe1b9de9f921ea6b4",
     "apps/web/src/v2/foundation/primitives.tsx": "e65c4f583feb0f683b2f12a5880f58c0d9614dbc8a75b50d85f7a4fbf3c75a65",
-    "apps/web/src/v2/foundation/tokens.css": "47444f26b92ca2375aa13bc78d35290ac25a86b8876e571815c3d08cbb9d85a8",
+    "apps/web/src/v2/foundation/tokens.css": "a38f0049e9375e74ec18e0d8ad2d335b420abd9acb07ec76e9204807f6363eba",
     "apps/web/src/v2/lab/combatFixtures.ts": "8477d7192d21712f988cb7f93f9a9baf11767f45b339693eee12283c09399146",
     "apps/web/src/v2/lab/fixtures.ts": "fff1f3ae27cd024e01e99bc4314ab2a9791ed6875cd80d41954e2f680699119c",
     "apps/web/src/v2/lab/fixtures/combat/438030e4-f9ef-403c-bdfc-23227207dfd2.json": "9b657c27310be878b8e4f04dbe3410310d416b59ec387164db42e2d26d9b9f57",
@@ -11548,7 +11548,7 @@
     "apps/web/tests/v2/eta-deadline.test.ts": "0193240efe6375400b672d120c33c8d7618e5826bc1836a2622a1027ec037561",
     "apps/web/tests/v2/fixtures-patch-corpus.json": "9c77b212f0e048acd29e709a06a4dc9069da087e5809328360258fc9e7f03c40",
     "apps/web/tests/v2/home-late-entrance.test.tsx": "cbb6e61f7abe66261152feaf812d5625d356a0b055845be86aa00fa7f170d374",
-    "apps/web/tests/v2/home-map-slide.test.tsx": "dbf83d09dfb8bf03870098e1c0f9291f840aa8990732d08c1d68325a6638db69",
+    "apps/web/tests/v2/home-map-slide.test.tsx": "ba933b52e68577263701223c24f80a560d2f0e307b88d0791ea34e04caadef9d",
     "apps/web/tests/v2/home-preview.test.tsx": "31726c817576d35e55de9766534216d5f133a1a69c7374d2badb82e38c2e891e",
     "apps/web/tests/v2/i18n-regression.test.tsx": "31b84871230cd71f7a4580c1fde224c0a585878caac47af28599c42221830dc1",
     "apps/web/tests/v2/i18n-routing.test.ts": "49fdb9ca6855112a1147acc69246baef6eeba8100b199b347c21456ef7fdd9ab",
@@ -11917,5 +11917,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "9ff9e0b81f460ce96db4f8db03d87d4fa4fc78b08052f9db35ac32d0fbaa75f1"
+  "manifest_digest": "1b9843a892570656ddc72a66476136fcb2addb4bf93d519e6493cacb7d7d4ab9"
 }
