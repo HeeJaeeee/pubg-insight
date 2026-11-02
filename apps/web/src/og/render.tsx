@@ -20,6 +20,7 @@ import type { ReactNode } from "react";
 import type { paths } from "../../../../contracts/generated/api.d.ts";
 import { fetchWithTimeout } from "@/api/client";
 import { messageKey } from "@/i18n/messageKey";
+import { resolveWeapon } from "@/v2/assets/registry";
 import en from "@/messages/en.json";
 import ko from "@/messages/ko.json";
 
@@ -99,6 +100,14 @@ export async function asset(src: string | undefined): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+/** A gun's official render flattened for the cards (public/og/weapons), else its small icon. */
+export async function weaponImage(weaponId: string | null | undefined): Promise<string | null> {
+  if (!weaponId) return null;
+  const w = resolveWeapon(weaponId);
+  const render = w.render?.src.replace(/^\/assets\/weapons\/rich\/([\w-]+)\.webp.*$/, "/og/weapons/$1.jpg");
+  return (await asset(render)) ?? asset(w.icon?.src);
 }
 
 const BRAND_MARK =

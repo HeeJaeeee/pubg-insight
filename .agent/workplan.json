@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "share-cards",
-  "current_step_id": "share-compare",
+  "current_step_id": "share-replay",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1167,6 +1167,25 @@
       ]
     },
     {
+      "id": "badge-latest-weapon-patch-and-empty-states",
+      "title": "Weapon badge only from newest weapon-changing patch; map page and player error screens fill the page",
+      "status": "done",
+      "steps": [
+        {
+          "id": "bw-badge",
+          "title": "latestPatchFor: newest patch with any weapon change only",
+          "status": "done",
+          "evidence": "tests/v2/patch-badge.test.ts 2 pass incl. 43.2/43.1 case"
+        },
+        {
+          "id": "bw-states",
+          "title": "MapScene keeps map art while loading/error; player error uses SystemScreen without retry for private/404",
+          "status": "done",
+          "evidence": "tsc clean; vitest 639 pass; a11y-hardening main-landmark test and asset-cache-policy fail on baseline too; not seen in a browser, not committed/deployed"
+        }
+      ]
+    },
+    {
       "id": "share-cards",
       "title": "Shareable link previews (OG images) + copy-link / save-image actions, in the user's order: parts > map distribution > compare > replay (match link only)",
       "status": "in_progress",
@@ -1192,12 +1211,13 @@
         {
           "id": "share-compare",
           "title": "Compare page wrapper + metadata (max 4 players), compare OG card, copy-link + save-image",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "app/api/og/compare/route.tsx (recent matches + weapons endpoints only, 2-4 players via parseCompareTokens + ASCII name check, best value highlighted); compare page server wrapper (A vs B title, og:image) + CompareScene actions slot with ShareActions; weaponImage helper (rich render JPG) used by parts/map/compare; a11y landmark test now checks PlayerPage.tsx (the client page the server shell renders); tsc clean; vitest 125 files: 640 pass, asset-cache-policy fails to load next.config (SWC native binding on this PC, unrelated)"
         },
         {
           "id": "share-replay",
           "title": "Match page: whole-match link only (no timestamp links), match OG card, copy-link",
-          "status": "pending"
+          "status": "in_progress"
         }
       ]
     }

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { GET as compareCard } from "@/app/api/og/compare/route";
 import { GET as mapCard } from "@/app/api/og/map/route";
 import { GET as partsCard } from "@/app/api/og/parts/route";
 import { renderPng } from "../helpers/og";
@@ -36,7 +37,15 @@ const mapOverview = {
   kill_distance_median_m: 31, kill_distance_p90_m: 140,
 };
 
+const recent = (name: string, rows: [number, number, number][]) => ({
+  platform: "steam", player_name: name, state: "ready", match_type: null, game_mode: null, stored_match_count: rows.length, unresolved_match_count: 0,
+  matches: rows.map(([placement, kills, damage], i) => ({ match_id: `${name}-${i}`, state: "ready", placement, kills, damage_dealt: damage, map_name: "Baltic_Main", game_mode: "squad" })),
+});
+
 const API: Record<string, unknown> = {
+  "/api/v1/players/steam/Tester/matches": recent("Tester", [[1, 6, 812], [12, 2, 240], [4, 3, 455], [23, 0, 88]]),
+  "/api/v1/players/steam/Rival_Two/matches": recent("Rival_Two", [[8, 1, 300], [3, 4, 610], [15, 1, 190]]),
+  "/api/v1/players/kakao/ThirdWheel/matches": recent("ThirdWheel", [[30, 0, 40], [2, 7, 902]]),
   "/api/v1/maps/Baltic_Main": mapOverview,
   "/api/v1/players/steam/Tester/weapons": {
     platform: "steam", player_name: "Tester", state: "ready", pending_match_count: 0, provenance,
@@ -106,5 +115,22 @@ describe("og cards", () => {
     expect((await get(mapCard, "map=..%2F")).headers.get("cache-control")).toBe("public, max-age=60");
     expect(calls).toEqual([]);
     expect((await get(mapCard, "map=sanhok")).headers.get("cache-control")).toBe("public, max-age=60");
+  });
+
+  it("compare: lines up recent-match form for 2-4 players and highlights the best value", async () => {
+    const calls = stubApi();
+    const query = "p=steam:Tester&p=steam:Rival_Two&p=kakao:ThirdWheel";
+    await renderPng("compare-3", await get(compareCard, query));
+    await renderPng("compare-en", await get(compareCard, `p=steam:Tester&p=steam:Rival_Two&locale=en`));
+    expect(calls.every((p) => p.endsWith("/matches") || p.endsWith("/weapons"))).toBe(true);
+  });
+
+  it("compare: fewer than two analysed players gives the fallback; invalid names are never looked up", async () => {
+    const calls = stubApi();
+    expect((await get(compareCard, "p=steam:Tester")).headers.get("cache-control")).toBe("public, max-age=60");
+    expect((await get(compareCard, "p=steam:Tester&p=steam:Nobody")).headers.get("cache-control")).toBe("public, max-age=60");
+    const before = calls.length;
+    await get(compareCard, "p=steam:%3Cx%3E&p=steam:a%20b");
+    expect(calls.length).toBe(before);
   });
 });

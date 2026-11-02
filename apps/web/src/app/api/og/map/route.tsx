@@ -1,7 +1,7 @@
 import { mapKeyFromSlug, resolveDamageCauser, resolveMap } from "@/v2/assets/registry";
 import { MAP_VIEW, STEP_OPACITY, densityStep, plotCells } from "@/v2/model/mapDensity";
 import { fmt } from "@/v2/model/player";
-import { C, Frame, Stat, asset, downloadName, fallbackCard, ogApi, ogLocale, ogResponse, tr } from "@/og/render";
+import { C, Frame, Stat, asset, weaponImage, downloadName, fallbackCard, ogApi, ogLocale, ogResponse, tr } from "@/og/render";
 
 export const runtime = "nodejs";
 
@@ -26,7 +26,7 @@ export async function GET(request: Request) {
   const max = cells.reduce((m, c) => Math.max(m, c.n), 0);
   const fill = layer === "landings" ? C.signal : C.danger;
   const weapons = (overview.weapons ?? []).slice(0, 3).map((w) => ({ w, id: resolveDamageCauser(w.damage_causer) }));
-  const icons = await Promise.all(weapons.map(({ id }) => asset(id.icon?.src)));
+  const icons = await Promise.all(weapons.map(({ id }) => (id.weaponId ? weaponImage(id.weaponId) : asset(id.icon?.src))));
 
   const media = (
     <div style={{ display: "flex", position: "relative", width: SIDE, height: SIDE }}>
@@ -56,7 +56,7 @@ export async function GET(request: Request) {
             </div>
             {weapons.map(({ w, id }, i) => (
               <div key={w.damage_causer} style={{ display: "flex", alignItems: "center", background: C.steel1, borderRadius: 6, padding: "6px 14px 6px 8px" }}>
-                <div style={{ display: "flex", width: 80, height: 40, alignItems: "center", justifyContent: "center", background: C.steel3, borderRadius: 4 }}>
+                <div style={{ display: "flex", width: 80, height: 40, alignItems: "center", justifyContent: "center", borderRadius: 4 }}>
                   {icons[i] ? <img src={icons[i]!} width={72} height={36} style={{ objectFit: "contain" }} alt="" /> : null}
                 </div>
                 <div style={{ display: "flex", marginLeft: 12, flex: 1, fontSize: 22, fontWeight: 700 }}>{tr(locale, id.name)}</div>

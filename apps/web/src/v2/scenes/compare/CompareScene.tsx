@@ -2,7 +2,7 @@
 import { useTranslations } from "@/i18n/useTranslations";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { useSceneEntrance } from "@/motion/v2";
 import { resolveGameMode } from "@/v2/assets/registry";
@@ -23,11 +23,13 @@ export interface CompareSceneProps {
   onAdd: (platform: string, playerName: string) => void;
   onRemove: (key: string) => void;
   playerHref: (platform: string, playerName: string) => string;
+  /** Share actions for the current lineup. */
+  actions?: ReactNode;
 }
 
 const MAX = 4;
 
-export function CompareScene({ players, loading, missing, onAdd, onRemove, playerHref }: CompareSceneProps) {
+export function CompareScene({ players, loading, missing, onAdd, onRemove, playerHref, actions }: CompareSceneProps) {
     const t = useTranslations();
   const locale = useLocale();
   const scope = useRef<HTMLElement>(null);
@@ -82,6 +84,11 @@ export function CompareScene({ players, loading, missing, onAdd, onRemove, playe
                   {t(resolveGameMode(m).labelKo)}
                 </button>
               ))}
+            </div>
+          ) : null}
+          {actions ? (
+            <div className={styles.share} data-v2-enter>
+              {actions}
             </div>
           ) : null}
         </div>

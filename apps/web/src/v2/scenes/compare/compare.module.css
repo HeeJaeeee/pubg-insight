@@ -20,6 +20,11 @@
   font-weight: 700;
   line-height: 0.95;
 }
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v2-s2);
+}
 .add {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
