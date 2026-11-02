@@ -74,13 +74,16 @@ function useFirstLoadGate(data: ReturnType<typeof usePlayerData>, revealKey: str
   const inFlight = Boolean(summary) && (summary!.state === "pending" || playerSummaryInFlight(summary) || weaponsPending > 0);
   const waitedOut = now - startedAt >= ANALYSIS_MAX_WAIT_MS;
 
+  // A failed background poll keeps the last good answer: only a query with nothing to show counts as failed
+  // (otherwise "일부 기록을 불러오지 못했습니다" flashes for one poll, then the next poll succeeds).
+  const soft = (q: { isFetched: boolean; isError: boolean; data?: unknown }) => ({ isFetched: q.isFetched, isError: q.isError && !q.data });
   const gate = evaluateLoadGate({
-    player: { ...data.player, hasData: Boolean(summary) },
-    season: data.season,
-    ranked: data.ranked,
-    lifetime: data.lifetime,
-    matches: data.matches,
-    weapons: { ...data.weapons, hasData: Boolean(data.weapons.data) },
+    player: { ...soft(data.player), hasData: Boolean(summary) },
+    season: soft(data.season),
+    ranked: soft(data.ranked),
+    lifetime: soft(data.lifetime),
+    matches: soft(data.matches),
+    weapons: { ...soft(data.weapons), hasData: Boolean(data.weapons.data) },
     attachments: data.attachmentsStatus,
     analysis: summary ? { ready: analysisReady, total: analysisTotal, inFlight } : null,
     analysisWaitedOut: waitedOut,

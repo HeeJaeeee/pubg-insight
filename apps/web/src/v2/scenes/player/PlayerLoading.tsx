@@ -94,6 +94,10 @@ export function PlayerLoading({
             <p className={styles.slow} role="status">
               {t("접속자가 많아 평소보다 오래 걸리고 있습니다. 창을 닫지 않으면 이어서 불러옵니다.")}</p>
           ) : null}
+          {showEta && (analysis!.etaSeconds ?? 0) >= 60 ? (
+            <p className={styles.slow} role="status">
+              {t("대기열 때문에 분석이 평소보다 오래 걸립니다")}</p>
+          ) : null}
           <div className={styles.reveal} data-shown={(showEta && analysis!.total > 0) || undefined} aria-hidden={!(showEta && analysis!.total > 0)}>
             <div>
               <p className={styles.count}>

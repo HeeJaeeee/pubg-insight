@@ -1385,6 +1385,25 @@
           "evidence": "live web ea76510e (rollback 496bcf09), smoke 7x200, healthy; signed-out /compare renders, chips hidden. NOT verified live (needs a signed-in session): chips, recent line, device count."
         }
       ]
+    },
+    {
+      "id": "load-gate-flash",
+      "title": "Loading screen: failed-poll flash fix + PUBG API delay notice",
+      "status": "done",
+      "steps": [
+        {
+          "id": "lgf-soft-errors",
+          "title": "Gate ignores errors of queries that still hold data (a failed poll no longer flashes the failure screen)",
+          "status": "done",
+          "evidence": "PlayerPage.tsx soft(); usePlayerData attachmentsStatus; vitest loadGate 8 pass; tsc clean"
+        },
+        {
+          "id": "lgf-delay-notice",
+          "title": "Notice when ETA >= 60 s (PUBG API calls delayed)",
+          "status": "done",
+          "evidence": "PlayerLoading.tsx + ko/en messages; not visually checked"
+        }
+      ]
     }
   ]
 }

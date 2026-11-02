@@ -947,6 +947,7 @@
   " 완료": " Complete",
   " 불러오는 중": " Loading",
   "접속자가 많아 평소보다 오래 걸리고 있습니다． 창을 닫지 않으면 이어서 불러옵니다．": "High traffic is causing longer wait times. Loading will continue if you keep this window open.",
+  "대기열 때문에 분석이 평소보다 오래 걸립니다": "The queue is making the analysis take longer than usual",
   "불러온 기록만 보기": "View Loaded Records Only",
   "분석이": "Analysis is",
   "{v0}경기 중 {v1}경기를 분석했습니다． ": "Analyzed {v1} of {v0} matches. ",

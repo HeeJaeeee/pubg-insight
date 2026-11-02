@@ -65,7 +65,7 @@ export function usePlayerData(platform: string, playerName: string, requestedWea
     weaponId,
     attachments,
     /** Selected weapon's parts for the load gate. */
-    attachmentsStatus: (!weaponsSettled ? "loading" : !weaponId ? "none" : attachments.isError ? "failed" : attachments.data ? "loaded" : "loading") as
+    attachmentsStatus: (!weaponsSettled ? "loading" : !weaponId ? "none" : attachments.data ? "loaded" : attachments.isError ? "failed" : "loading") as
       | "none"
       | "failed"
       | "loaded"
