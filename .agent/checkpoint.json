@@ -1,12 +1,10 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T04:53:37.777348+00:00",
+  "created_at": "2026-11-02T04:54:35.932415+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "share-cards done + review fixes (light og/shared, lazy fonts, metadata->card test); not deployed",
-  "evidence": [
-    ".agent/evidence/2026-11-02-share-cards.md"
-  ],
+  "summary": "share-cards done; live match pages 404 since web 3553225 release, fix = release current main (awaiting approval)",
+  "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
     ".agent/workplan.json": "6031f21e71722b012650d3a4e3db00ba1d9c3441a094ddc98592f89da64d24a7",
