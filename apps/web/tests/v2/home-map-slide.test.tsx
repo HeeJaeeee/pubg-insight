@@ -15,7 +15,7 @@ vi.mock("@/api/maps", () => ({
     queryKey: ["maps", k],
     queryFn: async () => ({
       cell_cm: 10000,
-      landings: [{ x: 10, y: 10, n: 50 }, { x: 11, y: 10, n: 3 }],
+      landings: [{ x: 10, y: 10, n: 50 }, { x: 11, y: 10, n: 3 }, ...Array.from({ length: 20 }, (_, i) => ({ x: 30 + i, y: 30, n: 1 + i }))],
       deaths: [{ x: 20, y: 20, n: 9 }],
     }),
   }),
@@ -45,10 +45,15 @@ describe("Home preview map-analysis slide", () => {
     expect(screen.getAllByText("맵 분석").length).toBeGreaterThan(0);
     await waitFor(() => expect(document.querySelectorAll("g[data-layer] rect").length).toBeGreaterThan(0));
     const rects = () => Array.from(document.querySelectorAll<SVGRectElement>("g[data-layer] rect"));
-    expect(rects()).toHaveLength(2);
+    expect(rects()).toHaveLength(22);
     // busiest cell settles at the top step (0.95); each cell has its own delay/duration
     expect(rects().map((r) => r.style.getPropertyValue("--a"))).toContain("0.95");
-    expect(new Set(rects().map((r) => r.style.getPropertyValue("--d"))).size).toBe(2);
+    const v = (r: SVGRectElement, k: string) => parseFloat(r.style.getPropertyValue(k));
+    // the flicker really varies: opacity stops differ within a cell, and delay is not tied to duration
+    const varied = rects().filter((r) => new Set(["--f1", "--f2", "--f3"].map((k) => v(r, k))).size > 1);
+    expect(varied.length).toBeGreaterThan(15);
+    const byD = [...rects()].sort((a, b) => v(a, "--d") - v(b, "--d")).map((r) => v(r, "--t"));
+    expect(byD).not.toEqual([...byD].sort((a, b) => a - b));
     fireEvent.click(screen.getByRole("button", { name: "사망 위치" }));
     expect(rects()).toHaveLength(1);
   });

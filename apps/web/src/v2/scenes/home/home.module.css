@@ -497,3 +497,7 @@ a.mapTile:focus-visible {
     animation: none;
   }
 }
+.mapDemoSub {
+  color: var(--v2-ink-2);
+  font-size: 15px;
+}

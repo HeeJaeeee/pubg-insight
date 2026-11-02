@@ -14,8 +14,10 @@ type Layer = "landings" | "deaths";
 
 /** Stable 0..1 noise per cell (no Math.random in render: SSR-safe, identical on every replay). */
 const noise = (i: number, salt: number) => {
-  const h = Math.imul(i + 1, 2654435761) ^ Math.imul(salt, 40503);
-  return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
+  let h = Math.imul(i * 8 + salt, 2654435761); // fold the salt in first, then avalanche (murmur3 fmix32)
+  h = Math.imul(h ^ (h >>> 16), 2246822507);
+  h = Math.imul(h ^ (h >>> 13), 3266489909);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 };
 
 /**
@@ -41,7 +43,10 @@ export function HomeMapDemo() {
   return (
     <div className={`${styles.demo} ${styles.replayDemo}`}>
       <div className={styles.demoHead}>
-        <span className={styles.demoName}>{t("에란겔")}</span>
+        <div>
+          <span className={styles.demoName}>{t("맵 분석")}</span>
+          <span className={styles.mapDemoSub}>{t("에란겔")}</span>
+        </div>
       </div>
       <div className={styles.mapDemoStage} aria-busy={data ? undefined : true}>
         <svg viewBox={`0 0 ${MAP_VIEW} ${MAP_VIEW}`} role="img" aria-label={`${t("에란겔")}: ${label}`} className={styles.mapDemoSvg}>

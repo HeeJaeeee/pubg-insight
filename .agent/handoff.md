@@ -1,5 +1,5 @@
 # yellow-ink-map-slide - 2026-11-02
-Status: implemented + committed, NOT pushed/deployed (needs approval). :where() link reset fixes dark ink on all yellow link buttons (blast radius: single-class color/underline rules on anchors, e.g. .more, .source, .rowLink, now apply - intended styles). Home preview slide 3 "맵 분석" (apps/web/src/v2/scenes/home/HomeMapDemo.tsx, key Baltic_Main). vitest 654 pass (asset-cache-policy baseline fail). Visual check pending: Docker build/production.
+Status: implemented + committed, NOT pushed/deployed (needs approval). :where() link reset fixes dark ink on all yellow link buttons (blast radius: single-class color/underline rules on anchors, e.g. .more, .source, .rowLink, now apply - intended styles). Home preview slide 3 "맵 분석" (apps/web/src/v2/scenes/home/HomeMapDemo.tsx, key Baltic_Main). vitest 654 pass (asset-cache-policy baseline fail). Open check: ~2000 animated rects (fill-opacity) on a phone; if janky use fewer groups or canvas. Slide title is "맵 분석", subline Erangel. Visual check pending: Docker build/production.
 
 # Share cards (task share-cards) - 2026-11-02
 Status: implemented and committed (5a47ebd, 0bd5ebf, aa1ded0, 4b5cce0, 2d94225); NOT pushed, NOT deployed (needs approval). Evidence: .agent/evidence/2026-11-02-share-cards.md.

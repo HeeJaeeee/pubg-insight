@@ -141,7 +141,7 @@ P19-00 may inventory and freeze the accepted P18 source and P17 rollback anchor.
 
 ## 2026-11-02 yellow-ink-map-slide
 
-Yellow link buttons (홈으로, 랭킹 보기 ...) were light-on-yellow because `.v2-root a` out-ranked single-class colors; the reset is now `:where(.v2-root) a`. Home preview slide 3 `맵 분석` (HomeMapDemo) added with the flicker reveal. Contract amended (2026-11-02). Not visually verified here (next build fails on this PC).
+Yellow link buttons (홈으로, 랭킹 보기 ...) were light-on-yellow because `.v2-root a` out-ranked single-class colors; the reset is now `:where(.v2-root) a`. Home preview slide 3 `맵 분석` (HomeMapDemo) added with the flicker reveal. Contract amended (2026-11-02). Not visually verified here (next build fails on this PC); phone perf of ~2000 animated rects unchecked. vitest 654 pass.
 
 ## Update rule
 
