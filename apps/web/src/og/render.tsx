@@ -2,9 +2,12 @@
  * Link-preview (Open Graph) image renderer shared by the /api/og/* routes.
  *
  * Trust boundary: these routes are fetched by chat/link unfurl bots with any input. They read only
- * product data the site has already served (stored player/match analytics, map aggregates) over the
- * internal API — never the player-summary/season/mastery endpoints that resolve players or call
- * PUBG upstream — and fall back to a plain branded card whenever the data is missing.
+ * stored product data (player weapon/attachment analytics, recent match headers, match documents,
+ * map aggregates) over the internal API — never the player-summary/season/ranked/mastery endpoints
+ * that resolve unknown players — and fall back to a plain branded card whenever data is missing.
+ * Upstream work stays bounded to already-stored players and matches: the recent-matches read may
+ * queue a stats backfill for stored headers, and a match read queues a stored header-only match,
+ * exactly as opening those pages does.
  *
  * Satori/resvg reads only static TTF and PNG/JPEG/SVG, so fonts and map art come from the derived
  * files in public/og (tools/build_og_assets.py); images are passed as data URIs.
@@ -14,22 +17,26 @@ import { extname, join, normalize, sep } from "node:path";
 
 import createClient from "openapi-fetch";
 import { ImageResponse } from "next/og";
-import { createTranslator } from "next-intl";
 import type { ReactNode } from "react";
 
 import type { paths } from "../../../../contracts/generated/api.d.ts";
 import { fetchWithTimeout } from "@/api/client";
-import { messageKey } from "@/i18n/messageKey";
 import { resolveWeapon } from "@/v2/assets/registry";
-import en from "@/messages/en.json";
-import ko from "@/messages/ko.json";
+import { OG_SIZE, tr, type OgLocale } from "@/og/shared";
 
-export const OG_SIZE = { width: 1200, height: 630 } as const;
-export type OgLocale = "ko" | "en";
+export * from "@/og/shared";
 
 const PUBLIC_DIR = join(process.cwd(), "public");
 const FONT = (weight: number) => readFile(join(PUBLIC_DIR, "og", `Pretendard-OG-${weight}.ttf`));
-const fonts = Promise.all([500, 700, 800].map(async (weight) => ({ name: "Pretendard", data: await FONT(weight), weight: weight as 500 | 700 | 800, style: "normal" as const })));
+let fonts: Promise<{ name: string; data: Buffer; weight: 500 | 700 | 800; style: "normal" }[]> | null = null;
+/** Loaded on the first card (not at import) and retried after a failed read. */
+function loadFonts() {
+  fonts ??= Promise.all([500, 700, 800].map(async (weight) => ({ name: "Pretendard", data: await FONT(weight), weight: weight as 500 | 700 | 800, style: "normal" as const }))).catch((error) => {
+    fonts = null;
+    throw error;
+  });
+  return fonts;
+}
 
 /** Product API on the compose network (the web container cannot reach /api/v1 through itself). */
 export const ogApi = createClient<paths>({
@@ -51,39 +58,6 @@ export const C = {
   danger: "#ef5350",
   live: "#58c47c",
 } as const;
-
-/* ------------------------------------------------------------------ input */
-
-export function ogLocale(value: string | null): OgLocale {
-  return value === "en" ? "en" : "ko";
-}
-
-const PLATFORMS = new Set(["steam", "kakao", "psn", "xbox"]);
-export function ogPlatform(value: string | null): string | null {
-  return value && PLATFORMS.has(value) ? value : null;
-}
-
-/** PUBG nicknames are ASCII letters, digits, "-" and "_"; anything else is not rendered or looked up. */
-export function ogPlayerName(value: string | null): string | null {
-  return value && /^[A-Za-z0-9_-]{1,40}$/.test(value) ? value : null;
-}
-
-/** Telemetry item ids (Item_Weapon_HK416_C). */
-export function ogItemId(value: string | null): string | null {
-  return value && /^[A-Za-z0-9_]{1,80}$/.test(value) ? value : null;
-}
-
-const translators = {
-  ko: createTranslator({ locale: "ko", messages: ko as Record<string, string> }),
-  en: createTranslator({ locale: "en", messages: en as Record<string, string> }),
-};
-
-/** Translate the Korean source copy through the shared messages (same keys and ICU rules as the UI). */
-export function tr(locale: OgLocale, text: string, values?: Record<string, string | number>): string {
-  const t = translators[locale];
-  const key = messageKey(text);
-  return t.has(key) ? t(key, values) : values ? text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? "")) : text;
-}
 
 /* ----------------------------------------------------------------- assets */
 
@@ -164,7 +138,7 @@ export async function ogResponse(element: ReactNode, { download, complete }: OgO
     "X-Content-Type-Options": "nosniff",
   };
   if (download) headers["Content-Disposition"] = `attachment; filename="${download.replace(/[^A-Za-z0-9_.-]/g, "_")}.png"`;
-  return new ImageResponse(element as React.ReactElement, { ...OG_SIZE, fonts: await fonts, headers });
+  return new ImageResponse(element as React.ReactElement, { ...OG_SIZE, fonts: await loadFonts(), headers });
 }
 
 /** The card shown when the subject is unknown, not yet analysed, or the input is invalid. */

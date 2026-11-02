@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { OG_SIZE, tr, type OgLocale } from "@/og/render";
+import { OG_SIZE, tr, type OgLocale } from "@/og/shared";
 
 /** Page title + link preview pointing at an /api/og image (child openGraph replaces the root one, so siteName is repeated). */
 export function shareMetadata(locale: string, title: string, description: string, image: string): Metadata {

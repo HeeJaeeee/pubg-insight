@@ -4,6 +4,10 @@ import { GET as compareCard } from "@/app/api/og/compare/route";
 import { GET as mapCard } from "@/app/api/og/map/route";
 import { GET as matchCard } from "@/app/api/og/match/route";
 import { GET as partsCard } from "@/app/api/og/parts/route";
+import { generateMetadata as compareMeta } from "@/app/[locale]/(armory)/compare/page";
+import { generateMetadata as mapMeta } from "@/app/[locale]/(armory)/maps/[map]/page";
+import { generateMetadata as matchMeta } from "@/app/[locale]/(armory)/players/[platform]/[playerName]/matches/[matchId]/page";
+import { generateMetadata as playerMeta } from "@/app/[locale]/(armory)/players/[platform]/[playerName]/page";
 import { renderPng } from "../helpers/og";
 
 const provenance = { sample_size: 32, valid_match_count: 30, partial_match_count: 2 };
@@ -159,5 +163,22 @@ describe("og cards", () => {
     const before = calls.length;
     expect((await get(matchCard, "platform=steam&name=Tester&match=..%2F..%2Fx")).headers.get("cache-control")).toBe("public, max-age=60");
     expect(calls.length).toBe(before);
+  });
+
+  it("every page shell points og:image at a data-backed card and asks for a large preview", async () => {
+    stubApi();
+    const cases = [
+      [await playerMeta({ params: Promise.resolve({ locale: "ko", platform: "steam", playerName: "Tester" }), searchParams: Promise.resolve({ weapon: "Item_Weapon_HK416_C" }) }), partsCard],
+      [await mapMeta({ params: Promise.resolve({ locale: "en", map: "erangel" }) }), mapCard],
+      [await compareMeta({ params: Promise.resolve({ locale: "ko" }), searchParams: Promise.resolve({ p: ["steam:Tester", "steam:Rival_Two"] }) }), compareCard],
+      [await matchMeta({ params: Promise.resolve({ locale: "ko", platform: "steam", playerName: "Tester", matchId: "0f1e2d3c-4b5a-6978-8091-a2b3c4d5e6f7" }) }), matchCard],
+    ] as const;
+    for (const [meta, route] of cases) {
+      expect(meta.openGraph?.siteName).toBe("PUBG Insight");
+      expect((meta.twitter as { card?: string } | null)?.card).toBe("summary_large_image");
+      const image = (meta.openGraph?.images as { url: string }[])[0]!.url;
+      const response = await route(new Request(new URL(image, "http://web")));
+      expect(response.headers.get("cache-control"), image).toContain("max-age=600");
+    }
   });
 });

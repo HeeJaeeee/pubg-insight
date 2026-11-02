@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { shareMetadata } from "@/og/metadata";
-import { tr } from "@/og/render";
+import { tr } from "@/og/shared";
 import { ogImagePath } from "@/v2/data/paths";
 import { parseCompareTokens } from "@/v2/model/compare";
 import ComparePage from "./ComparePage";

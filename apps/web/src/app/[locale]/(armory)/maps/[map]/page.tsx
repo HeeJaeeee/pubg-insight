@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { shareMetadata } from "@/og/metadata";
-import { tr } from "@/og/render";
+import { tr } from "@/og/shared";
 import { mapKeyFromSlug, resolveMap } from "@/v2/assets/registry";
 import { ogImagePath } from "@/v2/data/paths";
 import MapPage from "./MapPage";
