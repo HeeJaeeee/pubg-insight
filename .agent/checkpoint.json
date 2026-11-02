@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T06:44:32.421742+00:00",
+  "created_at": "2026-11-02T07:05:08.693954+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "post-commit checkpoint",
+  "summary": "patch dictionary done; extractor swap bug recorded",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
-    ".agent/workplan.json": "fe5bc35dcc1f96abd7181f72c8cf3539ef9b25834249d62b66d544e81612b405",
+    ".agent/workplan.json": "1c97d827e3d8f108af2f4253e9e2f3609b1586505613ce441c605cac30e5a5fc",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11307,7 +11307,7 @@
     "apps/web/src/v2/legal/terms.ts": "8980d433121fbb3773b2912ae1d3f990c1aaa799de0e4303559d5247239b5ea2",
     "apps/web/src/v2/model/compare.ts": "28969deaea116b16fe4a1c005bf09cc91116c8d20b9f428aa584f1b085d5abd5",
     "apps/web/src/v2/model/mapDensity.ts": "17f60bb88bfc43cbc9b88d56fdc7581ec4b5b59ded182322195c86d51afda5c5",
-    "apps/web/src/v2/model/patchText.ts": "9dc801312e62ea116d670f555051aed2e140e82f3d415eedf170b1614bf27436",
+    "apps/web/src/v2/model/patchText.ts": "21068e750c747291af6c49c4643e5eaf0d755534718e5fa03e1822b1b64995e6",
     "apps/web/src/v2/model/player.ts": "591de4e79c88684304b7c20784137e8c00c2964c63c68b57251c4bc75dbc3eb1",
     "apps/web/src/v2/scenes/account/AccountScene.tsx": "046694cd1ec2088d1e741d147e4c105fac16085934a5f621b65ad7690e64ba1c",
     "apps/web/src/v2/scenes/account/MemberArchive.tsx": "3f7786abe464055c5a693d6ce755b59fcb7316d76b9bbca5a76de42ebf6ad8c7",
@@ -11355,7 +11355,7 @@
     "apps/web/src/v2/scenes/notices/NoticesScene.tsx": "6753f3a6322a63a7dd204671925fcc1bd901790647ae7f04f36c6bea9f2ab3c0",
     "apps/web/src/v2/scenes/notices/notices.module.css": "c440c5108cc2bbdf233e5292106a5f8cb8f13ba5e571b7eafbba6f4a49fb4cc0",
     "apps/web/src/v2/scenes/patchnotes/PatchNoteAdmin.tsx": "72dd89ce5fc14c1d50891ae96199ce56331196dca7c0917dbaa9a6b6693c784c",
-    "apps/web/src/v2/scenes/patchnotes/PatchNotesScene.tsx": "e2e29a330276cddeef1cef28d2acda103de0fb72b96a94fe42d42690f5ce461a",
+    "apps/web/src/v2/scenes/patchnotes/PatchNotesScene.tsx": "bb7a9fa031874e7985d46013a819e193e3126006a53fd37cfa695cb7c72b4b75",
     "apps/web/src/v2/scenes/patchnotes/patchnotes.module.css": "44fbb7fed9dd7169b766b9779abf166b99e17e60f14d228f96e14af10c19ad26",
     "apps/web/src/v2/scenes/player/FormRibbon.tsx": "84a2a4861adf91c5701204e51fd6ce9f1fa181dfd911e6d8ae9d5557ea7ac682",
     "apps/web/src/v2/scenes/player/IdentityScene.tsx": "e881cc478942ee2621c481c7c2ee8a3ea9c4afced3660f1a271cc49b6b0a47ad",
@@ -11546,6 +11546,7 @@
     "apps/web/tests/v2/dynamic-locale.test.tsx": "cc119c141bc2c348da7a63eac1cc01c18a1101f7d51b6573758c85d8d3affc5b",
     "apps/web/tests/v2/english-display-followup.test.tsx": "1e3f0e4257ed8e9324fdec60c3f118ae4ee2c2b517371376fe2bc4fb9c1226b0",
     "apps/web/tests/v2/eta-deadline.test.ts": "0193240efe6375400b672d120c33c8d7618e5826bc1836a2622a1027ec037561",
+    "apps/web/tests/v2/fixtures-patch-corpus.json": "9c77b212f0e048acd29e709a06a4dc9069da087e5809328360258fc9e7f03c40",
     "apps/web/tests/v2/home-late-entrance.test.tsx": "cbb6e61f7abe66261152feaf812d5625d356a0b055845be86aa00fa7f170d374",
     "apps/web/tests/v2/home-map-slide.test.tsx": "dbf83d09dfb8bf03870098e1c0f9291f840aa8990732d08c1d68325a6638db69",
     "apps/web/tests/v2/home-preview.test.tsx": "31726c817576d35e55de9766534216d5f133a1a69c7374d2badb82e38c2e891e",
@@ -11565,7 +11566,7 @@
     "apps/web/tests/v2/og-render.test.tsx": "5684041c8d2fffc3ccebe332dd8e6745baf153428137bc12af962137b7dd1bfa",
     "apps/web/tests/v2/patch-badge.test.ts": "698273c2555a3dff9352db374377f3ef1343eed6d21060cd9570e771a10f4e18",
     "apps/web/tests/v2/patch-by-weapon.test.ts": "afd1e7e7c9fb890b1e941fb9b85812346be8a0a5690d618b3cb68a776839b8e9",
-    "apps/web/tests/v2/patch-text.test.ts": "ab3fe85097f546062ffcfc51de8d0977ff0113b14ebdeb8068c83a54b535f4e2",
+    "apps/web/tests/v2/patch-text.test.ts": "2ab9c275759dd2e826b1aaaed5c560b603a5065b216a946d1a041ee75bdc8204",
     "apps/web/tests/v2/platform-select.test.tsx": "22dba77c84ffe420eabe043edf9d4c21da7447faaaac452abaebecf932c1ee9b",
     "apps/web/tests/v2/polish.test.ts": "93c2ac5234d97f3b676f59c02ad6e0f4ed7976f6d305b79336232b2719975d8f",
     "apps/web/tests/v2/pubg-usage.test.ts": "5b7f82730f7107b677fa20d69316f049a09f2c1f8c50b9f0c571a2171e128bdc",
@@ -11916,5 +11917,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "ff2cc4077cc80ed4f0aeebb4e8c52cb5322b292164c9c735dcd73ca593829c9b"
+  "manifest_digest": "f4d28f467f197fd26e0bece1fd3d0ffe79cf92ec81344557e3179b3930cc9191"
 }
