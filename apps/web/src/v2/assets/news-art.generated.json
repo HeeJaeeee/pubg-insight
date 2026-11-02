@@ -1,27 +1,21 @@
 {
   "schema": "pubg-insight.v2.news-art/1",
-  "accessed_at": "2026-11-01",
+  "accessed_at": "2026-11-02",
   "runtime_hotlinking": false,
   "items": {
     "Item_Weapon_CoverStructDropHandFlare_C": {
       "id": "Item_Weapon_CoverStructDropHandFlare_C",
       "name_ko": "긴급 엄폐 신호탄",
-      "kind": "scene",
-      "source_page": "https://pubg.com/ko/news/6996",
-      "source_section": "Patch Notes - Update 27.2 / Emergency Cover Flare",
-      "source_url": "https://wstatic-prod-boc.krafton.com/common/news/20240108/9NqpGf7h.jpg",
-      "crop": {
-        "left": 250,
-        "top": 480,
-        "width": 460,
-        "height": 230
-      },
-      "source_sha256": "b0841d8bddaa0608e868595e4c19a3883041bae603b29d9acfda01d56bcf4ea9",
+      "kind": "render",
+      "source_page": "https://namu.wiki/w/PUBG:%20BATTLEGROUNDS/%EC%95%84%EC%9D%B4%ED%85%9C",
+      "source_section": "item image (community wiki)",
+      "source_url": "https://i.namu.wiki/i/1SPv3dPg1Ci3R33mp6V_hPSuV_w9pevP4FM6hup21hsxMVFUj_MV4t30-5DMie-AJ6j9J7jCqUvqmicYEFnOGbgFCW-v_zmpc5Dp5GsSi0XSkOBarygI-rpx3Ebaw2YBJWthz6-QRgTNijGiCACu2Q.webp",
+      "source_sha256": "6e0170867571874acef62f22d9e54324a392ea5fa7f30eb9fc3d2a50b9bb942e",
       "local_path": "/assets/v2/news-art/Item_Weapon_CoverStructDropHandFlare_C.webp",
-      "width": 460,
-      "height": 230,
-      "bytes": 24688,
-      "sha256": "6c98f52be4d03225836602b898c344d57bc1575d3fff4cd2731b2bb24e1f34ed"
+      "width": 512,
+      "height": 512,
+      "bytes": 14504,
+      "sha256": "9154996f1393451bd5c3af05a4e8003a091638d66c23a23ca4120f0d17ee09d4"
     },
     "Item_Weapon_Ziplinegun_C": {
       "id": "Item_Weapon_Ziplinegun_C",

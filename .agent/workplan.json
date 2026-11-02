@@ -1296,6 +1296,19 @@
           "evidence": "live web cf15e137 (rollback b9f97cc); smoke 7x200; healthy; backend/postgres/redis unchanged; live 404 page: 홈으로 bg rgb(242,194,48) ink rgb(20,17,10); mobile 375px map slide shows 3/3, 1906 cells, settles at final opacity; fps/visual smoothness unverified (browser pane hidden); death layer colour not seen"
         }
       ]
+    },
+    {
+      "id": "flare-art",
+      "title": "Emergency Cover Flare: replace sand-background screenshot crop with a transparent render",
+      "status": "done",
+      "steps": [
+        {
+          "id": "flare-art-1",
+          "title": "Search official/op.gg/community sources, import namu.wiki render",
+          "status": "done",
+          "evidence": "official: absent from pubg/api-assets, pubg.com news 9690/6996 only screenshot; op.gg: no item art; pubg.wiki.gg/fandom: no file; user supplied i.namu.wiki 1000px alpha render; tools/import_news_item_art.mjs entry updated, webp 512px alpha, coverage test allows i.namu.wiki for this id only; vitest v2+ui 288 pass, tsc clean. Not deployed."
+        }
+      ]
     }
   ]
 }

@@ -115,7 +115,9 @@ describe("asset coverage", () => {
     for (const id of NEWS_ART_IDS) {
       const entry = items[id];
       expect(entry, id).toBeDefined();
-      expect(entry!.source_url, id).toMatch(/^https:\/\/(wstatic-prod-boc\.krafton\.com|clan\.akamai\.steamstatic\.com\/images\/27971017)\//);
+      // the emergency cover flare has no official transparent art: a community-wiki render (user-approved 2026-11-02)
+      const allowed = id === "Item_Weapon_CoverStructDropHandFlare_C" ? /^https:\/\/i\.namu\.wiki\// : /^https:\/\/(wstatic-prod-boc\.krafton\.com|clan\.akamai\.steamstatic\.com\/images\/27971017)\//;
+      expect(entry!.source_url, id).toMatch(allowed);
       expect(entry!.source_sha256, id).toMatch(/^[0-9a-f]{64}$/);
       expect(existsSync(join(PUBLIC, entry!.local_path)), id).toBe(true);
       const img = id.startsWith("Item_Attach_") ? resolveAttachment(id).icon : resolveWeapon(id).icon;

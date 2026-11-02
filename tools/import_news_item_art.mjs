@@ -26,11 +26,12 @@ const MANIFEST = [
   {
     id: "Item_Weapon_CoverStructDropHandFlare_C",
     name_ko: "긴급 엄폐 신호탄",
-    kind: "scene",
-    source_page: "https://pubg.com/ko/news/6996",
-    source_section: "Patch Notes - Update 27.2 / Emergency Cover Flare",
-    source_url: "https://wstatic-prod-boc.krafton.com/common/news/20240108/9NqpGf7h.jpg",
-    crop: { left: 250, top: 480, width: 460, height: 230 },
+    kind: "render",
+    // No official transparent art exists (absent from pubg/api-assets, pubg.com catalog and op.gg); the official
+    // patch-note screenshot (pubg.com/ko/news/6996) was a crop on sand. Transparent 1000px render from namu.wiki.
+    source_page: "https://namu.wiki/w/PUBG:%20BATTLEGROUNDS/%EC%95%84%EC%9D%B4%ED%85%9C",
+    source_section: "item image (community wiki)",
+    source_url: "https://i.namu.wiki/i/1SPv3dPg1Ci3R33mp6V_hPSuV_w9pevP4FM6hup21hsxMVFUj_MV4t30-5DMie-AJ6j9J7jCqUvqmicYEFnOGbgFCW-v_zmpc5Dp5GsSi0XSkOBarygI-rpx3Ebaw2YBJWthz6-QRgTNijGiCACu2Q.webp",
   },
   {
     id: "Item_Weapon_Ziplinegun_C",
