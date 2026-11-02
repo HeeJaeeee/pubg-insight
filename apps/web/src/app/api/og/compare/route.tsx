@@ -13,6 +13,7 @@ const mean = (xs: (number | null | undefined)[]) => {
 /** Up to 4 players side by side over their recent matches (stored headers only, no season/ranked lookups). */
 export async function GET(request: Request) {
   const url = new URL(request.url);
+  const api = ogApi(request);
   const locale = ogLocale(url.searchParams.get("locale"));
   const targets = parseCompareTokens(url.searchParams.getAll("p")).filter((t) => ogPlayerName(t.playerName));
   const title = tr(locale, "플레이어 비교");
@@ -22,8 +23,8 @@ export async function GET(request: Request) {
     targets.map(async ({ platform, playerName }) => {
       const path = { params: { path: { platform, player_name: playerName } } };
       const [matches, weapons] = await Promise.all([
-        ogApi.GET("/api/v1/players/{platform}/{player_name}/matches", path).then((r) => r.data as RecentMatches | undefined).catch(() => undefined),
-        ogApi.GET("/api/v1/players/{platform}/{player_name}/weapons", path).then((r) => r.data as WeaponAnalyticsCollection | undefined).catch(() => undefined),
+        api.GET("/api/v1/players/{platform}/{player_name}/matches", path).then((r) => r.data as RecentMatches | undefined).catch(() => undefined),
+        api.GET("/api/v1/players/{platform}/{player_name}/weapons", path).then((r) => r.data as WeaponAnalyticsCollection | undefined).catch(() => undefined),
       ]);
       const played = (matches?.matches ?? []).filter((m) => m.placement != null);
       const weapon = topWeapon({ key: playerName, platform, playerName, season: null, ranked: null, matches, weapons, mastery: null });

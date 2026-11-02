@@ -13,13 +13,14 @@ const SIDE = 630;
  */
 export async function GET(request: Request) {
   const url = new URL(request.url);
+  const api = ogApi(request);
   const locale = ogLocale(url.searchParams.get("locale"));
   const platform = ogPlatform(url.searchParams.get("platform"));
   const name = ogPlayerName(url.searchParams.get("name"));
   const matchId = url.searchParams.get("match");
   if (!platform || !name || !matchId || !/^[A-Za-z0-9-]{8,64}$/.test(matchId)) return ogResponse(fallbackCard(locale), { complete: false });
 
-  const match = await ogApi.GET("/api/v1/matches/{platform}/{match_id}", { params: { path: { platform, match_id: matchId } } }).then((r) => r.data).catch(() => undefined);
+  const match = await api.GET("/api/v1/matches/{platform}/{match_id}", { params: { path: { platform, match_id: matchId } } }).then((r) => r.data).catch(() => undefined);
   const me = match?.participants?.find((p) => p.player_name.toLowerCase() === name.toLowerCase());
   if (!match || !me) return ogResponse(fallbackCard(locale, name), { complete: false });
 

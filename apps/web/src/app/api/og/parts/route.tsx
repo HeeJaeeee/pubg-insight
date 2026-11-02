@@ -6,6 +6,7 @@ export const runtime = "nodejs";
 /** Player loadout card: the selected (or most used) gun and its most used part per slot. */
 export async function GET(request: Request) {
   const url = new URL(request.url);
+  const api = ogApi(request);
   const locale = ogLocale(url.searchParams.get("locale"));
   const platform = ogPlatform(url.searchParams.get("platform"));
   const name = ogPlayerName(url.searchParams.get("name"));
@@ -13,12 +14,12 @@ export async function GET(request: Request) {
   if (!platform || !name) return ogResponse(fallbackCard(locale), { complete: false });
 
   const path = { platform, player_name: name };
-  const weapons = await ogApi.GET("/api/v1/players/{platform}/{player_name}/weapons", { params: { path } }).then((r) => r.data).catch(() => undefined);
+  const weapons = await api.GET("/api/v1/players/{platform}/{player_name}/weapons", { params: { path } }).then((r) => r.data).catch(() => undefined);
   const loadout = buildLoadout(weapons);
   const weapon = loadout.combat.find((w) => w.identity.id === requested) ?? loadout.combat[0];
   if (!weapon) return ogResponse(fallbackCard(locale, name), { complete: false });
 
-  const attachments = await ogApi
+  const attachments = await api
     .GET("/api/v1/players/{platform}/{player_name}/weapons/{weapon_item_id}/attachments", { params: { path: { ...path, weapon_item_id: weapon.identity.id } } })
     .then((r) => r.data)
     .catch(() => undefined);

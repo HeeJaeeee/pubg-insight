@@ -38,11 +38,19 @@ function loadFonts() {
   return fonts;
 }
 
-/** Product API on the compose network (the web container cannot reach /api/v1 through itself). */
-export const ogApi = createClient<paths>({
-  baseUrl: process.env.API_INTERNAL_URL || "http://127.0.0.1:8000",
-  fetch: (input) => fetchWithTimeout(input, 4_000),
-});
+/**
+ * Product API on the compose network (the web container cannot reach /api/v1 through itself). The API's
+ * abuse control keys on the X-Real-IP that Apache sets; it is forwarded from the incoming request so
+ * each unfurl bot keeps its own rate-limit bucket (no header -> the API refuses -> fallback card).
+ */
+export function ogApi(request: Request) {
+  const ip = request.headers.get("x-real-ip")?.trim();
+  return createClient<paths>({
+    baseUrl: process.env.API_INTERNAL_URL || "http://127.0.0.1:8000",
+    fetch: (input) => fetchWithTimeout(input, 4_000),
+    headers: ip && /^[0-9a-fA-F.:]{2,45}$/.test(ip) ? { "x-real-ip": ip } : {},
+  });
+}
 
 export const C = {
   canvas: "#0b0e10",

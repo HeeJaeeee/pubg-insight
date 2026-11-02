@@ -10,6 +10,7 @@ const SIDE = 630;
 /** Map distribution card: landings (or deaths) aggregated from the matches this site collected. */
 export async function GET(request: Request) {
   const url = new URL(request.url);
+  const api = ogApi(request);
   const locale = ogLocale(url.searchParams.get("locale"));
   const slug = url.searchParams.get("map");
   const mapKey = slug && /^[a-z-]{1,24}$/.test(slug) ? mapKeyFromSlug(slug) : null;
@@ -18,7 +19,7 @@ export async function GET(request: Request) {
 
   const map = resolveMap(mapKey);
   const title = tr(locale, map.nameKo);
-  const overview = await ogApi.GET("/api/v1/maps/{map_name}", { params: { path: { map_name: mapKey } } }).then((r) => r.data).catch(() => undefined);
+  const overview = await api.GET("/api/v1/maps/{map_name}", { params: { path: { map_name: mapKey } } }).then((r) => r.data).catch(() => undefined);
   const art = await asset(map.stem ? `/og/maps/${map.stem}.jpg` : undefined);
   if (!overview || !map.worldSize || !art || overview.sample.matches === 0) return ogResponse(fallbackCard(locale, title), { complete: false });
 

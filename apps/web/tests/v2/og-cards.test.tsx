@@ -83,6 +83,8 @@ function stubApi() {
   vi.stubGlobal("fetch", async (input: Request) => {
     const path = new URL(input.url).pathname;
     calls.push(path);
+    // production abuse control refuses API calls without the proxy-set client IP
+    if (input.headers.get("x-real-ip") !== "203.0.113.7") return Response.json({ detail: { code: "ABUSE_CONTROL_UNAVAILABLE" } }, { status: 503 });
     return path in API ? Response.json(API[path]) : Response.json({ detail: { code: "PLAYER_NOT_FOUND" } }, { status: 404 });
   });
   return calls;
@@ -90,7 +92,8 @@ function stubApi() {
 
 afterEach(() => vi.unstubAllGlobals());
 
-const get = (route: (r: Request) => Promise<Response>, query: string) => route(new Request(`http://web/api/og/x?${query}`));
+const viaProxy = (url: string | URL) => new Request(url, { headers: { "x-real-ip": "203.0.113.7" } });
+const get = (route: (r: Request) => Promise<Response>, query: string) => route(viaProxy(`http://web/api/og/x?${query}`));
 
 describe("og cards", () => {
   it("parts: renders the most used gun with its top part per slot from served analytics only", async () => {
@@ -177,7 +180,7 @@ describe("og cards", () => {
       expect(meta.openGraph?.siteName).toBe("PUBG Insight");
       expect((meta.twitter as { card?: string } | null)?.card).toBe("summary_large_image");
       const image = (meta.openGraph?.images as { url: string }[])[0]!.url;
-      const response = await route(new Request(new URL(image, "http://web")));
+      const response = await route(viaProxy(new URL(image, "http://web")));
       expect(response.headers.get("cache-control"), image).toContain("max-age=600");
     }
   });
