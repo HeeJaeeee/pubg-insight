@@ -157,6 +157,11 @@ html:has(.v2-root) {
   padding: 3px;
   margin: -3px;
 }
+/* the -3px side margins above can poke 3px past the page edge: clip it so no horizontal scrollbar appears
+   (clip, not hidden: no scroll container, so sticky headers keep working) */
+.v2-root {
+  overflow-x: clip;
+}
 @media (prefers-reduced-motion: reduce) {
   .v2-root .v2-reveal {
     transition: none;
