@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T06:24:15.005833+00:00",
+  "created_at": "2026-11-02T06:36:04.029187+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "post-commit checkpoint",
+  "summary": "flare-art: transparent render",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
-    ".agent/workplan.json": "17cd5155c677d5b47bbc6734d2bde1ee9ce355d5ae248ef1432fa71e9ae3b28f",
+    ".agent/workplan.json": "83c617bfb22817b284066e480c88b7d9f286871396efd358f5dec6151a9222f0",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -10639,7 +10639,7 @@
     "apps/web/public/assets/v2/news-art/Insignia_Crystal-5.webp": "5188a0894d01590a0eaeb101957a978daa5d056e0db43a4cd6ecabf91c453634",
     "apps/web/public/assets/v2/news-art/Insignia_Survivor.webp": "fd8e70e83cf3d87f4ab991448d19b312078018b9be99d8191cbec504b22249d6",
     "apps/web/public/assets/v2/news-art/Item_Attach_Weapon_Upper_Thermal_C.webp": "3b82f8baac2224bfd142c95a75850bc821deef7425fb648dcc163b39f6e6e7e3",
-    "apps/web/public/assets/v2/news-art/Item_Weapon_CoverStructDropHandFlare_C.webp": "6c98f52be4d03225836602b898c344d57bc1575d3fff4cd2731b2bb24e1f34ed",
+    "apps/web/public/assets/v2/news-art/Item_Weapon_CoverStructDropHandFlare_C.webp": "9154996f1393451bd5c3af05a4e8003a091638d66c23a23ca4120f0d17ee09d4",
     "apps/web/public/assets/v2/news-art/Item_Weapon_Ziplinegun_C.webp": "b820cbab28d48743236a1a5a9ab36d1552ebbc1d8319c1ff59bc931cfe7bf604",
     "apps/web/public/assets/v2/platforms/kakao.svg": "4a73863cbd7e32af1ca213d37a43ec6617634eb28d8be562d1bb926c7a1fe2fb",
     "apps/web/public/assets/v2/platforms/psn.svg": "6a8a1d1b7c441bd1c057b86338fb6131fb62dadfff3703b6ef4c9391feae186f",
@@ -11272,7 +11272,7 @@
     "apps/web/src/v2/assets/map-theme.generated.json": "516ecc14b7041e3d40be3551b8630bd672d9d6f6ea4c236da2c8a26b8110d8e4",
     "apps/web/src/v2/assets/map-tiles.generated.json": "c3a9988ce6ad5e38218d9cfc9f21c6ae021ba1085053801de4a28297c4076a98",
     "apps/web/src/v2/assets/names.ko.ts": "8f7e25d03f2f74eb6c71099f36d297ab9b4619fc86568a41b632c7d7bd03afc7",
-    "apps/web/src/v2/assets/news-art.generated.json": "b04b06538d52f233810941a63e8acb0953808fce85e9cb719bf6980036c81580",
+    "apps/web/src/v2/assets/news-art.generated.json": "d5ebb264b93143ad819c17b01f3c6e3272777c41c8606c8099bbc7d0cd430cec",
     "apps/web/src/v2/assets/platform-icons.generated.json": "b3d6376e08f5c3c534721f500630a79c69934d2c18a129615f47fd34b7e8c9ec",
     "apps/web/src/v2/assets/registry.ts": "20a3ba9124bd7fc139449e6ed0e90bfa68173167d310e982ee973ee875a65a49",
     "apps/web/src/v2/assets/slotAnchors.ts": "534de171870a404f72e82c111a706ae77c31302145e627e2754055cfcbffb9bd",
@@ -11540,7 +11540,7 @@
     "apps/web/tests/v2/art-direction.test.ts": "a6899f35d7362ff7a14afaa07b0c22de65356d98b993d44fb9abf9bff67c6759",
     "apps/web/tests/v2/combat.test.ts": "7c2fe27c7659f4798614ab96cc34d20568cfbea17d6d7e9f88d9bdbcbafbdb6c",
     "apps/web/tests/v2/compare-selection.test.tsx": "f34df55e2cef7acf5d4bd2eee82d530d56e5149564fa3d0d02d26387b69c99e2",
-    "apps/web/tests/v2/coverage.test.ts": "273ca42a562043c7e234b2fa44bcb05df67725dd9eceb717089f0b5b0fb9536e",
+    "apps/web/tests/v2/coverage.test.ts": "2a939c3ad6109cf4f5f2b4a5dac7ae50b19d4c02c9679ad9cb4f4fd3b96f7cef",
     "apps/web/tests/v2/demo-replay.test.ts": "306647ef3375e319e8f6f408599b6a52ac7de9ef13d7614a5293cd59329cd1c0",
     "apps/web/tests/v2/dynamic-locale.test.tsx": "cc119c141bc2c348da7a63eac1cc01c18a1101f7d51b6573758c85d8d3affc5b",
     "apps/web/tests/v2/english-display-followup.test.tsx": "1e3f0e4257ed8e9324fdec60c3f118ae4ee2c2b517371376fe2bc4fb9c1226b0",
@@ -11900,7 +11900,7 @@
     "tools/enrich_lab_matches.py": "a833e4298d736b524938264cfdf330b15066e425bd705fd70ae266c51f415979",
     "tools/import_api_assets.mjs": "c10dd52c0476affd4f626d6ec54f28c82493bb6a90c73d0e15b5f9b983271301",
     "tools/import_map_theme_art.mjs": "06d41a6f92e3123a744800c7e62525ed7904e0b91e006c997de6b43318694bee",
-    "tools/import_news_item_art.mjs": "97e05643bfa43291329ae1f7cf8e64d59933128046e9cd70955281e9676be348",
+    "tools/import_news_item_art.mjs": "fe4b286d5ed8a2ba0ea4a053e914880a25f871d24e6369c72af9a28fbe96f921",
     "tools/import_platform_icons.mjs": "5005334387aa8bba3855b3fe6786fe202af7d0fffddb845fa186e492b6b03ea6",
     "tools/import_pubg_catalog.mjs": "5309b22f5f6b1e532364e0b95315cd7212e1d6a72171047cac615cd702f96c7f",
     "tools/make_home_demo_replay.py": "1c014cdef78704fb7c560c8aa499ee16d4ab2890fc14049644229ef961e9da19",
@@ -11914,5 +11914,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "0b21986c98c5f6481be0cbd2b253fb347dca4ed83935e1a22aed430913c0fdf4"
+  "manifest_digest": "332f181b03c70851f4f70acae9f41aa641d1ac2961ad9f9ef0a74c3f3ed3051f"
 }
