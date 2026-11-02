@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T07:05:08.693954+00:00",
+  "created_at": "2026-11-02T07:20:36.409666+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "patch dictionary done; extractor swap bug recorded",
+  "summary": "web 1c616752 released: patch dictionary; extractor fix committed",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
-    ".agent/workplan.json": "1c97d827e3d8f108af2f4253e9e2f3609b1586505613ce441c605cac30e5a5fc",
+    ".agent/workplan.json": "5e16adca1d91b4e0376189a6566de06dc3693a3879fa704c8b6876f75900096d",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11644,7 +11644,7 @@
     "backend/src/pubg_insight/jobs/queue.py": "2be43cbae5fd6d68b38e2812ef7d1ae974dc960b11e8ead02d9ee3fa0426b097",
     "backend/src/pubg_insight/observability.py": "739a0bd3d356d733d2e153eb77ac4a4d3a525204b5b3294eaab6e49e0a917d54",
     "backend/src/pubg_insight/patchnotes/__init__.py": "758fdc56f2c5e21e91b5fab9550824104d3dce23f6d3471fbcb4ea4d6cabd02b",
-    "backend/src/pubg_insight/patchnotes/extract.py": "c87b2a1c58c117024985f8253877b59b4db35ab34d64bb29f2f518c406fe82da",
+    "backend/src/pubg_insight/patchnotes/extract.py": "57f733c1cf195fa72a8d0027425126f75eb370f574cf2a4195e11a5e96b27df9",
     "backend/src/pubg_insight/patchnotes/source.py": "a9fbbeec9002635aaac4700a048f4c16eeee09b3f18e915ff64ca75fa416e23c",
     "backend/src/pubg_insight/patchnotes/sync.py": "853c61af65d4a89963bb6d3d208dffe0a9cfb4b5414781021805ad8e401b37aa",
     "backend/src/pubg_insight/pubg/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11711,7 +11711,7 @@
     "backend/tests/test_notices.py": "85de5dbcc968ee874620cdc73e3ec6e7ff419f9d8c8c6caf186bc3468589fdd9",
     "backend/tests/test_observability.py": "d9264431a3f55fa205212572a72d63a9b00f14c6a5497b015000d52d54484148",
     "backend/tests/test_patch_notes.py": "d5edc8bf3512299d3ea37553a511d95a8b2b87252a55c42d401d469519fa08ca",
-    "backend/tests/test_patchnote_extract.py": "a7b8be6eed0ad6e6f1512d3e93c74c6c8dc139f9ac9f92fbca53ae0f67d25f1f",
+    "backend/tests/test_patchnote_extract.py": "b9141f94e02b77bac209fc99b346e27a4d6a89cc377acfda4e1a1dd7b5552a56",
     "backend/tests/test_phase11_season_summaries.py": "76b4a381149eaf31ae42cf827bcdb6e0761e57f44d7341a4931d2780c5241803",
     "backend/tests/test_phase5_vertical_slice.py": "7c13601fc1def075575d74589853422bcb207a79eaed9a57ce607bb237db244c",
     "backend/tests/test_phase7_saved_comparison_migration.py": "07ea09a0ab7bea62efbe9cb7cf48ac1c15d06acd13c1afd103901e4e2556ca36",
@@ -11917,5 +11917,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "f4d28f467f197fd26e0bece1fd3d0ffe79cf92ec81344557e3179b3930cc9191"
+  "manifest_digest": "9ff9e0b81f460ce96db4f8db03d87d4fa4fc78b08052f9db35ac32d0fbaa75f1"
 }

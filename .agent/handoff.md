@@ -1,3 +1,6 @@
+# patch dictionary + extractor swap fix - 2026-11-02
+Live web 1c616752 (rollback ca72cac3): English patch-note dictionary from notes 31.1-43.2 (all-or-nothing, tests/v2/fixtures-patch-corpus.json). Extractor swap bug fixed in backend (extract.py) and committed, but the BACKEND IS NOT RELEASED (api/workers still af90a8c8); it only matters for notes ingested later. Flare icon frame the user reported: not reproducible (see ledger), waiting for the page URL.
+
 # flare-art + patch-text-en - 2026-11-02
 Live web ca72cac3 (rollback cf15e137): transparent Emergency Cover Flare render (namu.wiki, unofficial), English patch-note stat labels/units (v2/model/patchText.ts; unknown phrases stay Korean, extend PHRASES when new stats appear). Pushed.
 

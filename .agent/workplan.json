@@ -1332,7 +1332,7 @@
           "id": "pdf-dict",
           "title": "patchText.ts dictionary covers all labels/values of notes 31.1-43.2 (118 labels, 64 values), all-or-nothing fallback, rest-row items translated",
           "status": "done",
-          "evidence": "corpus pulled from Steam news + pubg.com ko pages (36 versions, 72 change rows, ~80 section headings; one-off script followed the 302 for 41.1, backend no-redirect rule untouched); tests/v2/fixtures-patch-corpus.json + patch-text.test.ts assert no Hangul remains; vitest + tsc run. NOT deployed."
+          "evidence": "corpus pulled from Steam news + pubg.com ko pages (36 versions, 72 change rows, ~80 section headings; one-off script followed the 302 for 41.1, backend no-redirect rule untouched); tests/v2/fixtures-patch-corpus.json + patch-text.test.ts assert no Hangul remains; vitest + tsc run. NOT deployed. Released with web 1c616752 (rollback ca72cac3), smoke 7x200; live /en/patch-notes: no Hangul."
         },
         {
           "id": "pdf-border",
