@@ -3,12 +3,10 @@ import { MAP_VIEW, STEP_OPACITY, densityStep, plotCells } from "@/v2/model/mapDe
 import { fmt } from "@/v2/model/player";
 import { C, Frame, Stat, asset, densityLayer, weaponImage, downloadName, fallbackCard, ogApi, ogLocale, ogResponse, tr } from "@/og/render";
 
-export const runtime = "nodejs";
-
 const SIDE = 630;
 
 /** Map distribution card: landings (or deaths) aggregated from the matches this site collected. */
-export async function GET(request: Request) {
+export async function mapCard(request: Request) {
   const url = new URL(request.url);
   const api = ogApi(request);
   const locale = ogLocale(url.searchParams.get("locale"));

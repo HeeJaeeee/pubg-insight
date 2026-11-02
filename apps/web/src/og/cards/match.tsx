@@ -2,8 +2,6 @@ import { resolveGameMode, resolveMap } from "@/v2/assets/registry";
 import { fmt, formatDuration } from "@/v2/model/player";
 import { C, Frame, Stat, asset, downloadName, fallbackCard, ogApi, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr } from "@/og/render";
 
-export const runtime = "nodejs";
-
 const SIDE = 630;
 
 /**
@@ -11,7 +9,7 @@ const SIDE = 630;
  * Reads the stored match document only (an old header-only match is queued for analysis, exactly as
  * opening the match page does).
  */
-export async function GET(request: Request) {
+export async function matchCard(request: Request) {
   const url = new URL(request.url);
   const api = ogApi(request);
   const locale = ogLocale(url.searchParams.get("locale"));

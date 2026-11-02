@@ -1,10 +1,8 @@
 import { buildAttachmentSlots, buildLoadout, fmt } from "@/v2/model/player";
 import { C, Frame, Stat, attachmentImage, weaponImage, downloadName, fallbackCard, ogApi, ogItemId, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr } from "@/og/render";
 
-export const runtime = "nodejs";
-
 /** Player loadout card: the selected (or most used) gun and its most used part per slot. */
-export async function GET(request: Request) {
+export async function partsCard(request: Request) {
   const url = new URL(request.url);
   const api = ogApi(request);
   const locale = ogLocale(url.searchParams.get("locale"));

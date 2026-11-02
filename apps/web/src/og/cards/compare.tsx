@@ -3,15 +3,13 @@ import { bestIndexes, parseCompareTokens, topWeapon, type CompareRow } from "@/v
 import { fmt } from "@/v2/model/player";
 import { C, Frame, weaponImage, downloadName, fallbackCard, ogApi, ogLocale, ogPlayerName, ogResponse, tr } from "@/og/render";
 
-export const runtime = "nodejs";
-
 const mean = (xs: (number | null | undefined)[]) => {
   const v = xs.filter((x): x is number => x != null);
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 };
 
 /** Up to 4 players side by side over their recent matches (stored headers only, no season/ranked lookups). */
-export async function GET(request: Request) {
+export async function compareCard(request: Request) {
   const url = new URL(request.url);
   const api = ogApi(request);
   const locale = ogLocale(url.searchParams.get("locale"));

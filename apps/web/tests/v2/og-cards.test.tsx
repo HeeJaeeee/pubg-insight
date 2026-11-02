@@ -1,13 +1,14 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { GET as compareCard } from "@/app/api/og/compare/route";
-import { GET as mapCard } from "@/app/api/og/map/route";
-import { GET as matchCard } from "@/app/api/og/match/route";
-import { GET as partsCard } from "@/app/api/og/parts/route";
+import { compareCard } from "@/og/cards/compare";
+import { mapCard } from "@/og/cards/map";
+import { matchCard } from "@/og/cards/match";
+import { partsCard } from "@/og/cards/parts";
 import { generateMetadata as compareMeta } from "@/app/[locale]/(armory)/compare/page";
 import { generateMetadata as mapMeta } from "@/app/[locale]/(armory)/maps/[map]/page";
 import { generateMetadata as matchMeta } from "@/app/[locale]/(armory)/players/[platform]/[playerName]/matches/[matchId]/page";
 import { generateMetadata as playerMeta } from "@/app/[locale]/(armory)/players/[platform]/[playerName]/page";
+import { GET as ogRoute } from "@/app/api/og/[kind]/route";
 import { renderPng } from "../helpers/og";
 
 const provenance = { sample_size: 32, valid_match_count: 30, partial_match_count: 2 };
@@ -183,5 +184,12 @@ describe("og cards", () => {
       const response = await route(viaProxy(new URL(image, "http://web")));
       expect(response.headers.get("cache-control"), image).toContain("max-age=600");
     }
+  });
+
+  it("one route serves every card kind; unknown kinds are 404", async () => {
+    stubApi();
+    const call = (kind: string, q: string) => ogRoute(viaProxy(`http://web/api/og/${kind}?${q}`), { params: Promise.resolve({ kind }) });
+    expect((await call("map", "map=erangel")).headers.get("cache-control")).toContain("max-age=600");
+    expect((await call("nope", "")).status).toBe(404);
   });
 });
