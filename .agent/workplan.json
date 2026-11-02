@@ -1309,6 +1309,19 @@
           "evidence": "official: absent from pubg/api-assets, pubg.com news 9690/6996 only screenshot; op.gg: no item art; pubg.wiki.gg/fandom: no file; user supplied i.namu.wiki 1000px alpha render; tools/import_news_item_art.mjs entry updated, webp 512px alpha, coverage test allows i.namu.wiki for this id only; vitest v2+ui 288 pass, tsc clean. Not deployed."
         }
       ]
+    },
+    {
+      "id": "patch-text-en",
+      "title": "English patch-note stat labels and units",
+      "status": "done",
+      "steps": [
+        {
+          "id": "pte-1",
+          "title": "patchText.ts phrase/unit mapping applied on /patch-notes (en only; unknown stays Korean)",
+          "status": "done",
+          "evidence": "v2/model/patchText.ts + tests/v2/patch-text.test.ts; vitest 655 pass (asset-cache-policy baseline); tsc clean"
+        }
+      ]
     }
   ]
 }

@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 
 import type { PatchChange, PatchNote } from "@/api/patchNotes";
 import { patchItemMatchesWeapon, resolveWeapon, weaponIdsForPatchItem } from "@/v2/assets/registry";
+import { patchStat, patchValue } from "@/v2/model/patchText";
 import { noticeDate } from "@/v2/scenes/notices/NoticesScene";
 import base from "@/v2/scenes/notices/notices.module.css";
 import styles from "@/v2/scenes/patchnotes/patchnotes.module.css";
@@ -17,8 +18,8 @@ export const DIRECTION_LABEL: Record<PatchChange["direction"], { mark: string; l
   new: { mark: "✚", label: "신규" },
 };
 
-function value(c: PatchChange): string {
-  return c.before ? `${c.before} → ${c.after}` : c.after;
+function value(c: PatchChange, locale: string): string {
+  return patchValue(c.before ? `${c.before} → ${c.after}` : c.after, locale);
 }
 
 export interface WeaponChanges {
@@ -65,6 +66,7 @@ export function directionArrows(rows: readonly { change: PatchChange }[]): { mar
 
 function WeaponCard({ entry }: { entry: WeaponChanges }) {
   const t = useTranslations();
+  const locale = useLocale();
   const w = resolveWeapon(entry.id);
   const image = w.render ?? w.icon;
   const arrows = directionArrows(entry.rows);
@@ -96,12 +98,12 @@ function WeaponCard({ entry }: { entry: WeaponChanges }) {
               {DIRECTION_LABEL[c.direction].mark}
             </span>
             <span className={styles.stat}>
-              {c.stat}
+              {patchStat(c.stat, locale)}
               {shared ? <span className={styles.shared}>{t("계열 공통")}</span> : null}
             </span>
             <span className={`${styles.value} v2-num`}>
               <span className="v2-sr-only">{t(DIRECTION_LABEL[c.direction].label)} </span>
-              {value(c)}
+              {value(c, locale)}
             </span>
           </li>
         ))}
@@ -112,6 +114,7 @@ function WeaponCard({ entry }: { entry: WeaponChanges }) {
 
 export function PatchChanges({ note }: { note: PatchNote }) {
   const t = useTranslations();
+  const locale = useLocale();
   const covered = new Set(note.changes.map((c) => c.group));
   const others = note.sections.filter((s) => !covered.has(s));
   if (note.changes.length === 0 && others.length === 0) {
@@ -139,8 +142,8 @@ export function PatchChanges({ note }: { note: PatchNote }) {
                     <span aria-hidden="true">{d.mark}</span> {t(d.label)}
                   </span>
                   <span className={styles.items}>{c.items.join(", ")}</span>
-                  <span className={styles.stat}>{c.stat}</span>
-                  <span className={`${styles.value} v2-num`}>{value(c)}</span>
+                  <span className={styles.stat}>{patchStat(c.stat, locale)}</span>
+                  <span className={`${styles.value} v2-num`}>{value(c, locale)}</span>
                 </li>
               );
             })}
@@ -149,7 +152,7 @@ export function PatchChanges({ note }: { note: PatchNote }) {
       ) : null}
       {others.length > 0 ? (
         <p className={base.note}>
-          {t("그 밖의 변경")}: {others.join(", ")}
+          {t("그 밖의 변경")}: {others.map((o) => patchStat(o, locale)).join(", ")}
         </p>
       ) : null}
     </div>
