@@ -1,3 +1,9 @@
+# Share cards (task share-cards) - 2026-11-02
+Status: implemented and committed (5a47ebd, 0bd5ebf, aa1ded0, 4b5cce0, 2d94225); NOT pushed, NOT deployed (needs approval). Evidence: .agent/evidence/2026-11-02-share-cards.md.
+Release needs: web image rebuild (next build runs only in Docker) AND compose change (web env API_INTERNAL_URL=http://api:8000) applied on the host. After deploy: curl og: tags, real Discord/Kakao paste, click 링크 복사 / 이미지 저장.
+Concurrency note: another session committed in parallel today (3553225 swept in this task's staged match page rename; 2d94225 restores page.tsx).
+Resume after release: patch-notes-followups / pnf-beforeafter (blocked on the next weapon patch).
+
 # 2D replay accuracy (task replay-accuracy)
 Status: DONE and live. Commit 38f1e958 on main; backend + web deployed; 80/80 recent v2 matches re-parsed to v3. Acceptance numbers in .agent/evidence/2026-10-31-replay-accuracy.md.
 Known limits: matches older than ~13 days (95% of v2) keep v2 routes (re-deploy flights still draw as a fast line; gaps over 60 s no longer slide). DB-backed pytest (7 tests incl. 2 new) never ran - no Docker; run them when Postgres is available.

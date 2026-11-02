@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "share-cards",
-  "current_step_id": "share-replay",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
