@@ -141,7 +141,7 @@ export function PatchChanges({ note }: { note: PatchNote }) {
                   <span className={styles.badge}>
                     <span aria-hidden="true">{d.mark}</span> {t(d.label)}
                   </span>
-                  <span className={styles.items}>{c.items.join(", ")}</span>
+                  <span className={styles.items}>{c.items.map((item) => patchStat(item, locale)).join(", ")}</span>
                   <span className={styles.stat}>{patchStat(c.stat, locale)}</span>
                   <span className={`${styles.value} v2-num`}>{value(c, locale)}</span>
                 </li>
