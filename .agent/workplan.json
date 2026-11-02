@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "yellow-ink-map-slide",
-  "current_step_id": "yi-ink",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
