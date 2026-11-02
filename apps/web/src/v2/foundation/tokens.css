@@ -182,11 +182,14 @@ html:has(.v2-root) {
   }
 }
 
-/* Official news-image crops (opaque in-game scenes, not transparent renders): framed so they read as photos. */
+/* Official news-image crops (opaque in-game scenes): framed so they read as photos. */
 .v2-root img[src*="/assets/v2/news-art/"] {
-  border-radius: var(--v2-radius-1);
   /* contain: the whole item stays visible in square chips */
   object-fit: contain;
+}
+/* transparent renders (insignias, emergency cover flare) have no photo to frame */
+.v2-root img[src*="/assets/v2/news-art/"]:not([src*="/news-art/Insignia_"]):not([src*="CoverStructDropHandFlare"]) {
+  border-radius: var(--v2-radius-1);
   box-shadow: 0 0 0 1px rgb(255 255 255 / 8%);
 }
 

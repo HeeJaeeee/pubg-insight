@@ -78,6 +78,10 @@ describe("yellow buttons keep dark ink", () => {
     }
     expect(bad).toEqual([]);
   });
+  it("transparent news-art renders get no photo frame", () => {
+    const css = readFileSync(join(__dirname, "..", "..", "src", "v2", "foundation", "tokens.css"), "utf8");
+    expect(css).toContain(':not([src*="/news-art/Insignia_"]):not([src*="CoverStructDropHandFlare"])');
+  });
   it("the link reset does not outrank class rules", () => {
     expect(readFileSync(join(__dirname, "..", "..", "src", "v2", "foundation", "tokens.css"), "utf8")).toContain(":where(.v2-root) a {");
   });
