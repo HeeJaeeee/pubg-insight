@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "share-cards",
-  "current_step_id": "share-maps",
+  "current_step_id": "share-compare",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1186,12 +1186,13 @@
         {
           "id": "share-maps",
           "title": "Map page wrapper + metadata, landing/death distribution OG card, copy-link + save-image",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "app/api/og/map/route.tsx (GET /api/v1/maps/{key} only; minimap JPG + density cells, layer landings|deaths, top 3 weapons, kill distance); map page server wrapper + metadata; ShareActions in MapScene header follows the selected layer; density helpers moved to server-safe v2/model/mapDensity.ts (MapScene re-exports); tr now uses next-intl createTranslator (ICU plurals); og-cards ko/en/deaths PNGs viewed; tsc clean; tests/v2 36 files 182 pass"
         },
         {
           "id": "share-compare",
           "title": "Compare page wrapper + metadata (max 4 players), compare OG card, copy-link + save-image",
-          "status": "pending"
+          "status": "in_progress"
         },
         {
           "id": "share-replay",

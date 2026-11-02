@@ -3,13 +3,14 @@ import { useTranslations } from "@/i18n/useTranslations";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 
 import tileIndex from "@/v2/assets/map-tiles.generated.json";
+import { MAP_VIEW } from "@/v2/model/mapDensity";
 
 /** Route samples further apart than this (s) are not joined (the home demo is sampled every ~38 s; real death and respawn gaps run to minutes): the
  * player holds still, then appears at the next sample. */
 export const MAX_INTERPOLATION_GAP = 60;
 
-/** Plot space: official map art spans 0..MAP_VIEW on both axes (telemetry origin top-left). */
-export const MAP_VIEW = 1000;
+/** Plot space (0..MAP_VIEW on both axes); defined with the server-safe map geometry. */
+export { MAP_VIEW };
 /** Deepest magnification (map width / visible width). */
 export const MAX_MAGNIFICATION = 24;
 const MIN_SIZE = MAP_VIEW / MAX_MAGNIFICATION;

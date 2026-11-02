@@ -21,6 +21,11 @@
   font-size: 15px;
   color: var(--v2-ink-2);
 }
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v2-s2);
+}
 .body {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(280px, 4fr);

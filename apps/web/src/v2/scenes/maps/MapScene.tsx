@@ -1,35 +1,21 @@
 "use client";
 import { useId, useMemo, useState } from "react";
 
-import type { MapCell, MapOverview } from "@/api/maps";
+import type { MapOverview } from "@/api/maps";
 import { useTranslations } from "@/i18n/useTranslations";
-import { resolveDamageCauser, resolveMap } from "@/v2/assets/registry";
+import { useLocale } from "next-intl";
+
+import { mapSlug, resolveDamageCauser, resolveMap } from "@/v2/assets/registry";
+import { ogImagePath } from "@/v2/data/paths";
+import { STEPS, densityStep, plotCells, stepUpperBound } from "@/v2/model/mapDensity";
 import { fmt } from "@/v2/model/player";
 import { MAP_VIEW, MapTiles, MapZoomControls, boxToViewBox, useMapViewport } from "@/v2/scenes/combat/mapViewport";
 import styles from "@/v2/scenes/maps/maps.module.css";
-
-const STEPS = 5;
+import { ShareActions } from "@/v2/shell/ShareActions";
 
 export type MapLayer = "landings" | "deaths";
 
-/** Log-scaled density step 1..5 (the busiest cell is 5): counts span orders of magnitude around a hot drop. */
-export function densityStep(n: number, max: number): number {
-  if (n <= 0 || max <= 0) return 0;
-  return Math.max(1, Math.min(STEPS, Math.ceil((STEPS * Math.log1p(n)) / Math.log1p(max))));
-}
-
-/** Largest count that still falls into step `k` (the legend's threshold). */
-export function stepUpperBound(k: number, max: number): number {
-  return Math.min(max, Math.floor(Math.expm1((k * Math.log1p(max)) / STEPS)));
-}
-
-/** Cells that lie on the map (world size known), as plot-space squares. */
-export function plotCells(cells: readonly MapCell[], cellCm: number, worldSize: number) {
-  const k = (cellCm * MAP_VIEW) / worldSize;
-  return cells
-    .filter((c) => c.x >= 0 && c.y >= 0 && (c.x * cellCm) < worldSize && (c.y * cellCm) < worldSize)
-    .map((c) => ({ x: c.x * k, y: c.y * k, size: k, n: c.n }));
-}
+export { densityStep, plotCells, stepUpperBound };
 
 function day(iso: string | null | undefined): string {
   return iso ? iso.slice(0, 10) : "";
@@ -38,7 +24,9 @@ function day(iso: string | null | undefined): string {
 /** Home map strip destination: where players land and die on one map, from the matches this site collected. */
 export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOverview | null | undefined }) {
   const t = useTranslations();
+  const locale = useLocale();
   const map = resolveMap(mapKey);
+  const slug = mapSlug(mapKey);
   const [layer, setLayer] = useState<MapLayer>("landings");
   const clipId = useId();
   const viewport = useMapViewport();
@@ -58,6 +46,11 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
           {t(map.nameKo)}
         </h1>
         <p className={styles.sub}>{t("착지/사망 및 무기 통계")}</p>
+        {slug ? (
+          <div className={styles.share}>
+            <ShareActions imageHref={overview ? ogImagePath("map", { map: slug, layer, locale }) : undefined} />
+          </div>
+        ) : null}
       </header>
 
       {overview === undefined ? (

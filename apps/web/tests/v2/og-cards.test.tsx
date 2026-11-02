@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { GET as mapCard } from "@/app/api/og/map/route";
 import { GET as partsCard } from "@/app/api/og/parts/route";
 import { renderPng } from "../helpers/og";
 
@@ -13,7 +14,30 @@ const part = (id: string, used: number, place: number | null) => ({
   weapon_usage_match_count: 20, attachment_usage_rate: used / 20, average_placement_when_used: place, top10_rate_when_used: 0.5,
 });
 
+/** A few hot drops on an 8x8 km map (100 m cells), denser at the centre of each. */
+function cluster(cx: number, cy: number, peak: number) {
+  const out: { x: number; y: number; n: number }[] = [];
+  for (let dx = -6; dx <= 6; dx++) for (let dy = -6; dy <= 6; dy++) {
+    const n = Math.round(peak / (1 + dx * dx + dy * dy));
+    if (n > 0) out.push({ x: cx + dx, y: cy + dy, n });
+  }
+  return out;
+}
+const mapOverview = {
+  map_name: "Baltic_Main", cell_cm: 10000, thin: false,
+  sample: { matches: 412, landings: 30120, deaths: 29011, first_at: "2026-10-20T00:00:00Z", last_at: "2026-11-01T00:00:00Z" },
+  landings: [...cluster(40, 22, 400), ...cluster(26, 50, 260), ...cluster(55, 60, 180)],
+  deaths: [...cluster(41, 23, 120), ...cluster(30, 45, 60)],
+  weapons: [
+    { damage_causer: "WeapHK416_C", kills: 5120, headshot_kills: 1300, median_distance_m: 28 },
+    { damage_causer: "WeapBerylM762_C", kills: 3302, headshot_kills: 900, median_distance_m: 22 },
+    { damage_causer: "WeapMini14_C", kills: 1840, headshot_kills: 700, median_distance_m: 74 },
+  ],
+  kill_distance_median_m: 31, kill_distance_p90_m: 140,
+};
+
 const API: Record<string, unknown> = {
+  "/api/v1/maps/Baltic_Main": mapOverview,
   "/api/v1/players/steam/Tester/weapons": {
     platform: "steam", player_name: "Tester", state: "ready", pending_match_count: 0, provenance,
     weapons: [weapon("Item_Weapon_HK416_C", 20, 11.4, 0.55), weapon("Item_Weapon_Mini14_C", 9, 14.2, 0.4)],
@@ -64,5 +88,23 @@ describe("og cards", () => {
     await get(partsCard, "platform=pc&name=Tester");
     await get(partsCard, "platform=steam&name=%3Cscript%3E");
     expect(calls.length).toBe(before);
+  });
+
+  it("map: draws the landing and death distribution over the minimap with the top weapons", async () => {
+    stubApi();
+    for (const layer of ["landings", "deaths"]) {
+      const response = await get(mapCard, `map=erangel&layer=${layer}`);
+      expect(response.headers.get("cache-control")).toContain("max-age=600");
+      await renderPng(`map-${layer}`, response);
+    }
+    await renderPng("map-en", await get(mapCard, "map=erangel&locale=en"));
+  });
+
+  it("map: unknown slugs and maps without collected matches fall back", async () => {
+    const calls = stubApi();
+    expect((await get(mapCard, "map=atlantis")).headers.get("cache-control")).toBe("public, max-age=60");
+    expect((await get(mapCard, "map=..%2F")).headers.get("cache-control")).toBe("public, max-age=60");
+    expect(calls).toEqual([]);
+    expect((await get(mapCard, "map=sanhok")).headers.get("cache-control")).toBe("public, max-age=60");
   });
 });

@@ -14,12 +14,14 @@ import { extname, join, normalize, sep } from "node:path";
 
 import createClient from "openapi-fetch";
 import { ImageResponse } from "next/og";
+import { createTranslator } from "next-intl";
 import type { ReactNode } from "react";
 
 import type { paths } from "../../../../contracts/generated/api.d.ts";
 import { fetchWithTimeout } from "@/api/client";
 import { messageKey } from "@/i18n/messageKey";
 import en from "@/messages/en.json";
+import ko from "@/messages/ko.json";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export type OgLocale = "ko" | "en";
@@ -70,10 +72,16 @@ export function ogItemId(value: string | null): string | null {
   return value && /^[A-Za-z0-9_]{1,80}$/.test(value) ? value : null;
 }
 
-/** Translate the Korean source copy through the shared English messages (same keys as the UI). */
+const translators = {
+  ko: createTranslator({ locale: "ko", messages: ko as Record<string, string> }),
+  en: createTranslator({ locale: "en", messages: en as Record<string, string> }),
+};
+
+/** Translate the Korean source copy through the shared messages (same keys and ICU rules as the UI). */
 export function tr(locale: OgLocale, text: string, values?: Record<string, string | number>): string {
-  const source = locale === "en" ? ((en as Record<string, string>)[messageKey(text)] ?? text) : text;
-  return values ? source.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? "")) : source;
+  const t = translators[locale];
+  const key = messageKey(text);
+  return t.has(key) ? t(key, values) : values ? text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? "")) : text;
 }
 
 /* ----------------------------------------------------------------- assets */
@@ -101,19 +109,22 @@ const BRAND_MARK =
 
 /* ----------------------------------------------------------------- layout */
 
-/** 1200×630 card: a headline row, the subject, and the brand footer. */
-export function Frame({ title, subtitle, children }: { title: string; subtitle?: string; children?: ReactNode }) {
+/** 1200×630 card: a headline row, the subject, and the brand footer; `media` takes a full-height left column. */
+export function Frame({ title, subtitle, media, children }: { title: string; subtitle?: string; media?: ReactNode; children?: ReactNode }) {
   return (
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: C.canvas, color: C.ink, fontFamily: "Pretendard", padding: "48px 56px 40px" }}>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ display: "flex", fontSize: 54, fontWeight: 800, letterSpacing: -1, lineHeight: 1.1 }}>{title}</div>
-        {subtitle ? <div style={{ display: "flex", marginTop: 10, fontSize: 26, fontWeight: 500, color: C.ink2 }}>{subtitle}</div> : null}
-      </div>
-      <div style={{ display: "flex", flex: 1, minHeight: 0, marginTop: 28 }}>{children}</div>
-      <div style={{ display: "flex", alignItems: "center", marginTop: 24 }}>
-        <img src={BRAND_MARK} width={34} height={34} alt="" />
-        <div style={{ display: "flex", marginLeft: 12, fontSize: 24, fontWeight: 700 }}>PUBG Insight</div>
-        <div style={{ display: "flex", marginLeft: "auto", fontSize: 22, fontWeight: 500, color: C.ink3 }}>pubginsight.com</div>
+    <div style={{ width: "100%", height: "100%", display: "flex", background: C.canvas, color: C.ink, fontFamily: "Pretendard" }}>
+      {media ? <div style={{ display: "flex", flexShrink: 0 }}>{media}</div> : null}
+      <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0, padding: media ? "44px 48px 40px" : "48px 56px 40px" }}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", fontSize: media ? 48 : 54, fontWeight: 800, letterSpacing: -1, lineHeight: 1.1 }}>{title}</div>
+          {subtitle ? <div style={{ display: "flex", marginTop: 10, fontSize: media ? 24 : 26, fontWeight: 500, color: C.ink2 }}>{subtitle}</div> : null}
+        </div>
+        <div style={{ display: "flex", flex: 1, minHeight: 0, marginTop: 28 }}>{children}</div>
+        <div style={{ display: "flex", alignItems: "center", marginTop: 24 }}>
+          <img src={BRAND_MARK} width={34} height={34} alt="" />
+          <div style={{ display: "flex", marginLeft: 12, fontSize: 24, fontWeight: 700 }}>PUBG Insight</div>
+          <div style={{ display: "flex", marginLeft: "auto", fontSize: 22, fontWeight: 500, color: C.ink3 }}>pubginsight.com</div>
+        </div>
       </div>
     </div>
   );
