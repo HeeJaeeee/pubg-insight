@@ -1,3 +1,6 @@
+# compare-weapon released - 2026-11-02
+Live web d6289a84 (rollback ac0e5a0d). Not pushed. Hub 1:1, compare weapon race fix, weapon chips. Fresh-name race not live-reproduced.
+
 # favorites-compare-devices released - 2026-11-02
 Live web ea76510e (rollback 496bcf09). Pushed. Signed-in checks (favorite chips, recent line, 기기 count) still need the user's eyes.
 
