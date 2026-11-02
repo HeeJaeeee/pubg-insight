@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "share-cards",
+  "current_step_id": "share-parts",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1150,6 +1150,39 @@
           "title": "Map strokes by screen px, account header facts into terms row, archive item overlap, rank/home copy",
           "status": "done",
           "evidence": "tsc clean, tests/v2 173 pass; not seen in a browser, not deployed"
+        }
+      ]
+    },
+    {
+      "id": "share-cards",
+      "title": "Shareable link previews (OG images) + copy-link / save-image actions, in the user's order: parts > map distribution > compare > replay (match link only)",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "share-infra",
+          "title": "Shared OG renderer: static Hangul+Latin TTF from the shipped Pretendard (OFL), next/og ImageResponse route base, input validation, served-data-only reads (no ingestion/PUBG calls), Cache-Control, PNG render check script",
+          "status": "done",
+          "evidence": "apps/web/src/og/render.tsx (fonts, data-URI assets under public/ only, internal API client API_INTERNAL_URL, validators, Cache-Control, ?download=1); tools/build_og_assets.py -> public/og (3 Pretendard TTF 2462/2462 chars, 9 map JPG, 64 weapon JPG, 3.1 MB); compose web env API_INTERNAL_URL=http://api:8000; tests/v2/og-render.test.tsx 5 pass; fallback PNG viewed (Hangul OK); tsc clean"
+        },
+        {
+          "id": "share-parts",
+          "title": "Player page server wrapper + generateMetadata (og:image per ?weapon=), parts/weapon OG card, copy-link + save-image actions",
+          "status": "in_progress"
+        },
+        {
+          "id": "share-maps",
+          "title": "Map page wrapper + metadata, landing/death distribution OG card, copy-link + save-image",
+          "status": "pending"
+        },
+        {
+          "id": "share-compare",
+          "title": "Compare page wrapper + metadata (max 4 players), compare OG card, copy-link + save-image",
+          "status": "pending"
+        },
+        {
+          "id": "share-replay",
+          "title": "Match page: whole-match link only (no timestamp links), match OG card, copy-link",
+          "status": "pending"
         }
       ]
     }

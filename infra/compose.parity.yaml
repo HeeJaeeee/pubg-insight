@@ -16,6 +16,8 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: 1025
       SMTP_FROM: no-reply@local.pubg-insight.test
+      # link-preview images read served product data over the compose network
+      API_INTERNAL_URL: http://api:8000
     depends_on:
       postgres:
         condition: service_healthy

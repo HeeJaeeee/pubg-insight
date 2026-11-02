@@ -1,12 +1,13 @@
-task_id: home-strip-order
+task_id: share-cards
 issued_by: user
-issued_at: 2026-11-01
-scope: Home strip order: notice at the very top under the top bar, 내 무기 above 패치. User 2026-11-01. Deploy/push not requested.
-authorization: User 2026-11-01 request covers implementation, tests, commit/push. Production deploy needs a fresh approval.
+issued_at: 2026-11-02
+scope: Shareable link previews (OG images) and copy-link / save-image actions, in order parts > map landing/death distribution > compare > replay (whole-match link only; no timestamp links). User 2026-11-02 "응 그 순서로 ledger에 등록하고 진행해".
+authorization: User 2026-11-02 request covers implementation, tests, commit. Push and production deploy need a fresh approval.
 required_docs:
   - AGENTS.md
+  - docs/design/P18_UI_UX_CONTRACT.md
   - docs/DEPENDENCY_BASELINE.md
-  - docs/quality/SECURITY_QA.md
 constraints:
-  - Only the listed packages change (plus what their upgrade strictly requires). No new dependencies. Do not weaken tests or the Trivy policy. Do not stage tools/week6_lab.db.
-# 2026-10-31: user approved web deploy of 7d6b9c8 (loadout patch badge + patch-notes weapon art): "승인, 배포해".
+  - No new npm/pip dependencies (next/og ships with next). A font asset derived from the already-shipped Pretendard (OFL) is allowed with its license.
+  - OG routes read only already-served data; they must never trigger ingestion or PUBG API calls. Validate and clamp all inputs.
+  - Do not weaken tests or gates. Do not stage tools/week6_lab.db.
