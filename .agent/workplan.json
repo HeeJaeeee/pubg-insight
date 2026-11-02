@@ -1306,7 +1306,7 @@
           "id": "flare-art-1",
           "title": "Search official/op.gg/community sources, import namu.wiki render",
           "status": "done",
-          "evidence": "official: absent from pubg/api-assets, pubg.com news 9690/6996 only screenshot; op.gg: no item art; pubg.wiki.gg/fandom: no file; user supplied i.namu.wiki 1000px alpha render; tools/import_news_item_art.mjs entry updated, webp 512px alpha, coverage test allows i.namu.wiki for this id only; vitest v2+ui 288 pass, tsc clean. Not deployed."
+          "evidence": "official: absent from pubg/api-assets, pubg.com news 9690/6996 only screenshot; op.gg: no item art; pubg.wiki.gg/fandom: no file; user supplied i.namu.wiki 1000px alpha render; tools/import_news_item_art.mjs entry updated, webp 512px alpha, coverage test allows i.namu.wiki for this id only; vitest v2+ui 288 pass, tsc clean. Not deployed. Released with web ca72cac3 (rollback cf15e137), smoke 7x200; live /en/patch-notes 43.1 shows English stats/units, no Hangul."
         }
       ]
     },
@@ -1319,7 +1319,7 @@
           "id": "pte-1",
           "title": "patchText.ts phrase/unit mapping applied on /patch-notes (en only; unknown stays Korean)",
           "status": "done",
-          "evidence": "v2/model/patchText.ts + tests/v2/patch-text.test.ts; vitest 655 pass (asset-cache-policy baseline); tsc clean"
+          "evidence": "v2/model/patchText.ts + tests/v2/patch-text.test.ts; vitest 655 pass (asset-cache-policy baseline); tsc clean Released with web ca72cac3 (rollback cf15e137), smoke 7x200; live /en/patch-notes 43.1 shows English stats/units, no Hangul."
         }
       ]
     }

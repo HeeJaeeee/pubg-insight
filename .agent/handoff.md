@@ -1,3 +1,6 @@
+# flare-art + patch-text-en - 2026-11-02
+Live web ca72cac3 (rollback cf15e137): transparent Emergency Cover Flare render (namu.wiki, unofficial), English patch-note stat labels/units (v2/model/patchText.ts; unknown phrases stay Korean, extend PHRASES when new stats appear). Pushed.
+
 # yellow-ink-map-slide - 2026-11-02
 Status: implemented + committed, pushed; DEPLOYED 2026-11-02: live web cf15e137 (rollback b9f97cc), smoke 7x200. Live-checked: yellow link ink dark, mobile map slide renders. Still open: phone smoothness of the flicker (~1900 rects) needs a real device. :where() link reset fixes dark ink on all yellow link buttons (blast radius: single-class color/underline rules on anchors, e.g. .more, .source, .rowLink, now apply - intended styles). Home preview slide 3 "맵 분석" (apps/web/src/v2/scenes/home/HomeMapDemo.tsx, key Baltic_Main). vitest 654 pass (asset-cache-policy baseline fail). Open check: ~2000 animated rects (fill-opacity) on a phone; if janky use fewer groups or canvas. Slide title is "맵 분석", subline Erangel. Visual check pending: Docker build/production.
 
