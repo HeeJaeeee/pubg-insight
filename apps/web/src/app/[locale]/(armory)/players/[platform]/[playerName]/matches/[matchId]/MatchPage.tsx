@@ -9,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { useParams, useSearchParams } from "next/navigation";
 
 import { useState } from "react";
+import { useLocale } from "next-intl";
 
 import {
   matchCombatQueryOptions,
@@ -16,15 +17,17 @@ import {
   matchReplayQueryOptions,
   playerQueryOptions,
 } from "@/api/product";
-import { playerPath } from "@/v2/data/paths";
+import { ogImagePath, playerPath } from "@/v2/data/paths";
 import { Button, buttonClassName } from "@/v2/foundation/primitives";
 import { MatchScene } from "@/v2/scenes/match/MatchScene";
 import { AccountLinks } from "@/v2/shell/AccountLinks";
 import { SiteFooter, SiteHeader } from "@/v2/shell/SiteHeader";
+import { ShareActions } from "@/v2/shell/ShareActions";
 import { V2Search } from "@/v2/shell/V2Search";
 
 export default function V2MatchPage() {
     const t = useTranslations();
+  const locale = useLocale();
   const params = useParams<{ platform: string; playerName: string; matchId: string }>();
   const platform = params?.platform ?? "steam";
   const playerName = decodeURIComponent(params?.playerName ?? "");
@@ -54,6 +57,7 @@ export default function V2MatchPage() {
             combat={combat.isError ? null : combat.data}
             replay={replay.isError ? null : replay.data}
             onRequestReplay={() => setWantReplay(true)}
+            actions={<ShareActions imageHref={ogImagePath("match", { platform, name: player.data?.player_name ?? playerName, match: matchId, locale })} />}
           />
         ) : match.isError && (match.error as { status?: number } | null)?.status === 404 ? (
           <div style={{ padding: "96px var(--v2-gutter)", display: "grid", gap: 16 }}>

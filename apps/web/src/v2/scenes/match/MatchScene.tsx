@@ -2,7 +2,7 @@
 import { useTranslations } from "@/i18n/useTranslations";
 import { Link } from "@/i18n/navigation";
 import { playerPath } from "@/v2/data/paths";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 
 import type { MatchCombat as MatchCombatData, MatchDetail, MatchReplay } from "@/api/product";
 import { MatchCombat } from "@/v2/scenes/combat/MatchCombat";
@@ -27,6 +27,8 @@ export interface MatchSceneProps {
   /** 2D replay data (fetched on request): undefined = loading, null = unavailable. */
   replay?: MatchReplay | null;
   onRequestReplay?: () => void;
+  /** Share actions for this match (whole-match link). */
+  actions?: ReactNode;
 }
 
 const STATE_LABEL: Record<MatchDetail["state"], { tone: "live" | "zone" | "warn"; label: string }> = {
@@ -38,7 +40,7 @@ const STATE_LABEL: Record<MatchDetail["state"], { tone: "live" | "zone" | "warn"
 
 const fmtDuration = formatDuration;
 
-export function MatchScene({ match, accountId, playerName, backHref, weaponHref, combat, replay, onRequestReplay }: MatchSceneProps) {
+export function MatchScene({ match, accountId, playerName, backHref, weaponHref, combat, replay, onRequestReplay, actions }: MatchSceneProps) {
     const locale = useLocale();
     const t = useTranslations();
   const scope = useRef<HTMLElement>(null);
@@ -127,6 +129,11 @@ export function MatchScene({ match, accountId, playerName, backHref, weaponHref,
           ) : (
             <p className={styles.note}>{t("이 경기에서")}{" "}{playerName}{t("의 기록을 찾지 못했습니다.")}</p>
           )}
+          {actions ? (
+            <div className={styles.share} data-v2-enter>
+              {actions}
+            </div>
+          ) : null}
         </div>
       </Stage>
 

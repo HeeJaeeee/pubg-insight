@@ -72,6 +72,11 @@
   font-size: 22px;
   font-weight: 700;
 }
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v2-s2);
+}
 .meta {
   display: flex;
   flex-wrap: wrap;

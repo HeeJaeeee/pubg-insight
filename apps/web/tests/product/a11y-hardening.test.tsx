@@ -43,9 +43,9 @@ describe("Phase 8 Keyboard & Semantic Accessibility Hardening Contract (P8-04-01
     it("every route root owns or delegates to a single <main id=\"main-content\"> landmark", () => {
       const directMainRoutes = [
         join(APP_DIR, "(armory)", "page.tsx"),
-        // the route page is a server shell for metadata; the client page it renders owns <main>
+        // player and match route pages are server shells for metadata; the client pages they render own <main>
         join(APP_DIR, "(armory)", "players", "[platform]", "[playerName]", "PlayerPage.tsx"),
-        join(APP_DIR, "(armory)", "players", "[platform]", "[playerName]", "matches", "[matchId]", "page.tsx"),
+        join(APP_DIR, "(armory)", "players", "[platform]", "[playerName]", "matches", "[matchId]", "MatchPage.tsx"),
         join(APP_DIR, "(armory)", "account", "page.tsx"),
         join(APP_DIR, "(armory)", "login", "page.tsx"),
         join(APP_DIR, "(armory)", "signup", "page.tsx"),

@@ -1188,7 +1188,7 @@
     {
       "id": "share-cards",
       "title": "Shareable link previews (OG images) + copy-link / save-image actions, in the user's order: parts > map distribution > compare > replay (match link only)",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "share-infra",
@@ -1217,7 +1217,8 @@
         {
           "id": "share-replay",
           "title": "Match page: whole-match link only (no timestamp links), match OG card, copy-link",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "app/api/og/match/route.tsx (stored match document only; placement / teams, kills, damage, survival over the minimap with a 2D 리플레이 tag; no timestamp links); match page server wrapper + MatchScene actions slot (copy link of the whole match page + save image); a11y landmark test checks MatchPage.tsx; og-cards 8 pass, PNG viewed; tsc clean; vitest 642 pass (asset-cache-policy unloadable here: SWC native binding)"
         }
       ]
     }

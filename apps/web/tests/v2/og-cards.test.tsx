@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { GET as compareCard } from "@/app/api/og/compare/route";
 import { GET as mapCard } from "@/app/api/og/map/route";
+import { GET as matchCard } from "@/app/api/og/match/route";
 import { GET as partsCard } from "@/app/api/og/parts/route";
 import { renderPng } from "../helpers/og";
 
@@ -42,7 +43,17 @@ const recent = (name: string, rows: [number, number, number][]) => ({
   matches: rows.map(([placement, kills, damage], i) => ({ match_id: `${name}-${i}`, state: "ready", placement, kills, damage_dealt: damage, map_name: "Baltic_Main", game_mode: "squad" })),
 });
 
+const participant = (name: string, team: number, placement: number, kills: number, damage: number) => ({
+  account_id: `account.${name}`, player_name: name, placement, weapons: [], team_id: team, kills, damage_dealt: damage, assists: 0, dbnos: 1, headshot_kills: 1, time_survived: 1544,
+});
+const matchDetail = {
+  platform: "steam", match_id: "0f1e2d3c-4b5a-6978-8091-a2b3c4d5e6f7", state: "ready", ended_at: "2026-11-01T12:30:00Z",
+  map_name: "Tiger_Main", game_mode: "squad-fpp", duration_seconds: 1820, provenance: null,
+  participants: [participant("Tester", 3, 2, 7, 1182), participant("Mate", 3, 2, 2, 410), ...Array.from({ length: 60 }, (_, i) => participant(`P${i}`, 10 + Math.floor(i / 4), 1 + Math.floor(i / 4) + (i >= 4 ? 2 : 0), 0, 0))],
+};
+
 const API: Record<string, unknown> = {
+  "/api/v1/matches/steam/0f1e2d3c-4b5a-6978-8091-a2b3c4d5e6f7": matchDetail,
   "/api/v1/players/steam/Tester/matches": recent("Tester", [[1, 6, 812], [12, 2, 240], [4, 3, 455], [23, 0, 88]]),
   "/api/v1/players/steam/Rival_Two/matches": recent("Rival_Two", [[8, 1, 300], [3, 4, 610], [15, 1, 190]]),
   "/api/v1/players/kakao/ThirdWheel/matches": recent("ThirdWheel", [[30, 0, 40], [2, 7, 902]]),
@@ -131,6 +142,22 @@ describe("og cards", () => {
     expect((await get(compareCard, "p=steam:Tester&p=steam:Nobody")).headers.get("cache-control")).toBe("public, max-age=60");
     const before = calls.length;
     await get(compareCard, "p=steam:%3Cx%3E&p=steam:a%20b");
+    expect(calls.length).toBe(before);
+  });
+
+  it("match: shows the player's placement and totals over the map with the 2D replay tag", async () => {
+    const calls = stubApi();
+    const q = "platform=steam&name=Tester&match=0f1e2d3c-4b5a-6978-8091-a2b3c4d5e6f7";
+    await renderPng("match-ko", await get(matchCard, q));
+    await renderPng("match-en", await get(matchCard, `${q}&locale=en`));
+    expect(calls.every((p) => p.startsWith("/api/v1/matches/"))).toBe(true);
+  });
+
+  it("match: unknown matches, players not in the match and malformed ids fall back", async () => {
+    const calls = stubApi();
+    expect((await get(matchCard, "platform=steam&name=Nobody&match=0f1e2d3c-4b5a-6978-8091-a2b3c4d5e6f7")).headers.get("cache-control")).toBe("public, max-age=60");
+    const before = calls.length;
+    expect((await get(matchCard, "platform=steam&name=Tester&match=..%2F..%2Fx")).headers.get("cache-control")).toBe("public, max-age=60");
     expect(calls.length).toBe(before);
   });
 });
