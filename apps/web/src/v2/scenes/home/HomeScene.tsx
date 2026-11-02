@@ -111,16 +111,23 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
           <div className={`v2-reveal ${styles.shortcutSlot}`} data-shown={shortcuts.length > 0 || undefined} aria-hidden={shortcuts.length === 0}>
             <div>
           {shortcuts.length > 0 ? (
-            <ul className={styles.shortcuts} aria-label={t('빠른 이동')}>
-              {shortcuts.slice(0, 5).map((s) => (
-                <li key={`${s.kind}-${s.href}`}>
-                  <Link href={s.href}>
-                    <span className={styles.shortcutKind}>{t(SHORTCUT_LABEL[s.kind])}</span>
-                    {t(s.label)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className={styles.shortcutRows}>
+              {/* default + favorites first; recent searches always start on their own line below */}
+              {[shortcuts.filter((s) => s.kind !== "recent").slice(0, 8), shortcuts.filter((s) => s.kind === "recent").slice(0, 5)].map((row, i) =>
+                row.length > 0 ? (
+                  <ul key={i} className={styles.shortcuts} aria-label={i === 0 ? t("빠른 이동") : t("최근 검색")}>
+                    {row.map((s) => (
+                      <li key={`${s.kind}-${s.href}`}>
+                        <Link href={s.href}>
+                          <span className={styles.shortcutKind}>{t(SHORTCUT_LABEL[s.kind])}</span>
+                          {t(s.label)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null,
+              )}
+            </div>
           ) : null}
             </div>
           </div>

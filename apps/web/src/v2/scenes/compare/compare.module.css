@@ -241,3 +241,7 @@ td[data-best] .bar span {
   letter-spacing: 0.04em;
   color: var(--v2-ink-3);
 }
+
+.favorites {
+  margin-top: var(--v2-s3);
+}

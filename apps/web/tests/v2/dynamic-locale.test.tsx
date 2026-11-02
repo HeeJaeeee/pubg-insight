@@ -38,7 +38,7 @@ describe("dynamic English display copy", () => {
   });
 
   it("localizes comparison groups, weapons, and survival-duration cells", () => {
-    render(<NextIntlProvider locale="en" messages={en}><CompareScene players={[player]} loading={[false]} missing={[false]} onAdd={() => {}} onRemove={() => {}} playerHref={() => "/player"} /></NextIntlProvider>);
+    render(<QueryClientProvider client={new QueryClient()}><NextIntlProvider locale="en" messages={en}><CompareScene players={[player]} loading={[false]} missing={[false]} onAdd={() => {}} onRemove={() => {}} playerHref={() => "/player"} /></NextIntlProvider></QueryClientProvider>);
     expect(screen.getByText("Beryl M762")).toBeTruthy();
     expect(screen.getByText("This Season's Normal Matches")).toBeTruthy();
     expect(screen.getByText("2m 05s")).toBeTruthy();

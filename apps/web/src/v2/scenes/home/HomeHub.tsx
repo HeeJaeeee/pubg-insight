@@ -6,6 +6,7 @@ import { useId, useState, type FormEvent } from "react";
 import type { Leaderboard } from "@/api/product";
 import { Label } from "@/v2/foundation/primitives";
 import { fmt } from "@/v2/model/player";
+import { FavoriteChips } from "@/v2/shell/FavoriteChips";
 import { PlatformSelect } from "@/v2/shell/PlatformSelect";
 import { LEADERBOARD_BOARD_LABEL, leaderboardRank, leaderboardRegionLabel, platformOfShard } from "@/v2/scenes/leaderboard/LeaderboardScene";
 import styles from "@/v2/scenes/home/hub.module.css";
@@ -109,6 +110,15 @@ function CompareEntry({ compareHref }: { compareHref: (targets: CompareTarget[])
   ]);
   const [error, setError] = useState<string | null>(null);
 
+  // a favorite fills the first empty row (or opens a new one, up to 4)
+  const pick = (target: CompareTarget) =>
+    setRows((rs) => {
+      const empty = rs.findIndex((r) => !r.playerName.trim());
+      if (empty >= 0) return rs.map((r, j) => (j === empty ? target : r));
+      return rs.length < 4 ? [...rs, target] : rs;
+    });
+  const filledNames = rows.filter((r) => r.playerName.trim());
+
   const update = (i: number, patch: Partial<CompareTarget>) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
 
   function submit(e: FormEvent) {
@@ -130,6 +140,7 @@ function CompareEntry({ compareHref }: { compareHref: (targets: CompareTarget[])
             {t("플레이어 비교")}</h2>
         </div>
       </header>
+      <FavoriteChips className={styles.favorites} onPick={pick} picked={filledNames} full={rows.length >= 4 && filledNames.length >= 4} />
       <form className={styles.compare} onSubmit={submit} aria-describedby={error ? `${id}-error` : undefined} noValidate>
         {rows.map((r, i) => (
           <div key={i} className={styles.row}>

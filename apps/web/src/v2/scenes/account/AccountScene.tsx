@@ -145,16 +145,21 @@ export function AccountScene() {
     });
     const currentId = res.data.session.id;
     const [s, a] = await Promise.all([authClient.listSessions(), authClient.listAccounts()]);
-    setSessions(
-      (s.data ?? []).map((x) => ({
-        id: x.id,
-        token: x.token,
-        userAgent: x.userAgent ?? null,
-        ipAddress: x.ipAddress ?? null,
-        createdAt: x.createdAt,
-        current: x.id === currentId,
-      })),
-    );
+    const rows = (s.data ?? []).map((x) => ({
+      id: x.id,
+      token: x.token,
+      userAgent: x.userAgent ?? null,
+      ipAddress: x.ipAddress ?? null,
+      createdAt: x.createdAt,
+      current: x.id === currentId,
+    }));
+    // The session list lives in a separate Redis index that can be missing for an existing login (older or
+    // trimmed index): the device you are on is always signed in, so it must always be listed.
+    const here = res.data.session;
+    if (!rows.some((r) => r.current)) {
+      rows.unshift({ id: here.id, token: here.token, userAgent: here.userAgent ?? null, ipAddress: here.ipAddress ?? null, createdAt: here.createdAt, current: true });
+    }
+    setSessions(rows);
     setAccounts((a.data ?? []).map((x) => ({ id: x.id, providerId: x.providerId, accountId: x.accountId })));
     setLoaded(true);
   }, [router]);

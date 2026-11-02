@@ -1354,6 +1354,31 @@
           "evidence": "extract.py: 'STAT: a -> b' under a weapon heading (Latin name via _NAME incl. new SLR, or _KO_WEAPONS) now yields items=[heading], stat=label; re-ran the 36-note corpus: SLR 42.1 buff, Mk12 40.1 nerf, MP5K 38.1 nerf, Panzerfaust 38.1 adjusted; golden test added; patchnote pytest 13 pass (DB-backed tests need Postgres). Backend released 2026-11-02 (user-approved) (only affects future ingestion; production holds 43.x only)."
         }
       ]
+    },
+    {
+      "id": "favorites-compare-devices",
+      "title": "Favorites chips in compare (home + compare page), recent searches on their own line, device list never 0",
+      "status": "done",
+      "steps": [
+        {
+          "id": "fcd-chips",
+          "title": "FavoriteChips (v2/shell) on the home compare box (fills first empty row) and compare page (adds directly)",
+          "status": "done",
+          "evidence": "tests/v2/favorite-chips.test.tsx; dynamic-locale test wrapped in QueryClientProvider; vitest 659 pass (asset-cache-policy baseline); tsc clean"
+        },
+        {
+          "id": "fcd-recent",
+          "title": "Home shortcuts: default+favorites on line 1, recent searches on their own line below",
+          "status": "done",
+          "evidence": "HomeScene.tsx shortcutRows; not visually checked (no local build)"
+        },
+        {
+          "id": "fcd-devices",
+          "title": "Account '로그인한 기기' showed 0",
+          "status": "done",
+          "evidence": "cause (better-auth 1.7.3 internal-adapter listSessions): with Redis secondaryStorage the list comes from the 'active-sessions-<userId>' index; a login whose index entry is missing returns [] although the session itself is valid. Fix: AccountScene.load always adds the current session (from getSession) when the list lacks it. Production Redis was NOT probed (denied). Other devices missing from that index still will not list until they sign in again."
+        }
+      ]
     }
   ]
 }

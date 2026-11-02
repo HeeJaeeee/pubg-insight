@@ -274,3 +274,7 @@
     display: none;
   }
 }
+
+.favorites {
+  margin-bottom: var(--v2-s3);
+}

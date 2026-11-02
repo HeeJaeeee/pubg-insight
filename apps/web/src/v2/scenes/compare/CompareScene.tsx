@@ -10,6 +10,7 @@ import { UnknownGlyph } from "@/v2/assets/UnknownGlyph";
 import { Button, Label, Stage } from "@/v2/foundation/primitives";
 import { bestIndexes, buildCompareRows, compareModes, rankOf, topWeapon, type ComparePlayerData } from "@/v2/model/compare";
 import { fmt } from "@/v2/model/player";
+import { FavoriteChips } from "@/v2/shell/FavoriteChips";
 import { PlatformSelect } from "@/v2/shell/PlatformSelect";
 import styles from "@/v2/scenes/compare/compare.module.css";
 import { PlatformBadge } from "@/v2/shell/PlatformBadge";
@@ -77,6 +78,7 @@ export function CompareScene({ players, loading, missing, onAdd, onRemove, playe
             <Button type="submit" variant="primary" disabled={players.length >= MAX || !name.trim()}>
               {t("추가")}</Button>
           </form>
+          <FavoriteChips className={styles.favorites} onPick={(f) => onAdd(f.platform, f.playerName)} picked={players} full={players.length >= MAX} />
           {modes.length > 0 ? (
             <div className={styles.modes} role="group" aria-label={t('모드')} data-v2-enter>
               {modes.map((m) => (

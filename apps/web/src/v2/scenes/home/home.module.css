@@ -501,3 +501,9 @@ a.mapTile:focus-visible {
   color: var(--v2-ink-2);
   font-size: 15px;
 }
+
+/* default + favorites on the first line, recent searches on the line below */
+.shortcutRows {
+  display: grid;
+  gap: var(--v2-s2);
+}

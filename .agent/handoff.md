@@ -1,3 +1,6 @@
+# favorites chips + recent line + devices fix - 2026-11-02
+Committed, NOT deployed/pushed (needs approval). Web only. Visual check needed after deploy: home compare box + compare page favorite chips, recent line, 로그인한 기기 count.
+
 # flare frame fix + backend release - 2026-11-02
 Live: web 496bcf09 (rollback 1c616752), backend api/workers 496bcf09 (rollback af90a8c8, no schema change, alembic 20261101_0010 unchanged, fresh OCI backup taken by the script). Extractor swap fix is now live; flare frame came from a global news-art box-shadow rule, fixed.
 
