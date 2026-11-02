@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "share-cards",
-  "current_step_id": "share-parts",
+  "current_step_id": "share-maps",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1154,6 +1154,19 @@
       ]
     },
     {
+      "id": "account-14plus-text",
+      "title": "Remove 14+ text from account; empty-state proposal (plan only)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "a14-fix",
+          "title": "Remove 만 14세 이상 확인 row text",
+          "status": "done",
+          "evidence": "tsc clean, vitest 634 pass; asset-cache-policy file fails to load native binding on baseline too; not committed/deployed"
+        }
+      ]
+    },
+    {
       "id": "share-cards",
       "title": "Shareable link previews (OG images) + copy-link / save-image actions, in the user's order: parts > map distribution > compare > replay (match link only)",
       "status": "in_progress",
@@ -1167,12 +1180,13 @@
         {
           "id": "share-parts",
           "title": "Player page server wrapper + generateMetadata (og:image per ?weapon=), parts/weapon OG card, copy-link + save-image actions",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "app/api/og/parts/route.tsx (weapons + attachments endpoints only, top part per slot, delta vs weapon avg), players/[platform]/[playerName]/page.tsx server wrapper with generateMetadata (og:image follows ?weapon=, twitter summary_large_image), ShareActions (링크 복사 + 이미지 저장 ?download=1) in player actions; og-cards test renders ko/en + fallback, invalid input makes no API call; PNGs viewed; tsc clean; tests/v2 36 files 180 pass. next build cannot run on this PC (SWC native binding cache ACL) - builds in Docker on release"
         },
         {
           "id": "share-maps",
           "title": "Map page wrapper + metadata, landing/death distribution OG card, copy-link + save-image",
-          "status": "pending"
+          "status": "in_progress"
         },
         {
           "id": "share-compare",

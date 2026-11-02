@@ -1246,5 +1246,11 @@
   "기록이 없습니다． 시간이 지나면 표시될 수 있습니다．": "No records yet. They may appear over time.",
   "내 무기 패치 알림": "Patch alert for your weapons",
   "내 무기": "My weapons",
-  "무기·파츠 분석, 맵 착지/사망 분포, 2D 리플레이": "Weapon & attachment analysis, map landing/death distribution, 2D replay"
+  "무기·파츠 분석, 맵 착지/사망 분포, 2D 리플레이": "Weapon & attachment analysis, map landing/death distribution, 2D replay",
+  "최근 {v0}경기 중 {v1}경기 사용": "Used in {v1} of the last {v0} matches",
+  "{v0}경기 장착": "Equipped in {v0} matches",
+  "링크 복사": "Copy link",
+  "링크 복사됨": "Link copied",
+  "복사하지 못했습니다": "Couldn't copy",
+  "이미지 저장": "Save image"
 }

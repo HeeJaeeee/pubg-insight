@@ -22,6 +22,15 @@ export function mapPath(slug: string): string {
   return `${V2_BASE}/maps/${encodeURIComponent(slug)}`;
 }
 
+/** Link-preview / saved image of a shareable page (`/api/og/<kind>`; see app/api/og). */
+export function ogImagePath(kind: "parts" | "map" | "compare" | "match", params: Record<string, string | readonly string[] | null | undefined>): string {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    for (const v of typeof value === "string" ? [value] : (value ?? [])) query.append(key, v);
+  }
+  return `/api/og/${kind}?${query.toString()}`;
+}
+
 export function leaderboardPath(shard: string): string {
   return `${V2_BASE}/leaderboards?${new URLSearchParams({ shard }).toString()}`;
 }

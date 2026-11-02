@@ -120,11 +120,11 @@ export function Frame({ title, subtitle, children }: { title: string; subtitle?:
 }
 
 /** One label/value pair; the value is the visual weight. */
-export function Stat({ label, value, tone }: { label: string; value: string; tone?: string }) {
+export function Stat({ label, value, tone, size = 44 }: { label: string; value: string; tone?: string; size?: number }) {
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
-      <div style={{ display: "flex", fontSize: 22, fontWeight: 500, color: C.ink3 }}>{label}</div>
-      <div style={{ display: "flex", fontSize: 44, fontWeight: 800, color: tone ?? C.ink, marginTop: 2 }}>{value}</div>
+      <div style={{ display: "flex", fontSize: 20, fontWeight: 500, color: C.ink3 }}>{label}</div>
+      <div style={{ display: "flex", fontSize: size, fontWeight: 800, color: tone ?? C.ink, marginTop: 2 }}>{value}</div>
     </div>
   );
 }
