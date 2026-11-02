@@ -338,7 +338,6 @@ export function AccountScene() {
                   <span>{t("가입")}{" "}{when(me.createdAt, locale)}</span>
                   <span>{t('이용약관')}{' '}{me.termsVersion ?? "—"}</span>
                   <span>{when(me.termsAcceptedAt, locale)} {t("동의")}</span>
-                  <span>{t('만 14세 이상 확인')}</span>
                 </span>
                 </dd>
               </div>

@@ -6,12 +6,13 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { BusyScreen } from "@/v2/scenes/system/BusyScreen";
+import { SystemScreen, systemStyles } from "@/v2/scenes/system/SystemScreen";
 import { isBusyError, matchCombatQueryOptions, playerSummaryInFlight, recentMatchesQueryOptions, type RecentMatchesMode } from "@/api/product";
 import { patchNotesQueryOptions } from "@/api/patchNotes";
 import { productQueryKeys } from "@/api/queryKeys";
 import { syncStatusOf } from "@/v2/data/syncStatus";
 import { ANALYSIS_MAX_WAIT_MS, ANALYSIS_STALL_MS, ETA_FORCE_AFTER_MS, estimateRemainingSeconds, evaluateLoadGate, fallbackRemainingSeconds, nextEtaDeadline, type EtaDeadline, type EtaSample } from "@/v2/data/loadGate";
-import { comparePath, matchPath, ogImagePath, V2_ROUTES } from "@/v2/data/paths";
+import { comparePath, leaderboardPath, matchPath, ogImagePath, V2_ROUTES } from "@/v2/data/paths";
 import { usePlayerAccount, usePlayerData } from "@/v2/data/usePlayerData";
 import { Button } from "@/v2/foundation/primitives";
 import { PlayerExperience, type PlayerView } from "@/v2/scenes/player/PlayerExperience";
@@ -23,7 +24,7 @@ import { CompareLauncher } from "@/v2/shell/CompareLauncher";
 import { ShareActions } from "@/v2/shell/ShareActions";
 import { SiteFooter, SiteHeader, ViewToggle } from "@/v2/shell/SiteHeader";
 import { V2Search } from "@/v2/shell/V2Search";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 /**
  * First-load gate (see v2/data/loadGate): the page opens only when every opening section has its
@@ -264,19 +265,33 @@ export default function V2PlayerPage() {
   }
 
   if (data.player.isError || (!data.player.isLoading && !data.player.data)) {
+    const code = (data.player.error as ApiError | null)?.detail?.code;
+    const status = (data.player.error as ApiError | null)?.status;
+    // a private or unknown player never changes by retrying; offer ways onward instead
+    const final = code === "PLAYER_PRIVACY_PROTECTED" || code === "PLAYER_NOT_FOUND" || status === 404;
     return (
       <>
         {header}
-        <main id="main-content" style={{ padding: "96px var(--v2-gutter)", display: "grid", gap: 16, maxWidth: 720 }}>
-          <h1 style={{ margin: 0, fontSize: 40 }}>{playerName}</h1>
-          <p role="alert" style={{ margin: 0, color: "var(--v2-ink-2)" }}>
-            {t(errorCopy(data.player.error))}
-          </p>
-          <div>
-            <Button variant="primary" onClick={() => data.player.refetch()}>
-              {t("다시 시도")}</Button>
-          </div>
+        <main id="main-content">
+          <SystemScreen
+            code={code === "PLAYER_PRIVACY_PROTECTED" ? "Private" : final ? "404" : "Error"}
+            title={playerName}
+            body={t(errorCopy(data.player.error))}
+            actions={
+              <>
+                {final ? null : (
+                  <button type="button" className={systemStyles.primary} onClick={() => data.player.refetch()}>
+                    {t("다시 시도")}</button>
+                )}
+                <Link href={leaderboardPath("pc-as")} className={final ? systemStyles.primary : systemStyles.secondary}>
+                  {t("랭킹 보기")}</Link>
+                <Link href="/" className={systemStyles.secondary}>
+                  {t("홈으로")}</Link>
+              </>
+            }
+          />
         </main>
+        <SiteFooter />
       </>
     );
   }

@@ -60,5 +60,9 @@ describe("patch-note weapon mapping", () => {
     // older than 60 days: history, no badge
     expect(latestPatchFor("Item_Weapon_M249_C", notes, new Date("2026-12-31T00:00:00Z").getTime())).toBeNull();
     expect(latestPatchFor("Item_Weapon_M249_C", undefined, NOW)).toBeNull();
+    // only the newest patch that changed weapons counts: it left M249 alone, so the older nerf gives no badge
+    const later = [note("43.2", "2026-10-20T00:00:00Z", [change(["RPD"], "buff")]), note("43.1", "2026-09-09T00:00:00Z", [change(["M249"], "nerf")])];
+    expect(latestPatchFor("Item_Weapon_M249_C", later, NOW)).toBeNull();
+    expect(latestPatchFor("Item_Weapon_RPD_C", later, NOW)).toMatchObject({ direction: "buff", note: { version: "43.2" } });
   });
 });

@@ -233,16 +233,19 @@ export function PatchNoteStrip({ note, href }: { note: PatchNote | null | undefi
 /** A patch older than this is history, not a current change worth flagging on a loadout. */
 const BADGE_MAX_AGE_DAYS = 60;
 
-/** Newest recent published patch that changed this weapon, summarised as one direction. */
+/**
+ * The weapon's direction in the newest patch that changed any weapon (patches without weapon changes are skipped),
+ * only while that patch is recent. A weapon that patch left alone gets no badge, even if an older patch changed it.
+ */
 export function latestPatchFor(
   weaponId: string,
   notes: readonly PatchNote[] | null | undefined,
   now: number = Date.now(),
 ): { note: PatchNote; direction: PatchChange["direction"] } | null {
-  for (const note of notes ?? []) {
-    if (now - new Date(note.published_on).getTime() > BADGE_MAX_AGE_DAYS * 86_400_000) continue;
+  const note = (notes ?? []).find((n) => n.changes.some((c) => c.items.some((item) => weaponIdsForPatchItem(item).length > 0)));
+  if (note && now - new Date(note.published_on).getTime() <= BADGE_MAX_AGE_DAYS * 86_400_000) {
     const hits = note.changes.filter((c) => c.items.some((item) => patchItemMatchesWeapon(item, weaponId)));
-    if (hits.length === 0) continue;
+    if (hits.length === 0) return null;
     // neutral changes (spawn rates etc.) do not dilute a clear buff or nerf; buff + nerf reads as "adjusted"
     const dirs = new Set(hits.map((c) => c.direction));
     const direction: PatchChange["direction"] = dirs.has("new")

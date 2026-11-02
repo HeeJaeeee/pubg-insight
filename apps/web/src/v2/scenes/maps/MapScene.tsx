@@ -53,17 +53,12 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
         ) : null}
       </header>
 
-      {overview === undefined ? (
-        <p className={styles.note} aria-busy="true">
-          {t("지도 데이터를 불러오는 중…")}
-        </p>
-      ) : overview === null ? (
-        <p className={styles.note}>{t("지도 데이터를 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.")}</p>
-      ) : !map.art || !scale ? (
+      {!map.art || !scale ? (
         <p className={styles.note}>{t("이 맵은 지도 보기를 지원하지 않습니다.")}</p>
       ) : (
-        <div className={styles.body}>
+        <div className={styles.body} aria-busy={overview === undefined || undefined}>
           <figure className={styles.stage}>
+            <div className={styles.mapWrap} data-pending={overview ? undefined : "true"}>
             <svg
               className={styles.map}
               viewBox={boxToViewBox(viewport.box)}
@@ -87,6 +82,12 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
                 ))}
               </g>
             </svg>
+            {overview === undefined ? (
+              <p className={styles.mapNote} role="status">{t("지도 데이터를 불러오는 중…")}</p>
+            ) : overview === null ? (
+              <p className={styles.mapNote} role="alert">{t("지도 데이터를 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.")}</p>
+            ) : null}
+            </div>
             <figcaption className={styles.tools}>
               <span className={styles.layers} role="group" aria-label={t("지도 레이어")}>
                 {(["landings", "deaths"] as const).map((l) => (
@@ -100,6 +101,7 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
           </figure>
 
           <aside className={styles.side}>
+            {overview ? (<>
             <p className={styles.basis}>
               {overview.sample.matches === 0
                 ? t("아직 수집된 경기가 없습니다.")
@@ -159,6 +161,7 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
                 </tbody>
               </table>
             ) : null}
+            </>) : null}
           </aside>
         </div>
       )}

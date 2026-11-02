@@ -45,6 +45,22 @@
   background: var(--v2-void);
   box-shadow: 0 0 0 1px var(--v2-edge);
 }
+.mapWrap {
+  position: relative;
+}
+.mapWrap[data-pending] .map {
+  opacity: 0.45;
+}
+.mapNote {
+  position: absolute;
+  inset: auto var(--v2-s3) var(--v2-s3) var(--v2-s3);
+  margin: 0;
+  padding: var(--v2-s2) var(--v2-s3);
+  font-size: 14px;
+  color: var(--v2-ink);
+  background: rgb(6 8 9 / 80%);
+  box-shadow: 0 0 0 1px var(--v2-edge);
+}
 .tools {
   display: flex;
   align-items: center;
