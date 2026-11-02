@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "share-cards-followups",
-  "current_step_id": "scf-release",
+  "current_task_id": "patch-notes-followups",
+  "current_step_id": "pnf-beforeafter",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1250,7 +1250,7 @@
     {
       "id": "share-cards-followups",
       "title": "Share cards: missing part icons, save-image sometimes downloads parts.json, release with map-lag-and-pending-states",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "scf-icons",
@@ -1267,7 +1267,8 @@
         {
           "id": "scf-release",
           "title": "Web release (user-approved 2026-11-02) incl. 18378fb",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "live web b9f97cc (includes 18378fb map-lag/pending states, f6f25bc icons/save fix, c2a2cce raster density layer, b9f97cc single /api/og/[kind] route); host compose web mem_limit 1536m (backups .before-web-768m, .before-web-1536m); smoke 12x200; 768m still OOM-killed under bursts (wasm heap ~330 MB + server), 1536m: 8 bursts x15 cards all 200, 0 restarts, anon 750-850 MiB plateau; live Mk12 card shows muzzle brake icon; download=1 -> image/png + attachment filename"
         }
       ]
     }
