@@ -1186,6 +1186,31 @@
       ]
     },
     {
+      "id": "map-lag-and-pending-states",
+      "title": "Map lag, map ease-in, pending states on other screens",
+      "status": "done",
+      "steps": [
+        {
+          "id": "ml-measure",
+          "title": "Measure live /maps/erangel",
+          "status": "done",
+          "evidence": "before: 81 svg images (64+16 tiles + base), 1906 cell rects+titles, longtask [85ms], base art 819px; measured with the pane hidden (innerWidth 0, widthPx fell back to 800); mobile and layer-toggle timing not measured"
+        },
+        {
+          "id": "ml-fix",
+          "title": "Whole-map view capped at level 2 (16 tiles), no underlay at full view, memoized cell layer, tile/side/map fade-in with reduced-motion guards",
+          "status": "done",
+          "evidence": "MapTiles: client-mounted, flatMap (no remount on zoom), fade on load, full view <=16 tiles; cell layer memoized; mapTilesLoad test 3 pass; tsc clean; vitest only asset-cache-policy fails (baseline); not deployed"
+        },
+        {
+          "id": "ps-states",
+          "title": "Stage frame for replay/match/player combat loading; account page keeps title and nav while loading",
+          "status": "done",
+          "evidence": "replay pending frames match .map footprint; account loading keeps title and nav links; match/player combat, leaderboard, HomeHub, notices, mastery sit under headings and were left; P18 amendment 2026-11-02"
+        }
+      ]
+    },
+    {
       "id": "share-cards",
       "title": "Shareable link previews (OG images) + copy-link / save-image actions, in the user's order: parts > map distribution > compare > replay (match link only)",
       "status": "done",

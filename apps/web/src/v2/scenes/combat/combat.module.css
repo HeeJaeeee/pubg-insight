@@ -66,6 +66,34 @@
   color: var(--v2-ink-3);
   cursor: default;
 }
+/* replay stage while the replay (or its route analysis) has not arrived: same footprint as .map, status inside */
+.mapPending {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  box-sizing: border-box;
+  width: min(100%, calc(100dvh - 200px));
+  min-width: min(100%, 320px);
+  aspect-ratio: 1;
+  margin: 0;
+  padding: var(--v2-s4);
+  text-align: center;
+  font-size: 14px;
+  color: var(--v2-ink-2);
+  background: var(--v2-void);
+  box-shadow: 0 0 0 1px var(--v2-edge);
+  animation: mapPendingIn 320ms var(--v2-ease-out) both;
+}
+@keyframes mapPendingIn {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapPending {
+    animation: none;
+  }
+}
 .map {
   display: block;
   justify-self: center;

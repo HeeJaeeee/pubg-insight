@@ -45,6 +45,8 @@ export const boxToViewBox = (b: MapBox) => `${b.x.toFixed(2)} ${b.y.toFixed(2)} 
 
 type TileMeta = { dir: string; maxZoom: number };
 const TILES = (tileIndex as { tileSize: number; maps: Record<string, TileMeta> }).maps;
+/** Deepest tile level fetched while the whole map is in view (1024 px wide: 16 tiles instead of 64). */
+const FULL_VIEW_MAX_LEVEL = 2;
 const TILE_PX = (tileIndex as { tileSize: number }).tileSize;
 
 /** Deepest pyramid level for a map stem, or null when the map has no tiles. */
@@ -75,20 +77,28 @@ export function visibleTiles(box: MapBox, z: number) {
   return out;
 }
 
+const markLoaded = (e: { currentTarget: Element }) => e.currentTarget.setAttribute("data-loaded", "");
+
 /**
  * High-resolution official map art: the whole-map base image plus the tile level matching the
  * current zoom (and the level below it underneath, so panning never flashes the blurry base).
  */
 export function MapTiles({ stem, base, box, widthPx, className }: { stem: string | null | undefined; base: string; box: MapBox; widthPx: number; className?: string }) {
   const meta = tileMeta(stem);
+  // Images fade in on load; a server-rendered one could finish loading before hydration attaches onLoad and stay invisible, so they mount on the client only.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const dpr = typeof window === "undefined" ? 1 : Math.min(3, window.devicePixelRatio || 1);
-  const z = meta ? tileLevel(box, Math.max(1, widthPx) * dpr, meta.maxZoom) : 0;
-  const levels = meta && z > 0 ? (z > 1 ? [z - 1, z] : [z]) : [];
+  const full = box.size >= MAP_VIEW - 0.5;
+  // The whole map never needs more than 16 tiles; zoomed in, the level below stays underneath while panning.
+  const z = meta ? Math.min(tileLevel(box, Math.max(1, widthPx) * dpr, meta.maxZoom), full ? FULL_VIEW_MAX_LEVEL : Infinity) : 0;
+  const levels = meta && z > 0 ? (z > 1 && !full ? [z - 1, z] : [z]) : [];
+  if (!mounted) return <g className={className} />;
   return (
     <g className={className}>
-      <image href={base} x="0" y="0" width={MAP_VIEW} height={MAP_VIEW} preserveAspectRatio="none" />
+      <image href={base} x="0" y="0" width={MAP_VIEW} height={MAP_VIEW} preserveAspectRatio="none" className="v2-tile" onLoad={markLoaded} />
       {meta
-        ? levels.map((lz) =>
+        ? levels.flatMap((lz) =>
             visibleTiles(box, lz).map((t) => (
               <image
                 key={t.key}
@@ -99,6 +109,8 @@ export function MapTiles({ stem, base, box, widthPx, className }: { stem: string
                 width={t.span + t.span * 0.004}
                 height={t.span + t.span * 0.004}
                 preserveAspectRatio="none"
+                className="v2-tile"
+                onLoad={markLoaded}
               />
             )),
           )

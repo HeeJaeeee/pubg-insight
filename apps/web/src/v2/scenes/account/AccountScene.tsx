@@ -252,8 +252,22 @@ export function AccountScene() {
   if (!loaded || !me) {
     return (
       <div className={styles.page}>
-        <p className={styles.muted} aria-busy="true">
-          {t("계정 정보를 불러오는 중…")}</p>
+        <header className={styles.head}>
+          <h1 className={styles.title}>{t('내 계정')}</h1>
+        </header>
+        <div className={styles.layout}>
+          <nav className={styles.nav} aria-label={t('계정 메뉴')}>
+            <ol>
+              {SECTIONS.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{t(label)}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <p className={styles.muted} role="status" aria-busy="true">
+            {t("계정 정보를 불러오는 중…")}</p>
+        </div>
       </div>
     );
   }

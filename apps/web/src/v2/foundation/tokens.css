@@ -162,6 +162,25 @@ html:has(.v2-root) {
   }
 }
 
+/* Map tiles ease in as they arrive instead of popping over the base art. */
+.v2-root .v2-tile {
+  opacity: 0;
+  transition: opacity 320ms var(--v2-ease-out);
+}
+.v2-root .v2-tile[data-loaded] {
+  opacity: 1;
+}
+@keyframes v2-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-root .v2-tile {
+    transition: none;
+  }
+}
+
 /* Official news-image crops (opaque in-game scenes, not transparent renders): framed so they read as photos. */
 .v2-root img[src*="/assets/v2/news-art/"] {
   border-radius: var(--v2-radius-1);

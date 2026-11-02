@@ -48,6 +48,28 @@
 .mapWrap {
   position: relative;
 }
+.map {
+  transition: opacity 320ms var(--v2-ease-out);
+}
+.side[data-pending] {
+  min-height: 240px;
+}
+.side > * {
+  animation: sideIn 320ms var(--v2-ease-out) both;
+}
+@keyframes sideIn {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map {
+    transition: none;
+  }
+  .side > * {
+    animation: none;
+  }
+}
 .mapWrap[data-pending] .map {
   opacity: 0.45;
 }

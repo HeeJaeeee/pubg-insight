@@ -38,6 +38,19 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
   }, [overview, layer, map.worldSize]);
   const max = cells.reduce((m, c) => Math.max(m, c.n), 0);
   const layerLabel = layer === "landings" ? t("착지 지점") : t("사망 위치");
+  // Pan/zoom re-renders the scene on every frame; the ~2000 cell rects only change with the data or the layer.
+  const cellLayer = useMemo(
+    () => (
+      <g key={layer} clipPath={`url(#${clipId})`} data-layer={layer} className={styles.cells}>
+        {cells.map((c) => (
+          <rect key={`${c.x}:${c.y}`} x={c.x} y={c.y} width={c.size} height={c.size} className={styles.cell} data-step={densityStep(c.n, max)}>
+            <title>{`${layerLabel} ${fmt.int(c.n)}`}</title>
+          </rect>
+        ))}
+      </g>
+    ),
+    [cells, max, layer, layerLabel, clipId],
+  );
 
   return (
     <section className={styles.page} aria-labelledby="v2-map-title">
@@ -74,13 +87,7 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
                 </clipPath>
               </defs>
               <MapTiles stem={map.stem} base={map.art.src} box={viewport.box} widthPx={viewport.widthPx} className={styles.art} />
-              <g key={layer} clipPath={`url(#${clipId})`} data-layer={layer} className={styles.cells}>
-                {cells.map((c) => (
-                  <rect key={`${c.x}:${c.y}`} x={c.x} y={c.y} width={c.size} height={c.size} className={styles.cell} data-step={densityStep(c.n, max)}>
-                    <title>{`${layerLabel} ${fmt.int(c.n)}`}</title>
-                  </rect>
-                ))}
-              </g>
+              {cellLayer}
             </svg>
             {overview === undefined ? (
               <p className={styles.mapNote} role="status">{t("지도 데이터를 불러오는 중…")}</p>
@@ -100,7 +107,7 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
             </figcaption>
           </figure>
 
-          <aside className={styles.side}>
+          <aside className={styles.side} data-pending={overview ? undefined : "true"}>
             {overview ? (<>
             <p className={styles.basis}>
               {overview.sample.matches === 0

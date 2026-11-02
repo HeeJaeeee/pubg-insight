@@ -163,7 +163,7 @@ function CombatAggregate({ combat }: { combat: PlayerCombat | null | undefined }
   const [mapKey, setMapKey] = useState<string | null>(null);
   const [layers, setLayers] = useState<Record<HeatLayer, boolean>>({ landing: true, kill: true, death: true });
 
-  if (combat === undefined) return <p className={styles.pending}>{t('교전 분석을 불러오는 중…')}</p>;
+  if (combat === undefined) return <p className={styles.pending} role="status" aria-busy="true">{t('교전 분석을 불러오는 중…')}</p>;
   if (combat === null) return <p className={styles.pending}>{t('교전 분석을 불러오지 못했습니다.')}</p>;
   if (combat.analyzed_match_count === 0) {
     return <p className={styles.pending}>{t('최근 경기의 위치 기록을 분석하는 중입니다. 경기별로 순서대로 채워집니다.')}</p>;

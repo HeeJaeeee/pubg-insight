@@ -94,7 +94,7 @@ export function MatchCombat({ combat, accountId }: { combat: MatchCombatData | n
     return { routes, markers, lines };
   }, [combat, events, layers, me, team]);
 
-  if (combat === undefined) return <p className={styles.pending}>{tr('교전 기록을 불러오는 중…')}</p>;
+  if (combat === undefined) return <p className={styles.pending} role="status" aria-busy="true">{tr('교전 기록을 불러오는 중…')}</p>;
   if (combat === null) return <p className={styles.pending}>{tr('교전 지도를 불러오지 못했습니다.')}</p>;
   if (combat.state === "pending" && events.length === 0) {
     return <p className={styles.pending}>{tr('이 경기의 위치 기록을 분석하는 중입니다. 잠시 뒤 자동으로 표시됩니다.')}</p>;

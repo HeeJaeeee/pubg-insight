@@ -200,10 +200,10 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
     return () => cancelAnimationFrame(frame);
   }, [playing, speed, duration, demo]);
 
-  if (replay === undefined) return <p className={styles.note}>{tr("리플레이를 불러오는 중…")}</p>;
+  if (replay === undefined) return <p className={styles.mapPending} role="status" aria-busy="true">{tr("리플레이를 불러오는 중…")}</p>;
   if (replay === null) return <p className={styles.note}>{tr("리플레이를 불러오지 못했습니다.")}</p>;
   if (replay.state === "pending" && players.every((p) => (p.route ?? []).length === 0)) {
-    return <p className={styles.note}>{tr("이 경기의 이동 기록을 분석하는 중입니다. 잠시 뒤 자동으로 표시됩니다.")}</p>;
+    return <p className={styles.mapPending} role="status">{tr("이 경기의 이동 기록을 분석하는 중입니다. 잠시 뒤 자동으로 표시됩니다.")}</p>;
   }
   if (!map.art || !scale) return <p className={styles.note}>{tr("이 맵은 리플레이를 지원하지 않습니다.")}</p>;
 
