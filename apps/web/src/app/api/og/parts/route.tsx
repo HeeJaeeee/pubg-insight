@@ -1,5 +1,5 @@
 import { buildAttachmentSlots, buildLoadout, fmt } from "@/v2/model/player";
-import { C, Frame, Stat, asset, weaponImage, downloadName, fallbackCard, ogApi, ogItemId, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr } from "@/og/render";
+import { C, Frame, Stat, attachmentImage, weaponImage, downloadName, fallbackCard, ogApi, ogItemId, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr } from "@/og/render";
 
 export const runtime = "nodejs";
 
@@ -28,7 +28,7 @@ export async function GET(request: Request) {
     .sort((a, b) => b.usageMatches - a.usageMatches)
     .slice(0, 4);
 
-  const [image, ...icons] = await Promise.all([weaponImage(weapon.identity.id), ...parts.map((p) => asset(`/assets/attachments/${p.rawId}.png`))]);
+  const [image, ...icons] = await Promise.all([weaponImage(weapon.identity.id), ...parts.map((p) => attachmentImage(p.rawId, p.identity.icon?.src ?? p.identity.hud?.src))]);
 
   const card = (
     <Frame

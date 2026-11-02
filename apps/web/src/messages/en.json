@@ -1255,5 +1255,7 @@
   "이미지 저장": "Save image",
   "수집 경기": "Matches collected",
   "착지 횟수": "Landings",
-  "사망 횟수": "Deaths"
+  "사망 횟수": "Deaths",
+  "이미지 만드는 중…": "Creating image…",
+  "이미지를 만들지 못했습니다": "Couldn't create the image"
 }

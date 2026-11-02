@@ -45,8 +45,9 @@ The host currently contains two Node installations. Bare `pnpm` resolves through
 - HTTP root/www redirect permanently to the canonical HTTPS root. HTTPS `www` redirects permanently to the canonical HTTPS root.
 - Production HSTS is bounded to `max-age=15552000`; `includeSubDomains` and `preload` are intentionally absent.
 - `/.well-known/acme-challenge/` remains available over HTTP from the dedicated ACME webroot so certificate renewal does not depend on the application upstream.
-- Frozen container memory limits are: web `384m`, API `384m`, worker `2048m` (×3 replicas), PostgreSQL `1024m`, Redis `256m`. No CPU caps are introduced.
+- Frozen container memory limits are: web `768m`, API `384m`, worker `2048m` (×3 replicas), PostgreSQL `1024m`, Redis `256m`. No CPU caps are introduced.
   - Worker was `512m` until 2026-09-29. Production `dmesg` showed memory-cgroup OOM kills of the RQ work horse (anon-rss ≈ 488 MB) while parsing large match telemetry, which left those matches unanalysed. The host has 24 GB; three 2 GB workers stay inside it with the other tenants.
+  - Web was `384m` until 2026-11-02. It idled at ~250 MiB, and rendering link-preview images (next/og: Satori + resvg) pushed it over: the kernel OOM-killed it at 14:12:07 KST, and Apache answered `/api/og/parts` with 502/503 (`busy.json`) while it restarted. Cards also render one at a time to bound the peak.
 - Mailpit is disabled in production.
 - Resend, real OAuth, real Turnstile, DNS/TLS, and object-storage backup are production configuration/adapters.
 - Current accepted production runtime: Phase 21 P20-promotion release `461f79807b93d3a3bb5a908df35a46e397c130d6`; immediate known-good rollback target: Phase 19 `3c337b68bc361bd69f89ae0b5e8cc3d494292d68`.

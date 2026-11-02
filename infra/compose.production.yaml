@@ -20,7 +20,7 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:${WEB_PORT:-15000}:3000"
-    mem_limit: 384m
+    mem_limit: 768m
     environment:
       APP_ENV: production
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:?BETTER_AUTH_URL is required}

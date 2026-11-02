@@ -92,6 +92,14 @@ export async function weaponImage(weaponId: string | null | undefined): Promise<
   return (await asset(render)) ?? asset(w.icon?.src);
 }
 
+/** A part's icon: the PNG under /assets/attachments, else the PNG copy of the registry's webp art (public/og/icons). */
+export async function attachmentImage(rawId: string, iconSrc: string | undefined): Promise<string | null> {
+  const png = await asset(`/assets/attachments/${rawId}.png`);
+  if (png) return png;
+  const copy = iconSrc?.replace(/^\/assets\/v2\/(Item\/Attachment|catalog\/add-on)\/([\w.-]+)\.webp.*$/, "/og/icons/$1/$2.png");
+  return copy && copy !== iconSrc ? asset(copy) : null;
+}
+
 const BRAND_MARK =
   "data:image/svg+xml;base64," +
   Buffer.from(
@@ -146,7 +154,18 @@ export async function ogResponse(element: ReactNode, { download, complete }: OgO
     "X-Content-Type-Options": "nosniff",
   };
   if (download) headers["Content-Disposition"] = `attachment; filename="${download.replace(/[^A-Za-z0-9_.-]/g, "_")}.png"`;
-  return new ImageResponse(element as React.ReactElement, { ...OG_SIZE, fonts: await loadFonts(), headers });
+  const fontData = await loadFonts();
+  // Render to bytes inside the queue so the resvg/satori peak happens one card at a time.
+  const png = await renderQueue(() => new ImageResponse(element as React.ReactElement, { ...OG_SIZE, fonts: fontData }).arrayBuffer());
+  return new Response(png, { headers: { "Content-Type": "image/png", ...headers } });
+}
+
+// ponytail: one render at a time per web process (bounds memory in the 768m container); a queue of unfurls waits instead of OOM-killing the server.
+let queueTail: Promise<unknown> = Promise.resolve();
+function renderQueue<T>(job: () => Promise<T>): Promise<T> {
+  const run = queueTail.then(job, job);
+  queueTail = run.catch(() => undefined);
+  return run;
 }
 
 /** The card shown when the subject is unknown, not yet analysed, or the input is invalid. */

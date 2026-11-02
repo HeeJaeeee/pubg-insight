@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { asset, fallbackCard, ogItemId, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr } from "@/og/render";
+import { asset, attachmentImage, fallbackCard, ogItemId, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr } from "@/og/render";
 import { renderPng } from "../helpers/og";
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
@@ -46,5 +46,18 @@ describe("og renderer", () => {
   it("translates card copy with the shared English messages", () => {
     expect(tr("ko", "착지 지점")).toBe("착지 지점");
     expect(tr("en", "착지 지점")).not.toBe("착지 지점");
+  });
+
+  it("finds an icon for parts without a PNG (muzzle brake, RMR, bullet loops) via the derived PNG copies", async () => {
+    const { resolveAttachment } = await import("@/v2/assets/registry");
+    for (const id of ["Item_Attach_Weapon_Muzzle_AR_MuzzleBrake_C", "Item_Attach_Weapon_Upper_DualOptic_4x1x_C", "Item_Attach_Weapon_SideRail_DotSight_RMR_C", "Item_Attach_Weapon_Stock_Shotgun_BulletLoops_C", "Item_Attach_Weapon_Lower_AngledForeGrip_C"]) {
+      const a = resolveAttachment(id);
+      expect(await attachmentImage(id, a.icon?.src ?? a.hud?.src), id).toMatch(/^data:image\/png;base64,/);
+    }
+  });
+
+  it("renders concurrent cards one at a time and still answers each with a PNG", async () => {
+    const responses = await Promise.all([0, 1, 2].map(() => ogResponse(fallbackCard("ko"), { complete: false })));
+    for (const r of responses) expect(r.headers.get("content-type")).toBe("image/png");
   });
 });

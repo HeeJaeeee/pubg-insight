@@ -69,7 +69,7 @@ const API: Record<string, unknown> = {
   "/api/v1/players/steam/Tester/weapons/Item_Weapon_HK416_C/attachments": {
     platform: "steam", player_name: "Tester", weapon_item_id: "Item_Weapon_HK416_C", state: "ready", pending_match_count: 0, provenance,
     attachments: [
-      part("Item_Attach_Weapon_Muzzle_Compensator_Large_C", 16, 9.1),
+      part("Item_Attach_Weapon_Muzzle_AR_MuzzleBrake_C", 16, 9.1),
       part("Item_Attach_Weapon_Upper_DotSight_01_C", 14, 12.6),
       part("Item_Attach_Weapon_Lower_Foregrip_C", 12, 11.2),
       part("Item_Attach_Weapon_Magazine_ExtendedQuickDraw_Large_C", 18, 10.8),

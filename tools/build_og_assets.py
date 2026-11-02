@@ -10,6 +10,8 @@ This script derives, from those already-shipped files:
 - apps/web/public/og/maps/<Stem>.jpg: 600 px minimap art per lobby map (no labels).
 - apps/web/public/og/weapons/<slug>.jpg: 720 px official rich weapon renders flattened onto the
   card canvas colour (the cards draw them on that colour, so no alpha is needed).
+- apps/web/public/og/icons/<path>.png: 96 px PNG copies of the attachment icons the registry serves as
+  webp (assets/v2/Item/Attachment, assets/v2/catalog/add-on), for parts without a PNG icon.
 
 Run from the repository root: python tools/build_og_assets.py
 """
@@ -35,6 +37,9 @@ MAP_PX = 600
 RICH_DIR = ROOT / "apps/web/public/assets/weapons/rich"
 WEAPON_PX = 720
 CANVAS = (0x0B, 0x0E, 0x10)
+V2_DIR = ROOT / "apps/web/public/assets/v2"
+ICON_DIRS = ("Item/Attachment", "catalog/add-on")
+ICON_PX = 96
 
 
 def text_set() -> set[int]:
@@ -88,6 +93,19 @@ def build_weapons() -> None:
         flat.save(OUT / "weapons" / f"{src.stem}.jpg", quality=84, optimize=True)
 
 
+def build_icons() -> int:
+    count = 0
+    for rel in ICON_DIRS:
+        out_dir = OUT / "icons" / rel
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for src in sorted((V2_DIR / rel).glob("*.webp")):
+            img = Image.open(src).convert("RGBA")
+            img.thumbnail((ICON_PX, ICON_PX), Image.Resampling.LANCZOS)
+            img.save(out_dir / f"{src.stem}.png", optimize=True)
+            count += 1
+    return count
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = OUT / ".tmp"
@@ -105,6 +123,7 @@ def main() -> None:
     print(f"maps: {len(MAP_STEMS)} x {MAP_PX}px")
     build_weapons()
     print(f"weapons: {len(list((OUT / 'weapons').glob('*.jpg')))} x {WEAPON_PX}px")
+    print(f"icons: {build_icons()} x {ICON_PX}px")
 
 
 if __name__ == "__main__":
