@@ -1,3 +1,6 @@
+# favorites-compare-devices released - 2026-11-02
+Live web ea76510e (rollback 496bcf09). Pushed. Signed-in checks (favorite chips, recent line, 기기 count) still need the user's eyes.
+
 # favorites chips + recent line + devices fix - 2026-11-02
 Committed, NOT deployed/pushed (needs approval). Web only. Visual check needed after deploy: home compare box + compare page favorite chips, recent line, 로그인한 기기 count.
 

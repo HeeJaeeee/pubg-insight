@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T07:48:38.172062+00:00",
+  "created_at": "2026-11-02T07:52:58.702403+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "favorites chips, recent line, devices fix",
+  "summary": "web ea76510e released",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
-    ".agent/workplan.json": "06f5e31bb6e0eab19dbff5af09814aa455854c7ec92c8cb414b34b44891850f6",
+    ".agent/workplan.json": "6f0448276177ee99febc31b0ce5bfc8a8b927e9cbc1697695194a9ef844c2518",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11920,5 +11920,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "3de53267424f03e0768d1fe671d51e232c6e3ea8f508f50d31a833f3367d5c32"
+  "manifest_digest": "b0e61c30c777fa4d88f2fd77e880078c9ab53b349d09fc4719a728dcd9bfc59c"
 }

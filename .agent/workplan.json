@@ -1377,6 +1377,12 @@
           "title": "Account '로그인한 기기' showed 0",
           "status": "done",
           "evidence": "cause (better-auth 1.7.3 internal-adapter listSessions): with Redis secondaryStorage the list comes from the 'active-sessions-<userId>' index; a login whose index entry is missing returns [] although the session itself is valid. Fix: AccountScene.load always adds the current session (from getSession) when the list lacks it. Production Redis was NOT probed (denied). Other devices missing from that index still will not list until they sign in again."
+        },
+        {
+          "id": "fcd-release",
+          "title": "Web release (user-approved 2026-11-02)",
+          "status": "done",
+          "evidence": "live web ea76510e (rollback 496bcf09), smoke 7x200, healthy; signed-out /compare renders, chips hidden. NOT verified live (needs a signed-in session): chips, recent line, device count."
         }
       ]
     }
