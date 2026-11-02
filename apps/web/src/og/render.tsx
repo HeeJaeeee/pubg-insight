@@ -14,6 +14,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
+import { crc32, deflateSync } from "node:zlib";
 
 import createClient from "openapi-fetch";
 import { ImageResponse } from "next/og";
@@ -98,6 +99,45 @@ export async function attachmentImage(rawId: string, iconSrc: string | undefined
   if (png) return png;
   const copy = iconSrc?.replace(/^\/assets\/v2\/(Item\/Attachment|catalog\/add-on)\/([\w.-]+)\.webp.*$/, "/og/icons/$1/$2.png");
   return copy && copy !== iconSrc ? asset(copy) : null;
+}
+
+/**
+ * Square RGBA PNG (data URI): a dimming veil plus filled cells, painted with source-over in a byte buffer.
+ * One raster instead of ~2-3k SVG rects keeps Satori/resvg memory flat (the rect version OOM-killed the web container).
+ */
+export function densityLayer(cells: readonly { x: number; y: number; size: number; alpha: number }[], view: number, px: number, rgb: readonly [number, number, number], veil: { rgb: readonly [number, number, number]; alpha: number }): string {
+  const buf = Buffer.alloc(px * px * 4);
+  for (let i = 0; i < px * px; i++) buf.set([veil.rgb[0], veil.rgb[1], veil.rgb[2], Math.round(veil.alpha * 255)], i * 4);
+  const k = px / view;
+  for (const c of cells) {
+    // rounded edges tile exactly: neighbouring cells never overlap (no double-blended seams)
+    const x0 = Math.max(0, Math.round(c.x * k)), x1 = Math.min(px, Math.round((c.x + c.size) * k));
+    const y0 = Math.max(0, Math.round(c.y * k)), y1 = Math.min(px, Math.round((c.y + c.size) * k));
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const o = (y * px + x) * 4;
+        const da = buf[o + 3]! / 255, a = c.alpha + da * (1 - c.alpha);
+        for (let ch = 0; ch < 3; ch++) buf[o + ch] = Math.round((rgb[ch]! * c.alpha + buf[o + ch]! * da * (1 - c.alpha)) / (a || 1));
+        buf[o + 3] = Math.round(a * 255);
+      }
+    }
+  }
+  const raw = Buffer.alloc(px * (px * 4 + 1));
+  for (let y = 0; y < px; y++) buf.copy(raw, y * (px * 4 + 1) + 1, y * px * 4, (y + 1) * px * 4);
+  const chunk = (type: string, data: Buffer) => {
+    const head = Buffer.alloc(8);
+    head.writeUInt32BE(data.length, 0);
+    head.write(type, 4, "latin1");
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), data])), 0);
+    return Buffer.concat([head, data, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(px, 0);
+  ihdr.writeUInt32BE(px, 4);
+  ihdr.set([8, 6, 0, 0, 0], 8);
+  const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
+  return `data:image/png;base64,${png.toString("base64")}`;
 }
 
 const BRAND_MARK =

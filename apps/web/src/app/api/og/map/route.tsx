@@ -1,7 +1,7 @@
 import { mapKeyFromSlug, resolveDamageCauser, resolveMap } from "@/v2/assets/registry";
 import { MAP_VIEW, STEP_OPACITY, densityStep, plotCells } from "@/v2/model/mapDensity";
 import { fmt } from "@/v2/model/player";
-import { C, Frame, Stat, asset, weaponImage, downloadName, fallbackCard, ogApi, ogLocale, ogResponse, tr } from "@/og/render";
+import { C, Frame, Stat, asset, densityLayer, weaponImage, downloadName, fallbackCard, ogApi, ogLocale, ogResponse, tr } from "@/og/render";
 
 export const runtime = "nodejs";
 
@@ -26,18 +26,20 @@ export async function GET(request: Request) {
   const cells = plotCells(overview[layer] ?? [], overview.cell_cm, map.worldSize);
   const max = cells.reduce((m, c) => Math.max(m, c.n), 0);
   const fill = layer === "landings" ? C.signal : C.danger;
+  const layerPng = densityLayer(
+    cells.map((c) => ({ ...c, alpha: STEP_OPACITY[densityStep(c.n, max)] })),
+    MAP_VIEW,
+    SIDE,
+    layer === "landings" ? [0xf2, 0xc2, 0x30] : [0xef, 0x53, 0x50],
+    { rgb: [0x0b, 0x0e, 0x10], alpha: 0.35 },
+  );
   const weapons = (overview.weapons ?? []).slice(0, 3).map((w) => ({ w, id: resolveDamageCauser(w.damage_causer) }));
   const icons = await Promise.all(weapons.map(({ id }) => (id.weaponId ? weaponImage(id.weaponId) : asset(id.icon?.src))));
 
   const media = (
     <div style={{ display: "flex", position: "relative", width: SIDE, height: SIDE }}>
       <img src={art} width={SIDE} height={SIDE} style={{ position: "absolute", left: 0, top: 0 }} alt="" />
-      <svg width={SIDE} height={SIDE} viewBox={`0 0 ${MAP_VIEW} ${MAP_VIEW}`} style={{ position: "absolute", left: 0, top: 0 }}>
-        <rect x="0" y="0" width={MAP_VIEW} height={MAP_VIEW} fill={C.canvas} fillOpacity="0.35" />
-        {cells.map((c) => (
-          <rect key={`${c.x}:${c.y}`} x={c.x} y={c.y} width={c.size} height={c.size} fill={fill} fillOpacity={STEP_OPACITY[densityStep(c.n, max)]} />
-        ))}
-      </svg>
+      <img src={layerPng} width={SIDE} height={SIDE} style={{ position: "absolute", left: 0, top: 0 }} alt="" />
     </div>
   );
 
