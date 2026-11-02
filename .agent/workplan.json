@@ -1288,6 +1288,12 @@
           "title": "Home preview third slide: Erangel map analysis with animated density reveal",
           "status": "done",
           "evidence": "HomeMapDemo + home.module.css keyframes; tests/v2/home-map-slide.test.tsx; tsc clean; vitest 654 pass"
+        },
+        {
+          "id": "yi-release",
+          "title": "Web release (user-approved 2026-11-02)",
+          "status": "done",
+          "evidence": "live web cf15e137 (rollback b9f97cc); smoke 7x200; healthy; backend/postgres/redis unchanged; live 404 page: 홈으로 bg rgb(242,194,48) ink rgb(20,17,10); mobile 375px map slide shows 3/3, 1906 cells, settles at final opacity; fps/visual smoothness unverified (browser pane hidden); death layer colour not seen"
         }
       ]
     }

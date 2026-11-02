@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T06:07:18.161808+00:00",
+  "created_at": "2026-11-02T06:24:08.915079+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "map slide flicker hash + title fix",
+  "summary": "yellow-ink-map-slide released: web cf15e137",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
-    ".agent/workplan.json": "ac5bd406f1715f5c40d3d7c8c11ca4d6c55588a18b87ef533690e7fdbf141e2d",
+    ".agent/workplan.json": "17cd5155c677d5b47bbc6734d2bde1ee9ce355d5ae248ef1432fa71e9ae3b28f",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11757,7 +11757,7 @@
     "docs/adr/0005-patch-notes-ingest.md": "8297420ad09ece08fa033716ce8d9b2ce1125701b8ed92b0e67b1a354eb4175f",
     "docs/design/ANTI_GENERIC_RULES.md": "277b8647837a3c48687489f70ebc943d6840a27bb99377ae7c22b98b6f54f45a",
     "docs/design/MOTION_SYSTEM.md": "41d523dc4e9770481031ae04174f6c24df3ba3651d68d8bf38304b0cc876cf0a",
-    "docs/design/P18_PROGRESS.md": "1039b663fca849634eaaece29d1ffe4c1630c0f5c85f1f95f4a9fc8a4349651a",
+    "docs/design/P18_PROGRESS.md": "a176c2dd74c651cc8f2cf7d152ec81ebe308d939db419ba3b9e1ec5e995ca39d",
     "docs/design/P18_UI_UX_CONTRACT.md": "3b90d829551519f1dc9c204bf92bd4e33774cef7eb236f4aa036878df14b9067",
     "docs/design/RESPONSIVE_RULES.md": "5a1cbc7182e8484c0072124133eed652b86b803649af5206f7220b26d9456cde",
     "docs/design/STATE_MATRIX.md": "462434461f9b3ed87883a6a494a3d047d9458d3499e32292e26b6fccc335dd99",
@@ -11914,5 +11914,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "8676d7d6a32b0e212051768bcfd03384a525fc2e33b637ca7f2eb290e7dd390a"
+  "manifest_digest": "0b21986c98c5f6481be0cbd2b253fb347dca4ed83935e1a22aed430913c0fdf4"
 }
