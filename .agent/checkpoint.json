@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T11:26:01.025993+00:00",
+  "created_at": "2026-11-02T12:33:11.028981+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "record web fbe973db release",
+  "summary": "home horizontal scrollbar fix, web ac0e5a0d",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
@@ -11289,7 +11289,7 @@
     "apps/web/src/v2/foundation/pretendard.css": "9ebadea84644a13919dcf95f43865e2f0bf345f5305c563847ce6c3c1f971186",
     "apps/web/src/v2/foundation/primitives.module.css": "5ccc18a52c0362f522f7fe32107d43c65e4f3332be682e8fe1b9de9f921ea6b4",
     "apps/web/src/v2/foundation/primitives.tsx": "e65c4f583feb0f683b2f12a5880f58c0d9614dbc8a75b50d85f7a4fbf3c75a65",
-    "apps/web/src/v2/foundation/tokens.css": "a38f0049e9375e74ec18e0d8ad2d335b420abd9acb07ec76e9204807f6363eba",
+    "apps/web/src/v2/foundation/tokens.css": "9502ad902640ae3b95ea9fb605fff1f0f6ac03b74bb38f6a98e84c6cc186e490",
     "apps/web/src/v2/lab/combatFixtures.ts": "8477d7192d21712f988cb7f93f9a9baf11767f45b339693eee12283c09399146",
     "apps/web/src/v2/lab/fixtures.ts": "fff1f3ae27cd024e01e99bc4314ab2a9791ed6875cd80d41954e2f680699119c",
     "apps/web/src/v2/lab/fixtures/combat/438030e4-f9ef-403c-bdfc-23227207dfd2.json": "9b657c27310be878b8e4f04dbe3410310d416b59ec387164db42e2d26d9b9f57",
@@ -11920,5 +11920,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "4e22f5d39c23479003bf2dae6606f76ba2a5ee374e7a9ac6a07813146e4531b9"
+  "manifest_digest": "1a914c0f20b7db3b2503b393f0026d7b653a5cf26f30d5653a543baecab6b20a"
 }

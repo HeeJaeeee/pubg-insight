@@ -46,3 +46,6 @@ home-polish-3: web 25538c23 live (notices in top bar, strip gaps, map subtitle, 
 
 # load-gate-flash - 2026-11-02
 DEPLOYED (user-approved, deploys always approved): live web fbe973db, smoke 7x200, healthy. Failed polls with data no longer flash the failure screen; ETA >= 60 s shows "대기열 때문에 분석이 평소보다 오래 걸립니다". Not visually checked in browser.
+
+# home-hscroll - 2026-11-02
+DEPLOYED web ac0e5a0d, smoke 7x200. Cause: .v2-reveal > * has margin:-3px, so the full-width notice/patch strip wrappers poked 3px past the right edge on home. Fix: .v2-root overflow-x: clip (tokens.css). Live: scrollWidth == clientWidth.
