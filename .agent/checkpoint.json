@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T08:32:41.524077+00:00",
+  "created_at": "2026-11-02T11:26:01.025993+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "allow user-requested PUBG API delay copy",
+  "summary": "record web fbe973db release",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
@@ -11155,8 +11155,8 @@
     "apps/web/src/i18n/routing.ts": "bc2e96b78061c8966b2a5e2a8077891c025691ad823ce6ce59c133d3e434c8cc",
     "apps/web/src/i18n/useTranslations.ts": "6506b2c33140ad48a17f8314f9c526e01eccf287ff32c4ddc497b6050e28f7eb",
     "apps/web/src/legal/versions.ts": "b66c0dea25cbdac465d2d320d1ed31cb8c1e09c054bc025d8ed6653d93d5be60",
-    "apps/web/src/messages/en.json": "d68ade0ee21ec0f2bd7f9f509888a100966a38837cfa8c2634a0c98ad46c6a17",
-    "apps/web/src/messages/ko.json": "cf36db917bf6afd1ee9503fae832b161c88a17926c1f5aa9a53f878eb620b49e",
+    "apps/web/src/messages/en.json": "5653076b1828e630d7ee56f3173195191b1eed93a1f8f3bfbebbd7915a155586",
+    "apps/web/src/messages/ko.json": "e99dbe65db319f3ade1faac147894ca8cea6d9e7d61c87d20c869d1f342f1c3a",
     "apps/web/src/motion/config.tsx": "af47156deed7de4363fb6e5e90c1e5fc66d57b7c9b8a335d4ab544993d43bbad",
     "apps/web/src/motion/expansion.tsx": "21446ff124db0b6313308f8a2fc3bcf6897c5f09c07374b3f411dbfb0d758ec7",
     "apps/web/src/motion/imageContinuity.tsx": "8071f8064f8ff413132545546fabf67f93a170e9cda5b888dac2c0c57e9725de",
@@ -11362,7 +11362,7 @@
     "apps/web/src/v2/scenes/player/LoadoutBench.tsx": "f044a141f6f5acab697fe2098257f895b5072e6dba63a80a4e1b273012f84505",
     "apps/web/src/v2/scenes/player/LoadoutScene.tsx": "9b4aac2bbd13953d302d769fae8a16f7fc6616a7cf14090729cb43a6ceed76db",
     "apps/web/src/v2/scenes/player/PlayerExperience.tsx": "1dca12c91cea64ac6887897886b91d6676b86154bbd8118941297131323139c6",
-    "apps/web/src/v2/scenes/player/PlayerLoading.tsx": "7345a57b221e08da10c1cfb2ed7fcf90caa35c296b3d8a7895b914f52549e8f4",
+    "apps/web/src/v2/scenes/player/PlayerLoading.tsx": "0d07342da72216fc68d11fd34b21b71dcf098e87d73d08459901b04374cbc446",
     "apps/web/src/v2/scenes/player/RefreshControl.tsx": "65687947f8de8385d9c903bfe3c8f3e95b6e65ea7eb679394fcba97a6e035f3a",
     "apps/web/src/v2/scenes/player/form.module.css": "627b83ba504a4f4e6869c262c68ef77c5cbbf27e9425b7c386da9c0abfbbe37d",
     "apps/web/src/v2/scenes/player/identity.module.css": "68d98be0423086f1375b35e644a6d114a93c99245fd7e5a536e494c8909036df",
@@ -11581,7 +11581,7 @@
     "apps/web/tests/v2/shell-notices-nav.test.tsx": "cbfee2a41468e4750d0c6f4d681b52d39ae63d746cdf4c221842e1215dd3db46",
     "apps/web/tests/v2/sync-spinner-lifetime.test.ts": "d4f56e9042d6a2857348fa7ec546965e019c66c95f67f91cf86d30fa2c2805b2",
     "apps/web/tests/v2/sync-status.test.ts": "628937ff637745758d8db28a1892b98397ca51a4d625dc97aa4dc6c89b5e1642",
-    "apps/web/tests/v2/ui-copy.test.ts": "081512fb86f8bd28cadb194a74dd312379ee146641656846c5230e8b28231282",
+    "apps/web/tests/v2/ui-copy.test.ts": "92e3425c96ece19d15e01195a70caa56e8143505114dd93ee07171ad59f49759",
     "apps/web/tests/visual/__snapshots__/foundation.spec.ts/foundation-1024-dark.png": "6a99774ebca309ed5ebadc0b5f8ba63cb1049156e4d59924a8ef52599b62eaa3",
     "apps/web/tests/visual/__snapshots__/foundation.spec.ts/foundation-1024-light.png": "9cd870d4888c2659ddf4821ecb327134a998b57dd97208404adc93d7fe93cff4",
     "apps/web/tests/visual/__snapshots__/foundation.spec.ts/foundation-1440-dark.png": "25a3fac31a923f9470c74b8d9e86f224bee884d26e2f7f4e2e347060a47e518c",
@@ -11920,5 +11920,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "b1b8d4d7c536cec81179a85269fb9eebb37c6a8819f0416b189e57aee94bcfd7"
+  "manifest_digest": "4e22f5d39c23479003bf2dae6606f76ba2a5ee374e7a9ac6a07813146e4531b9"
 }

@@ -43,3 +43,6 @@ home-demo-unify: web 109a42fe live (user confirmed smooth slide switch). Note: t
 map-hotdrop: backend + web 64e08941 live (/maps/<slug>, /api/v1/maps). Open: weapon icons missing for some weapons in the map table; Paramo/Karakin thin.
 
 home-polish-3: web 25538c23 live (notices in top bar, strip gaps, map subtitle, RPD/JS9/Stun Gun icon fallback). Strip gap and mobile menu width not visually checked.
+
+# load-gate-flash - 2026-11-02
+DEPLOYED (user-approved, deploys always approved): live web fbe973db, smoke 7x200, healthy. Failed polls with data no longer flash the failure screen; ETA >= 60 s shows "대기열 때문에 분석이 평소보다 오래 걸립니다". Not visually checked in browser.
