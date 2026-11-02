@@ -284,11 +284,16 @@ function toLoadoutWeapon(w: WeaponAnalytics): LoadoutWeapon {
  * appears twice. Counts are summed; match counts are capped at the sample
  * (a match using both counts once at most); per-use rates are usage-weighted.
  */
+/** Identity of a weapon across aliased ids (the key mergeAliases groups by). */
+export function weaponKey(identity: WeaponIdentity): string {
+  return identity.known ? `${identity.name}|${identity.render?.src ?? identity.icon?.src ?? identity.id}` : identity.id;
+}
+
 function mergeAliases(weapons: LoadoutWeapon[]): LoadoutWeapon[] {
   const byName = new Map<string, LoadoutWeapon>();
   const out: LoadoutWeapon[] = [];
   for (const w of weapons) {
-    const key = w.identity.known ? `${w.identity.name}|${w.identity.render?.src ?? w.identity.icon?.src ?? w.identity.id}` : w.identity.id;
+    const key = weaponKey(w.identity);
     const prev = byName.get(key);
     if (!prev) {
       byName.set(key, w);

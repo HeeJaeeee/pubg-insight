@@ -8,7 +8,7 @@ import { useSceneEntrance } from "@/motion/v2";
 import { resolveGameMode } from "@/v2/assets/registry";
 import { UnknownGlyph } from "@/v2/assets/UnknownGlyph";
 import { Button, Label, Stage } from "@/v2/foundation/primitives";
-import { bestIndexes, buildCompareRows, compareModes, rankOf, topWeapon, type ComparePlayerData } from "@/v2/model/compare";
+import { bestIndexes, buildCompareRows, buildWeaponRows, compareModes, rankOf, topWeapon, weaponChoices, type ComparePlayerData } from "@/v2/model/compare";
 import { fmt } from "@/v2/model/player";
 import { FavoriteChips } from "@/v2/shell/FavoriteChips";
 import { PlatformSelect } from "@/v2/shell/PlatformSelect";
@@ -19,6 +19,8 @@ export interface CompareSceneProps {
   players: ComparePlayerData[];
   /** Per player: true while its core data is still loading. */
   loading: boolean[];
+  /** Per player: true while its weapon analytics are still being collected. */
+  weaponsPending?: boolean[];
   /** Per player: true when the player could not be found. */
   missing: boolean[];
   onAdd: (platform: string, playerName: string) => void;
@@ -30,7 +32,7 @@ export interface CompareSceneProps {
 
 const MAX = 4;
 
-export function CompareScene({ players, loading, missing, onAdd, onRemove, playerHref, actions }: CompareSceneProps) {
+export function CompareScene({ players, loading, weaponsPending = [], missing, onAdd, onRemove, playerHref, actions }: CompareSceneProps) {
     const t = useTranslations();
   const locale = useLocale();
   const scope = useRef<HTMLElement>(null);
@@ -40,7 +42,15 @@ export function CompareScene({ players, loading, missing, onAdd, onRemove, playe
   useEffect(() => {
     if (modes.length && !modes.includes(mode)) setMode(modes[0]!);
   }, [modes, mode]);
-  const rows = useMemo(() => buildCompareRows(players, mode, locale), [players, mode, locale]);
+  const choices = useMemo(() => weaponChoices(players), [players]);
+  const [weaponKey, setWeaponKey] = useState<string | null>(null);
+  useEffect(() => {
+    if (!choices.some((c) => c.key === weaponKey)) setWeaponKey(choices[0]?.key ?? null);
+  }, [choices, weaponKey]);
+  const rows = useMemo(
+    () => [...buildCompareRows(players, mode, locale), ...(weaponKey && players.length >= 2 ? buildWeaponRows(players, weaponKey) : [])],
+    [players, mode, locale, weaponKey],
+  );
   const [platform, setPlatform] = useState("steam");
   const [name, setName] = useState("");
   const id = useId();
@@ -84,6 +94,15 @@ export function CompareScene({ players, loading, missing, onAdd, onRemove, playe
               {modes.map((m) => (
                 <button key={m} type="button" aria-pressed={m === mode} onClick={() => setMode(m)}>
                   {t(resolveGameMode(m).labelKo)}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {choices.length > 0 && players.length >= 2 ? (
+            <div className={styles.modes} role="group" aria-label={t("무기별 비교")} data-v2-enter>
+              {choices.map((c) => (
+                <button key={c.key} type="button" aria-pressed={c.key === weaponKey} onClick={() => setWeaponKey(c.key)}>
+                  {t(c.identity.name)}
                 </button>
               ))}
             </div>
@@ -132,7 +151,7 @@ export function CompareScene({ players, loading, missing, onAdd, onRemove, playe
                         <span className={styles.cardWeaponImg}>{img ? <img src={img.src} alt="" /> : <UnknownGlyph kind="weapon" size={36} />}</span>
                         <span>
                           <small>{t('주무기')}</small>
-                          {weapon ? t(weapon.identity.name) : "—"}
+                          {weapon ? t(weapon.identity.name) : weaponsPending[i] ? t("수집 중…") : "—"}
                         </span>
                       </span>
                     </>

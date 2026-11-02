@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "compare-weapon",
+  "current_step_id": "cw-weapon-race",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1402,6 +1402,33 @@
           "title": "Notice when ETA >= 60 s (PUBG API calls delayed)",
           "status": "done",
           "evidence": "PlayerLoading.tsx + ko/en messages; not visually checked"
+        }
+      ]
+    },
+    {
+      "id": "compare-weapon",
+      "title": "Home hub equal width; compare weapon race fix; single-weapon compare",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "cw-hub-width",
+          "title": "Home leaderboard/compare panels 1:1",
+          "status": "done"
+        },
+        {
+          "id": "cw-weapon-race",
+          "title": "Compare: gate matches/weapons/mastery on resolved player; card shows loading while weapons pending",
+          "status": "in_progress"
+        },
+        {
+          "id": "cw-weapon-pick",
+          "title": "Compare: pick one weapon, compare all players on it (per-use rows)",
+          "status": "pending"
+        },
+        {
+          "id": "cw-release",
+          "title": "Deploy web, verify live, evidence+handoff+checkpoint",
+          "status": "pending"
         }
       ]
     }

@@ -1260,5 +1260,10 @@
   "착지 횟수": "Landings",
   "사망 횟수": "Deaths",
   "이미지 만드는 중…": "Creating image…",
-  "이미지를 만들지 못했습니다": "Couldn't create the image"
+  "이미지를 만들지 못했습니다": "Couldn't create the image",
+  "무기별 비교": "Compare by weapon",
+  "수집 중…": "Collecting…",
+  "선택한 무기 (최근 경기, 모든 모드)": "Selected weapon (recent matches, all modes)",
+  "사용한 경기": "Matches used",
+  "경기당 킬": "Kills per match"
 }

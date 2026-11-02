@@ -11,6 +11,7 @@ import {
   recentMatchesQueryOptions,
   seasonSummaryQueryOptions,
   weaponAnalyticsQueryOptions,
+  analyticsInFlight,
 } from "@/api/product";
 import { useLocale } from "next-intl";
 
@@ -30,13 +31,16 @@ function Compare() {
   const pathname = usePathname();
   const targets = useMemo(() => parseCompareTokens(search.getAll("p")), [search]);
 
-  const q = <T,>(make: (t: { platform: string; playerName: string }) => T) => targets.map(make);
+  const q = <T,>(make: (t: { platform: string; playerName: string }, i: number) => T) => targets.map(make);
   const players = useQueries({ queries: q((t) => playerQueryOptions(t.platform, t.playerName)) });
+  // matches/weapons/mastery only read stored players (404 until the identity lookup lands, and a
+  // failed query is never retried), so a newly added player must resolve first.
+  const resolved = (i: number) => Boolean(players[i]?.isSuccess);
   const seasons = useQueries({ queries: q((t) => seasonSummaryQueryOptions(t.platform, t.playerName, "current")) });
   const ranked = useQueries({ queries: q((t) => rankedSummaryQueryOptions(t.platform, t.playerName, "current")) });
-  const matches = useQueries({ queries: q((t) => recentMatchesQueryOptions(t.platform, t.playerName)) });
-  const weapons = useQueries({ queries: q((t) => weaponAnalyticsQueryOptions(t.platform, t.playerName)) });
-  const mastery = useQueries({ queries: q((t) => playerMasteryQueryOptions(t.platform, t.playerName)) });
+  const matches = useQueries({ queries: q((t, i) => ({ ...recentMatchesQueryOptions(t.platform, t.playerName), enabled: resolved(i) })) });
+  const weapons = useQueries({ queries: q((t, i) => ({ ...weaponAnalyticsQueryOptions(t.platform, t.playerName), enabled: resolved(i) })) });
+  const mastery = useQueries({ queries: q((t, i) => ({ ...playerMasteryQueryOptions(t.platform, t.playerName), enabled: resolved(i) })) });
 
   const data: ComparePlayerData[] = targets.map((t, i) => ({
     key: `${t.platform}:${t.playerName.toLowerCase()}`,
@@ -60,6 +64,7 @@ function Compare() {
     <CompareScene
       players={data}
       loading={targets.map((_, i) => Boolean(players[i]?.isLoading || seasons[i]?.isLoading))}
+      weaponsPending={targets.map((_, i) => Boolean(weapons[i]?.isPending || (weapons[i]?.data && analyticsInFlight(weapons[i]?.data))))}
       missing={targets.map((_, i) => Boolean(players[i]?.isError))}
       onAdd={(platform, playerName) => write(parseCompareTokens([...targets.map((t) => `${t.platform}:${t.playerName}`), `${platform}:${playerName}`]))}
       onRemove={(key) => write(targets.filter((t) => `${t.platform}:${t.playerName.toLowerCase()}` !== key))}

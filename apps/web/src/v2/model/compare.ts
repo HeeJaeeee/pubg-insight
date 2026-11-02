@@ -4,7 +4,7 @@
  */
 import type { PlayerMastery, RankedSummary, RecentMatches, SeasonSummary, WeaponAnalyticsCollection } from "@/api/product";
 import { resolveRank, resolveWeapon, type RankIdentity } from "@/v2/assets/registry";
-import { buildLoadout, fmt, formatDuration } from "@/v2/model/player";
+import { buildLoadout, fmt, formatDuration, weaponKey, type LoadoutWeapon } from "@/v2/model/player";
 
 export interface ComparePlayerData {
   key: string;
@@ -104,6 +104,44 @@ export function rankOf(p: ComparePlayerData, mode: string): RankIdentity {
 export function topWeapon(p: ComparePlayerData) {
   const w = buildLoadout(p.weapons).combat[0];
   return w ? { identity: resolveWeapon(w.identity.id), kills: w.kills, damagePerUse: w.damagePerUse } : null;
+}
+
+const WEAPON_GROUP = "선택한 무기 (최근 경기, 모든 모드)";
+
+/** Each player's main weapon, deduplicated (aliased ids count as one weapon), in player order. */
+export function weaponChoices(players: readonly ComparePlayerData[]) {
+  const seen = new Set<string>();
+  const out: { key: string; identity: ReturnType<typeof resolveWeapon> }[] = [];
+  for (const p of players) {
+    const w = buildLoadout(p.weapons).combat[0];
+    if (!w) continue;
+    const key = weaponKey(w.identity);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ key, identity: resolveWeapon(w.identity.id) });
+  }
+  return out;
+}
+
+/** Per-use rows for one weapon; a player who never used it gets null (never best). */
+export function buildWeaponRows(players: readonly ComparePlayerData[], key: string): CompareRow[] {
+  const ws: (LoadoutWeapon | null)[] = players.map((p) => buildLoadout(p.weapons).combat.find((w) => weaponKey(w.identity) === key) ?? null);
+  const used = ws.map((w) => (w && w.usageMatches > 0 ? w : null));
+  const row = (k: string, label: string, better: CompareRow["better"], pick: (w: LoadoutWeapon) => number | null, format: CompareRow["format"]): CompareRow => ({
+    key: `w-${k}`,
+    group: WEAPON_GROUP,
+    label,
+    better,
+    values: used.map((w) => (w ? pick(w) : null)),
+    format,
+  });
+  return [
+    row("uses", "사용한 경기", "none", (w) => w.usageMatches, int),
+    row("kills", "경기당 킬", "high", (w) => ratio(w.kills, w.usageMatches), dec),
+    row("damage", "경기당 딜량", "high", (w) => w.damagePerUse, int),
+    row("placement", "사용 시 평균 순위", "low", (w) => w.averagePlacement, (v) => (v == null ? "—" : `#${v.toFixed(1)}`)),
+    row("top10", "사용 시 TOP 10", "high", (w) => w.top10Rate, pct),
+  ];
 }
 
 /** `steam:Name` URL tokens (≤ 4, deduplicated, case-insensitive). */
