@@ -2,6 +2,7 @@
 Status: implemented and committed (5a47ebd, 0bd5ebf, aa1ded0, 4b5cce0, 2d94225); NOT pushed, NOT deployed (needs approval). Evidence: .agent/evidence/2026-11-02-share-cards.md.
 Release needs: web image rebuild (next build runs only in Docker) AND compose change (web env API_INTERNAL_URL=http://api:8000) applied on the host. After deploy: curl og: tags, real Discord/Kakao paste, click 링크 복사 / 이미지 저장.
 Concurrency note: another session committed in parallel today (3553225 swept in this task's staged match page rename; 2d94225 restores page.tsx).
+PRODUCTION REGRESSION (found 2026-11-02 ~14:00 KST): the other session released web 3553225, which contains share-cards parts/map/compare and only half of the match page split (MatchPage.tsx without page.tsx). Live: /players/<p>/<n>/matches/<id> -> 404 for any id; /api/og/parts -> 200 PNG; player og:image tag live. Fix = release current main web (2d94225 or later restores matches/[matchId]/page.tsx) + apply compose API_INTERNAL_URL on the host (without it every card is the fallback). Awaiting user approval.
 Resume after release: patch-notes-followups / pnf-beforeafter (blocked on the next weapon patch).
 
 # 2D replay accuracy (task replay-accuracy)
