@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T06:04:10.900769+00:00",
+  "created_at": "2026-11-02T06:07:18.161808+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "yellow-ink-map-slide done: dark ink on yellow links, home map-analysis slide",
+  "summary": "map slide flicker hash + title fix",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
@@ -11334,11 +11334,11 @@
     "apps/web/src/v2/scenes/detail/sortable.tsx": "7e6917948913f024036ecea07444a05df3cb24c678037e84e3ca9cb880e99d61",
     "apps/web/src/v2/scenes/home/HomeDemo.tsx": "c5f314998dfed0c3ad6f28a4c8d622e29e640137fa436fc447017bde2bf8706c",
     "apps/web/src/v2/scenes/home/HomeHub.tsx": "e7e7e5e6c1bd796aeb5f9eb7c2f293858fb91b8ac5c1b0cc7d54673901fcd0a3",
-    "apps/web/src/v2/scenes/home/HomeMapDemo.tsx": "c2ba33ff340c81617668e1e960210fab5be20a1ba5b2296c989711404c72294f",
+    "apps/web/src/v2/scenes/home/HomeMapDemo.tsx": "89bb4870dfe91054298cb8da210d3435e2551b69bbb41ab23200e31c11fbdacd",
     "apps/web/src/v2/scenes/home/HomePreview.tsx": "d54c859db22840e84ba56adf71a48af590ed97ee2cc94c5df756a0efb3306029",
     "apps/web/src/v2/scenes/home/HomeScene.tsx": "227cb1b509d6793fa08b942f9c76c2916d79e52ab2661e0831fc4f724847a7c8",
     "apps/web/src/v2/scenes/home/demo-m416.json": "1229fac8befdb10fb1d335926f4d260880b62226e25fdae42d0ff32656e8a943",
-    "apps/web/src/v2/scenes/home/home.module.css": "d6744e23513f2074efb8a50a1c7466769367702d7b60465d6e9df9c338c5500f",
+    "apps/web/src/v2/scenes/home/home.module.css": "502004a069280c590f675fae665ec974b3b72da4af0893892d22f64b7216a3fe",
     "apps/web/src/v2/scenes/home/hub.module.css": "763ba3764b86eee0a6bf1a88a17a3ae1f7e9147e2d19d480f153aafcd5b58b6d",
     "apps/web/src/v2/scenes/leaderboard/LeaderboardScene.tsx": "cc53f15209c7265550dfeb488322491aaf582aef625a4ba9840dadce7b6e2812",
     "apps/web/src/v2/scenes/leaderboard/leaderboard.module.css": "2be045a0371c87a33c05420016c06956c000506d8cbfb7a8fd189ba94ae7edba",
@@ -11546,7 +11546,7 @@
     "apps/web/tests/v2/english-display-followup.test.tsx": "1e3f0e4257ed8e9324fdec60c3f118ae4ee2c2b517371376fe2bc4fb9c1226b0",
     "apps/web/tests/v2/eta-deadline.test.ts": "0193240efe6375400b672d120c33c8d7618e5826bc1836a2622a1027ec037561",
     "apps/web/tests/v2/home-late-entrance.test.tsx": "cbb6e61f7abe66261152feaf812d5625d356a0b055845be86aa00fa7f170d374",
-    "apps/web/tests/v2/home-map-slide.test.tsx": "2fbac3117315d21ce5a55fa59cad868437af63db80ceedf1a978c605f3f7c7a6",
+    "apps/web/tests/v2/home-map-slide.test.tsx": "dbf83d09dfb8bf03870098e1c0f9291f840aa8990732d08c1d68325a6638db69",
     "apps/web/tests/v2/home-preview.test.tsx": "31726c817576d35e55de9766534216d5f133a1a69c7374d2badb82e38c2e891e",
     "apps/web/tests/v2/i18n-regression.test.tsx": "31b84871230cd71f7a4580c1fde224c0a585878caac47af28599c42221830dc1",
     "apps/web/tests/v2/i18n-routing.test.ts": "49fdb9ca6855112a1147acc69246baef6eeba8100b199b347c21456ef7fdd9ab",
@@ -11757,8 +11757,8 @@
     "docs/adr/0005-patch-notes-ingest.md": "8297420ad09ece08fa033716ce8d9b2ce1125701b8ed92b0e67b1a354eb4175f",
     "docs/design/ANTI_GENERIC_RULES.md": "277b8647837a3c48687489f70ebc943d6840a27bb99377ae7c22b98b6f54f45a",
     "docs/design/MOTION_SYSTEM.md": "41d523dc4e9770481031ae04174f6c24df3ba3651d68d8bf38304b0cc876cf0a",
-    "docs/design/P18_PROGRESS.md": "35f18c9b659fafd41c4860ed8edd2b5b4f38e881bf65808744e119ace7f21364",
-    "docs/design/P18_UI_UX_CONTRACT.md": "feb9eb4e01ca276551212ebce4af50e3320444a9a0345914307c9456718758b4",
+    "docs/design/P18_PROGRESS.md": "1039b663fca849634eaaece29d1ffe4c1630c0f5c85f1f95f4a9fc8a4349651a",
+    "docs/design/P18_UI_UX_CONTRACT.md": "3b90d829551519f1dc9c204bf92bd4e33774cef7eb236f4aa036878df14b9067",
     "docs/design/RESPONSIVE_RULES.md": "5a1cbc7182e8484c0072124133eed652b86b803649af5206f7220b26d9456cde",
     "docs/design/STATE_MATRIX.md": "462434461f9b3ed87883a6a494a3d047d9458d3499e32292e26b6fccc335dd99",
     "docs/design/UI_UX_SYSTEM.md": "414d6440dddf30247aae0cd9b6d031fb4acbe47858221168501c3673baab3ffb",
@@ -11914,5 +11914,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "d9065099ae10a8fcceb729316cef0ec84c96f47e03f46d5a32d61e0559e493c5"
+  "manifest_digest": "8676d7d6a32b0e212051768bcfd03384a525fc2e33b637ca7f2eb290e7dd390a"
 }
