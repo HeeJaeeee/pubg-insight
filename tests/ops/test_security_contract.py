@@ -135,8 +135,8 @@ def test_production_services_enforce_frozen_memory_budgets() -> None:
     expected = {
         "postgres": "1024m",
         "redis": "256m",
-        # raised from 384m (2026-11-02): link-preview image rendering OOM-killed the web container
-        "web": "768m",
+        # raised from 384m (2026-11-02): link-preview rendering (Satori/resvg wasm) needs ~330 MB on top of the server
+        "web": "1536m",
         "api": "384m",
         # raised from 512m (2026-09-29): production OOM kills while parsing large telemetry
         "worker": "2048m",
