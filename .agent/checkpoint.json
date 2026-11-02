@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T06:44:26.403264+00:00",
+  "created_at": "2026-11-02T06:44:32.421742+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "flare-art + patch-text-en released: web ca72cac3",
+  "summary": "post-commit checkpoint",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
