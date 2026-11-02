@@ -26,9 +26,11 @@ _REGION_START = "건플레이"
 # top-level sections that end the weapon region
 _REGION_END = ("월드", "맵서비스", "플레이그라운즈", "아케이드", "UX", "버그수정", "스킨", "커스텀", "랭크", "게임플레이", "성능", "오디오", "상점")
 _WEAPON_CLASSES = ("LMG", "AR", "SMG", "DMR", "SR", "SG", "권총")
-_NAME = r"[A-Z][A-Za-z]*[0-9][A-Za-z0-9\-]*|RPD|AKM|SKS|VSS|AWM|AUG|ACE32|QBZ|QBU|Vector|Win94|Kar98k|Mk\d+|S\d+K?|DP-28|MG3"
+_NAME = r"[A-Z][A-Za-z]*[0-9][A-Za-z0-9\-]*|RPD|AKM|SKS|SLR|VSS|AWM|AUG|ACE32|QBZ|QBU|Vector|Win94|Kar98k|Mk\d+|S\d+K?|DP-28|MG3"
 _NAME_RE = re.compile(rf"(?<![A-Za-z0-9])(?:{_NAME})(?![A-Za-z0-9])")
 _WEAPON_LINE = re.compile(rf"^(?:{_NAME})(?:\s*,\s*(?:{_NAME}))*$")
+# Korean-named weapons that head their own section (the Latin names are caught by _NAME)
+_KO_WEAPONS = ("판처파우스트", "크로스보우", "석궁", "드라구노프")
 _ARROW = re.compile(
     r"^(?:(?P<who>[^:：→]+?)\s*[:：]\s*)?(?P<a>\d+(?:\.\d+)?)\s*(?P<ua>[^\d\s→]*)\s*→\s*(?P<b>\d+(?:\.\d+)?)\s*(?P<ub>[^\d\s]*)$"
 )
@@ -212,6 +214,11 @@ def extract(html: str) -> PatchExtraction:
         if arrow:
             klass = _class_of(group)
             who = [w.strip() for w in arrow["who"].split(",")] if arrow["who"] else weapons or ([klass] if klass else [])
+            label = stat
+            heading = group.strip()
+            # "SLR" heading + "탄속: 840m/s → 870m/s": the text before the colon names the stat, the heading the weapon
+            if arrow["who"] and not _NAME_RE.search(arrow["who"]) and not _class_of(arrow["who"]) and (_NAME_RE.fullmatch(heading) or heading in _KO_WEAPONS):
+                who, label = [heading], arrow["who"].strip()
             if not who:
                 # never publish a section title as if it were a weapon
                 block.lines.append(text)
@@ -221,10 +228,10 @@ def extract(html: str) -> PatchExtraction:
                 PatchChange(
                     group=group,
                     items=tuple(who),
-                    stat=stat or group,
+                    stat=label or group,
                     before=f"{arrow['a']}{unit_a}",
                     after=f"{arrow['b']}{unit_b}",
-                    direction=_judge(stat or group, unit_a + unit_b, float(arrow["b"]) > float(arrow["a"])),
+                    direction=_judge(label or group, unit_a + unit_b, float(arrow["b"]) > float(arrow["a"])),
                     source_line=text,
                 )
             )

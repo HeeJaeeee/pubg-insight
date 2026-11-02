@@ -1345,13 +1345,13 @@
     {
       "id": "extractor-stat-item-swap",
       "title": "Fix patch extractor stat/item swap for single-weapon lines (found by patch-dict corpus)",
-      "status": "pending",
+      "status": "done",
       "steps": [
         {
           "id": "esw-1",
           "title": "FOUND, NOT FIXED: extractor swaps stat and item for single-weapon lines",
-          "status": "pending",
-          "evidence": "42.1 SLR, 40.1 Mk12, 38.1 MP5K, 38.1 Panzerfaust: stat holds the weapon name, items holds '탄속'/'피해량'/'트렁크 수납 시 무게'; direction becomes adjusted (should be buff/nerf); no weapon card/badge for them. Production has only 43.x approved, so it shows once older notes are approved. Needs an extractor fix + tests."
+          "status": "done",
+          "evidence": "extract.py: 'STAT: a -> b' under a weapon heading (Latin name via _NAME incl. new SLR, or _KO_WEAPONS) now yields items=[heading], stat=label; re-ran the 36-note corpus: SLR 42.1 buff, Mk12 40.1 nerf, MP5K 38.1 nerf, Panzerfaust 38.1 adjusted; golden test added; patchnote pytest 13 pass (DB-backed tests need Postgres). Backend NOT released (only affects future ingestion; production holds 43.x only)."
         }
       ]
     }

@@ -94,3 +94,19 @@ def test_a_section_title_is_never_published_as_a_weapon() -> None:
     result = extract(_note_html("조준 속도", "0.30초 → 0.37초"))
     assert result.changes == ()
     assert result.unparsed == ("0.30초 → 0.37초",)
+
+
+def test_weapon_heading_with_stat_label_before_the_colon() -> None:
+    """42.1 SLR / 40.1 Mk12 / 38.1 MP5K and Panzerfaust: the heading is the weapon, the text before the colon is the stat."""
+    cases = [
+        ("SLR", "탄속: 840m/s → 870m/s", ("buff", ("SLR",), "탄속", "840m/s", "870m/s")),
+        ("Mk12", "피해량: 44 → 43", ("nerf", ("Mk12",), "피해량", "44", "43")),
+        ("MP5K", "피해량: 34 → 32", ("nerf", ("MP5K",), "피해량", "34", "32")),
+        ("판처파우스트", "트렁크 수납 시 무게: 100 → 130", ("adjusted", ("판처파우스트",), "트렁크 수납 시 무게", "100", "130")),
+    ]
+    for heading, line, expected in cases:
+        result = extract(_note_html(line, heading=heading))
+        assert [(c.direction, c.items, c.stat, c.before, c.after) for c in result.changes] == [expected], heading
+    # a weapon list before the colon still names weapons, not a stat
+    named = extract(_note_html("M249, RPD: 1.1배 → 1.0배", heading="LMG 밸런스 조정"))
+    assert [c.items for c in named.changes] == [("M249", "RPD")]
