@@ -112,7 +112,8 @@ export function CombatMap({ mapName, routes = [], markers = [], lines = [], heat
     // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by focusKey
   }, [focusKey, focus, setBox]);
   const viewBox = boxToViewBox(viewport.box);
-  const unit = viewport.box.size / VIEW; // keep strokes/markers constant on screen
+  // Strokes/markers keep a constant on-screen size (0.8 px per unit == the old look at ~800 px wide), so a narrow phone map is not shrunk.
+  const unit = (viewport.box.size / Math.max(1, viewport.widthPx)) * 0.8;
   const onActivity = Math.abs(viewport.box.size - focused.size) < 0.5 && Math.abs(viewport.box.x - focused.x) < 0.5 && Math.abs(viewport.box.y - focused.y) < 0.5;
 
   if (!map.known || !map.art) {

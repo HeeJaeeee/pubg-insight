@@ -132,7 +132,6 @@ export function RankHistoryBlock({ enabled }: { enabled: boolean }) {
           {t("랭크 변화")}
         </h2>
       </header>
-      <p className={styles.muted}>{t("PUBG는 지난 랭크 기록을 제공하지 않습니다. 이 사이트가 하루에 한 번 기록한 랭크 포인트를 이어 그립니다.")}</p>
       {players.length > 1 ? (
         <ul className={styles.chips} aria-label={t("플레이어 선택")}>
           {players.map((p, i) => (
@@ -149,7 +148,7 @@ export function RankHistoryBlock({ enabled }: { enabled: boolean }) {
       ) : history.isLoading ? (
         <p className={styles.muted}>{t("불러오는 중…")}</p>
       ) : !current ? (
-        <p className={styles.muted}>{t("아직 기록이 없습니다. 하루에 한 번 기록되므로 내일부터 그래프가 그려집니다.")}</p>
+        <p className={styles.muted}>{t("기록이 없습니다. 시간이 지나면 표시될 수 있습니다.")}</p>
       ) : (
         <>
           {byMode.length > 1 ? (

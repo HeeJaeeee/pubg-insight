@@ -216,10 +216,10 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
   const followPos = followed ? playerStateAt(followed.route ?? [], deathTimesOf(followed), t, deathPosition(followed.account_id)).pos : null;
   const box = viewport.box;
   const viewBox = boxToViewBox(box);
-  const u = box.size / VIEW;
   // Markers are sized in screen pixels (px = plot units per pixel) and grow a little as the map
   // zooms in, so the player icon and name stay readable at high magnification.
   const px = box.size / Math.max(1, viewport.widthPx);
+  const u = px * 0.8; // line widths: constant on screen, equal to the old look at ~800 px wide
   const boost = Math.min(1.6, 1 + 0.25 * Math.log2(VIEW / box.size));
 
   return (

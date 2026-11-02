@@ -274,13 +274,6 @@ export function AccountScene() {
           <Button variant="ghost" className={styles.signOut} onClick={signOutHere}>
             {t('로그아웃')}</Button>
         </div>
-        <p className={styles.muted}>
-          <span className="v2-facts">
-            <span>{me.email}</span>
-            <span>{t("가입")}{" "}{when(me.createdAt, locale)}</span>
-            {me.twoFactorEnabled ? <span>{t('2단계 인증 사용 중')}</span> : null}
-          </span>
-        </p>
       </header>
 
       <div className={styles.layout}>
@@ -342,6 +335,7 @@ export function AccountScene() {
                 <dt>{t('약관 동의')}</dt>
                 <dd>
                   <span className="v2-facts">
+                  <span>{t("가입")}{" "}{when(me.createdAt, locale)}</span>
                   <span>{t('이용약관')}{' '}{me.termsVersion ?? "—"}</span>
                   <span>{when(me.termsAcceptedAt, locale)} {t("동의")}</span>
                   <span>{t('만 14세 이상 확인')}</span>

@@ -33,7 +33,7 @@ describe("Home preview carousel", () => {
     expect(screen.getByText("1 / 2")).toBeTruthy();
     const map = screen.getByRole("application", { name: /2D 리플레이 시연/ });
     // one title on both slides, no "예시" sample box, and the replay's own tools are available
-    expect(screen.getByText("PUBG INSIGHT 만의 기능")).toBeTruthy();
+    expect(screen.getByText("PUBG INSIGHT 단독 제공")).toBeTruthy();
     expect(screen.queryByText("예시")).toBeNull();
     expect(screen.getByRole("button", { name: "따라가기" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "지도 확대" })).toBeTruthy();

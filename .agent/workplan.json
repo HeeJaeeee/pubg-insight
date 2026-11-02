@@ -1139,6 +1139,19 @@
           "evidence": ".agent/evidence/2026-11-01-home-strip-order.md"
         }
       ]
+    },
+    {
+      "id": "mobile-copy-polish",
+      "title": "Mobile map line scale, account header/archive overlap, copy changes",
+      "status": "done",
+      "steps": [
+        {
+          "id": "mcp-fix",
+          "title": "Map strokes by screen px, account header facts into terms row, archive item overlap, rank/home copy",
+          "status": "done",
+          "evidence": "tsc clean, tests/v2 173 pass; not seen in a browser, not deployed"
+        }
+      ]
     }
   ]
 }

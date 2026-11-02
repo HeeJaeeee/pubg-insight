@@ -76,7 +76,7 @@ export function HomePreview() {
           ‹
         </button>
         <p className={styles.previewTitle} aria-live="polite">
-          <strong>{t("PUBG INSIGHT 만의 기능")}</strong>
+          <strong>{t("PUBG INSIGHT 단독 제공")}</strong>
           <span className="v2-sr-only">{t(slide.label)}</span>
           <span className="v2-num">
             {index + 1} / {SLIDES.length}
