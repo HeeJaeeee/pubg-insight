@@ -6,6 +6,7 @@ import type { MatchReplay } from "@/api/product";
 import { useTranslations } from "@/i18n/useTranslations";
 import { ReplayView } from "@/v2/scenes/combat/ReplayView";
 import { HomeDemo } from "@/v2/scenes/home/HomeDemo";
+import { HomeMapDemo } from "@/v2/scenes/home/HomeMapDemo";
 import styles from "@/v2/scenes/home/home.module.css";
 
 /** Trimmed, name-anonymized real match built by tools/make_home_demo_replay.py. */
@@ -14,10 +15,11 @@ const DEMO_REPLAY_URL = "/demo/replay-demo.json";
 const SLIDES = [
   { key: "replay", label: "2D 리플레이" },
   { key: "parts", label: "무기와 파츠 분석" },
+  { key: "map", label: "맵 분석" },
 ] as const;
 
 /**
- * Home preview (P18 §3 amendment 2026-10-30): a manual two-slide carousel, 2D replay first.
+ * Home preview (P18 §3 amendment 2026-10-30): a manual three-slide carousel (2D replay, parts, map analysis).
  * Never auto-rotates. Only the visible slide is rendered, so the hidden one cannot take focus
  * and the replay stops when the visitor switches away.
  */
@@ -71,7 +73,7 @@ export function HomePreview() {
 
   return (
     <section className={styles.preview} aria-roledescription={t("슬라이드")} aria-label={t("기능 시연")} onKeyDown={onKeyDown} data-switching={switching || undefined}>
-      <div className={styles.previewBar} data-narrow={slide.key === "replay" || undefined}>
+      <div className={styles.previewBar} data-narrow={slide.key !== "parts" || undefined}>
         <button type="button" className={styles.previewArrow} onClick={() => go(-1)} aria-label={t("이전 시연")}>
           ‹
         </button>
@@ -100,6 +102,8 @@ export function HomePreview() {
             {/* reserve the map's square while the demo loads (no layout shift) */}
             {replay === undefined ? <div className={styles.replaySlot} aria-busy="true" /> : <ReplayView replay={replay} demo />}
           </div>
+        ) : slide.key === "map" ? (
+          <HomeMapDemo />
         ) : (
           <HomeDemo />
         )}

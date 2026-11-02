@@ -30,7 +30,7 @@ describe("Home preview carousel", () => {
   it("opens on the 2D replay, then the parts stage, and a part opens its analysis dialog", async () => {
     render(<NextIntlProvider locale="ko" messages={ko}><HomePreview /></NextIntlProvider>);
     await act(async () => {});
-    expect(screen.getByText("1 / 2")).toBeTruthy();
+    expect(screen.getByText("1 / 3")).toBeTruthy();
     const map = screen.getByRole("application", { name: /2D 리플레이 시연/ });
     // one title on both slides, no "예시" sample box, and the replay's own tools are available
     expect(screen.getByText("PUBG INSIGHT 단독 제공")).toBeTruthy();
@@ -48,7 +48,7 @@ describe("Home preview carousel", () => {
     expect(document.querySelector("a[href*='/players/']")).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "다음 시연" }));
-    expect(screen.getByText("2 / 2")).toBeTruthy();
+    expect(screen.getByText("2 / 3")).toBeTruthy();
     // parts slide: its own title, no weapon-class subtitle or sample box
     expect(screen.getAllByText("무기와 파츠 분석").length).toBeGreaterThan(0);
     expect(screen.queryByText("돌격소총")).toBeNull();

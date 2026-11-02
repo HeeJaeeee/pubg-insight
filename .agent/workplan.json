@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "yellow-ink-map-slide",
+  "current_step_id": "yi-ink",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1269,6 +1269,25 @@
           "title": "Web release (user-approved 2026-11-02) incl. 18378fb",
           "status": "done",
           "evidence": "live web b9f97cc (includes 18378fb map-lag/pending states, f6f25bc icons/save fix, c2a2cce raster density layer, b9f97cc single /api/og/[kind] route); host compose web mem_limit 1536m (backups .before-web-768m, .before-web-1536m); smoke 12x200; 768m still OOM-killed under bursts (wasm heap ~330 MB + server), 1536m: 8 bursts x15 cards all 200, 0 restarts, anon 750-850 MiB plateau; live Mk12 card shows muzzle brake icon; download=1 -> image/png + attachment filename"
+        }
+      ]
+    },
+    {
+      "id": "yellow-ink-map-slide",
+      "title": "Yellow-button ink fix + home 'Map analysis' slide (Erangel landing/death distribution with flicker reveal)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "yi-ink",
+          "title": "Anchor reset specificity: yellow-bg link buttons get dark ink",
+          "status": "done",
+          "evidence": "tokens.css :where(.v2-root) a; audit: all signal-bg rules carry signal-ink (test); blast-radius listed in handoff"
+        },
+        {
+          "id": "yi-mapslide",
+          "title": "Home preview third slide: Erangel map analysis with animated density reveal",
+          "status": "done",
+          "evidence": "HomeMapDemo + home.module.css keyframes; tests/v2/home-map-slide.test.tsx; tsc clean; vitest 654 pass"
         }
       ]
     }

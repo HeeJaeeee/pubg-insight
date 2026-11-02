@@ -139,6 +139,10 @@ At 1440×900 after the corrective Home rebuild:
 
 P19-00 may inventory and freeze the accepted P18 source and P17 rollback anchor. Exact production artifacts and any live mutation remain gated by later P19 steps; production is still P17.
 
+## 2026-11-02 yellow-ink-map-slide
+
+Yellow link buttons (홈으로, 랭킹 보기 ...) were light-on-yellow because `.v2-root a` out-ranked single-class colors; the reset is now `:where(.v2-root) a`. Home preview slide 3 `맵 분석` (HomeMapDemo) added with the flicker reveal. Contract amended (2026-11-02). Not visually verified here (next build fails on this PC).
+
 ## Update rule
 
 This file must be updated at every durable P18 subtask boundary **before the checkpoint**. A step is not considered handoff-ready when this file, `.agent/workplan.json`, and `.agent/handoff.md` disagree.

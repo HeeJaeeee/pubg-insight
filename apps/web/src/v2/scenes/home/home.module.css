@@ -437,3 +437,63 @@ a.mapTile:focus-visible {
   outline: 2px solid var(--v2-signal);
   outline-offset: -4px;
 }
+
+/* map-analysis slide: density cells flicker through random opacities, then settle on their real step */
+.mapDemoStage {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  background: var(--v2-void);
+  box-shadow: 0 0 0 1px var(--v2-edge);
+}
+.mapDemoSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mapDemoCells rect {
+  fill: var(--v2-signal);
+  fill-opacity: var(--a);
+  animation: mapDemoFlicker var(--t) var(--d) both;
+}
+.mapDemoCells[data-layer="deaths"] rect {
+  fill: var(--v2-danger);
+}
+@keyframes mapDemoFlicker {
+  0% { fill-opacity: 0; }
+  20% { fill-opacity: var(--f1); }
+  40% { fill-opacity: var(--f2); }
+  60% { fill-opacity: var(--f3); }
+  80% { fill-opacity: var(--f1); }
+  100% { fill-opacity: var(--a); }
+}
+.mapDemoNote {
+  position: absolute;
+  inset: auto 0 var(--v2-s3);
+  margin: 0;
+  text-align: center;
+}
+.mapDemoLayers {
+  display: flex;
+  gap: var(--v2-s2);
+  margin-top: var(--v2-s3);
+}
+.mapDemoLayers button {
+  min-height: 40px;
+  padding: 0 var(--v2-s4);
+  border: 0;
+  background: transparent;
+  color: var(--v2-ink-2);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
+}
+.mapDemoLayers button[aria-pressed="true"] {
+  background: var(--v2-signal);
+  color: var(--v2-signal-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapDemoCells rect {
+    animation: none;
+  }
+}
