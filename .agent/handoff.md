@@ -72,3 +72,5 @@ DEPLOYED web ac0e5a0d, smoke 7x200. Cause: .v2-reveal > * has margin:-3px, so th
 # web 3d0d7bb2 live (rollback 8bcd6c5d); api mem_limit 384m -> 1024m applied on host (compose backup infra/compose.production.yaml.before-api-mem-*), api image unchanged 68941c18. Root cause of the OOMs not found (player weapon analytics loads full match events in memory); watch dmesg for oom-kill.
 
 # web 11e3cdab live (rollback 3d0d7bb2): nav 무기 랭킹, compare primary-weapon spinner. smoke 7x200.
+
+# web 5f27767e live (rollback 11e3cdab): light scrub bar, ranking footnote, bigger combat icons, search outline, 분석 tab, bigger %. smoke 7x200.
