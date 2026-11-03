@@ -1265,5 +1265,7 @@
   "수집 중…": "Collecting…",
   "선택한 무기 (최근 경기, 모든 모드)": "Selected weapon (recent matches, all modes)",
   "사용한 경기": "Matches used",
-  "경기당 킬": "Kills per match"
+  "경기당 킬": "Kills per match",
+  "한 무기를 골라 모든 플레이어를 그 무기 기록만으로 비교합니다． 최근 경기 기준이며 모드와 무관합니다．": "Pick one weapon and compare every player using only that weapon''s records. Based on recent matches, regardless of mode.",
+  "두 명 이상의 주무기 기록이 모이면 여기에서 비교할 수 있습니다．": "Once two or more players have main-weapon records, you can compare them here."
 }

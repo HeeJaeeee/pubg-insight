@@ -31,6 +31,7 @@ function Compare() {
   const pathname = usePathname();
   const targets = useMemo(() => parseCompareTokens(search.getAll("p")), [search]);
 
+  const patient = { retry: 4, retryDelay: (n: number) => 3000 * (n + 1) } as const;
   const q = <T,>(make: (t: { platform: string; playerName: string }, i: number) => T) => targets.map(make);
   const players = useQueries({ queries: q((t) => playerQueryOptions(t.platform, t.playerName)) });
   // matches/weapons/mastery only read stored players (404 until the identity lookup lands, and a
@@ -38,19 +39,19 @@ function Compare() {
   const resolved = (i: number) => Boolean(players[i]?.isSuccess);
   const seasons = useQueries({ queries: q((t) => seasonSummaryQueryOptions(t.platform, t.playerName, "current")) });
   const ranked = useQueries({ queries: q((t) => rankedSummaryQueryOptions(t.platform, t.playerName, "current")) });
-  const matches = useQueries({ queries: q((t, i) => ({ ...recentMatchesQueryOptions(t.platform, t.playerName), enabled: resolved(i) })) });
-  const weapons = useQueries({ queries: q((t, i) => ({ ...weaponAnalyticsQueryOptions(t.platform, t.playerName), enabled: resolved(i) })) });
-  const mastery = useQueries({ queries: q((t, i) => ({ ...playerMasteryQueryOptions(t.platform, t.playerName), enabled: resolved(i) })) });
+  const matches = useQueries({ queries: q((t, i) => ({ ...recentMatchesQueryOptions(t.platform, t.playerName), ...patient, enabled: resolved(i) })) });
+  const weapons = useQueries({ queries: q((t, i) => ({ ...weaponAnalyticsQueryOptions(t.platform, t.playerName), ...patient, enabled: resolved(i) })) });
+  const mastery = useQueries({ queries: q((t, i) => ({ ...playerMasteryQueryOptions(t.platform, t.playerName), ...patient, enabled: resolved(i) })) });
 
   const data: ComparePlayerData[] = targets.map((t, i) => ({
     key: `${t.platform}:${t.playerName.toLowerCase()}`,
     platform: t.platform,
     playerName: players[i]?.data?.player_name ?? t.playerName,
-    season: seasons[i]?.isError ? null : seasons[i]?.data,
-    ranked: ranked[i]?.isError ? null : ranked[i]?.data,
-    matches: matches[i]?.isError ? null : matches[i]?.data,
-    weapons: weapons[i]?.isError ? null : weapons[i]?.data,
-    mastery: mastery[i]?.isError ? null : mastery[i]?.data,
+    season: seasons[i]?.data ?? null,
+    ranked: ranked[i]?.data ?? null,
+    matches: matches[i]?.data ?? null,
+    weapons: weapons[i]?.data ?? null,
+    mastery: mastery[i]?.data ?? null,
   }));
 
   const write = (next: { platform: string; playerName: string }[]) => {

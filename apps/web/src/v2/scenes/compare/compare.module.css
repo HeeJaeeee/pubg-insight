@@ -245,3 +245,18 @@ td[data-best] .bar span {
 .favorites {
   margin-top: var(--v2-s3);
 }
+.weaponSection {
+  display: grid;
+  gap: var(--v2-s4);
+  justify-items: start;
+  padding-top: var(--v2-s6);
+}
+.weaponTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--v2-ink);
+}
+.weaponSection table {
+  justify-self: stretch;
+}
