@@ -160,7 +160,7 @@ export function CombatMap({ mapName, routes = [], markers = [], lines = [], heat
                 points={r.points.map((p) => `${to(p).x.toFixed(1)},${to(p).y.toFixed(1)}`).join(" ")}
                 className={styles.route}
                 data-variant={r.variant}
-                strokeWidth={(r.variant === "me" ? 2.4 : 1.6) * unit}
+                strokeWidth={(r.variant === "me" ? 2.7 : 1.8) * unit}
               />
             ))}
             {lines.map((l) => {
@@ -176,26 +176,26 @@ export function CombatMap({ mapName, routes = [], markers = [], lines = [], heat
                   className={styles.line}
                   data-variant={l.variant}
                   data-hot={highlightId === l.id || undefined}
-                  strokeWidth={(highlightId === l.id ? 2.4 : 1.2) * unit}
+                  strokeWidth={(highlightId === l.id ? 2.7 : 1.4) * unit}
                 />
               );
             })}
             {markers.map((m) => {
               const p = to(m.at);
               const hot = highlightId === m.id;
-              const r = (hot ? 7 : 4.5) * unit;
+              const r = (hot ? 10 : 6.8) * unit;
               return (
                 <g key={m.id} className={styles.marker} data-variant={m.variant} data-hot={hot || undefined}>
                   <title>{t(m.label)}</title>
                   {m.variant === "death" || m.variant === "teamDeath" ? (
                     <path
                       d={`M${p.x - r},${p.y - r}L${p.x + r},${p.y + r}M${p.x + r},${p.y - r}L${p.x - r},${p.y + r}`}
-                      strokeWidth={2.2 * unit}
+                      strokeWidth={2.6 * unit}
                     />
                   ) : m.variant === "landing" ? (
-                    <path d={`M${p.x},${p.y - r * 1.4}L${p.x + r},${p.y + r * 0.6}L${p.x - r},${p.y + r * 0.6}Z`} strokeWidth={1 * unit} />
+                    <path d={`M${p.x},${p.y - r * 1.4}L${p.x + r},${p.y + r * 0.6}L${p.x - r},${p.y + r * 0.6}Z`} strokeWidth={1.2 * unit} />
                   ) : (
-                    <circle cx={p.x} cy={p.y} r={r} strokeWidth={1.2 * unit} />
+                    <circle cx={p.x} cy={p.y} r={r} strokeWidth={1.4 * unit} />
                   )}
                 </g>
               );

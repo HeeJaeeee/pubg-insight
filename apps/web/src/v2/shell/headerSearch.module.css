@@ -8,14 +8,22 @@
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: stretch;
   min-height: 42px;
+  position: relative;
   background: var(--v2-void);
-  box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
   clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
 }
-.form:focus-within {
+/* the outline is an overlay so the platform select and the submit button (own backgrounds) share the same border */
+.form::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
+  pointer-events: none;
+}
+.form:focus-within::after {
   box-shadow: inset 0 0 0 1px rgb(242 194 48 / 70%);
 }
-.form[data-invalid] {
+.form[data-invalid]::after {
   box-shadow: inset 0 0 0 1px var(--v2-danger);
 }
 

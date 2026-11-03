@@ -109,7 +109,44 @@
 .scrub {
   width: 100%;
   min-height: 44px;
-  accent-color: var(--v2-signal);
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+/* track + progress painted from tokens (the native track follows the OS scheme and went black in light) */
+.scrub::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(90deg, var(--v2-signal) var(--p, 0%), var(--v2-bar) var(--p, 0%));
+}
+.scrub::-moz-range-track {
+  height: 6px;
+  background: var(--v2-bar);
+}
+.scrub::-moz-range-progress {
+  height: 6px;
+  background: var(--v2-signal);
+}
+.scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--v2-signal);
+  box-shadow: 0 0 0 2px var(--v2-canvas);
+}
+.scrub::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--v2-signal);
+  box-shadow: 0 0 0 2px var(--v2-canvas);
+}
+.scrub:focus-visible {
+  outline: 2px solid var(--v2-signal-text);
+  outline-offset: 2px;
 }
 .time {
   font-family: var(--v2-font-display);

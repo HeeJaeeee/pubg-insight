@@ -307,6 +307,7 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
           <input
             type="range"
             className={styles.scrub}
+            style={{ ["--p" as string]: duration > 0 ? `${(Math.round(t) / duration) * 100}%` : "0%" }}
             min={0}
             max={duration}
             step={1}

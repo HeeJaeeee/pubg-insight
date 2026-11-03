@@ -83,13 +83,6 @@ export function WeaponsScene({ ranking }: { ranking: WeaponRanking | null | unde
       </Stage>
 
       <div className={lb.body}>
-        <div className={lb.tools}>
-          <span className={lb.meta}>
-            {ranking?.ready
-              ? t("이 사이트가 수집한 {v0}경기 기준이며 맵과 무관합니다. 사용 횟수 {v1}회 미만 무기는 숨깁니다.", { v0: fmt.int(ranking.matches), v1: ranking.min_uses })
-              : t("이 사이트가 수집한 경기 기준이며 맵과 무관합니다.")}
-          </span>
-        </div>
         {ranking === undefined ? (
           <p className={lb.note} aria-busy="true">
             {t("무기 랭킹을 불러오는 중…")}
@@ -142,7 +135,7 @@ export function WeaponsScene({ ranking }: { ranking: WeaponRanking | null | unde
             </table>
           </div>
         )}
-        <p className={lb.meta}>{t("사용 비중은 같은 분류 안에서 각 무기를 사용한 기록의 비율입니다. 순위 관련 수치는 설명용이며 무기 성능의 인과를 뜻하지 않습니다.")}</p>
+        {ranking?.ready ? <p className={lb.meta}>{t("PUBG INSIGHT에서 수집한 {v0}경기 기준 통계입니다.", { v0: fmt.int(ranking.matches) })}</p> : null}
       </div>
     </section>
   );

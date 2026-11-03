@@ -212,6 +212,11 @@
   gap: 6px;
   justify-items: end;
 }
+.support .unit {
+  margin-left: 3px;
+  font-size: 0.5em;
+  color: var(--v2-ink-2);
+}
 .support dd {
   font-size: 34px;
   color: var(--v2-ink);
