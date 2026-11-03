@@ -1,12 +1,10 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-03T05:29:10.601236+00:00",
+  "created_at": "2026-11-03T05:38:23.202750+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "light mode review fixes, lm-verify in progress",
-  "evidence": [
-    ".agent/evidence/2026-11-03-weapon-ranking-light-mode.md"
-  ],
+  "summary": "released api+web 68941c18",
+  "evidence": [],
   "manifest": {
     ".agent/task.yaml": "f3d1c5c21345e1ba180eaeff84f50b2c6884266e40be9c9696df594e6b74ac57",
     ".agent/workplan.json": "96344c61634b0354baea26347ad8858906b7a1584bec856e251608ffb9c19126",
