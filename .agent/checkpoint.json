@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-02T13:11:16.518229+00:00",
+  "created_at": "2026-11-03T04:13:21.692392+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "compare-weapon: hub 1:1, weapon race fix, single-weapon compare, web d6289a84",
+  "summary": "compare weapon follow-up, web d79d5501",
   "evidence": [
     ".agent/evidence/2026-11-02-compare-weapon.md"
   ],
@@ -11081,7 +11081,7 @@
     "apps/web/src/app/[locale]/(armory)/admin/notices/page.tsx": "50b83dbc26beeef50ae9e608767cd68c6588391378a3df6e6111f166dfd7d808",
     "apps/web/src/app/[locale]/(armory)/admin/patch-notes/page.tsx": "5fc1006785f172eb7347f0641e03ba6867207127d4bc55a6ed46a35f5bef253c",
     "apps/web/src/app/[locale]/(armory)/admin/users/page.tsx": "09e8f11ce3f2df25aa7504a6c74261912f912ff5fe9d5d88d4a4ff5f2406004a",
-    "apps/web/src/app/[locale]/(armory)/compare/ComparePage.tsx": "0cc5984d47fad003687dd2e6915d8bdf8c77f382b7ce0ea88a9c7d21cae0ca65",
+    "apps/web/src/app/[locale]/(armory)/compare/ComparePage.tsx": "8acc695c1992563ab3d6a528f3c4e08d2565f1aa565bc058a4e9ad9dfb04ef79",
     "apps/web/src/app/[locale]/(armory)/compare/page.tsx": "140d7bbc7286671ee8292e72116a535f015096f115e23bc4049bf18003735d3f",
     "apps/web/src/app/[locale]/(armory)/error.tsx": "c90b5908c894aefad5c88809e2a2fda3f305774429c2daedcc79b72d6c4272a4",
     "apps/web/src/app/[locale]/(armory)/layout.tsx": "cd028c313b114f3b958528495cd9e7864a32a02333ddf64f4197c143ef82d3e2",
@@ -11157,8 +11157,8 @@
     "apps/web/src/i18n/routing.ts": "bc2e96b78061c8966b2a5e2a8077891c025691ad823ce6ce59c133d3e434c8cc",
     "apps/web/src/i18n/useTranslations.ts": "6506b2c33140ad48a17f8314f9c526e01eccf287ff32c4ddc497b6050e28f7eb",
     "apps/web/src/legal/versions.ts": "b66c0dea25cbdac465d2d320d1ed31cb8c1e09c054bc025d8ed6653d93d5be60",
-    "apps/web/src/messages/en.json": "8364ea687ddd25a7fa73598cd972bf3fe75d0d22b62925ca3de3cffd9364d4c3",
-    "apps/web/src/messages/ko.json": "763d6619cb59467fa52acec8af19be4a4f641e0e96ee753c0eec98a3bb7f0fe1",
+    "apps/web/src/messages/en.json": "e284d8e43cad54e31e114062f2b44a3d7dc5ff1e2415b9e9109c7e9ac1031a5d",
+    "apps/web/src/messages/ko.json": "bf6ccd1fd148c78d69d4cbf8ac3185c25fa6b1228893766a078618704893e2e9",
     "apps/web/src/motion/config.tsx": "af47156deed7de4363fb6e5e90c1e5fc66d57b7c9b8a335d4ab544993d43bbad",
     "apps/web/src/motion/expansion.tsx": "21446ff124db0b6313308f8a2fc3bcf6897c5f09c07374b3f411dbfb0d758ec7",
     "apps/web/src/motion/imageContinuity.tsx": "8071f8064f8ff413132545546fabf67f93a170e9cda5b888dac2c0c57e9725de",
@@ -11328,8 +11328,8 @@
     "apps/web/src/v2/scenes/combat/combat.module.css": "fbb1182bf2d5c777d479a3b3faaea38f0450ea2bdb3c23e16faef2cb13e4b212",
     "apps/web/src/v2/scenes/combat/mapViewport.tsx": "3f9eb2b5ab58b29f515a353fc5273b6f2d4925da42e87b93b2531f3b645b50f0",
     "apps/web/src/v2/scenes/combat/replay.module.css": "4b3b396d70f3c945b857c43e1d4da59069fe37a3915f3b8257a03333011f83c4",
-    "apps/web/src/v2/scenes/compare/CompareScene.tsx": "05af41a945e9d6e73f62842b2dc8ec6f134e31c5d46acd182cd3df547ce73314",
-    "apps/web/src/v2/scenes/compare/compare.module.css": "b87ba4fe1f5aa82bbb937db87c61f81999710208cb46cb90e6c31e4f23578d14",
+    "apps/web/src/v2/scenes/compare/CompareScene.tsx": "3f28ecdd2529a0fdead9cf936da1948a0904375d7537ab632a1d1710cabc4b1f",
+    "apps/web/src/v2/scenes/compare/compare.module.css": "f852de877fa2854275642a08298cfd51b4eb0aaa84dd116cc0f2da3ed0081f24",
     "apps/web/src/v2/scenes/detail/ComparePanel.tsx": "37d1e4b212254bb15d7aebc24c8053c4a9b1b02e9bd3a225f46d5476679101ff",
     "apps/web/src/v2/scenes/detail/DetailView.tsx": "20e960fc86ef9e22c5e99db939407a0e4da43297537d926cc9f996d90ba17efc",
     "apps/web/src/v2/scenes/detail/WeaponTables.tsx": "f08da09e6261091d4d969570b3bf33fa9681fd5553727347aed0ca8b1046f35c",
@@ -11923,5 +11923,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "d72552bbbc60335d64e007340a69ded36381ee69090d11d208dd1468dc74948e"
+  "manifest_digest": "8750493602c526fd47816881f3d4b25d3d049a48c6bac20aa6991038249630a7"
 }
