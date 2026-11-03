@@ -536,15 +536,35 @@
   font-weight: 600;
 }
 .matchPicker .pickMeta small {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0 0.7em;
   overflow: hidden;
   font-size: 11px;
   font-weight: 400;
   color: var(--v2-ink-3);
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* clipped time + kills slide sideways on hover/focus so the whole line can be read */
+.pickRoll {
+  display: flex;
+  gap: 0 0.7em;
+  width: max-content;
+  min-width: 100%;
+  white-space: nowrap;
+}
+.matchPicker button:is(:hover, :focus-visible) .pickRoll {
+  animation: pickRoll 3s ease-in-out 0.3s infinite alternate;
+}
+@keyframes pickRoll {
+  to {
+    margin-left: 100%;
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .matchPicker button:is(:hover, :focus-visible) .pickRoll {
+    animation: none;
+  }
 }
 
 @media (max-width: 900px) {

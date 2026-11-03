@@ -130,9 +130,11 @@ export function PlayerCombatPanel({ combat, matches, accountId, selectedMatchId,
                       </span>
                       <span className={styles.pickMeta}>
                         {map?.known ? t(map.nameKo) : t("맵 확인 중")}
-                        <small className="v2-facts">
-                          <span>{when}</span>
-                          {m.kills != null ? <span>{t("{v0}킬", { v0: m.kills })}</span> : null}
+                        <small>
+                          <span className={styles.pickRoll}>
+                            <span>{when}</span>
+                            {m.kills != null ? <span>{t("{v0}킬", { v0: m.kills })}</span> : null}
+                          </span>
                         </small>
                       </span>
                     </button>
