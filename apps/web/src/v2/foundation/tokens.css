@@ -115,7 +115,7 @@ body:has(.v2-root) {
 /* Light theme: a tuned paper-and-graphite set, not an inversion. Chosen by <html data-v2-theme="light"> (foundation/theme.ts).
    Yellow stays a FILL (dark ink on it); as text it becomes --v2-signal-text (4.5:1+ on every light surface). */
 html[data-v2-theme="light"] .v2-root {
-  --v2-void: #dcd8cd;
+  --v2-void: #e8e4da;
   --v2-canvas: #f3f1ec;
   --v2-steel-1: #faf8f4;
   --v2-steel-2: #ece9e1;
@@ -133,12 +133,12 @@ html[data-v2-theme="light"] .v2-root {
   --v2-zone: #1a55c4;
   --v2-danger: #b53326;
   --v2-live: #176a3b;
-  --v2-bar: #c4bfb2;
-  --v2-bar-deep: #d9d4c8;
-  --v2-win-fill: #f4ad1c;
-  --v2-win-deep: #e08e0a;
-  --v2-top10-fill: #c4ad5e;
-  --v2-top10-deep: #a8924a;
+  --v2-win-fill: #ffb21f;
+  --v2-win-deep: #ff9c0a;
+  --v2-top10-fill: #ffdc52;
+  --v2-top10-deep: #f7c61d;
+  --v2-bar: #d8d3c7;
+  --v2-bar-deep: #cdc7b9;
   --v2-spot-core: rgb(255 255 255 / 55%);
   --v2-spot-mid: rgb(255 255 255 / 20%);
   --v2-ring-soft: rgb(0 0 0 / 28%);

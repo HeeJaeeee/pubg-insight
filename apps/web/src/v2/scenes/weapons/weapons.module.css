@@ -37,3 +37,21 @@
   height: 100%;
   background: var(--v2-signal);
 }
+
+.podiumArt {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 72px;
+}
+.podiumArt img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 35%));
+}
+@media (max-width: 900px) {
+  .podiumArt {
+    width: 110px;
+  }
+}
