@@ -14,6 +14,7 @@ export function ThemeToggle() {
   const [pref, setPref] = useState<ThemePref>("system");
   useEffect(() => {
     setPref(readPref());
+    applyTheme(readPref()); // also syncs the theme-color meta in case the init script ran before it existed
     if (typeof matchMedia !== "function") return;
     const mq = matchMedia("(prefers-color-scheme: light)");
     const onChange = () => readPref() === "system" && applyTheme("system");

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "patch-notes-followups",
-  "current_step_id": "pnf-beforeafter",
+  "current_task_id": "light-mode",
+  "current_step_id": "lm-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1495,7 +1495,7 @@
     {
       "id": "light-mode",
       "title": "Light theme for all v2 routes (system default + toggle)",
-      "status": "done",
+      "status": "in_progress",
       "steps": [
         {
           "id": "lm-contract",
@@ -1524,8 +1524,8 @@
         {
           "id": "lm-verify",
           "title": "Both-theme screenshots 1400/375 on all routes + contrast",
-          "status": "done",
-          "evidence": "local dev render light: lab home/player/compare/leaderboard/match + real home/login/leaderboards/patch-notes/compare/notices/weapons; programmatic contrast 0 failures; mobile 375 header fixed. Not done: dark-mode regression screenshots, account/admin routes, real device"
+          "status": "in_progress",
+          "evidence": "Local dev render, light: lab home/player(+detail, compare picker)/compare/leaderboard/match; real home/login/signup/leaderboards/patch-notes/compare/notices/weapons; contrast checker (gradient-aware, negative control flagged 43) 0 failures at the end after ink-3 fix; mobile 375 header; ranking tabs. NOT done: Korean render (dev server /ko redirect loop), replay/combat map/map page/account/admin routes, dark screenshot sweep beyond lab player, real iOS device. Dark has 2 pre-existing ink-3 on steel-3 contrasts of 4.2."
         }
       ]
     }

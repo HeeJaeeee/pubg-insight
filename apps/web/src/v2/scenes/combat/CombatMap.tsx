@@ -134,6 +134,7 @@ export function CombatMap({ mapName, routes = [], markers = [], lines = [], heat
       </div>
       <svg
         className={styles.map}
+        data-v2-dark=""
         viewBox={viewBox}
         role="application"
         aria-label={t("{v0}. 휠, 드래그, 두 손가락으로 확대하거나 이동, 키보드 + − 0 및 방향키", { v0: label })}

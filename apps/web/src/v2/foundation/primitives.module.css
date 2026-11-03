@@ -112,7 +112,7 @@
   background: var(--v2-steel-1);
 }
 .panel[data-tone="glass"] {
-  background: linear-gradient(180deg, rgb(25 30 35 / 82%), rgb(12 15 17 / 88%));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v2-steel-2) 82%, transparent), color-mix(in srgb, var(--v2-steel-1) 88%, transparent));
   backdrop-filter: blur(10px) saturate(110%);
 }
 

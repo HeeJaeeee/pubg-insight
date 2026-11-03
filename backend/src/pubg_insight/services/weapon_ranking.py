@@ -24,6 +24,7 @@ KEEP_SECONDS = 48 * 3600  # stale data is served (while refreshing) up to this a
 
 _KEY = f"{KEY_PREFIX}:weapons:v1:ranking"
 _FAIL_KEY = f"{KEY_PREFIX}:weapons:v1:ranking:failed"
+_RUNNING_KEY = f"{KEY_PREFIX}:weapons:v1:ranking:running"  # cross-process single flight (the thread lock below is per process)
 
 _SQL = text(
     """
@@ -110,6 +111,11 @@ class WeaponRankingService:
     def _refresh(self) -> None:
         if not _running.acquire(blocking=False):
             return
+        if self._cache is not None:
+            if self._cache.get(_RUNNING_KEY) is not None:
+                _running.release()
+                return
+            self._cache.set(_RUNNING_KEY, {"running": True}, 25 * 60)  # expires on its own if the process dies mid-run
         try:
             with self._scope() as session:  # type: ignore[attr-defined]
                 session.execute(text("SET LOCAL statement_timeout = '20min'"))
@@ -121,6 +127,8 @@ class WeaponRankingService:
                 self._cache.set(_FAIL_KEY, {"failed": True}, 300)
             raise
         finally:
+            if self._cache is not None:
+                self._cache.delete(_RUNNING_KEY)
             _running.release()
 
     def _kick(self) -> None:

@@ -227,6 +227,7 @@ export function ReplayView({ replay, demo = false }: { replay: MatchReplay | nul
       <div className={styles.stage}>
         <svg
           className={styles.map}
+          data-v2-dark=""
           viewBox={viewBox}
           {...viewport.bind}
           role="application"

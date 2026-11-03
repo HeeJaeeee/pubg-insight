@@ -128,3 +128,19 @@ def test_stale_cache_is_served_and_refreshed(session: Session, monkeypatch: pyte
     spawned.pop()()
     monkeypatch.setattr(wr, "FRESH_SECONDS", -1)
     assert svc.ranking().ready and len(spawned) == 1
+
+
+def test_refresh_skips_when_another_process_is_already_computing(session: Session, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(wr, "MIN_USES", 1)
+    cache, spawned = InMemoryResponseCache(), []
+    _match(session, "mr")
+    _use(session, "mr", "a", "Item_Weapon_AK47_C", 1)
+    cache.set(wr._RUNNING_KEY, {"running": True}, 60)  # another API process holds the flight
+    svc = _service(session, cache, spawned)
+    svc.ranking()
+    spawned.pop()()
+    assert cache.get(wr._KEY) is None  # nothing computed here
+    cache.delete(wr._RUNNING_KEY)
+    svc.ranking()
+    spawned.pop()()
+    assert cache.get(wr._KEY) is not None and cache.get(wr._RUNNING_KEY) is None  # marker released

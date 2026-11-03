@@ -81,7 +81,7 @@
 .slow {
   margin: 0;
   font-size: 14px;
-  color: var(--v2-signal-text);
+  color: var(--v2-signal-hot);
 }
 .eta {
   padding: var(--v2-s6) var(--v2-s8);

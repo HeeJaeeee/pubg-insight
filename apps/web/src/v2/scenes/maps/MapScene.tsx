@@ -74,6 +74,7 @@ export function MapScene({ mapKey, overview }: { mapKey: string; overview: MapOv
             <div className={styles.mapWrap} data-pending={overview ? undefined : "true"}>
             <svg
               className={styles.map}
+              data-v2-dark=""
               viewBox={boxToViewBox(viewport.box)}
               role="application"
               aria-roledescription={t("확대 가능한 지도")}
