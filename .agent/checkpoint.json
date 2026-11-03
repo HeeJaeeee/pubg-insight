@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-03T06:09:48.048286+00:00",
+  "created_at": "2026-11-03T10:04:47.236716+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "web 3d0d7bb2, api mem 1024m",
+  "summary": "released web 11e3cdab",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "f3d1c5c21345e1ba180eaeff84f50b2c6884266e40be9c9696df594e6b74ac57",
@@ -11157,8 +11157,8 @@
     "apps/web/src/i18n/routing.ts": "bc2e96b78061c8966b2a5e2a8077891c025691ad823ce6ce59c133d3e434c8cc",
     "apps/web/src/i18n/useTranslations.ts": "6506b2c33140ad48a17f8314f9c526e01eccf287ff32c4ddc497b6050e28f7eb",
     "apps/web/src/legal/versions.ts": "b66c0dea25cbdac465d2d320d1ed31cb8c1e09c054bc025d8ed6653d93d5be60",
-    "apps/web/src/messages/en.json": "73cf624aaed7aa2ebcd0af1df684bbaaaf95b26ed7e13bb2b8b4b068df82051f",
-    "apps/web/src/messages/ko.json": "772df0f529ce59761945ffb246a9ee92ea2f751e7d03c2192db16f0de2166fb2",
+    "apps/web/src/messages/en.json": "16e731e42b17d7f3b739a45faf0914e512408ee9fe562511e7e4ee61176daa73",
+    "apps/web/src/messages/ko.json": "5d5a496908d0c6a8cfdfdd45b44740b1e164168cf53d95b359528c5521549589",
     "apps/web/src/motion/config.tsx": "af47156deed7de4363fb6e5e90c1e5fc66d57b7c9b8a335d4ab544993d43bbad",
     "apps/web/src/motion/expansion.tsx": "21446ff124db0b6313308f8a2fc3bcf6897c5f09c07374b3f411dbfb0d758ec7",
     "apps/web/src/motion/imageContinuity.tsx": "8071f8064f8ff413132545546fabf67f93a170e9cda5b888dac2c0c57e9725de",
@@ -11330,8 +11330,8 @@
     "apps/web/src/v2/scenes/combat/combat.module.css": "64b3050ad2f7b43378032627d57136fdddfae17a7ab8c1c78cdd384f8689b9c9",
     "apps/web/src/v2/scenes/combat/mapViewport.tsx": "3f9eb2b5ab58b29f515a353fc5273b6f2d4925da42e87b93b2531f3b645b50f0",
     "apps/web/src/v2/scenes/combat/replay.module.css": "4b3b396d70f3c945b857c43e1d4da59069fe37a3915f3b8257a03333011f83c4",
-    "apps/web/src/v2/scenes/compare/CompareScene.tsx": "de84e5e1ff57784d7111f71a53dccd98d7e08f610663138c33fbf727fff151b2",
-    "apps/web/src/v2/scenes/compare/compare.module.css": "31d7f240b6b8a926bc61d77555fa80f98232ce914d13d6fc89ffbeb29bb1e74c",
+    "apps/web/src/v2/scenes/compare/CompareScene.tsx": "c53b7a7efc11586b71416eb904f2ea7aab847707c49c0b2a5d7b1cbe08fb7367",
+    "apps/web/src/v2/scenes/compare/compare.module.css": "b93edfab540eb7833a21b6a951ff68173f46f733e78817e09ebdc9de8fd59148",
     "apps/web/src/v2/scenes/detail/ComparePanel.tsx": "888b6d6102f762a0ab0b54053ca81578ee73181fe809bc15085c674fef58eb7a",
     "apps/web/src/v2/scenes/detail/DetailView.tsx": "20e960fc86ef9e22c5e99db939407a0e4da43297537d926cc9f996d90ba17efc",
     "apps/web/src/v2/scenes/detail/WeaponTables.tsx": "8a08998eb26be71c25990b98507e182a17ba180def2f574f7dc2d1b056221677",
@@ -11385,7 +11385,7 @@
     "apps/web/src/v2/shell/PlatformBadge.tsx": "7ee0a477f846f45f78eb168988c6d7946f4646284540ff53d3fc49ae16393f66",
     "apps/web/src/v2/shell/PlatformSelect.tsx": "a321059db75cea3225284b3a956c7df24c543176c50815163632479fc887f298",
     "apps/web/src/v2/shell/ShareActions.tsx": "a38143d706361ec3321d7677e2936332fa7b3f5f581ed21b81b7ced9a107e49a",
-    "apps/web/src/v2/shell/SiteHeader.tsx": "3ddb08abd344ebf9efffb7991e83bc22c915f160b0594788644244449c4fc113",
+    "apps/web/src/v2/shell/SiteHeader.tsx": "85e7a3d62eb65c62f175fbe46a9e648044456e5b46aace1d914b735223610bef",
     "apps/web/src/v2/shell/ThemeToggle.tsx": "2a0a2400bf16a9ede047bb20ac936cc6a804e4b42713bcf07c58c2b258f101a1",
     "apps/web/src/v2/shell/V2Search.tsx": "b1124d841132e0c53a23d1173c404c2e3760441a4c6c7dd8b071dbab64b8f0c3",
     "apps/web/src/v2/shell/compareLauncher.module.css": "94048cec72f0b4d32590dac52f0b3a374820106a63bf5019ea8a7466b9e58cac",
@@ -11938,5 +11938,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "31660dd42ac2219eebdc28357bbf0df7c399398ee3d13eedcaf2614523f8d151"
+  "manifest_digest": "5f3b9626feb24da9c71a0c19a0c722fd2e4af82a4946c5827816f63172da1f77"
 }
