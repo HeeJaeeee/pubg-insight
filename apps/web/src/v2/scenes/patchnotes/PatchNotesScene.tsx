@@ -169,7 +169,6 @@ export function PatchNotesScene({ notes, openId }: { notes: readonly PatchNote[]
         <h1 id="v2-patch-notes-title" className={base.title}>
           {t("패치노트")}
         </h1>
-        <p className={base.sub}>{t("업데이트별 무기와 파츠 변경을 공식 공지 수치 그대로 정리했습니다．")}</p>
       </header>
       {notes === undefined ? (
         <p className={base.note} aria-busy="true">

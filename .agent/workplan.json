@@ -1435,6 +1435,25 @@
           "evidence": ".agent/evidence/2026-11-02-compare-weapon.md"
         }
       ]
+    },
+    {
+      "id": "feedback-2026-11-03",
+      "title": "User feedback batch 2026-11-03: 7 fixes + plan for light mode and weapon ranking",
+      "status": "done",
+      "steps": [
+        {
+          "id": "fb-fixes",
+          "title": "Pinned-only home notice; drop 2D replay label in match card; match picker height + Taego/Rondo thumbs; drop weapon-compare usage rate; drop update/weapon-compare descriptions; iOS dark canvas + theme-color",
+          "status": "done",
+          "evidence": "tsc clean; vitest 662 pass (asset-cache-policy native binding baseline fail)"
+        },
+        {
+          "id": "fb-plan",
+          "title": "Plan light mode + all-map weapon ranking (no implementation)",
+          "status": "done",
+          "evidence": "docs/plans/2026-11-03-light-mode-and-weapon-ranking.md"
+        }
+      ]
     }
   ]
 }

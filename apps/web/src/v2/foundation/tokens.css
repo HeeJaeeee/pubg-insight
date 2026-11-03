@@ -4,8 +4,10 @@
  * Scoped to .v2-root so legacy surfaces are unaffected until the route swap (plan Task 13).
  */
 /* the strip reserved by `scrollbar-gutter: stable` (ui/global.css) paints with the root background: keep it the v2 canvas, not the legacy body colour */
-html:has(.v2-root) {
+html:has(.v2-root),
+body:has(.v2-root) {
   background: #0b0e10; /* = --v2-canvas */
+  color-scheme: dark; /* iOS overscroll / safe-area strips must not fall back to a white canvas */
 }
 
 .v2-root {

@@ -349,11 +349,6 @@ export function CompareScene({
             <h2 id={`${id}-weapon`} className={styles.weaponTitle}>
               {t("무기별 비교")}
             </h2>
-            <p className={styles.note}>
-              {t(
-                "한 무기를 골라 모든 플레이어를 그 무기 기록만으로 비교합니다. 최근 경기 기준이며 모드와 무관합니다.",
-              )}
-            </p>
             {choices.length > 0 && players.length >= 2 ? (
               <>
                 <div

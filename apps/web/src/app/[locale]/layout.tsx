@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   description: "PUBG player, match, weapon, and attachment analytics",
   openGraph: { siteName: "PUBG Insight", type: "website" },
 };
+
+export const viewport: Viewport = { themeColor: "#0b0e10", colorScheme: "dark" };
 
 export default async function RootLayout({
   children,

@@ -112,6 +112,7 @@ export function PlayerCombatPanel({ combat, matches, accountId, selectedMatchId,
               {list.map((m, i) => {
 
                 const map = m.map_name ? resolveMap(m.map_name) : null;
+                const thumb = map?.selection ?? map?.theme ?? map?.art;
                 const when = m.ended_at
                   ? new Date(m.ended_at).toLocaleString(locale, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })
                   : t("{v0}번째", { v0: i + 1 });
@@ -123,7 +124,7 @@ export function PlayerCombatPanel({ combat, matches, accountId, selectedMatchId,
                       onClick={() => onSelectMatch?.(m.match_id)}
                       data-analyzed={analyzed.has(m.match_id) || undefined}
                     >
-                      {map?.selection ? <img src={map.selection.src} alt="" loading="lazy" /> : null}
+                      {thumb ? <img src={thumb.src} alt="" loading="lazy" /> : null}
                       <span className={styles.pickPlace} data-band={placementBand(m.placement)}>
                         {m.placement == null ? "—" : `#${m.placement}`}
                       </span>

@@ -38,9 +38,6 @@ export async function matchCard(request: Request) {
   const media = art ? (
     <div style={{ display: "flex", position: "relative", width: SIDE, height: SIDE }}>
       <img src={art} width={SIDE} height={SIDE} style={{ position: "absolute", left: 0, top: 0 }} alt="" />
-      <div style={{ display: "flex", position: "absolute", left: 32, bottom: 32, background: C.signal, color: C.signalInk, fontSize: 24, fontWeight: 800, padding: "8px 16px", borderRadius: 4 }}>
-        {tr(locale, "2D 리플레이")}
-      </div>
     </div>
   ) : undefined;
 

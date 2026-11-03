@@ -26,7 +26,7 @@ export default function V2HomePage() {
   const shard = "pc-as";
   const board = useQuery(leaderboardQueryOptions(shard, LEADERBOARD_MODE));
   const notices = useQuery(noticesQueryOptions());
-  const latest = notices.data?.items?.[0] ?? null;
+  const latest = notices.data?.items?.find((n) => n.pinned) ?? null;
   const patches = useQuery(patchNotesQueryOptions());
   const latestPatch = patches.data?.items?.[0] ?? null;
   // member-only: the default player's most used weapons that a recent patch changed (stored analytics; a stale player may queue one background refresh)

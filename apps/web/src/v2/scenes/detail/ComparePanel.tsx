@@ -259,17 +259,9 @@ export function ComparePanel({
                 {selection.kind === "weapon" ? (
                   <>
                     <tr>
-                      <th scope="row">{t("사용 경기 / 유효 경기")}</th>
+                      <th scope="row">{t("사용 경기")}</th>
                       {weaponOperands.map((r) => (
-                        <td key={r.weaponItemId}>
-                          {r.usageMatchCount} / {r.validMatchCount}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <th scope="row">{t("사용률")}</th>
-                      {weaponOperands.map((r) => (
-                        <td key={r.weaponItemId}>{pctText(r.usageRate)}</td>
+                        <td key={r.weaponItemId}>{r.usageMatchCount}</td>
                       ))}
                     </tr>
                     <tr>
