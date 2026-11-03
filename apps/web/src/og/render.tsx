@@ -163,7 +163,7 @@ export function Frame({ title, subtitle, media, children }: { title: string; sub
           <img src={BRAND_MARK} width={34} height={34} alt="" />
           <div style={{ display: "flex", marginLeft: 12, fontSize: 24 }}>
             <span style={{ fontWeight: 500, color: C.ink2 }}>PUBG</span>
-            <span style={{ fontWeight: 700, marginLeft: 8 }}>Insight</span>
+            <span style={{ fontWeight: 700, marginLeft: 8 }}>INSIGHT</span>
           </div>
           <div style={{ display: "flex", marginLeft: "auto", fontSize: 22, fontWeight: 500, color: C.ink3 }}>pubginsight.com</div>
         </div>
@@ -214,7 +214,7 @@ function renderQueue<T>(job: () => Promise<T>): Promise<T> {
 /** The card shown when the subject is unknown, not yet analysed, or the input is invalid. */
 export function fallbackCard(locale: OgLocale, title?: string | null) {
   return (
-    <Frame title={title ?? "PUBG Insight"} subtitle={tr(locale, "무기·파츠 분석, 맵 착지/사망 분포, 2D 리플레이")}>
+    <Frame title={title ?? "PUBG INSIGHT"} subtitle={tr(locale, "무기·파츠 분석, 맵 착지/사망 분포, 2D 리플레이")}>
       <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center" }}>
         <img src={BRAND_MARK} width={220} height={220} alt="" />
       </div>

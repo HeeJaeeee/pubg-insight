@@ -158,7 +158,7 @@ export function Wordmark({ className }: { className?: string }) {
         <path className={styles.wordmarkCut} d="M128 41L153 66L128 91L103 66Z M120 112H150V196H106V126Z" />
       </svg>
       <span>
-        <span className={styles.wordmarkThin}>PUBG</span> Insight
+        <span className={styles.wordmarkThin}>PUBG</span> INSIGHT
       </span>
     </span>
   );
