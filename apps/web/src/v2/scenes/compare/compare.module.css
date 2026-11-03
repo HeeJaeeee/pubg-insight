@@ -260,3 +260,23 @@ td[data-best] .bar span {
 .weaponSection table {
   justify-self: stretch;
 }
+
+/* primary weapon still being collected: the same yellow ring as the player sync line */
+.weaponSpinner {
+  inline-size: 22px;
+  block-size: 22px;
+  border: 2px solid rgb(242 194 48 / 28%);
+  border-top-color: var(--v2-signal);
+  border-radius: 50%;
+  animation: v2-weapon-spin 800ms linear 0s 4500;
+}
+@keyframes v2-weapon-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weaponSpinner {
+    animation-duration: 2400ms;
+  }
+}

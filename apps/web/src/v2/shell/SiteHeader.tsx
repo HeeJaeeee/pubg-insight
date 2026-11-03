@@ -50,7 +50,7 @@ export function SiteHeader({ homeHref = "/", center, utility, nav = V2_NAV }: Si
             <span className={styles.navLong}>{t('플레이어')}{' '}</span>{t("비교")}</Link>
           {nav.weapons ? (
             <Link href={nav.weapons} aria-current={current(nav.weapons)}>
-              {t("무기 통계")}
+              {t("무기 랭킹")}
             </Link>
           ) : null}
           {nav.patchNotes ? (

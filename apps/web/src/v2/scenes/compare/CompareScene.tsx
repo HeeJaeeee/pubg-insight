@@ -318,11 +318,13 @@ export function CompareScene({
                         <span className={styles.cardWeaponImg}>
                           {img ? (
                             <img src={img.src} alt="" />
+                          ) : !weapon && weaponsPending[i] ? (
+                            <span className={styles.weaponSpinner} aria-hidden="true" />
                           ) : (
                             <UnknownGlyph kind="weapon" size={36} />
                           )}
                         </span>
-                        <span>
+                        <span aria-busy={(!weapon && weaponsPending[i]) || undefined}>
                           <small>{t("주무기")}</small>
                           {weapon
                             ? t(weapon.identity.name)
