@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-03T15:15:20.187468+00:00",
+  "created_at": "2026-11-03T15:26:00.830998+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "released web 5f27767e",
+  "summary": "released web a649bcd2",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "f3d1c5c21345e1ba180eaeff84f50b2c6884266e40be9c9696df594e6b74ac57",
@@ -11122,7 +11122,7 @@
     "apps/web/src/app/api/og/[kind]/route.tsx": "6c4d4c7f856d8d7d1ea82d2757a4baac29f49adbbc8cf9cb84f6d3df62dc9189",
     "apps/web/src/app/apple-icon.png": "e5e4eb7842ad8fc5f81a2f4007e6e446e3118ebe21d005c6ae76ccad3a8add1c",
     "apps/web/src/app/favicon.ico": "3a472572de7400953c5e85494fc48410a7721a50d44fb8e71b1f1e1305a169e4",
-    "apps/web/src/app/global-error.tsx": "be97c7d09f519c5e5ecdd58e335816222fa7a8c33a08cfea8182c007ae2aee3b",
+    "apps/web/src/app/global-error.tsx": "7ef3002108f80ab97407980f99c3b4c8545ab3e2ace6da5750cc13f3ebd80950",
     "apps/web/src/app/icon.svg": "f905d57da103acc916a9bf83267145c6d3e60980fe29f2445c832b4595359d4a",
     "apps/web/src/app/manifest.webmanifest": "d21f615fab73a787b90a4006d9e535db3b891068be97beab0f714eaaf52debd4",
     "apps/web/src/app/robots.ts": "fbeae3611ee058b34d55eba254ba16ecd5e96c6ba89949258b184156254eb583",
@@ -11176,7 +11176,7 @@
     "apps/web/src/og/cards/match.tsx": "230abf6462980d15847326359fd95f36412c024f58816224bcf86e4de93ce9cb",
     "apps/web/src/og/cards/parts.tsx": "599d1e52d1860f09cbfebfcd8b3dc4a5b5e263ce28c67b447b9e8781109ed8f2",
     "apps/web/src/og/metadata.ts": "991713ce4347fe45999efbc0e152b8fc6e32cad70a0f9899a4ac83f432185bd4",
-    "apps/web/src/og/render.tsx": "8df607be0b305853fcd23754872c02326305d43e881b2669e7d0de68eb874826",
+    "apps/web/src/og/render.tsx": "2414b1bc187f3cff6891fdd90e62c3cf1bdf4e12d0fd11da68e374a666aaa6be",
     "apps/web/src/og/shared.ts": "d80c6137edd3e9aec4f8a3a548a453316104d04da769768b37987eb24fd15eb5",
     "apps/web/src/proxy.ts": "ad3c16ad69d7b0e41540c992664db5d157f6cfb4c838d1b9fb7f6211e84daaa0",
     "apps/web/src/seo.ts": "0a1a9e90df08732fbe76a979b02a84cef9be5d7b42a23153eb64f1ef7dfbc4fa",
@@ -11209,10 +11209,10 @@
     "apps/web/src/ui/compositions/weaponRegistry.ts": "e007040431c5d9f1c7e545f5a2bce1de681ace8be532e6533596cb1eda41a434",
     "apps/web/src/ui/global.css": "0d20f059dff18a921970029c5e80906b354b98e1567527692b2abfce920b724e",
     "apps/web/src/ui/index.ts": "0bde89d85a5428284c16e989c6d6f89c9c8c877c934f373f4f7154bd6c03e4d3",
-    "apps/web/src/ui/navigation/AppShell.tsx": "2503c3881b858675d9e5ee29c4fcb615ee51e31c690c231ced3324a86f64e57f",
+    "apps/web/src/ui/navigation/AppShell.tsx": "d581eb5ef441d69ee92689de19ab2e2ff62caef8097ecc3588ae0c4f59b54873",
     "apps/web/src/ui/navigation/SecondaryShell.tsx": "b1a8a669dd307a27efab673ebc24cf2230f285196fe8842a942977bbadc6644c",
     "apps/web/src/ui/navigation/index.ts": "249942f77a58939c9d3add4a06d7776c0675a14ed365c8329ab2d54232a17d34",
-    "apps/web/src/ui/navigation/navigation.module.css": "1029288894441513f713e5459c82e91eef4a728f4440b7ab861c08c4769aeae1",
+    "apps/web/src/ui/navigation/navigation.module.css": "159578d568308951092a52234fe210f352c659fc87ca3fcfda65492f5c3357b1",
     "apps/web/src/ui/primitives/Action.tsx": "c4d513f9b1e86d8606e4aa47de7a2aa6bb834fed8ae3a7c1fdae642f2ee0f586",
     "apps/web/src/ui/primitives/Field.tsx": "b203ce94a2205e07e9372dc8a27af84bd5225abc7b7423b649a465e0423c528d",
     "apps/web/src/ui/primitives/SegmentedControl.tsx": "43e5fd78d588e93af9a71727bfba181cade89460caa8b154b95d357445bc59d3",
@@ -11343,7 +11343,7 @@
     "apps/web/src/v2/scenes/home/HomePreview.tsx": "d54c859db22840e84ba56adf71a48af590ed97ee2cc94c5df756a0efb3306029",
     "apps/web/src/v2/scenes/home/HomeScene.tsx": "94521929975ec2e2ebe7ab4b04a0a6da8c968d990aad2007bba073c35b62ff17",
     "apps/web/src/v2/scenes/home/demo-m416.json": "1229fac8befdb10fb1d335926f4d260880b62226e25fdae42d0ff32656e8a943",
-    "apps/web/src/v2/scenes/home/home.module.css": "d179c382b9ad89806ff2329d244ccf27b5be110ea41cbdf19e2a1141031ae7f2",
+    "apps/web/src/v2/scenes/home/home.module.css": "41b3368155804c78ea5cd3cbde80d62ce3509768bef339e4907a5bb6f36dd1f6",
     "apps/web/src/v2/scenes/home/hub.module.css": "895af166bf82e2f20c8da3ad1dcc5ec1ddd501a3bd411c06430dd0ff836be04d",
     "apps/web/src/v2/scenes/leaderboard/LeaderboardScene.tsx": "cc53f15209c7265550dfeb488322491aaf582aef625a4ba9840dadce7b6e2812",
     "apps/web/src/v2/scenes/leaderboard/leaderboard.module.css": "f4df1520c72a21fdad345d48b5cea3dfa90ae92c228429dcf34e2de59332596b",
@@ -11938,5 +11938,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "9c5277f9da651f567fdb2cb708588d6fe8edb56b1f45307a5b412733ff41395b"
+  "manifest_digest": "2effca000da31cbdc99f60a8db30b55f8d79cee0a3f70bfb4f3947ad327ebb32"
 }

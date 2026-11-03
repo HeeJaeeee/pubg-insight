@@ -74,3 +74,5 @@ DEPLOYED web ac0e5a0d, smoke 7x200. Cause: .v2-reveal > * has margin:-3px, so th
 # web 11e3cdab live (rollback 3d0d7bb2): nav 무기 랭킹, compare primary-weapon spinner. smoke 7x200.
 
 # web 5f27767e live (rollback 11e3cdab): light scrub bar, ranking footnote, bigger combat icons, search outline, 분석 tab, bigger %. smoke 7x200.
+
+# web a649bcd2 live (rollback 5f27767e): unified wordmark emphasis. smoke 7x200.
