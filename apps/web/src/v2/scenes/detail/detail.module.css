@@ -145,6 +145,27 @@
   color: var(--v2-ink);
   font-weight: 600;
 }
+.compareCheck {
+  appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0 var(--v2-s4, 16px) 0 0;
+  vertical-align: middle;
+  border: 1.5px solid var(--v2-ink-3);
+  border-radius: 3px;
+  background: transparent center / 14px no-repeat;
+  cursor: pointer;
+}
+.compareCheck:checked {
+  border-color: var(--v2-signal);
+  background-color: var(--v2-signal);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.compareCheck:focus-visible {
+  outline: 2px solid var(--v2-signal);
+  outline-offset: 2px;
+}
 .weaponCell {
   display: inline-flex;
   align-items: center;

@@ -104,6 +104,7 @@ export function WeaponTable({
                   {compare ? (
                     <input
                       type="checkbox"
+                      className={styles.compareCheck}
                       checked={compare.selected.has(w.analytics.weapon_item_id)}
                       onChange={() => compare.onToggle(w.analytics.weapon_item_id)}
                       aria-label={t("{v0} 비교에 추가", { v0: t(w.identity.name) })}
@@ -193,6 +194,7 @@ export function PartTable({ slots, loading, empty, compare }: { slots: Attachmen
                     {compare ? (
                       <input
                         type="checkbox"
+                        className={styles.compareCheck}
                         checked={compare.selected.has(c.rawId)}
                         onChange={() => compare.onToggle(c.rawId)}
                         aria-label={t("{v0} 비교에 추가", { v0: t(c.identity.name) })}

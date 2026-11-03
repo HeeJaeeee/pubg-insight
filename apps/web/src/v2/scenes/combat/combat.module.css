@@ -553,7 +553,7 @@
   white-space: nowrap;
 }
 .matchPicker button:is(:hover, :focus-visible) .pickRoll {
-  animation: pickRoll 3s ease-in-out 0.3s infinite alternate;
+  animation: pickRoll 1.2s ease-in-out 0.15s infinite alternate;
 }
 @keyframes pickRoll {
   to {
