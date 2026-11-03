@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-03T05:53:56.665056+00:00",
+  "created_at": "2026-11-03T06:03:36.651672+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "released web 3cc62ce5",
+  "summary": "released web 8bcd6c5d",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "f3d1c5c21345e1ba180eaeff84f50b2c6884266e40be9c9696df594e6b74ac57",
@@ -11157,8 +11157,8 @@
     "apps/web/src/i18n/routing.ts": "bc2e96b78061c8966b2a5e2a8077891c025691ad823ce6ce59c133d3e434c8cc",
     "apps/web/src/i18n/useTranslations.ts": "6506b2c33140ad48a17f8314f9c526e01eccf287ff32c4ddc497b6050e28f7eb",
     "apps/web/src/legal/versions.ts": "b66c0dea25cbdac465d2d320d1ed31cb8c1e09c054bc025d8ed6653d93d5be60",
-    "apps/web/src/messages/en.json": "9e877c24c2aa5e00d44894055970daac7d0bc4b1a335903192a555bfb46716f0",
-    "apps/web/src/messages/ko.json": "bb5f965baecda385472ac97ac65b1b2060fa4ef2b2201fe3ea5651b8067e4044",
+    "apps/web/src/messages/en.json": "172f9385818afab00234b4f5e9f9d8d060a550b24d63d6a17c465bf0a6216d5e",
+    "apps/web/src/messages/ko.json": "6b7c40e0e2905fcccb9518d6f19f4952d30a9ccc826b2f4005d1c35c08b29c4e",
     "apps/web/src/motion/config.tsx": "af47156deed7de4363fb6e5e90c1e5fc66d57b7c9b8a335d4ab544993d43bbad",
     "apps/web/src/motion/expansion.tsx": "21446ff124db0b6313308f8a2fc3bcf6897c5f09c07374b3f411dbfb0d758ec7",
     "apps/web/src/motion/imageContinuity.tsx": "8071f8064f8ff413132545546fabf67f93a170e9cda5b888dac2c0c57e9725de",
@@ -11292,7 +11292,7 @@
     "apps/web/src/v2/foundation/primitives.module.css": "35b8dd35f2e959fdfff0c511c206b7d823593f0a9eb55ad81a5324e39fd1cb24",
     "apps/web/src/v2/foundation/primitives.tsx": "e9a05bf25a4c58417182cd992d67fe0934c29903a6b8f033133eaadbe9f0d484",
     "apps/web/src/v2/foundation/theme.ts": "b5dd2417326eed55ca812d2eac504844365d988d09e9dc8c61c5dd32a62fa818",
-    "apps/web/src/v2/foundation/tokens.css": "aae8e905c87ddf87f9d7f78df8a0e249124180348f781a20c6f67f2927b0cb11",
+    "apps/web/src/v2/foundation/tokens.css": "2eec7b04daaa48b3678fbaa0db63f335c5e97449c42e976873ae131260270e09",
     "apps/web/src/v2/lab/combatFixtures.ts": "8477d7192d21712f988cb7f93f9a9baf11767f45b339693eee12283c09399146",
     "apps/web/src/v2/lab/fixtures.ts": "fff1f3ae27cd024e01e99bc4314ab2a9791ed6875cd80d41954e2f680699119c",
     "apps/web/src/v2/lab/fixtures/combat/438030e4-f9ef-403c-bdfc-23227207dfd2.json": "9b657c27310be878b8e4f04dbe3410310d416b59ec387164db42e2d26d9b9f57",
@@ -11376,8 +11376,8 @@
     "apps/web/src/v2/scenes/system/BusyScreen.tsx": "1e595245d87ebb52d59772f86d4f8e564a81fcc78b2abf0bd57f591366288700",
     "apps/web/src/v2/scenes/system/SystemScreen.tsx": "38eb894ba78c75563946fceefce458f5ccbdc5dede6a8768b31ddbbef9e35339",
     "apps/web/src/v2/scenes/system/system.module.css": "2253bcd466797144c1392970d48891a5e101053812427f97125a1f3245a2c700",
-    "apps/web/src/v2/scenes/weapons/WeaponsScene.tsx": "11a9854399b9c24f0edf7a2bcc51c1f5156389479a41a1ecf25d8a0917295918",
-    "apps/web/src/v2/scenes/weapons/weapons.module.css": "72cd8ab0b7d64a49fb57b8f60aed9c2c9ca0b3eaf874bcf20ce09d58f682ad89",
+    "apps/web/src/v2/scenes/weapons/WeaponsScene.tsx": "c74f1e04fc6937ff1c3a912cd2e96008a8b06693be824f333e69dd1ddcffdb4e",
+    "apps/web/src/v2/scenes/weapons/weapons.module.css": "db6fd889af38574342c4c003ac0106a4ab67246df243c300164e8ad25ca5dc7c",
     "apps/web/src/v2/shell/AccountLinks.tsx": "4935745dcb4a5831cadbc2e5d9edec8380af62b67a5459d770cf805744e4d767",
     "apps/web/src/v2/shell/CompareLauncher.tsx": "97af0d9404fcb5f6d8331b13e220daa116a4a5891d6987ac10df44d74256c657",
     "apps/web/src/v2/shell/FavoriteChips.tsx": "ae47592b769cf7cb510c1348d8e285ef906b95cdd7e714814a8582ec2f66cc41",
@@ -11938,5 +11938,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "85ceb79d1e006815dbf7d500e3bb362e33bab56021c83426c08df5004e01d7f9"
+  "manifest_digest": "b67cd88c77930563010f8eb2276b8bb30eb7a4dac9c9b388bc1a9533793010eb"
 }

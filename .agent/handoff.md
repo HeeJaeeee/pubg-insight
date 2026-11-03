@@ -66,3 +66,5 @@ DEPLOYED web ac0e5a0d, smoke 7x200. Cause: .v2-reveal > * has margin:-3px, so th
 # light-mode feedback fixes 2026-11-03 (committed, not deployed): logo cut-outs dark, stage light (no spotlight/vignette/floor), vivid win/top10 bars, white match-row text on art, vivid HS/knock badges. Web-only release.
 
 # web 3cc62ce5 live (rollback 68941c18), smoke 7x200. Light-mode feedback fixes.
+
+# web 8bcd6c5d live (rollback 3cc62ce5), smoke 7x200: leaderboard-style /weapons, vivid light bars. NOTE: api container (384m limit) was OOM-killed 3x at 05:58Z and 2x earlier today 04:30Z (pre-existing, heavy player weapon analytics requests); consider raising api mem_limit.
