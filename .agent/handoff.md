@@ -54,3 +54,5 @@ DEPLOYED (user-approved, deploys always approved): live web fbe973db, smoke 7x20
 DEPLOYED web ac0e5a0d, smoke 7x200. Cause: .v2-reveal > * has margin:-3px, so the full-width notice/patch strip wrappers poked 3px past the right edge on home. Fix: .v2-root overflow-x: clip (tokens.css). Live: scrollWidth == clientWidth.
 
 # feedback-2026-11-03 released - web 527eee9c live (rollback d79d5501), smoke 7x200. 7 fixes + plan docs/plans/2026-11-03-light-mode-and-weapon-ranking.md. iOS white strip fix (theme-color + dark html/body) needs the user's phone check.
+
+# match-picker marquee released - web edd21f93 live (rollback 527eee9c), smoke 7x200. Hover slide not visually checked.

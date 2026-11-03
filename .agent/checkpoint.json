@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-03T04:25:48.744631+00:00",
+  "created_at": "2026-11-03T04:41:06.184212+00:00",
   "current_task_id": "patch-notes-followups",
   "current_step_id": "pnf-beforeafter",
-  "summary": "feedback-2026-11-03 fixes released, web 527eee9c",
+  "summary": "match picker hover marquee, web edd21f93",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "347e4279fefd793b439d47712d8737e78fcc7600826301427f7bfe2c091f2936",
@@ -11321,9 +11321,9 @@
     "apps/web/src/v2/scenes/auth/session.ts": "6b4596c6f21d5253073a8bb0dc5e6257ea95fd09638e3723cc5b2d9b61d3dd0b",
     "apps/web/src/v2/scenes/combat/CombatMap.tsx": "a6a2cdc2be325fc93660e33469ca43dcd8d5ea8f19918470626073d8f94f3d78",
     "apps/web/src/v2/scenes/combat/MatchCombat.tsx": "52c04b192f7ec6a1d150518ef9a93b3df8765ac8890c8cd0f7b45024f347af26",
-    "apps/web/src/v2/scenes/combat/PlayerCombat.tsx": "78606afdbc56a05108921e541a8462deda10b4798f3f562f58ec00afabdd29fc",
+    "apps/web/src/v2/scenes/combat/PlayerCombat.tsx": "3c7f4ca1f9d26886b25a8ba29069c40bcf57bb1c569f975053dd54a7adb8d25a",
     "apps/web/src/v2/scenes/combat/ReplayView.tsx": "7426420d5b664f5224df30bedd2f160e9e2a79aa2fb565873fd6eae3f6d67e05",
-    "apps/web/src/v2/scenes/combat/combat.module.css": "cbed6f175cb3c888e0dd1fb106de9bd35e9467884ce6abdf9cde1e50b7267f8e",
+    "apps/web/src/v2/scenes/combat/combat.module.css": "9bb1817034b77e9d54503a507195a4194fd362ea81f2ecf101d14059c323ad21",
     "apps/web/src/v2/scenes/combat/mapViewport.tsx": "3f9eb2b5ab58b29f515a353fc5273b6f2d4925da42e87b93b2531f3b645b50f0",
     "apps/web/src/v2/scenes/combat/replay.module.css": "4b3b396d70f3c945b857c43e1d4da59069fe37a3915f3b8257a03333011f83c4",
     "apps/web/src/v2/scenes/compare/CompareScene.tsx": "de84e5e1ff57784d7111f71a53dccd98d7e08f610663138c33fbf727fff151b2",
@@ -11820,6 +11820,10 @@
     "docs/superpowers/specs/2026-09-13-phase8-responsive-motion-a11y-design.md": "f3bd9264bf033d69b7d9941fe2d768b5ab03576704ddca0d5f7f95b2f5f9f272",
     "docs/superpowers/specs/2026-09-15-phase9-security-performance-operations-design.md": "2f78d32033fc34bb296dacf3106478447b33d26d41c15aa9e0af5443d7f88a21",
     "docs/superpowers/specs/2026-09-16-phase10-oci-production-deployment-design.md": "d06d8fb03edbc966cac752389edfe8fba5453e04a2160fd79e0ffebafe2092e6",
+    "docs/univ_lab_scale/10주차_웹앱_스프린트6.docx": "8e6bf9ea461dd23741ad99944e4b2e1a8ec8e2748d6ced7771ec2b6b48b858b0",
+    "docs/univ_lab_scale/10주차_웹앱_스프린트6.hwp": "137d0c2cc7bcd83d56640923f1d1262f965706265477a56ae2880c48bbf4d6c3",
+    "docs/univ_lab_scale/10주차_웹앱_스프린트6.pdf": "66e09c552147ed3bf86e19c28b975eeccd0585655ce3ff54f76c51a93b33c811",
+    "docs/univ_lab_scale/10주차_웹앱_스프린트6_template_backup.hwp": "17a328d6b88aab0869708452814b276c8d30069308605a1a3feb51418f3e758b",
     "docs/univ_lab_scale/4주차_웹앱_스프린트1.hwp": "4dbce9d10f5339374ca7bb780e9cf19b8be6c14fb187ff17efeb093edea7d150",
     "docs/univ_lab_scale/4주차_웹앱_스프린트1.pdf": "ce6ea09e53c0d6fd8255a2a617c996be8608c91109957ddc4a9955c64f14a1f5",
     "docs/univ_lab_scale/5주차_웹앱_스프린트2(예시).docx": "b257d324b35aeee1254f25f112eabd1d52480cf386340327536580254dec1e24",
@@ -11922,5 +11926,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "8ec5d6d8454e475a2c070adf8f36fc36f5d078a0810d95b9b54c307d07f7656f"
+  "manifest_digest": "ba348b48ded54b3d8c197f2be3ead5d71937be977a8bda7abbce1d88fa62e2c8"
 }
