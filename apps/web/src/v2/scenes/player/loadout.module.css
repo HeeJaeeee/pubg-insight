@@ -168,7 +168,7 @@
 }
 .leaders polyline {
   fill: none;
-  stroke: rgb(236 234 228 / 30%);
+  stroke: color-mix(in srgb, var(--v2-ink) 30%, transparent);
   stroke-width: 1;
   stroke-dasharray: 3 3;
   transition: stroke var(--v2-dur-select);
@@ -184,7 +184,7 @@
   height: 11px;
   translate: -50% -50%;
   background: var(--v2-canvas);
-  box-shadow: 0 0 0 2px rgb(236 234 228 / 70%), 0 0 0 6px rgb(0 0 0 / 35%);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--v2-ink) 70%, transparent), 0 0 0 6px color-mix(in srgb, var(--v2-void) 60%, transparent);
   transform: rotate(45deg);
   pointer-events: none;
   transition: background-color var(--v2-dur-select), box-shadow var(--v2-dur-select);
@@ -210,7 +210,7 @@
 }
 .chipSlot {
   padding: 0 5px;
-  background: rgb(6 8 9 / 60%);
+  background: color-mix(in srgb, var(--v2-void) 60%, transparent);
   border-radius: var(--v2-radius-1);
   font-size: 11px;
   font-weight: 600;
@@ -221,7 +221,7 @@
   display: flex;
   gap: 2px;
   padding: 2px;
-  background: rgb(6 8 9 / 78%);
+  background: color-mix(in srgb, var(--v2-void) 78%, transparent);
   box-shadow: 0 0 0 1px var(--v2-edge-strong);
   backdrop-filter: blur(6px);
 }
@@ -234,7 +234,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   /* a plate under the caption: it stays readable over the gun and any leader line */
-  background: rgb(6 8 9 / 72%);
+  background: color-mix(in srgb, var(--v2-void) 72%, transparent);
   border-radius: var(--v2-radius-1);
 }
 .chipTop em {
@@ -693,7 +693,7 @@
   translate: -50% 0;
   font-size: 14px;
   color: var(--v2-ink-2);
-  background: rgb(0 0 0 / 55%);
+  background: color-mix(in srgb, var(--v2-void) 80%, transparent);
   box-shadow: inset 2px 0 0 var(--v2-signal);
   animation: v2-parts-in 320ms var(--v2-ease-out) both;
   white-space: nowrap;
@@ -742,4 +742,16 @@
   .ghostChips i {
     animation: none;
   }
+}
+
+/* light theme: art tuned for a dark stage (brightened guns and icons) goes back to neutral */
+:global(html[data-v2-theme="light"]) .render {
+  filter: drop-shadow(0 24px 24px rgb(0 0 0 / 22%));
+}
+:global(html[data-v2-theme="light"]) .render[data-kind="icon"] {
+  filter: drop-shadow(0 14px 14px rgb(0 0 0 / 22%));
+}
+:global(html[data-v2-theme="light"]) .attIcon,
+:global(html[data-v2-theme="light"]) .utility li img {
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 25%));
 }

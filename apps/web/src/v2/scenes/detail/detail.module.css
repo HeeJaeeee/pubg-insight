@@ -136,13 +136,13 @@
 }
 .matchIndex {
   display: inline-block;
+  color: var(--v2-on-art);
   min-width: 28px;
   font-family: var(--v2-font-display);
   font-weight: 700;
-  color: var(--v2-ink);
 }
 .matchTime {
-  color: var(--v2-ink);
+  color: var(--v2-on-art);
   font-weight: 600;
 }
 .compareCheck {

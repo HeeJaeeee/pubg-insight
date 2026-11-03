@@ -33,6 +33,10 @@ body:has(.v2-root) {
   --v2-live: #58c47c;
   --v2-bar: #3a4148;
   --v2-bar-deep: #252b31;
+  --v2-on-art: #f4f1ea; /* text laid over photos, same in both themes */
+  --v2-badge-ink: #5a3d00;
+  --v2-win-fill: #e7a93c;
+  --v2-top10-fill: #c9b98f;
   --v2-win-deep: #8f6420;
   --v2-top10-deep: #6f6650;
 
@@ -131,8 +135,10 @@ html[data-v2-theme="light"] .v2-root {
   --v2-live: #176a3b;
   --v2-bar: #c4bfb2;
   --v2-bar-deep: #d9d4c8;
-  --v2-win-deep: #d8b36a;
-  --v2-top10-deep: #cfc4a4;
+  --v2-win-fill: #f4ad1c;
+  --v2-win-deep: #e08e0a;
+  --v2-top10-fill: #c4ad5e;
+  --v2-top10-deep: #a8924a;
   --v2-spot-core: rgb(255 255 255 / 55%);
   --v2-spot-mid: rgb(255 255 255 / 20%);
   --v2-ring-soft: rgb(0 0 0 / 28%);

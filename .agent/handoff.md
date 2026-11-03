@@ -62,3 +62,5 @@ DEPLOYED web ac0e5a0d, smoke 7x200. Cause: .v2-reveal > * has margin:-3px, so th
 # NEXT EXACT STEP (light-mode / lm-verify): remaining checks = Korean render, replay/combat/map page/account/admin routes in light, dark sweep, real iOS device. Then deploy api then web (needs user approval).
 
 # weapon-ranking + light-mode RELEASED 2026-11-03: api/workers 68941c18 (rollback 496bcf09, no schema change), web 68941c18 (rollback edd21f93), smoke 7x200 both. /api/v1/weapons/ranking answers ready=false until the ~5 min first aggregate finishes (verify it flips to ready). lm-verify items still open (Korean, replay/map/account/admin light, iOS device).
+
+# light-mode feedback fixes 2026-11-03 (committed, not deployed): logo cut-outs dark, stage light (no spotlight/vignette/floor), vivid win/top10 bars, white match-row text on art, vivid HS/knock badges. Web-only release.

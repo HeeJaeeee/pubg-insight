@@ -375,7 +375,7 @@
   box-shadow: inset 0 0 0 1px var(--v2-signal);
 }
 .tag[data-kind="hs"] {
-  background: var(--v2-win);
+  background: var(--v2-win-fill);
 }
 .pending {
   margin: 0;
@@ -583,4 +583,11 @@
 }
 .link:hover {
   text-decoration: underline;
+}
+
+/* light theme: vivid badges (the dark-theme amber text/outline reads muddy on paper) */
+:global(html[data-v2-theme="light"]) .tag[data-kind="knock"] {
+  color: var(--v2-badge-ink);
+  background: color-mix(in srgb, var(--v2-signal) 38%, transparent);
+  box-shadow: inset 0 0 0 1px var(--v2-signal);
 }

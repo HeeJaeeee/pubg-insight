@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-03T05:38:23.202750+00:00",
+  "created_at": "2026-11-03T05:51:44.778282+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "released api+web 68941c18",
+  "summary": "light mode feedback fixes",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "f3d1c5c21345e1ba180eaeff84f50b2c6884266e40be9c9696df594e6b74ac57",
@@ -11289,10 +11289,10 @@
     "apps/web/src/v2/foundation/V2Root.tsx": "c713f585ddd2288a36b69a7f7ec7dd2a9b2df2b9f8f64672cff7b5332f4ca949",
     "apps/web/src/v2/foundation/fonts.ts": "0aaebb6939167bcd92036b68f7b6fc9440a19197af72151cef1fa5dfd9e02d5d",
     "apps/web/src/v2/foundation/pretendard.css": "9ebadea84644a13919dcf95f43865e2f0bf345f5305c563847ce6c3c1f971186",
-    "apps/web/src/v2/foundation/primitives.module.css": "93c5893601832311fc908632028cb922ae84e4d43b75a0fd2dc9810f102be9e1",
-    "apps/web/src/v2/foundation/primitives.tsx": "ffeb01c9cc1cb3373b47d4db4370ce843f37f54ffbc68b5d4ce306c2e4b96198",
+    "apps/web/src/v2/foundation/primitives.module.css": "35b8dd35f2e959fdfff0c511c206b7d823593f0a9eb55ad81a5324e39fd1cb24",
+    "apps/web/src/v2/foundation/primitives.tsx": "e9a05bf25a4c58417182cd992d67fe0934c29903a6b8f033133eaadbe9f0d484",
     "apps/web/src/v2/foundation/theme.ts": "b5dd2417326eed55ca812d2eac504844365d988d09e9dc8c61c5dd32a62fa818",
-    "apps/web/src/v2/foundation/tokens.css": "1f841ea61dfda4ccc1f5d0e3fc84d43951a2ea4e39813690edb4aae641c71954",
+    "apps/web/src/v2/foundation/tokens.css": "aae8e905c87ddf87f9d7f78df8a0e249124180348f781a20c6f67f2927b0cb11",
     "apps/web/src/v2/lab/combatFixtures.ts": "8477d7192d21712f988cb7f93f9a9baf11767f45b339693eee12283c09399146",
     "apps/web/src/v2/lab/fixtures.ts": "fff1f3ae27cd024e01e99bc4314ab2a9791ed6875cd80d41954e2f680699119c",
     "apps/web/src/v2/lab/fixtures/combat/438030e4-f9ef-403c-bdfc-23227207dfd2.json": "9b657c27310be878b8e4f04dbe3410310d416b59ec387164db42e2d26d9b9f57",
@@ -11327,7 +11327,7 @@
     "apps/web/src/v2/scenes/combat/MatchCombat.tsx": "52c04b192f7ec6a1d150518ef9a93b3df8765ac8890c8cd0f7b45024f347af26",
     "apps/web/src/v2/scenes/combat/PlayerCombat.tsx": "3c7f4ca1f9d26886b25a8ba29069c40bcf57bb1c569f975053dd54a7adb8d25a",
     "apps/web/src/v2/scenes/combat/ReplayView.tsx": "c93b8322a9b2cec706d37bad3d04559cafff04ab706326b2fafc7cd75034c0c2",
-    "apps/web/src/v2/scenes/combat/combat.module.css": "c4780616193eeafd015d8cb4aa7f157b4b71e60978c79742fa310c96677ff3b9",
+    "apps/web/src/v2/scenes/combat/combat.module.css": "64b3050ad2f7b43378032627d57136fdddfae17a7ab8c1c78cdd384f8689b9c9",
     "apps/web/src/v2/scenes/combat/mapViewport.tsx": "3f9eb2b5ab58b29f515a353fc5273b6f2d4925da42e87b93b2531f3b645b50f0",
     "apps/web/src/v2/scenes/combat/replay.module.css": "4b3b396d70f3c945b857c43e1d4da59069fe37a3915f3b8257a03333011f83c4",
     "apps/web/src/v2/scenes/compare/CompareScene.tsx": "de84e5e1ff57784d7111f71a53dccd98d7e08f610663138c33fbf727fff151b2",
@@ -11335,7 +11335,7 @@
     "apps/web/src/v2/scenes/detail/ComparePanel.tsx": "888b6d6102f762a0ab0b54053ca81578ee73181fe809bc15085c674fef58eb7a",
     "apps/web/src/v2/scenes/detail/DetailView.tsx": "20e960fc86ef9e22c5e99db939407a0e4da43297537d926cc9f996d90ba17efc",
     "apps/web/src/v2/scenes/detail/WeaponTables.tsx": "8a08998eb26be71c25990b98507e182a17ba180def2f574f7dc2d1b056221677",
-    "apps/web/src/v2/scenes/detail/detail.module.css": "cdf7e98d57519624935860d89f5e04cc25f49a2db78f43073ed3d4938e447ad8",
+    "apps/web/src/v2/scenes/detail/detail.module.css": "fad46c70807ae7c1825505e56c57d7cfe5ed9309968ec723d5044289fc152e0f",
     "apps/web/src/v2/scenes/detail/sortable.tsx": "7e6917948913f024036ecea07444a05df3cb24c678037e84e3ca9cb880e99d61",
     "apps/web/src/v2/scenes/home/HomeDemo.tsx": "c5f314998dfed0c3ad6f28a4c8d622e29e640137fa436fc447017bde2bf8706c",
     "apps/web/src/v2/scenes/home/HomeHub.tsx": "4cb7bd98d2196d48853124c9dd506d1b9462014afd0be80cbba1751797ab6c08",
@@ -11368,10 +11368,10 @@
     "apps/web/src/v2/scenes/player/PlayerExperience.tsx": "1dca12c91cea64ac6887897886b91d6676b86154bbd8118941297131323139c6",
     "apps/web/src/v2/scenes/player/PlayerLoading.tsx": "0d07342da72216fc68d11fd34b21b71dcf098e87d73d08459901b04374cbc446",
     "apps/web/src/v2/scenes/player/RefreshControl.tsx": "65687947f8de8385d9c903bfe3c8f3e95b6e65ea7eb679394fcba97a6e035f3a",
-    "apps/web/src/v2/scenes/player/form.module.css": "ea78b65b6a6308a852142791ba810038173dcc9feddc81a7efbc3abe73845e68",
+    "apps/web/src/v2/scenes/player/form.module.css": "b1eaac340a56660605d011b67376cac4f8e254e412e0765aa9480db3415fee8d",
     "apps/web/src/v2/scenes/player/identity.module.css": "58fe4c0723bb3f568cf057693f21e01590489b506fc1c247f7c1962743794b93",
     "apps/web/src/v2/scenes/player/loading.module.css": "ec463a7f07ee541d6f4754e8e2344107dbfd0eb8d0eed7b62b18e0ac543607fe",
-    "apps/web/src/v2/scenes/player/loadout.module.css": "61ca14a5ccaea3bcb7a4a284eb6b3edb80970d528414df802873dd6b4a3cf5a4",
+    "apps/web/src/v2/scenes/player/loadout.module.css": "ed11242b3cc90e2904583c22184147672a1cd514b9ab7ea7f8681d98919484a4",
     "apps/web/src/v2/scenes/player/refresh.module.css": "bec91a50c2132e939320d2521746bb829cc808fc4a236da99a951b273f09fb57",
     "apps/web/src/v2/scenes/system/BusyScreen.tsx": "1e595245d87ebb52d59772f86d4f8e564a81fcc78b2abf0bd57f591366288700",
     "apps/web/src/v2/scenes/system/SystemScreen.tsx": "38eb894ba78c75563946fceefce458f5ccbdc5dede6a8768b31ddbbef9e35339",
@@ -11938,5 +11938,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "5406d429f8054251b8034a486a15fc97e7713b83ebcffc563fac494b4adfa671"
+  "manifest_digest": "85ceb79d1e006815dbf7d500e3bb362e33bab56021c83426c08df5004e01d7f9"
 }

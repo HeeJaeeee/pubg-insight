@@ -33,7 +33,7 @@ export interface StageProps extends HTMLAttributes<HTMLDivElement> {
 /** Lit inspection stage: spotlight, cone, floor, reflection pool, vignette (ART_DIRECTION §5). */
 export function Stage({ floor = true, scanlines = false, vignette = true, spotlight = true, sweepRef, className, children, ...rest }: StageProps) {
   return (
-    <div className={cx(styles.stage, className)} data-v2-stage="" data-v2-dark="" data-spot={spotlight ? undefined : "off"} {...rest}>
+    <div className={cx(styles.stage, className)} data-v2-stage="" data-spot={spotlight ? undefined : "off"} {...rest}>
       {floor ? <div className={styles.floor} aria-hidden="true" /> : null}
       <div className={styles.pool} aria-hidden="true" />
       <div className={styles.stageContent}>{children}</div>
@@ -154,6 +154,8 @@ export function Wordmark({ className }: { className?: string }) {
           fillRule="evenodd"
           d="M30 18H196L226 48V168L128 238L30 168Z M128 41L153 66L128 91L103 66Z M120 112H150V196H106V126Z"
         />
+        {/* the insignia's cut-outs stay dark in every theme (they would show the paper colour in light) */}
+        <path className={styles.wordmarkCut} d="M128 41L153 66L128 91L103 66Z M120 112H150V196H106V126Z" />
       </svg>
       <span>
         <span className={styles.wordmarkThin}>PUBG</span> Insight

@@ -84,11 +84,11 @@
   transition: filter var(--v2-dur-hover), height 420ms var(--v2-ease-out);
 }
 .bar[data-band="win"] .fill {
-  background: linear-gradient(180deg, var(--v2-win), var(--v2-win-deep));
+  background: linear-gradient(180deg, var(--v2-win-fill), var(--v2-win-deep));
   box-shadow: inset 0 1px 0 rgb(255 240 200 / 50%), 0 0 18px rgb(231 169 60 / 25%);
 }
 .bar[data-band="top10"] .fill {
-  background: linear-gradient(180deg, var(--v2-top10), var(--v2-top10-deep));
+  background: linear-gradient(180deg, var(--v2-top10-fill), var(--v2-top10-deep));
 }
 .bar[data-band="unknown"] .fill {
   background: repeating-linear-gradient(135deg, rgb(255 255 255 / 10%) 0 3px, transparent 3px 6px);
@@ -172,8 +172,8 @@
   margin-left: 8px;
   background: var(--v2-bar);
 }
-.legend i[data-band="win"] { background: var(--v2-win); }
-.legend i[data-band="top10"] { background: var(--v2-top10); }
+.legend i[data-band="win"] { background: var(--v2-win-fill); }
+.legend i[data-band="top10"] { background: var(--v2-top10-fill); }
 
 .scope {
   margin: 4px 0 0;
