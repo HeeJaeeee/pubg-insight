@@ -644,6 +644,26 @@ class MapOverviewResponse(BaseModel):
     kill_distance_p90_m: float | None = None
 
 
+class WeaponRankingItem(BaseModel):
+    weapon_item_id: str
+    uses: int = Field(ge=0)
+    attacks: int = Field(ge=0)
+    kills: int = Field(ge=0)
+    damage: float = Field(ge=0)
+    average_placement: float | None = None
+    top10_rate: float | None = None
+
+
+class WeaponRankingResponse(BaseModel):
+    """Sample = matches this site collected (not all of PUBG); weapons under min_uses are hidden."""
+
+    ready: bool = True  # false while the first aggregate is still being computed in the background
+    computed_at: str | None = None
+    matches: int = Field(ge=0)
+    min_uses: int = Field(ge=1)
+    items: list[WeaponRankingItem] = Field(default_factory=list)
+
+
 class MapSummaryItem(BaseModel):
     map_name: str
     matches: int = Field(ge=0)

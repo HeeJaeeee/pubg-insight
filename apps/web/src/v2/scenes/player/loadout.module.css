@@ -22,7 +22,7 @@
   margin: 0;
   padding: 6px 12px;
   font-size: 13px;
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   box-shadow: inset 0 0 0 1px rgb(242 194 48 / 40%);
 }
 
@@ -309,7 +309,7 @@
   white-space: nowrap;
 }
 .metric[data-tone="signal"] dd {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .metric small {
   margin-left: 4px;
@@ -377,7 +377,7 @@
   color: var(--v2-ink-2);
 }
 .delta[data-direction="up"] {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .caveat {
   margin: 0;

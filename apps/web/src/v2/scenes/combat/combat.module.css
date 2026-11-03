@@ -370,7 +370,7 @@
   background: var(--v2-signal);
 }
 .tag[data-kind="knock"] {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--v2-signal);
 }
@@ -553,7 +553,7 @@
   white-space: nowrap;
 }
 .matchPicker button:is(:hover, :focus-visible) .pickRoll {
-  animation: pickRoll 1.2s ease-in-out 0.15s infinite alternate;
+  animation: pickRoll 1.2s ease-in-out 0.15s 6 alternate;
 }
 @keyframes pickRoll {
   to {

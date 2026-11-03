@@ -5,6 +5,7 @@ import { useLocale } from "next-intl";
 import type { ReactNode } from "react";
 
 import { V2_ROUTES } from "@/v2/data/paths";
+import { ThemeToggle } from "@/v2/shell/ThemeToggle";
 import { Wordmark } from "@/v2/foundation/primitives";
 import styles from "@/v2/shell/shell.module.css";
 
@@ -12,11 +13,12 @@ export interface SiteNav {
   leaderboard: string;
   compare: string;
   patchNotes?: string;
+  weapons?: string;
   notices?: string;
 }
 
 /** Real product routes. */
-export const V2_NAV: SiteNav = { leaderboard: "/leaderboards", compare: "/compare", patchNotes: "/patch-notes", notices: "/notices" };
+export const V2_NAV: SiteNav = { leaderboard: "/leaderboards", compare: "/compare", weapons: "/weapons", patchNotes: "/patch-notes", notices: "/notices" };
 /** Lab mirrors (fixtures only). */
 export const LAB_NAV: SiteNav = { leaderboard: "/lab/leaderboard", compare: "/lab/compare" };
 
@@ -46,6 +48,11 @@ export function SiteHeader({ homeHref = "/", center, utility, nav = V2_NAV }: Si
             {t("랭킹")}</Link>
           <Link href={nav.compare} aria-current={current(nav.compare)}>
             <span className={styles.navLong}>{t('플레이어')}{' '}</span>{t("비교")}</Link>
+          {nav.weapons ? (
+            <Link href={nav.weapons} aria-current={current(nav.weapons)}>
+              {t("무기 통계")}
+            </Link>
+          ) : null}
           {nav.patchNotes ? (
             <Link href={nav.patchNotes} aria-current={current(nav.patchNotes)}>
               {t("패치노트")}
@@ -59,7 +66,10 @@ export function SiteHeader({ homeHref = "/", center, utility, nav = V2_NAV }: Si
         </nav>
       ) : null}
       {center ? <div className={styles.center}>{center}</div> : null}
-      <div className={styles.utility}>{utility}</div>
+      <div className={styles.utility}>
+        <ThemeToggle />
+        {utility}
+      </div>
     </header>
   );
 }

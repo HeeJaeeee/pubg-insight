@@ -94,7 +94,7 @@
   padding: 4px 0;
   list-style: none;
   background: var(--v2-steel-2);
-  box-shadow: 0 0 0 1px var(--v2-edge-strong), 0 24px 48px -12px rgb(0 0 0 / 80%);
+  box-shadow: 0 0 0 1px var(--v2-edge-strong), 0 24px 48px -12px var(--v2-shadow-deep);
 }
 .list a {
   display: flex;

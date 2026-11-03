@@ -1,8 +1,8 @@
-task_id: share-cards
+task_id: weapon-ranking
 issued_by: user
-issued_at: 2026-11-02
-scope: Shareable link previews (OG images) and copy-link / save-image actions, in order parts > map landing/death distribution > compare > replay (whole-match link only; no timestamp links). User 2026-11-02 "응 그 순서로 ledger에 등록하고 진행해".
-authorization: User 2026-11-02 request covers implementation, tests, commit. Push and production deploy need a fresh approval.
+issued_at: 2026-11-03
+scope: User 2026-11-03 authorizes implementing (1) all-map weapon ranking and (2) light mode, per docs/plans/2026-11-03-light-mode-and-weapon-ranking.md, with advisor plan + post-implementation verification. Earlier scope: Shareable link previews (OG images) and copy-link / save-image actions, in order parts > map landing/death distribution > compare > replay (whole-match link only; no timestamp links). User 2026-11-02 "응 그 순서로 ledger에 등록하고 진행해".
+authorization: User 2026-11-03 covers implementation, tests, commit, and read-only prod DB/log checks. Deploy needs a fresh approval each time unless the user says so. Push and production deploy need a fresh approval.
 required_docs:
   - AGENTS.md
   - docs/design/P18_UI_UX_CONTRACT.md

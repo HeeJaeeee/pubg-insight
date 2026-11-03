@@ -57,6 +57,15 @@ Evidence chain: `attackId` links `LogPlayerAttack` (weapon use) with `LogPlayerT
 - `top10_rate_when_used`: `(usage matches with placement <= 10) / usage_match_count`; `null` when `usage_match_count == 0`. Descriptive sample statistic only.
 - Placement-oriented outputs must never be described as causal weapon effectiveness or population-wide performance.
 
+## Global weapon ranking (`GET /api/v1/weapons/ranking`, definition `1.0.0`)
+Same attack-chain evidence and per-player rules as the weapon metrics above, summed over every stored real-matchmaking match (`official`/`competitive`, solo/duo/squad incl. FPP, `ingestion_status = complete`, telemetry v2+), AI accounts (`ai.%`) excluded.
+
+- `uses`: distinct (match, player) pairs with weapon-use evidence for the weapon = per-player `usage_match_count` summed over players.
+- `class_share`: `uses / sum(uses of all weapons in the same class)`, computed in the web layer from the registry class (AR, SMG, SR, DMR, SG). Sums to 100% inside a class. It is a share of weapon-user records, not of players: one player-match using two weapons counts in both. The per-player `usage_rate` (always 100%) is not used here.
+- `kills`, `damage`, `attacks`: per-player rules above, summed. `kills_per_use = kills / uses`, `damage_per_use = damage / uses`.
+- `avg_placement`, `top10_rate`: over (match, player) uses that have a placement. Descriptive only, never causal.
+- Sample: matches this site collected (tracked players' matches), not all of PUBG. A weapon with fewer than 30 uses is hidden. Cache 6 h.
+
 ## Attachment metrics (metric definition `1.0.0`)
 Attachment analytics evaluate weapon+attachment state, not inventory presence.
 

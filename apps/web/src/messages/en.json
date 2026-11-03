@@ -1267,5 +1267,22 @@
   "사용한 경기": "Matches used",
   "경기당 킬": "Kills per match",
   "한 무기를 골라 모든 플레이어를 그 무기 기록만으로 비교합니다． 최근 경기 기준이며 모드와 무관합니다．": "Pick one weapon and compare every player using only that weapon''s records. Based on recent matches, regardless of mode.",
-  "두 명 이상의 주무기 기록이 모이면 여기에서 비교할 수 있습니다．": "Once two or more players have main-weapon records, you can compare them here."
+  "두 명 이상의 주무기 기록이 모이면 여기에서 비교할 수 있습니다．": "Once two or more players have main-weapon records, you can compare them here.",
+  "무기 랭킹": "Weapon Ranking",
+  "무기 분류": "Weapon class",
+  "사용 비중": "Usage share",
+  "사용 횟수": "Uses",
+  "사용당 킬": "Kills per use",
+  "사용당 딜량": "Damage per use",
+  "이 사이트가 수집한 {v0}경기 기준이며 맵과 무관합니다． 사용 횟수 {v1}회 미만 무기는 숨깁니다．": "Based on the {v0} matches this site collected, across all maps. Weapons with fewer than {v1} uses are hidden.",
+  "이 사이트가 수집한 경기 기준이며 맵과 무관합니다．": "Based on the matches this site collected, across all maps.",
+  "무기 랭킹을 불러오는 중…": "Loading weapon ranking…",
+  "무기 랭킹을 불러오지 못했습니다．": "Could not load the weapon ranking.",
+  "아직 집계된 무기가 없습니다．": "No weapons counted yet.",
+  "사용 비중은 같은 분류 안에서 각 무기를 사용한 기록의 비율입니다． 순위 관련 수치는 설명용이며 무기 성능의 인과를 뜻하지 않습니다．": "Usage share is each weapon's portion of use records within its class. Placement figures are descriptive and do not show that a weapon causes better results.",
+  "시스템 테마": "System theme",
+  "라이트 테마": "Light theme",
+  "다크 테마": "Dark theme",
+  "무기 통계를 처음 집계하는 중입니다． 몇 분 걸릴 수 있습니다．": "Weapon statistics are being compiled for the first time. This can take a few minutes.",
+  "무기 통계": "Weapon Stats"
 }

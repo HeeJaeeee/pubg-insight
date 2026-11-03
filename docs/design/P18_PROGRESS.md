@@ -143,6 +143,10 @@ P19-00 may inventory and freeze the accepted P18 source and P17 rollback anchor.
 
 Yellow link buttons (홈으로, 랭킹 보기 ...) were light-on-yellow because `.v2-root a` out-ranked single-class colors; the reset is now `:where(.v2-root) a`. Home preview slide 3 `맵 분석` (HomeMapDemo) added with the flicker reveal. Contract amended (2026-11-02). Deployed (web cf15e137) and live-checked on a 375px viewport; phone perf of ~2000 animated rects unchecked. vitest 654 pass.
 
+## 2026-11-03 light theme + weapon ranking
+
+Light theme tokens, `data-v2-dark` islands, header toggle and `/weapons` ranking page implemented (contract section 12a). Backend: `GET /api/v1/weapons/ranking` (background-computed, 6 h fresh, aggregate takes about 5 min on prod). Verification status is tracked in `.agent/workplan.json` (weapon-ranking, light-mode).
+
 ## Update rule
 
 This file must be updated at every durable P18 subtask boundary **before the checkpoint**. A step is not considered handoff-ready when this file, `.agent/workplan.json`, and `.agent/handoff.md` disagree.

@@ -134,7 +134,7 @@
   box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
 }
 .badges span[data-tone="signal"] {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   box-shadow: inset 0 0 0 1px var(--v2-signal);
 }
 .badges span[data-tone="danger"] {
@@ -249,7 +249,7 @@
   padding: var(--v2-s2) var(--v2-s3);
   font-size: 14px;
   color: var(--v2-ink);
-  background: rgb(224 72 60 / 14%);
+  background: var(--v2-tint-danger);
   box-shadow: inset 2px 0 0 var(--v2-danger);
 }
 .meter {

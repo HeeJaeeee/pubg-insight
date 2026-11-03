@@ -175,7 +175,7 @@
 .stat[data-size="lg"] .statValue { font-size: clamp(36px, 3.6vw, 56px); }
 .stat[data-size="md"] .statValue { font-size: clamp(26px, 2.4vw, 34px); }
 .stat[data-size="sm"] .statValue { font-size: 22px; }
-.stat[data-tone="signal"] .statValue { color: var(--v2-signal); }
+.stat[data-tone="signal"] .statValue { color: var(--v2-signal-text); }
 .stat[data-tone="win"] .statValue { color: var(--v2-win); }
 .stat[data-tone="muted"] .statValue { color: var(--v2-ink-2); }
 .statNote {
@@ -219,7 +219,7 @@
 }
 .button[data-variant="ghost"]:hover {
   --_bg: var(--v2-steel-2);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 28%);
+  box-shadow: inset 0 0 0 1px var(--v2-ring-soft);
 }
 .button[data-variant="quiet"]:hover {
   --_fg: var(--v2-signal);
@@ -251,7 +251,7 @@
   color: var(--v2-ink-3);
 }
 .input:hover {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 28%), inset 0 2px 6px rgb(0 0 0 / 55%);
+  box-shadow: inset 0 0 0 1px var(--v2-ring-soft), inset 0 2px 6px rgb(0 0 0 / 55%);
 }
 .input:focus-visible {
   box-shadow: inset 0 0 0 1px var(--v2-signal), inset 0 2px 6px rgb(0 0 0 / 55%), 0 0 0 3px rgb(242 194 48 / 22%);
@@ -302,7 +302,7 @@
   border-radius: 50%;
   background: var(--v2-ink-3);
 }
-.status[data-tone="live"] .statusDot { background: var(--v2-live); box-shadow: 0 0 0 3px rgb(88 196 124 / 18%); }
+.status[data-tone="live"] .statusDot { background: var(--v2-live); box-shadow: 0 0 0 3px var(--v2-tint-live); }
 .status[data-tone="zone"] .statusDot { background: var(--v2-zone); box-shadow: 0 0 0 3px rgb(74 140 255 / 20%); }
 .status[data-tone="warn"] .statusDot { background: var(--v2-win); }
 .status[data-tone="danger"] .statusDot { background: var(--v2-danger); }

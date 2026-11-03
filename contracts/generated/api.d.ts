@@ -538,6 +538,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/weapons/ranking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Weapon Ranking */
+        get: operations["weapon_ranking_api_v1_weapons_ranking_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/patch-notes": {
         parameters: {
             query?: never;
@@ -1847,6 +1864,42 @@ export interface components {
             /** Most Damage In Game */
             most_damage_in_game?: number | null;
         };
+        /** WeaponRankingItem */
+        WeaponRankingItem: {
+            /** Weapon Item Id */
+            weapon_item_id: string;
+            /** Uses */
+            uses: number;
+            /** Attacks */
+            attacks: number;
+            /** Kills */
+            kills: number;
+            /** Damage */
+            damage: number;
+            /** Average Placement */
+            average_placement?: number | null;
+            /** Top10 Rate */
+            top10_rate?: number | null;
+        };
+        /**
+         * WeaponRankingResponse
+         * @description Sample = matches this site collected (not all of PUBG); weapons under min_uses are hidden.
+         */
+        WeaponRankingResponse: {
+            /**
+             * Ready
+             * @default true
+             */
+            ready: boolean;
+            /** Computed At */
+            computed_at?: string | null;
+            /** Matches */
+            matches: number;
+            /** Min Uses */
+            min_uses: number;
+            /** Items */
+            items?: components["schemas"]["WeaponRankingItem"][];
+        };
         /** ZoneSample */
         ZoneSample: {
             /** T */
@@ -3133,6 +3186,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    weapon_ranking_api_v1_weapons_ranking_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeaponRankingResponse"];
                 };
             };
         };

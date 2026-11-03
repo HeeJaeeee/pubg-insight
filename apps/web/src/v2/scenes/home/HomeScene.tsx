@@ -157,11 +157,11 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
             return (
               <li key={key}>
                 {slug ? (
-                  <Link href={mapPath(slug)} className={styles.mapTile} aria-label={t("{v0} 지도 보기", { v0: t(map.nameKo) })}>
+                  <Link href={mapPath(slug)} className={styles.mapTile} data-v2-dark="" aria-label={t("{v0} 지도 보기", { v0: t(map.nameKo) })}>
                     {tile}
                   </Link>
                 ) : (
-                  <div className={styles.mapTile}>{tile}</div>
+                  <div className={styles.mapTile} data-v2-dark="">{tile}</div>
                 )}
               </li>
             );

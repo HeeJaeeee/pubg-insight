@@ -147,7 +147,7 @@
   white-space: nowrap;
 }
 .cardName:hover {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .cardNote {
   font-size: 13px;
@@ -211,7 +211,7 @@
   box-shadow: inset 2px 0 0 var(--v2-signal), inset 0 -1px 0 var(--v2-edge);
 }
 .table td[data-best] .value {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .value {
   display: block;

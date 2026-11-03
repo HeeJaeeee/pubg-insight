@@ -192,6 +192,17 @@ After **every durable P18 step**:
 
 Any new visual decision that changes this contract must be written here **before** implementation and justified by evidence. Silent drift is not allowed.
 
+## 12a. Light theme (amendment 2026-11-03)
+
+The v2 surface has a second, independently tuned theme; dark remains the brand default and the design reference.
+
+- Selection: `<html data-v2-theme="light|dark">`, set before first paint from `localStorage["v2-theme"]` (`system` follows `prefers-color-scheme`). Header toggle cycles system, light, dark. `theme-color` meta follows.
+- Tokens: the dark palette lives on `.v2-root, .v2-root [data-v2-dark]`; the light set overrides `html[data-v2-theme="light"] .v2-root`. Components use tokens only (no new literal colours outside art and scrims).
+- Yellow is a fill with dark ink in both themes. As text it uses `--v2-signal-text` (light: `#7a5800`, at least 4.5:1 on every light surface).
+- Weapon stages, map tiles, hero art and OG/share cards stay dark in both themes: those surfaces carry `data-v2-dark` so text inside keeps dark-theme tokens.
+- Canvas/SVG drawn over map art (replay, density) is not themed; only the chrome around it flips.
+- Acceptance: every v2 route screenshotted in both themes at 1400 and 375 px, text contrast at least 4.5:1, no unthemed dark island or light-on-light text.
+
 ## 12. Scope boundary
 
 P18 is frontend/product-experience corrective work.

@@ -110,7 +110,7 @@
   opacity: 0.6;
 }
 .sortButton[data-active] .sortMark {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   opacity: 1;
 }
 /* recent-match row: map scene fades from opaque (left edge) to clear at the end-time column edge */
@@ -153,11 +153,12 @@
   margin: 0 var(--v2-s4, 16px) 0 0;
   vertical-align: middle;
   border: 1.5px solid var(--v2-ink-3);
-  border-radius: 3px;
+  border-radius: var(--v2-radius-1);
   background: transparent center / 14px no-repeat;
   cursor: pointer;
 }
 .compareCheck:checked {
+  color: var(--v2-signal-ink);
   border-color: var(--v2-signal);
   background-color: var(--v2-signal);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -219,7 +220,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   font-weight: 600;
 }
 .switch {

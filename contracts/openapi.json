@@ -2166,6 +2166,27 @@
         }
       }
     },
+    "/api/v1/weapons/ranking": {
+      "get": {
+        "tags": [
+          "weapons"
+        ],
+        "summary": "Weapon Ranking",
+        "operationId": "weapon_ranking_api_v1_weapons_ranking_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeaponRankingResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/patch-notes": {
       "get": {
         "tags": [
@@ -6359,6 +6380,109 @@
           "weapon_item_id"
         ],
         "title": "WeaponMasterySummary"
+      },
+      "WeaponRankingItem": {
+        "properties": {
+          "weapon_item_id": {
+            "type": "string",
+            "title": "Weapon Item Id"
+          },
+          "uses": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Uses"
+          },
+          "attacks": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Attacks"
+          },
+          "kills": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Kills"
+          },
+          "damage": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Damage"
+          },
+          "average_placement": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Placement"
+          },
+          "top10_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top10 Rate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "weapon_item_id",
+          "uses",
+          "attacks",
+          "kills",
+          "damage"
+        ],
+        "title": "WeaponRankingItem"
+      },
+      "WeaponRankingResponse": {
+        "properties": {
+          "ready": {
+            "type": "boolean",
+            "title": "Ready",
+            "default": true
+          },
+          "computed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Computed At"
+          },
+          "matches": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Matches"
+          },
+          "min_uses": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Min Uses"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WeaponRankingItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "matches",
+          "min_uses"
+        ],
+        "title": "WeaponRankingResponse",
+        "description": "Sample = matches this site collected (not all of PUBG); weapons under min_uses are hidden."
       },
       "ZoneSample": {
         "properties": {

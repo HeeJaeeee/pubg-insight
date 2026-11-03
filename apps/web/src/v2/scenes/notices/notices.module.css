@@ -26,7 +26,7 @@
 }
 .sub a,
 .note a {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -139,7 +139,7 @@
 .stripTag {
   font-size: 12px;
   font-weight: 800;
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   white-space: nowrap;
 }
 .stripLink {
@@ -274,6 +274,6 @@
   color: var(--v2-ink-2);
 }
 .state[data-published] {
-  background: rgb(88 196 124 / 18%);
+  background: var(--v2-tint-live);
   color: var(--v2-live);
 }

@@ -56,3 +56,5 @@ DEPLOYED web ac0e5a0d, smoke 7x200. Cause: .v2-reveal > * has margin:-3px, so th
 # feedback-2026-11-03 released - web 527eee9c live (rollback d79d5501), smoke 7x200. 7 fixes + plan docs/plans/2026-11-03-light-mode-and-weapon-ranking.md. iOS white strip fix (theme-color + dark html/body) needs the user's phone check.
 
 # match-picker marquee released - web edd21f93 live (rollback 527eee9c), smoke 7x200. Hover slide not visually checked.
+
+# weapon-ranking + light-mode implemented 2026-11-03 - committed, NOT deployed. Needs BOTH web and api release. See .agent/evidence/2026-11-03-weapon-ranking-light-mode.md. After api deploy the first /weapons view shows a ~5 min 'compiling' state.

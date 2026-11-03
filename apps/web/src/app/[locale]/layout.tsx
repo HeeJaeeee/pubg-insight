@@ -11,6 +11,7 @@ import { MotionProvider } from "@/motion";
 import { UIProvider } from "@/ui/providers";
 import { resolvePersistedThemeMode } from "@/ui/server-theme";
 import { THEME_INIT_SCRIPT } from "@/ui/theme";
+import { THEME_INIT_SCRIPT_V2 } from "@/v2/foundation/theme";
 import { locales } from "@/i18n";
 import { SITE_ORIGIN } from "@/seo";
 
@@ -22,7 +23,8 @@ export const metadata: Metadata = {
   openGraph: { siteName: "PUBG Insight", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#0b0e10", colorScheme: "dark" };
+// theme-color is rewritten before paint by THEME_INIT_SCRIPT_V2 (light/dark/system); colorScheme stays unset so both are allowed
+export const viewport: Viewport = { themeColor: "#0b0e10" };
 
 export default async function RootLayout({
   children,
@@ -44,6 +46,7 @@ export default async function RootLayout({
           id="pubg-insight-theme-init"
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
         />
+        <script id="pubg-insight-v2-theme-init" dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT_V2 }} />
       </head>
       <body>
         <a href="#main-content" className="skipLink">

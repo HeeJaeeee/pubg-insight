@@ -23,7 +23,7 @@
 .title span {
   margin-left: var(--v2-s3);
   font-size: 0.45em;
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .controls {
   display: flex;
@@ -89,7 +89,7 @@
   font-family: var(--v2-font-display);
   font-size: 14px;
   font-weight: 700;
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .podiumName {
   grid-area: name;
@@ -100,7 +100,7 @@
   white-space: nowrap;
 }
 .podiumName:hover {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .podiumRp {
   grid-area: rp;
@@ -166,7 +166,7 @@
   font-weight: 700;
 }
 .rankCell[data-top] {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .player {
   display: inline-flex;
@@ -183,7 +183,7 @@
   color: var(--v2-ink-3);
 }
 .player:hover {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .noInsignia {
   display: inline-block;

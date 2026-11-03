@@ -9,7 +9,7 @@
   column-gap: var(--v2-s6);
   min-height: 64px;
   padding: 0 var(--v2-gutter);
-  background: linear-gradient(180deg, rgb(6 8 9 / 92%), rgb(6 8 9 / 72%));
+  background: linear-gradient(180deg, var(--v2-header-a), var(--v2-header-b));
   backdrop-filter: blur(12px);
   box-shadow: inset 0 -1px 0 var(--v2-edge);
 }
@@ -218,5 +218,28 @@
   .utility a {
     padding: 0 var(--v2-s2);
     font-size: 13px;
+    white-space: nowrap;
   }
+  .themeToggle {
+    width: 36px;
+  }
+  .nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+.themeToggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--v2-ink-2);
+  cursor: pointer;
+}
+.themeToggle:hover {
+  color: var(--v2-ink);
 }

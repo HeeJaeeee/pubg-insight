@@ -52,7 +52,7 @@
   color: var(--v2-danger);
 }
 .row[data-direction="new"] .badge {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .items {
   font-weight: 700;
@@ -69,7 +69,7 @@
 .source {
   justify-self: start;
   font-size: 13px;
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -171,7 +171,7 @@
   color: var(--v2-danger);
 }
 .arrows [data-direction="new"] {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .weaponName {
   display: flex;
@@ -207,7 +207,7 @@
   color: var(--v2-danger);
 }
 .lines li[data-direction="new"] .mark {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .mark {
   font-size: 11px;

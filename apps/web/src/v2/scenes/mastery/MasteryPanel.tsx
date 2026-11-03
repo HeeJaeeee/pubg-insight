@@ -63,7 +63,7 @@ export function MasteryPanel({ mastery }: { mastery: PlayerMastery | null | unde
   return (
     <div className={styles.panel}>
       <section className={styles.survival} aria-labelledby="v2-mastery-survival">
-        <div className={styles.plate} data-has-plate={Boolean(plate) || undefined}>
+        <div className={styles.plate} data-v2-dark="" data-has-plate={Boolean(plate) || undefined}>
           {plate ? <img src={plate.src} alt="" /> : null}
           <div className={styles.plateText}>
             <span id="v2-mastery-survival" className={styles.kicker}>

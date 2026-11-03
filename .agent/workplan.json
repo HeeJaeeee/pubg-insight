@@ -1454,6 +1454,80 @@
           "evidence": "docs/plans/2026-11-03-light-mode-and-weapon-ranking.md"
         }
       ]
+    },
+    {
+      "id": "weapon-ranking",
+      "title": "All-map weapon ranking page (AR/SMG/SR/DMR/SG)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "wr-data-check",
+          "title": "Read-only prod data checks (weapon_use_evidence coverage, size, EXPLAIN)",
+          "status": "done",
+          "evidence": "prod read-only: weapon_use_evidence 11.95M rows, 2596 matches, 111,833 players (all participants, 96% of matches have >=20 players); aggregate 4m57s on prod -> background compute + cache"
+        },
+        {
+          "id": "wr-def",
+          "title": "Metric definitions in DATA_DEFINITIONS.md",
+          "status": "done",
+          "evidence": "docs/DATA_DEFINITIONS.md \"Global weapon ranking\""
+        },
+        {
+          "id": "wr-backend",
+          "title": "Backend aggregate endpoint + contract + tests + regenerated api.d.ts",
+          "status": "done",
+          "evidence": "weapon_ranking.py + weapon_routes.py + contract + regenerated openapi/api.d.ts; pytest test_weapon_ranking 3 pass (throwaway PG); full suite 384 pass, 3 pre-existing failures"
+        },
+        {
+          "id": "wr-web",
+          "title": "Web /weapons page, class tabs, ko/en",
+          "status": "done",
+          "evidence": "/weapons page, class tabs, nav link, ko/en; vitest 664 pass"
+        },
+        {
+          "id": "wr-verify",
+          "title": "Verify on real data + screenshots",
+          "status": "done",
+          "evidence": "real prod aggregate rendered in local dev server (AR top: AUG, Beryl, M416); shares sum test; contrast check 0 failures"
+        }
+      ]
+    },
+    {
+      "id": "light-mode",
+      "title": "Light theme for all v2 routes (system default + toggle)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "lm-contract",
+          "title": "P18 contract light-theme section + progress sync",
+          "status": "done",
+          "evidence": "P18 contract 12a + progress"
+        },
+        {
+          "id": "lm-size",
+          "title": "Size colour literals / signal-text sites",
+          "status": "done",
+          "evidence": "86 colour literals audited, 40 signal text sites moved to --v2-signal-text"
+        },
+        {
+          "id": "lm-tokens",
+          "title": "Light token set + signal-text + html/viewport per theme",
+          "status": "done",
+          "evidence": "tokens.css light set, data-v2-dark islands, theme.ts init script"
+        },
+        {
+          "id": "lm-toggle",
+          "title": "Theme toggle in v2 header",
+          "status": "done",
+          "evidence": "ThemeToggle in SiteHeader (system/light/dark, localStorage)"
+        },
+        {
+          "id": "lm-verify",
+          "title": "Both-theme screenshots 1400/375 on all routes + contrast",
+          "status": "done",
+          "evidence": "local dev render light: lab home/player/compare/leaderboard/match + real home/login/leaderboards/patch-notes/compare/notices/weapons; programmatic contrast 0 failures; mobile 375 header fixed. Not done: dark-mode regression screenshots, account/admin routes, real device"
+        }
+      ]
     }
   ]
 }

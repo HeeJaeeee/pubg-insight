@@ -41,7 +41,7 @@
   font-weight: 700;
   line-height: 0.9;
   text-transform: uppercase;
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   text-shadow: 0 0 40px rgb(242 194 48 / 25%);
 }
 .insigniaText small {
@@ -87,7 +87,7 @@
   font-weight: 700;
 }
 .sync[data-tone="loading"] .syncHead {
-  color: var(--v2-signal-hot);
+  color: var(--v2-signal-text);
 }
 .sync[data-tone="done"] .syncHead {
   color: var(--v2-live);
@@ -145,7 +145,7 @@
   font-size: 26px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .rankBest {
   font-size: 14px;
@@ -274,7 +274,7 @@
   color: var(--v2-ink-3);
 }
 .mode[aria-pressed="true"] .modeSource {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
 }
 .modeRounds {
   grid-area: rounds;

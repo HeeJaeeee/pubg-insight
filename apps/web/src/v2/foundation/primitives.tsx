@@ -33,7 +33,7 @@ export interface StageProps extends HTMLAttributes<HTMLDivElement> {
 /** Lit inspection stage: spotlight, cone, floor, reflection pool, vignette (ART_DIRECTION §5). */
 export function Stage({ floor = true, scanlines = false, vignette = true, spotlight = true, sweepRef, className, children, ...rest }: StageProps) {
   return (
-    <div className={cx(styles.stage, className)} data-v2-stage="" data-spot={spotlight ? undefined : "off"} {...rest}>
+    <div className={cx(styles.stage, className)} data-v2-stage="" data-v2-dark="" data-spot={spotlight ? undefined : "off"} {...rest}>
       {floor ? <div className={styles.floor} aria-hidden="true" /> : null}
       <div className={styles.pool} aria-hidden="true" />
       <div className={styles.stageContent}>{children}</div>

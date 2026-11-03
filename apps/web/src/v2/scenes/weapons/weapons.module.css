@@ -1,0 +1,39 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.tabs button {
+  min-height: 44px;
+  padding: 0 var(--v2-s5);
+  border: 0;
+  background: var(--v2-steel-2);
+  color: var(--v2-ink-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tabs button:hover {
+  background: var(--v2-steel-3);
+}
+.tabs button[aria-pressed="true"] {
+  background: var(--v2-signal);
+  color: var(--v2-signal-ink);
+}
+.share {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v2-s3);
+  font-variant-numeric: tabular-nums;
+}
+.bar {
+  display: inline-block;
+  width: 72px;
+  height: 6px;
+  background: var(--v2-steel-3);
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--v2-signal);
+}

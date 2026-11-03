@@ -26,9 +26,9 @@
   gap: var(--v2-s4);
   width: min(460px, 100%);
   padding: var(--v2-s8) var(--v2-s8) var(--v2-s6);
-  background: linear-gradient(180deg, rgb(25 30 35 / 92%), rgb(12 15 17 / 94%));
+  background: linear-gradient(180deg, var(--v2-glass-a), var(--v2-glass-b));
   backdrop-filter: blur(10px);
-  box-shadow: inset 0 0 0 1px var(--v2-edge-strong), 0 40px 80px -30px rgb(0 0 0 / 80%);
+  box-shadow: inset 0 0 0 1px var(--v2-edge-strong), 0 40px 80px -30px var(--v2-shadow-deep);
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
 }
 .panel[data-wide] {
@@ -92,7 +92,7 @@
   box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
 }
 .input:hover {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 28%);
+  box-shadow: inset 0 0 0 1px var(--v2-ring-soft);
 }
 .input:focus-visible {
   outline: none;
@@ -160,7 +160,7 @@
   text-underline-offset: 3px;
 }
 .checkText b {
-  color: var(--v2-signal);
+  color: var(--v2-signal-text);
   font-weight: 700;
 }
 
@@ -173,7 +173,7 @@
   box-shadow: inset 2px 0 0 var(--v2-zone);
 }
 .notice[data-tone="error"] {
-  background: rgb(224 72 60 / 14%);
+  background: var(--v2-tint-danger);
   box-shadow: inset 2px 0 0 var(--v2-danger);
 }
 .notice[data-tone="success"] {
