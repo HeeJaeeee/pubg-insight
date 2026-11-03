@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-03T06:03:36.651672+00:00",
+  "created_at": "2026-11-03T06:09:48.048286+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "released web 8bcd6c5d",
+  "summary": "web 3d0d7bb2, api mem 1024m",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "f3d1c5c21345e1ba180eaeff84f50b2c6884266e40be9c9696df594e6b74ac57",
@@ -15,7 +15,7 @@
     ".gitignore": "0f5be4e6f14dc4c365efc8ab477dc7d4a07bc645099bcc81a8aceb39367706f3",
     ".node-version": "72b1a596c169544b37b413d0889fc8a495ba427c8f463c4e0d2bda97cf230318",
     ".python-version": "bb43f1441e57d9e313426a0cfcc2eac2a3d42b6dcf0e3b9c01add36258c4cb3a",
-    "AGENTS.md": "7c6dbdc28acd71c3b318eacc1d79b67b1a33396e36f2c91a59b847c1fb862bd2",
+    "AGENTS.md": "0ac0b503417680eba0a31e12ffd4bc4d3019c408e5fa8c5976aee6fdf5a90f75",
     "PUBG_Insight_EXECUTION_PROTOCOL_v1.0.md": "030fe918f438fedc5f688350250ec8501ac8d431b358729cb8dee1a67c848ac1",
     "README.md": "814636f6df95bc61eb45f296d6ec02d2c25401f4fe580057db2c186241b98f4a",
     "apps/web/.storybook/main.ts": "5b8209f79973a3d5d6cd4946add1e547e5147566db2145f69f20c4a1461b6b85",
@@ -11157,8 +11157,8 @@
     "apps/web/src/i18n/routing.ts": "bc2e96b78061c8966b2a5e2a8077891c025691ad823ce6ce59c133d3e434c8cc",
     "apps/web/src/i18n/useTranslations.ts": "6506b2c33140ad48a17f8314f9c526e01eccf287ff32c4ddc497b6050e28f7eb",
     "apps/web/src/legal/versions.ts": "b66c0dea25cbdac465d2d320d1ed31cb8c1e09c054bc025d8ed6653d93d5be60",
-    "apps/web/src/messages/en.json": "172f9385818afab00234b4f5e9f9d8d060a550b24d63d6a17c465bf0a6216d5e",
-    "apps/web/src/messages/ko.json": "6b7c40e0e2905fcccb9518d6f19f4952d30a9ccc826b2f4005d1c35c08b29c4e",
+    "apps/web/src/messages/en.json": "73cf624aaed7aa2ebcd0af1df684bbaaaf95b26ed7e13bb2b8b4b068df82051f",
+    "apps/web/src/messages/ko.json": "772df0f529ce59761945ffb246a9ee92ea2f751e7d03c2192db16f0de2166fb2",
     "apps/web/src/motion/config.tsx": "af47156deed7de4363fb6e5e90c1e5fc66d57b7c9b8a335d4ab544993d43bbad",
     "apps/web/src/motion/expansion.tsx": "21446ff124db0b6313308f8a2fc3bcf6897c5f09c07374b3f411dbfb0d758ec7",
     "apps/web/src/motion/imageContinuity.tsx": "8071f8064f8ff413132545546fabf67f93a170e9cda5b888dac2c0c57e9725de",
@@ -11376,7 +11376,7 @@
     "apps/web/src/v2/scenes/system/BusyScreen.tsx": "1e595245d87ebb52d59772f86d4f8e564a81fcc78b2abf0bd57f591366288700",
     "apps/web/src/v2/scenes/system/SystemScreen.tsx": "38eb894ba78c75563946fceefce458f5ccbdc5dede6a8768b31ddbbef9e35339",
     "apps/web/src/v2/scenes/system/system.module.css": "2253bcd466797144c1392970d48891a5e101053812427f97125a1f3245a2c700",
-    "apps/web/src/v2/scenes/weapons/WeaponsScene.tsx": "c74f1e04fc6937ff1c3a912cd2e96008a8b06693be824f333e69dd1ddcffdb4e",
+    "apps/web/src/v2/scenes/weapons/WeaponsScene.tsx": "fcbbc1697aabeef250391a09cacb60fbaf700c0d964d4c073b8d304a5a225c01",
     "apps/web/src/v2/scenes/weapons/weapons.module.css": "db6fd889af38574342c4c003ac0106a4ab67246df243c300164e8ad25ca5dc7c",
     "apps/web/src/v2/shell/AccountLinks.tsx": "4935745dcb4a5831cadbc2e5d9edec8380af62b67a5459d770cf805744e4d767",
     "apps/web/src/v2/shell/CompareLauncher.tsx": "97af0d9404fcb5f6d8331b13e220daa116a4a5891d6987ac10df44d74256c657",
@@ -11772,7 +11772,7 @@
     "docs/adr/0001-typescript-5-9-fallback.md": "e0c0de82e7593ef22e791e7ea630c05eeab5e04e7e2e93e6699d2fc8d54c90d1",
     "docs/adr/0002-season-ranked-lifetime-contract.md": "35c0c9b0ab126b0b46edee9a2b449aa97bf6d0df9bd3b49c0e417f1581ca1ad1",
     "docs/adr/0003-frontend-v2-armory-track.md": "93c4544238f2b6c310413f8a5c8753ab96d83aa669671803b511c1d1a85ea58c",
-    "docs/adr/0004-ai-tell-polish.md": "e3176ed749a68a30e62256ce8aeae6249a80711832b801319378951c6d32d39f",
+    "docs/adr/0004-ai-tell-polish.md": "afc75c6429b81a3a4ec682498a3ba3ff665af4a633ee193fd255c41d510ac03a",
     "docs/adr/0005-patch-notes-ingest.md": "8297420ad09ece08fa033716ce8d9b2ce1125701b8ed92b0e67b1a354eb4175f",
     "docs/design/ANTI_GENERIC_RULES.md": "277b8647837a3c48687489f70ebc943d6840a27bb99377ae7c22b98b6f54f45a",
     "docs/design/MOTION_SYSTEM.md": "41d523dc4e9770481031ae04174f6c24df3ba3651d68d8bf38304b0cc876cf0a",
@@ -11875,7 +11875,7 @@
     "infra/backup/README.md": "238384fb5ff4b7effd50a15531d8d2f20064c5828b2f325a7093b50ee8a14652",
     "infra/compose.local.yaml": "c761f9e7c5de39b1b746db09f0c8abcb97af9e60aa5a2cc83930df334ab71e00",
     "infra/compose.parity.yaml": "e018cdb341755ad2d34ffc1ed83b056c4e202f25143d2a935b1d65747e5907f3",
-    "infra/compose.production.yaml": "ece7750a4bd2bf5ebd41f288b5e56d603794ec413687dcde23b1647c30f0f74a",
+    "infra/compose.production.yaml": "bcf0cfda11b5ad21e1ccb4aeeeb32df192619cbb134dac9f1c49900fd5054be2",
     "infra/compose.yaml": "2691b62760dfd27a69b15e782847048c20461a3651a4a937d354f43730e4f140",
     "infra/release/backend-release.sh": "17702e07653857cfb81d4760187a5b07c896344ae70398cebad87ce5747f9147",
     "infra/release/smoke.txt": "31e75d0d9fc77f70a2865fa090d961f531bb83deccad57e40c5e77db76bfe900",
@@ -11938,5 +11938,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "b67cd88c77930563010f8eb2276b8bb30eb7a4dac9c9b388bc1a9533793010eb"
+  "manifest_digest": "31660dd42ac2219eebdc28357bbf0df7c399398ee3d13eedcaf2614523f8d151"
 }

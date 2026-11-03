@@ -68,3 +68,5 @@ DEPLOYED web ac0e5a0d, smoke 7x200. Cause: .v2-reveal > * has margin:-3px, so th
 # web 3cc62ce5 live (rollback 68941c18), smoke 7x200. Light-mode feedback fixes.
 
 # web 8bcd6c5d live (rollback 3cc62ce5), smoke 7x200: leaderboard-style /weapons, vivid light bars. NOTE: api container (384m limit) was OOM-killed 3x at 05:58Z and 2x earlier today 04:30Z (pre-existing, heavy player weapon analytics requests); consider raising api mem_limit.
+
+# web 3d0d7bb2 live (rollback 8bcd6c5d); api mem_limit 384m -> 1024m applied on host (compose backup infra/compose.production.yaml.before-api-mem-*), api image unchanged 68941c18. Root cause of the OOMs not found (player weapon analytics loads full match events in memory); watch dmesg for oom-kill.
