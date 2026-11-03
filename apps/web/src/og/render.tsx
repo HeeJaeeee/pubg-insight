@@ -161,7 +161,10 @@ export function Frame({ title, subtitle, media, children }: { title: string; sub
         <div style={{ display: "flex", flex: 1, minHeight: 0, marginTop: 28 }}>{children}</div>
         <div style={{ display: "flex", alignItems: "center", marginTop: 24 }}>
           <img src={BRAND_MARK} width={34} height={34} alt="" />
-          <div style={{ display: "flex", marginLeft: 12, fontSize: 24, fontWeight: 700 }}>PUBG Insight</div>
+          <div style={{ display: "flex", marginLeft: 12, fontSize: 24 }}>
+            <span style={{ fontWeight: 500, color: C.ink2 }}>PUBG</span>
+            <span style={{ fontWeight: 700, marginLeft: 8 }}>Insight</span>
+          </div>
           <div style={{ display: "flex", marginLeft: "auto", fontSize: 22, fontWeight: 500, color: C.ink3 }}>pubginsight.com</div>
         </div>
       </div>

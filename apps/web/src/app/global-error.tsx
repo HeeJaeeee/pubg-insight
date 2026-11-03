@@ -20,7 +20,9 @@ export default function GlobalError({ error, retry }: { error: Error & { digest?
       <body style={{ margin: 0, minHeight: "100dvh", display: "grid", placeItems: "center", background: "rgb(10 12 13)", color: "rgb(236 234 228)", fontFamily: "system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" }}>
         <title>{t('오류 · PUBG Insight')}</title>
         <main style={{ maxWidth: 520, padding: 24, display: "grid", gap: 16 }}>
-          <p style={{ margin: 0, fontSize: 13, letterSpacing: "0.12em", color: "rgb(242 194 48)" }}>PUBG INSIGHT</p>
+          <p style={{ margin: 0, fontSize: 13, letterSpacing: "0.12em" }}>
+            <span style={{ fontWeight: 500, color: "rgb(167 169 164)" }}>PUBG</span> <span style={{ fontWeight: 700 }}>INSIGHT</span>
+          </p>
           <h1 style={{ margin: 0, fontSize: 32, lineHeight: 1.2 }}>{t('서비스를 표시하지 못했습니다')}</h1>
           <p style={{ margin: 0, lineHeight: 1.7, color: "rgb(167 169 164)" }}>
             {t("일시적인 문제일 수 있습니다. 다시 시도해도 계속되면 잠시 후 이용해 주세요.")}{error.digest ? t(" (오류 코드 {v0})", { v0: error.digest }) : ""}

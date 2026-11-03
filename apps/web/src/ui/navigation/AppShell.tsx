@@ -42,7 +42,9 @@ export function AppShell({
     <div className={styles.shell} data-p18-role="shared-shell">
       <header className={styles.topbar}>
         <Link href="/" className={styles.brand} aria-label="PUBG Insight">
-          <span className={styles.brandName}>PUBG Insight</span>
+          <span className={styles.brandName}>
+            <span className={styles.brandThin}>PUBG</span> Insight
+          </span>
         </Link>
         {search ? <div className={styles.search}>{search}</div> : null}
         <div className={styles.utility}>{utility}</div>
