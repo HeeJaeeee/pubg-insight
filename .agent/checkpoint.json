@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-03T15:26:00.830998+00:00",
+  "created_at": "2026-11-03T15:33:55.081194+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "released web a649bcd2",
+  "summary": "released web uppercase logo",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "f3d1c5c21345e1ba180eaeff84f50b2c6884266e40be9c9696df594e6b74ac57",
@@ -11176,7 +11176,7 @@
     "apps/web/src/og/cards/match.tsx": "230abf6462980d15847326359fd95f36412c024f58816224bcf86e4de93ce9cb",
     "apps/web/src/og/cards/parts.tsx": "599d1e52d1860f09cbfebfcd8b3dc4a5b5e263ce28c67b447b9e8781109ed8f2",
     "apps/web/src/og/metadata.ts": "991713ce4347fe45999efbc0e152b8fc6e32cad70a0f9899a4ac83f432185bd4",
-    "apps/web/src/og/render.tsx": "2414b1bc187f3cff6891fdd90e62c3cf1bdf4e12d0fd11da68e374a666aaa6be",
+    "apps/web/src/og/render.tsx": "cd04c4603b34bd59dc6907203813d9474c76b739dc3ab7ec053f426f302568c3",
     "apps/web/src/og/shared.ts": "d80c6137edd3e9aec4f8a3a548a453316104d04da769768b37987eb24fd15eb5",
     "apps/web/src/proxy.ts": "ad3c16ad69d7b0e41540c992664db5d157f6cfb4c838d1b9fb7f6211e84daaa0",
     "apps/web/src/seo.ts": "0a1a9e90df08732fbe76a979b02a84cef9be5d7b42a23153eb64f1ef7dfbc4fa",
@@ -11209,7 +11209,7 @@
     "apps/web/src/ui/compositions/weaponRegistry.ts": "e007040431c5d9f1c7e545f5a2bce1de681ace8be532e6533596cb1eda41a434",
     "apps/web/src/ui/global.css": "0d20f059dff18a921970029c5e80906b354b98e1567527692b2abfce920b724e",
     "apps/web/src/ui/index.ts": "0bde89d85a5428284c16e989c6d6f89c9c8c877c934f373f4f7154bd6c03e4d3",
-    "apps/web/src/ui/navigation/AppShell.tsx": "d581eb5ef441d69ee92689de19ab2e2ff62caef8097ecc3588ae0c4f59b54873",
+    "apps/web/src/ui/navigation/AppShell.tsx": "65ac38ec3ea011776b4a672d53fb4214ba64ee8d5fc28e8a4a1b003307a9129b",
     "apps/web/src/ui/navigation/SecondaryShell.tsx": "b1a8a669dd307a27efab673ebc24cf2230f285196fe8842a942977bbadc6644c",
     "apps/web/src/ui/navigation/index.ts": "249942f77a58939c9d3add4a06d7776c0675a14ed365c8329ab2d54232a17d34",
     "apps/web/src/ui/navigation/navigation.module.css": "159578d568308951092a52234fe210f352c659fc87ca3fcfda65492f5c3357b1",
@@ -11290,7 +11290,7 @@
     "apps/web/src/v2/foundation/fonts.ts": "0aaebb6939167bcd92036b68f7b6fc9440a19197af72151cef1fa5dfd9e02d5d",
     "apps/web/src/v2/foundation/pretendard.css": "9ebadea84644a13919dcf95f43865e2f0bf345f5305c563847ce6c3c1f971186",
     "apps/web/src/v2/foundation/primitives.module.css": "35b8dd35f2e959fdfff0c511c206b7d823593f0a9eb55ad81a5324e39fd1cb24",
-    "apps/web/src/v2/foundation/primitives.tsx": "e9a05bf25a4c58417182cd992d67fe0934c29903a6b8f033133eaadbe9f0d484",
+    "apps/web/src/v2/foundation/primitives.tsx": "5d707904653c684a9e0ae845288d99a4f44e5af9b40a6b8bea5ad2d48160f67d",
     "apps/web/src/v2/foundation/theme.ts": "b5dd2417326eed55ca812d2eac504844365d988d09e9dc8c61c5dd32a62fa818",
     "apps/web/src/v2/foundation/tokens.css": "2eec7b04daaa48b3678fbaa0db63f335c5e97449c42e976873ae131260270e09",
     "apps/web/src/v2/lab/combatFixtures.ts": "8477d7192d21712f988cb7f93f9a9baf11767f45b339693eee12283c09399146",
@@ -11938,5 +11938,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "2effca000da31cbdc99f60a8db30b55f8d79cee0a3f70bfb4f3947ad327ebb32"
+  "manifest_digest": "0e3c1dc70aa912814ee335d99c60c81fbe0ab996a3611a9460d12e295576db7f"
 }
