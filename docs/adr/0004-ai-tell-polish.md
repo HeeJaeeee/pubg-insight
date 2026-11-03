@@ -25,3 +25,9 @@ Chamfered corners (§signature shape), the two-line hero, the huge-number/small-
 
 ## Flagged for a product decision
 The `/compare` page highlights "the best value" per row, which frames the comparison as winner-picking and sits uneasily with the deferred cross-player-comparison contract and DEN-08. Not changed here.
+
+## Recurring tells (rule, 2026-11-03)
+These keep coming back; check every new screen against them before shipping.
+- A small bordered or filled box (tag, pill, badge, chip) that only restates the page title or a filter that is already visible (found: "전 맵 합산" next to the weapon tabs, which already sit under a title and a sample note). A small box is allowed only when it carries data or an action the surrounding text does not. State the fact once, in plain text.
+- Helper sentences under a title that explain what the control below does ("한 무기를 골라 ...", "... 그대로 정리했습니다").
+- Metrics that are always 100% or otherwise constant.

@@ -55,7 +55,6 @@ export function WeaponsScene({ ranking }: { ranking: WeaponRanking | null | unde
                 </button>
               ))}
             </div>
-            <span className={lb.boardTag}>{t("전 맵 합산")}</span>
           </div>
           {podium.length > 0 ? (
             <ol className={lb.podium} data-v2-enter aria-label={t("상위 3개 무기")}>

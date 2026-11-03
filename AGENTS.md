@@ -55,6 +55,7 @@ If the active handoff is `PARTIAL` and its current ledger step / `NEXT EXACT STE
 - Product REST types originate from FastAPI/Pydantic OpenAPI generation, not hand-written duplicate frontend interfaces.
 - PostgreSQL ownership remains split: Better Auth owns `auth`; FastAPI/Alembic owns `app`.
 - Local Fast, Local Parity, and OCI Production run the same application code and PostgreSQL/Redis majors.
+- Do not add decorative small boxes (tags, pills, badges) that only restate a title or visible filter, or helper sentences that explain a control. See `docs/adr/0004-ai-tell-polish.md` "Recurring tells".
 - Fresh verification evidence is mandatory before any completion claim.
 
 ## Standard command entrypoint
