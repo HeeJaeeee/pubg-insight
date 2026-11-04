@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "api-health-states",
-  "current_step_id": "ahs-release",
+  "current_step_id": "ahs-perceptual",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1552,6 +1552,16 @@
           "title": "404-empty leaderboard cached 5 min",
           "status": "done",
           "evidence": "pytest test_product_service LeaderboardMissing"
+        },
+        {
+          "id": "ahs-perceptual",
+          "title": "Screenshots (empty leaderboard, no-active-mode identity, busy upstream) in both themes, 1400/375",
+          "status": "pending"
+        },
+        {
+          "id": "ahs-compare-ranked",
+          "title": "Compare: failed ranked/season query still reads as no rank record",
+          "status": "pending"
         },
         {
           "id": "ahs-release",

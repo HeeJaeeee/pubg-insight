@@ -101,7 +101,8 @@ export function IdentityScene({ playerName, platform, model, sync, actions, sele
     [model.modes, selectedKey],
   );
   const hero = active ? heroFor(active) : null;
-  const rank = active?.rank ?? resolveRank(null);
+  // a failed rank lookup shows no insignia: Unranked art would be a guess
+  const rank = rankFailed ? undefined : (active?.rank ?? resolveRank(null));
   const nameSize = playerName.length > 16 ? "long" : playerName.length > 11 ? "mid" : "short";
 
   return (

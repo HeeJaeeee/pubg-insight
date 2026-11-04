@@ -1435,12 +1435,10 @@ class ProductService:
             return LeaderboardResponse.model_validate(cached.payload)
 
         client = self._require_pubg_client()
-        board_missing = False
         try:
             entries = normalize_leaderboard(client.get_leaderboard(shard, resolved_season_id, game_mode))
         except PubgNotFoundError:
             entries = []  # mode/region without a leaderboard this season
-            board_missing = True
         result = LeaderboardResponse(
             shard=shard,
             season_id=resolved_season_id,
@@ -1455,8 +1453,8 @@ class ProductService:
             account_id=None,
             season_id=resolved_season_id,
             payload=result.model_dump(mode="json"),
-            # a 404-empty board is usually a season rollover: recheck soon instead of serving it for the full TTL
-            ttl_seconds=LEADERBOARD_MISSING_TTL_SECONDS if board_missing else LEADERBOARD_TTL_SECONDS,
+            # an empty board (404 or a 200 with no entries) is usually a season rollover: recheck soon instead of serving it for the full TTL
+            ttl_seconds=LEADERBOARD_MISSING_TTL_SECONDS if not entries else LEADERBOARD_TTL_SECONDS,
         )
         return result
 
