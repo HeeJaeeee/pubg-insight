@@ -307,20 +307,6 @@
 .status[data-tone="warn"] .statusDot { background: var(--v2-win); }
 .status[data-tone="danger"] .statusDot { background: var(--v2-danger); }
 
-/* light theme: the stage is plain paper, no spotlight, floor grid, vignette, scanlines or light sweep */
-:global(html[data-v2-theme="light"]) .stage,
-:global(html[data-v2-theme="light"]) .stage[data-spot="off"] {
-  background: linear-gradient(180deg, var(--v2-steel-1) 0%, var(--v2-steel-2) 100%);
-}
-:global(html[data-v2-theme="light"]) .stage::before,
-:global(html[data-v2-theme="light"]) .floor,
-:global(html[data-v2-theme="light"]) .pool,
-:global(html[data-v2-theme="light"]) .scanlines,
-:global(html[data-v2-theme="light"]) .vignette,
-:global(html[data-v2-theme="light"]) .sweep {
-  display: none;
-}
-
 .wordmarkCut {
   fill: var(--v2-signal-ink);
 }

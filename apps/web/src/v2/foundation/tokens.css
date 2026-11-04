@@ -125,8 +125,8 @@ html[data-v2-theme="light"] .v2-root {
   --v2-ink: #1b1d1f;
   --v2-ink-2: #43484c;
   --v2-ink-3: #555b5f;
-  --v2-signal-hot: #7a5800;
-  --v2-signal-text: #7a5800;
+  --v2-signal-hot: #ffd95a;
+  --v2-signal-text: var(--v2-ink);
   --v2-focus: 0 0 0 2px var(--v2-canvas), 0 0 0 4px var(--v2-signal-text);
   --v2-win: #86580a;
   --v2-top10: #66593a;

@@ -18,7 +18,7 @@ export function SystemScreen({ code, title, body, actions }: SystemScreenProps) 
   const map = resolveMap("Desert_Main");
   const art = map.theme ?? map.selection;
   return (
-    <section className={styles.screen} aria-labelledby="v2-system-title">
+    <section className={styles.screen} data-v2-dark="" aria-labelledby="v2-system-title">
       {art ? <img className={styles.art} src={art.src} alt="" aria-hidden="true" decoding="async" /> : null}
       <div className={styles.copy}>
         <h1 id="v2-system-title" className={styles.title}>

@@ -87,7 +87,7 @@
   font-weight: 700;
 }
 .sync[data-tone="loading"] .syncHead {
-  color: var(--v2-signal-hot);
+  color: var(--v2-signal-text);
 }
 .sync[data-tone="done"] .syncHead {
   color: var(--v2-live);

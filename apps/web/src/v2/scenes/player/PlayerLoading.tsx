@@ -61,7 +61,7 @@ export function PlayerLoading({
   // any analysis object from the gate means "show the time" (it arrives at the latest 5 s in)
   const showEta = Boolean(analysis && !hasFailure && !showStalled);
   return (
-    <section className={styles.screen} aria-labelledby="v2-loading-title" aria-busy={!hasFailure}>
+    <section className={styles.screen} data-v2-dark="" aria-labelledby="v2-loading-title" aria-busy={!hasFailure}>
       {art ? <img className={styles.art} src={art.src} alt="" aria-hidden="true" decoding="async" /> : null}
       <div className={styles.layout}>
         <div className={styles.copy}>

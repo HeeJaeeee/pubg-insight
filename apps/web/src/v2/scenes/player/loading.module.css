@@ -1,4 +1,5 @@
 .screen {
+  background: var(--v2-canvas);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -81,7 +82,7 @@
 .slow {
   margin: 0;
   font-size: 14px;
-  color: var(--v2-signal-hot);
+  color: var(--v2-signal-text);
 }
 .eta {
   padding: var(--v2-s6) var(--v2-s8);
@@ -194,8 +195,3 @@
   color: var(--v2-ink-3);
 }
 
-/* Light theme: pale wash instead of the dark photo, so dark ink stays readable. */
-:global(html[data-v2-theme="light"]) .art {
-  opacity: 0.28;
-  filter: saturate(0.3) brightness(1.15);
-}

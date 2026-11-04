@@ -203,6 +203,14 @@ The v2 surface has a second, independently tuned theme; dark remains the brand d
 - Canvas/SVG drawn over map art (replay, density) is not themed; only the chrome around it flips.
 - Acceptance: every v2 route screenshotted in both themes at 1400 and 375 px, text contrast at least 4.5:1, no unthemed dark island or light-on-light text.
 
+## 12a-2. Light theme correction (2026-11-04, user feedback)
+
+User feedback: light mode had too much white (photos washed to paper), lower readability, and the brand yellow disappeared. Rules:
+
+- Photo / hero surfaces are dark islands in light mode too (`data-v2-dark`): Stage, system/404, auth and loading screens. No pale-wash overrides of photos.
+- On paper, yellow is only a fill, underline marker or bar. No yellow text on paper: `--v2-signal-text` resolves to ink in light. `--v2-signal-hot` stays a bright fill hover.
+- Verification: settled screenshots (reduced motion) dark vs light at 1400 and 375.
+
 ## 12b. Data-source states (amendment 2026-11-04)
 
 Evidence: `docs/reports/2026-11-04-pubg-api-season-health-analysis.md`, cross-checked against code and prod. No end time or maintenance window is ever shown (no reliable signal exists); an empty list or a 404 never proves maintenance or a pre-season.

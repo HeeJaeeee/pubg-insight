@@ -31,7 +31,7 @@ export function AuthFrame({ eyebrow, title, lead, children, footer, mapKey = "Ba
   const map = resolveMap(mapKey);
   const art = map.theme ?? map.selection;
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} data-v2-dark="">
       {art ? <img className={styles.art} src={art.src} alt="" aria-hidden="true" decoding="async" /> : null}
       <section className={styles.panel} aria-labelledby="v2-auth-title">
         <div className={styles.brand} aria-hidden="true">

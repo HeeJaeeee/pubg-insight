@@ -1,4 +1,5 @@
 .screen {
+  background: var(--v2-canvas);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -75,8 +76,3 @@
   outline-offset: 3px;
 }
 
-/* Light theme: the photo is only a pale wash behind dark ink (the dark filter made dark text unreadable). */
-:global(html[data-v2-theme="light"]) .art {
-  opacity: 0.28;
-  filter: saturate(0.3) brightness(1.15);
-}

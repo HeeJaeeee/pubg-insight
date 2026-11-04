@@ -1,4 +1,5 @@
 .frame {
+  background: var(--v2-canvas);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -362,8 +363,3 @@
   }
 }
 
-/* Light theme: pale wash instead of the dark photo, so dark ink stays readable. */
-:global(html[data-v2-theme="light"]) .art {
-  opacity: 0.28;
-  filter: saturate(0.3) brightness(1.15);
-}
