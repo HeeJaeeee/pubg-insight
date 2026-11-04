@@ -124,6 +124,7 @@ function ChoiceButton({
     <button
       type="button"
       className={styles.choice}
+      data-v2-tour="part"
       aria-pressed={selected}
       onClick={onSelect}
       title={t(choice.identity.name)}
@@ -322,7 +323,7 @@ export function LoadoutBench({
           <Metric label={t('딜량')} value={fmt.int(weapon.damage)} />
           <Metric label={t('사용 시 평균 순위')} value={fmt.place(weapon.averagePlacement)} />
         </dl>
-        <div ref={detailRef} className={styles.detail} data-empty={!selected} aria-live="polite">
+        <div ref={detailRef} className={styles.detail} data-empty={!selected} aria-live="polite" data-v2-tour="part-panel">
           {selected ? (
             <AttachmentDetail choice={selected} weapon={weapon} />
           ) : attachments === undefined ? (

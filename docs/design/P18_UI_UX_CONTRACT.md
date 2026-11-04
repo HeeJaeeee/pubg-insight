@@ -215,6 +215,10 @@ User feedback: light mode had too much white (photos washed to paper), lower rea
 
 Light mode canvas is white (`--v2-canvas: #fff`). Plain Stage heroes (leaderboard, weapon ranking, compare) and the recent-matches band and loadout section are white. Only photo heroes (match hero, identity insignia, 404/auth/loading screens) stay dark islands. Win/top-10/other bars use amber, brand yellow and grey on white. Loading rings are dark ink in light.
 
+## 12c. First-visit tour (amendment 2026-11-04, ADR 0006)
+
+The only place helper copy is allowed: a dismissible tour on the player and match pages, once per browser (cookie `pi_tour`). Dim layer with a 2px yellow outline on the target, a dark card with step count, title, one line, Next/Done and Skip. Never blocks the page; docks to the bottom at 720px and below; Esc skips; reduced motion respected (no animation).
+
 ## 12b. Data-source states (amendment 2026-11-04)
 
 Evidence: `docs/reports/2026-11-04-pubg-api-season-health-analysis.md`, cross-checked against code and prod. No end time or maintenance window is ever shown (no reliable signal exists); an empty list or a 404 never proves maintenance or a pre-season.

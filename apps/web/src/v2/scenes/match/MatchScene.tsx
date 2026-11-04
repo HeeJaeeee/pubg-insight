@@ -1,4 +1,5 @@
 "use client";
+import { TourLayer } from "@/v2/tour/TourLayer";
 import { useTranslations } from "@/i18n/useTranslations";
 import { Link } from "@/i18n/navigation";
 import { playerPath } from "@/v2/data/paths";
@@ -87,10 +88,11 @@ export function MatchScene({ match, accountId, playerName, backHref, weaponHref,
 
   return (
     <section ref={scope} className={styles.scene} aria-labelledby="v2-match-title">
+      <TourLayer page="match" player={playerName.toLowerCase()} />
       <Stage dark className={styles.hero} floor={false} vignette={false} spotlight={false}>
         {map?.art ? <img className={styles.mapArt} src={map.art.src} alt="" aria-hidden="true" /> : null}
         <div className={styles.heroInner}>
-          <Link href={backHref} className={styles.back} data-v2-enter>
+          <Link href={backHref} className={styles.back} data-v2-enter data-v2-tour="match-back">
             ← {playerName}
           </Link>
           <div className={styles.placeWrap} data-v2-enter>
@@ -138,13 +140,13 @@ export function MatchScene({ match, accountId, playerName, backHref, weaponHref,
       </Stage>
 
       <div className={styles.grid}>
-        <section className={styles.panel} data-wide="" aria-labelledby="v2-match-combat" data-v2-enter>
+        <section className={styles.panel} data-wide="" aria-labelledby="v2-match-combat" data-v2-enter data-v2-tour="combat">
           <Label id="v2-match-combat">
             {t("교전 지도")}</Label>
           <MatchCombat combat={combat} accountId={me?.account_id ?? accountId} />
         </section>
 
-        <section className={styles.panel} data-wide="" aria-labelledby="v2-match-replay" data-v2-enter>
+        <section className={styles.panel} data-wide="" aria-labelledby="v2-match-replay" data-v2-enter data-v2-tour="replay">
           <Label id="v2-match-replay">
             {t("2D 리플레이")}</Label>
           {replayOpen ? (

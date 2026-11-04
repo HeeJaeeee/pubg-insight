@@ -83,7 +83,7 @@ export function LoadoutScene({
         {contextLabel ? <p className={styles.context}>{t(contextLabel)}</p> : null}
       </header>
 
-      <div className={styles.nameplate} data-v2-enter>
+      <div className={styles.nameplate} data-v2-enter data-v2-tour="nameplate">
         <span className={styles.weaponName} aria-live="polite">
           {t(identity.name)}
         </span>
@@ -108,6 +108,7 @@ export function LoadoutScene({
               key={w.identity.id}
               type="button"
               className={styles.film}
+              data-v2-tour="weapon"
               aria-pressed={w.identity.id === identity.id}
               onClick={() => selectWeapon(w.identity.id)}
               data-unknown={!w.identity.known}

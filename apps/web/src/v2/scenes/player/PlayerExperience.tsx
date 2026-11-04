@@ -22,6 +22,7 @@ import { useAnchorLanding } from "@/v2/shell/useAnchorLanding";
 import { DetailView, type CombatMatchState } from "@/v2/scenes/detail/DetailView";
 import { FormRibbon } from "@/v2/scenes/player/FormRibbon";
 import { IdentityScene } from "@/v2/scenes/player/IdentityScene";
+import { TourLayer } from "@/v2/tour/TourLayer";
 import { LoadoutScene } from "@/v2/scenes/player/LoadoutScene";
 
 export type PlayerView = "scene" | "detail";
@@ -101,6 +102,7 @@ export function PlayerExperience(props: PlayerExperienceProps) {
 
   return (
     <>
+      <TourLayer page="player" player={player.player_name.toLowerCase()} enabled={view === "scene"} />
       <IdentityScene
         playerName={props.displayName ?? player.player_name}
         platform={player.platform}

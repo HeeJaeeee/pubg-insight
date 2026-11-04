@@ -142,7 +142,7 @@ export interface ViewToggleProps {
 export function ViewToggle({ view, sceneHref, detailHref }: ViewToggleProps) {
     const t = useTranslations();
   return (
-    <nav className={styles.toggle} aria-label={t('보기 방식')}>
+    <nav className={styles.toggle} aria-label={t('보기 방식')} data-v2-tour="view-toggle">
       <Link href={sceneHref} aria-current={view === "scene" ? "page" : undefined} data-active={view === "scene"} scroll={false}>
         {t("분석")}</Link>
       <Link href={detailHref} aria-current={view === "detail" ? "page" : undefined} data-active={view === "detail"} scroll={false}>

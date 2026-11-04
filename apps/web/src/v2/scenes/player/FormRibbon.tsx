@@ -85,6 +85,7 @@ export function FormRibbon({ model, matchHref, scopeLabel = null, total, unknown
             <Link
               href={matchHref(p.matchId)}
               className={styles.bar}
+              data-v2-tour="bar"
               data-band={p.band}
               style={{ ["--h" as string]: `${barHeight(p.placement)}%` }}
               aria-label={describe(p, locale, t)}
