@@ -1,3 +1,6 @@
+# player tour released - 2026-11-04
+Live web 6cdba67a (rollback 3167be87). First-visit tour (cookie pi_tour=v1), ADR 0006, contract 12c. Privacy policy has no cookie line: owner decision pending, text not changed. Hard-to-verify: mobile dock layout, light theme card.
+
 # guest buttons + auth cleanup - 2026-11-04
 Live web 3167be87 (rollback 6b2f7283). Member-only buttons (favorite, save image, save comparison) visible to guests, click -> login?next=<current path+query> (useLoginGate; no-op while session pending). Tutorial draft waits for approval: docs/plans/2026-11-04-player-tour.md (task player-tour, blocked).
 
