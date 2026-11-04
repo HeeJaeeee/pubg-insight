@@ -125,6 +125,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: brightness(0.62); /* light text sits on it: keep bright maps from washing the date out */
   -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
   mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
   pointer-events: none;
