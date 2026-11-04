@@ -211,6 +211,7 @@ Evidence: `docs/reports/2026-11-04-pubg-api-season-health-analysis.md`, cross-ch
 - Player identity: no active mode (season reset) still shows the Unranked insignia. A failed rank query shows "랭크 정보를 불러오지 못했습니다" and keeps the rest of the page.
 - Busy screen branches on cause: `UPSTREAM_*` = "PUBG 공식 데이터를 받지 못하고 있습니다"; status 0 = "서버에 연결하지 못했습니다"; otherwise the overload wording.
 - Compare: only 404 / PLAYER_NOT_FOUND / PLAYER_PRIVACY_PROTECTED is "플레이어를 찾을 수 없습니다"; any other failure is "플레이어 정보를 불러오지 못했습니다".
+- Pre-season decision (2026-11-04): no pre-season or maintenance-only screen and no `is_offseason` API field. Sources: patch note 44.1 (https://pubg.com/ko/news/11338) starts the season and resets the leaderboard with the live update and mentions no placement/pre-season; the PUBG API docs only list `isOffseason` as a season attribute (example false). During the 09:00-17:30 maintenance our own calls still got season 44 with empty boards, so users see "new season, no data yet", never an unreachable API. A real upstream failure already shows the UPSTREAM screen.
 - Deferred (needs backend/api deploy approval): `is_offseason` and an upstream-empty flag on the API, regenerated OpenAPI types.
 
 ## 12. Scope boundary

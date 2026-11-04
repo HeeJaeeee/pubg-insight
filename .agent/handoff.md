@@ -1,3 +1,6 @@
+# api-health-states closed - 2026-11-04
+Live: api 41d493e2 (rollback 68941c18), web 860d6e35 (rollback 688afa0f). Compare rank-failed state, mobile search header mark-only (<=480px), light inactive mode strip, light match hero wash shipped. Pre-season: decided no API change (contract 12b). Current = light-mode lm-verify (PARTIAL, see workplan blocker). Kakao/NA empty boards: refresh jobs run (11:09 UTC), PUBG returns nothing for them yet.
+
 # api-health-states released - 2026-11-04
 Live: api 41d493e2 (rollback 68941c18), web 688afa0f (rollback 41d493e2 / 87b582b7). Evidence .agent/evidence/2026-11-04-api-health-states.md. Open: ahs-offseason (is_offseason flag + OpenAPI), ahs-compare-ranked. Another session has uncommitted weapon-modding entries in workplan.json/checkpoint.json: do not sweep them.
 
