@@ -43,7 +43,7 @@ export function BusyScreen({ onRetry, cause = "crowded" }: BusyScreenProps) {
   return (
     <SystemScreen
       code="Busy"
-      title={cause === "upstream" ? t('PUBG 공식 데이터를 받지 못하고 있습니다') : cause === "network" ? t('서버에 연결하지 못했습니다') : t('지금 접속자가 많습니다')}
+      title={cause === "upstream" ? t('PUBG 공식 데이터를 받지 못하고 있습니다') : cause === "network" ? t('서버에 연결하지 못했습니다') : t('지금은 불러올 수 없습니다')}
       body={
         (cause === "upstream" ? t('PUBG 점검이나 일시 장애일 수 있습니다.') + " " : "") +
         t("잠시 뒤 자동으로 다시 불러옵니다. {v0}초 남았습니다.", { v0: left })
