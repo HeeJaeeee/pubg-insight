@@ -1,3 +1,6 @@
+# guest buttons + auth cleanup - 2026-11-04
+Live web 3167be87 (rollback 6b2f7283). Member-only buttons (favorite, save image, save comparison) visible to guests, click -> login?next=<current path+query> (useLoginGate; no-op while session pending). Tutorial draft waits for approval: docs/plans/2026-11-04-player-tour.md (task player-tour, blocked).
+
 # light white paper - 2026-11-04
 Live web 6b2f7283 (rollback 68eb7d72): light canvas white, plain Stage heroes + bars band + loadout white, bars amber/yellow/grey, dark loading rings; only photo heroes stay dark (Stage `dark` prop). Unchecked: account/admin/welcome (sign-in).
 
