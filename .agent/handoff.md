@@ -1,3 +1,6 @@
+# light-mode sweep - 2026-11-04
+Live web 68eb7d72 (rollback e9862eb1): recent-matches band dark island, loadout section white (--v2-white). Unchecked: account, admin, welcome (sign-in).
+
 # light-mode remaining screens - 2026-11-04
 Live web e9862eb1 (rollback b9164846): recent-match row art dimmed. Remaining unverified: account/admin (sign-in), privacy/terms.
 
