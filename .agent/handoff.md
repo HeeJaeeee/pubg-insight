@@ -1,3 +1,6 @@
+# light white paper - 2026-11-04
+Live web 6b2f7283 (rollback 68eb7d72): light canvas white, plain Stage heroes + bars band + loadout white, bars amber/yellow/grey, dark loading rings; only photo heroes stay dark (Stage `dark` prop). Unchecked: account/admin/welcome (sign-in).
+
 # light-mode sweep - 2026-11-04
 Live web 68eb7d72 (rollback e9862eb1): recent-matches band dark island, loadout section white (--v2-white). Unchecked: account, admin, welcome (sign-in).
 
