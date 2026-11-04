@@ -358,3 +358,8 @@
     min-width: 116px;
   }
 }
+
+/* Light theme: modes without a record stay readable (0.38 left their ink-3 text too pale on paper). */
+:global(html[data-v2-theme="light"]) .mode:disabled {
+  opacity: 0.7;
+}

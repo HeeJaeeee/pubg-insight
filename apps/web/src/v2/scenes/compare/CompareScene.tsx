@@ -42,6 +42,8 @@ export interface CompareSceneProps {
   missing: boolean[];
   /** Per player: true when the lookup failed for another reason (service trouble), not because the player is unknown. */
   failed?: boolean[];
+  /** Per player: true when only the ranked lookup failed (not "no ranked record"). */
+  rankFailed?: boolean[];
   onAdd: (platform: string, playerName: string) => void;
   onRemove: (key: string) => void;
   playerHref: (platform: string, playerName: string) => string;
@@ -57,6 +59,7 @@ export function CompareScene({
   weaponsPending = [],
   missing,
   failed = [],
+  rankFailed = [],
   onAdd,
   onRemove,
   playerHref,
@@ -303,7 +306,7 @@ export function CompareScene({
                   ) : (
                     <>
                       <span className={styles.cardRank}>
-                        {rank.insignia && rank.ranked ? (
+                        {!rankFailed[i] && rank.insignia && rank.ranked ? (
                           <img
                             src={rank.insignia.src}
                             alt=""
@@ -311,7 +314,9 @@ export function CompareScene({
                             height={40}
                           />
                         ) : null}
-                        {rank.ranked
+                        {rankFailed[i]
+                          ? t("랭크 정보를 불러오지 못했습니다")
+                          : rank.ranked
                           ? t(rank.labelKo)
                           : p.ranked?.game_modes?.some(
                                 (m) =>

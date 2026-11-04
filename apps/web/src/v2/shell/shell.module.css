@@ -243,3 +243,10 @@
 .themeToggle:hover {
   color: var(--v2-ink);
 }
+
+/* Search headers carry the view toggle + account links: below 480px the wordmark is the mark only (the link keeps its aria-label), otherwise the toggle overlaps it. */
+@media (max-width: 480px) {
+  .header[data-search] .brand > span > span {
+    display: none;
+  }
+}

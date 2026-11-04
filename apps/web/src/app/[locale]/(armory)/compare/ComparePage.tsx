@@ -67,6 +67,7 @@ function Compare() {
       loading={targets.map((_, i) => Boolean(players[i]?.isLoading || seasons[i]?.isLoading))}
       weaponsPending={targets.map((_, i) => Boolean(weapons[i]?.isPending || (weapons[i]?.data && analyticsInFlight(weapons[i]?.data))))}
       missing={targets.map((_, i) => Boolean(players[i]?.isError && isUnknownPlayer(players[i]?.error)))}
+      rankFailed={targets.map((_, i) => Boolean(ranked[i]?.isError && !ranked[i]?.data))}
       failed={targets.map((_, i) => Boolean(players[i]?.isError && !isUnknownPlayer(players[i]?.error)))}
       onAdd={(platform, playerName) => write(parseCompareTokens([...targets.map((t) => `${t.platform}:${t.playerName}`), `${platform}:${playerName}`]))}
       onRemove={(key) => write(targets.filter((t) => `${t.platform}:${t.playerName.toLowerCase()}` !== key))}
