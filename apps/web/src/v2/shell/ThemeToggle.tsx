@@ -5,13 +5,13 @@ import { useTranslations } from "@/i18n/useTranslations";
 import { THEME_STORAGE_KEY, applyTheme, readPref, type ThemePref } from "@/v2/foundation/theme";
 import styles from "@/v2/shell/shell.module.css";
 
-const NEXT: Record<ThemePref, ThemePref> = { system: "light", light: "dark", dark: "system" };
+const NEXT: Record<ThemePref, ThemePref> = { dark: "light", light: "system", system: "dark" };
 const LABEL: Record<ThemePref, string> = { system: "시스템 테마", light: "라이트 테마", dark: "다크 테마" };
 
-/** Cycles system → light → dark. Preference is per browser (localStorage). */
+/** Cycles dark → light → system (unset = dark). Preference is per browser (localStorage). */
 export function ThemeToggle() {
   const t = useTranslations();
-  const [pref, setPref] = useState<ThemePref>("system");
+  const [pref, setPref] = useState<ThemePref>("dark");
   useEffect(() => {
     setPref(readPref());
     applyTheme(readPref()); // also syncs the theme-color meta in case the init script ran before it existed
@@ -24,8 +24,7 @@ export function ThemeToggle() {
   const choose = () => {
     const next = NEXT[pref];
     try {
-      if (next === "system") localStorage.removeItem(THEME_STORAGE_KEY);
-      else localStorage.setItem(THEME_STORAGE_KEY, next);
+      localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {
       /* storage blocked: applies for this page only */
     }

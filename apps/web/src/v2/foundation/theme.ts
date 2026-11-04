@@ -13,9 +13,9 @@ export function resolveTheme(pref: ThemePref, systemLight: boolean): "light" | "
 export function readPref(): ThemePref {
   try {
     const v = localStorage.getItem(THEME_STORAGE_KEY);
-    return v === "light" || v === "dark" ? v : "system";
+    return v === "light" || v === "system" ? v : "dark"; // unset = dark (brand default); "system" is an explicit choice
   } catch {
-    return "system";
+    return "dark";
   }
 }
 
@@ -27,4 +27,4 @@ export function applyTheme(pref: ThemePref): void {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[theme]);
 }
 
-export const THEME_INIT_SCRIPT_V2 = `(function(){try{var p=localStorage.getItem("${THEME_STORAGE_KEY}");var l=p==="light"||(p!=="dark"&&window.matchMedia("(prefers-color-scheme: light)").matches);var t=l?"light":"dark";document.documentElement.dataset.v2Theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"${THEME_COLOR.light}":"${THEME_COLOR.dark}");}catch(e){document.documentElement.dataset.v2Theme="dark";}})();`;
+export const THEME_INIT_SCRIPT_V2 = `(function(){try{var p=localStorage.getItem("${THEME_STORAGE_KEY}");var l=p==="light"||(p==="system"&&window.matchMedia("(prefers-color-scheme: light)").matches);var t=l?"light":"dark";document.documentElement.dataset.v2Theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"${THEME_COLOR.light}":"${THEME_COLOR.dark}");}catch(e){document.documentElement.dataset.v2Theme="dark";}})();`;

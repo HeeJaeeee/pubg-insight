@@ -196,7 +196,7 @@ Any new visual decision that changes this contract must be written here **before
 
 The v2 surface has a second, independently tuned theme; dark remains the brand default and the design reference.
 
-- Selection: `<html data-v2-theme="light|dark">`, set before first paint from `localStorage["v2-theme"]` (`system` follows `prefers-color-scheme`). Header toggle cycles system, light, dark. `theme-color` meta follows.
+- Selection: `<html data-v2-theme="light|dark">`, set before first paint from `localStorage["v2-theme"]` (`system` follows `prefers-color-scheme`; unset = dark, decided by the user 2026-11-04). Header toggle cycles system, light, dark. `theme-color` meta follows.
 - Tokens: the dark palette lives on `.v2-root, .v2-root [data-v2-dark]`; the light set overrides `html[data-v2-theme="light"] .v2-root`. Components use tokens only (no new literal colours outside art and scrims).
 - Yellow is a fill with dark ink in both themes. As text it uses `--v2-signal-text` (light: `#7a5800`, at least 4.5:1 on every light surface).
 - Weapon stages, map tiles, hero art and OG/share cards stay dark in both themes: those surfaces carry `data-v2-dark` so text inside keeps dark-theme tokens.
