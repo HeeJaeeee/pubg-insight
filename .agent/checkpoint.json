@@ -1,15 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-04T06:14:15.391629+00:00",
+  "created_at": "2026-11-04T06:18:42.195912+00:00",
   "current_task_id": "api-health-states",
-  "current_step_id": "ahs-release",
-  "summary": "api-health-states: web states + 404-empty leaderboard short TTL",
-  "evidence": [
-    "docs/reports/2026-11-04-pubg-api-season-health-analysis.md"
-  ],
+  "current_step_id": "ahs-perceptual",
+  "summary": "api-health-states advisor fixes",
+  "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "f3d1c5c21345e1ba180eaeff84f50b2c6884266e40be9c9696df594e6b74ac57",
-    ".agent/workplan.json": "b655f81924401e8bb8f443910cf331f7dd0c8e353f486b850263dd17b20eed8d",
+    ".agent/task.yaml": "aba3132662dc9b6dde83decb1ea703d7d5e8d1fc208d6be544996377ca946614",
+    ".agent/workplan.json": "ec3d4ee76c4be089c69c92d40b822280339931de22a59223b81effd66a8bb911",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11364,7 +11362,7 @@
     "apps/web/src/v2/scenes/patchnotes/PatchNotesScene.tsx": "621088a77d8f72b1c5a035972dc89fe97486c46475ac44067327b2acc6e897fb",
     "apps/web/src/v2/scenes/patchnotes/patchnotes.module.css": "9453d5d4eb5b3376fd1f092f10ad135c3ad344348cb1e9a7530c9e28bb8b0124",
     "apps/web/src/v2/scenes/player/FormRibbon.tsx": "84a2a4861adf91c5701204e51fd6ce9f1fa181dfd911e6d8ae9d5557ea7ac682",
-    "apps/web/src/v2/scenes/player/IdentityScene.tsx": "b31ea826ea9f32f2181b37ec4b324917e59d6520befccc1491202c68125ad5c0",
+    "apps/web/src/v2/scenes/player/IdentityScene.tsx": "ee26eb74fb2057cd7ab4527695bcfcee7d8f063f48957a6c6cf35b26b5aa6adc",
     "apps/web/src/v2/scenes/player/LoadoutBench.tsx": "f044a141f6f5acab697fe2098257f895b5072e6dba63a80a4e1b273012f84505",
     "apps/web/src/v2/scenes/player/LoadoutScene.tsx": "9b4aac2bbd13953d302d769fae8a16f7fc6616a7cf14090729cb43a6ceed76db",
     "apps/web/src/v2/scenes/player/PlayerExperience.tsx": "e71181eec8be99fc24fff299a5b9b5c38b001c2ccfa18fb94b97fa7237f64174",
@@ -11566,6 +11564,7 @@
     "apps/web/tests/v2/home-preview.test.tsx": "31726c817576d35e55de9766534216d5f133a1a69c7374d2badb82e38c2e891e",
     "apps/web/tests/v2/i18n-regression.test.tsx": "31b84871230cd71f7a4580c1fde224c0a585878caac47af28599c42221830dc1",
     "apps/web/tests/v2/i18n-routing.test.ts": "49fdb9ca6855112a1147acc69246baef6eeba8100b199b347c21456ef7fdd9ab",
+    "apps/web/tests/v2/identity-rank-states.test.tsx": "984fe45ed61c1113b751ebd318e6f521361f323cbbbc9b109712e54b4053e7ce",
     "apps/web/tests/v2/legal-i18n.test.ts": "3f5c192d3bc39013ea18c87c10eb8b04c9c548a6c3d9963dd7c84a6a27190191",
     "apps/web/tests/v2/loadGate.test.ts": "74fdcbbf5383058b1eccb522df2be6758561374490e7125099bb1398ebe89929",
     "apps/web/tests/v2/map-scene.test.tsx": "ef54dd37e4a8bed8b921cc24150ffd55789b3e584741b63eee81b9793eeff40f",
@@ -11689,7 +11688,7 @@
     "backend/src/pubg_insight/services/map_overview.py": "9a74cfd08dc3a58cf76590fcbe264d56e2cd5bcde411ec67fd5df8b7c71f62ae",
     "backend/src/pubg_insight/services/notices.py": "bbf543b0589341024134e67e7fa1a8ea16a61f50521df960f4d66f71eedd929a",
     "backend/src/pubg_insight/services/patch_notes.py": "f3f8bef0d4a69d1480226f2c5114e6a724e893b222bfc7eb85efef827dd25b24",
-    "backend/src/pubg_insight/services/product.py": "f532261b1b262628cb60bdf15416d2bd5a563ae51a1639bdc28943d4c036d3e6",
+    "backend/src/pubg_insight/services/product.py": "2243abeb8fae6fe8ba4a189172f61fd5eb67dcf154835a5c10ca6e89e3a28121",
     "backend/src/pubg_insight/services/weapon_ranking.py": "e00c8e2800af38b6c8e2603f853f45dc8ec427be00eaded59ba2f1d9fe0c7b5e",
     "backend/src/pubg_insight/serving/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "backend/src/pubg_insight/serving/eta.py": "f30f0f2469583bc7d191e67d69e4353f03b75e0a0a6bf603d3c89b1f395402ee",
@@ -11742,7 +11741,7 @@
     "backend/tests/test_player_refresh.py": "6524a1d7c4a10f6a9e6ab3fd3f1c8871570f5f7fbc75f803c17c9ee09aea8bd0",
     "backend/tests/test_product_contract.py": "59818217e2d686182191dc6f69c7e95a3bc3ea065bc36107f8ef2e58f0ad8f08",
     "backend/tests/test_product_routes.py": "f39667080ac14a668d5e0f25e26d433276d44687b4b9d53399b48225935b3803",
-    "backend/tests/test_product_service.py": "e3a24e87fd73eed6836f5beeef0d632d4d8b5330a188fa7075af6d49b083aaea",
+    "backend/tests/test_product_service.py": "36de37b1859f5fd091afd2e766255279550994e55af18152c5cd2fe2854de08d",
     "backend/tests/test_pubg_client.py": "b055f88766b4509c185cd588e5cefe94cbb913f81b1075bc96627e49b56280f1",
     "backend/tests/test_pubg_normalizer.py": "a2923aaf65b566eb0c0b55dbfd5fad46a1c33fd2bd77bef8f766af0e30fe059f",
     "backend/tests/test_pubg_rate_limit.py": "bf58d2f5b75a8676edc218699686615f7d77ba9a8010205f946510f49c55dca5",
@@ -11942,5 +11941,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "048c9515d5849af3406f5a06679909a2f457ed80dc75e1e2db5920c036186655"
+  "manifest_digest": "5619ad43d90ab36816472020391d1f0db5686f1c8b34de0bc5cfa2bd96922ae3"
 }
