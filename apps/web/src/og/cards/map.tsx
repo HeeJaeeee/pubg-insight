@@ -1,7 +1,7 @@
 import { mapKeyFromSlug, resolveDamageCauser, resolveMap } from "@/v2/assets/registry";
 import { MAP_VIEW, STEP_OPACITY, densityStep, plotCells } from "@/v2/model/mapDensity";
 import { fmt } from "@/v2/model/player";
-import { C, Frame, Stat, asset, densityLayer, weaponImage, downloadName, fallbackCard, ogApi, ogLocale, ogResponse, tr } from "@/og/render";
+import { C, Frame, Stat, asset, densityLayer, weaponImage, downloadName, fallbackCard, ogApi, ogLocale, ogResponse, tr, ogKey } from "@/og/render";
 
 const SIDE = 630;
 
@@ -19,7 +19,7 @@ export async function mapCard(request: Request) {
   const title = tr(locale, map.nameKo);
   const overview = await api.GET("/api/v1/maps/{map_name}", { params: { path: { map_name: mapKey } } }).then((r) => r.data).catch(() => undefined);
   const art = await asset(map.stem ? `/og/maps/${map.stem}.jpg` : undefined);
-  if (!overview || !map.worldSize || !art || overview.sample.matches === 0) return ogResponse(fallbackCard(locale, title), { complete: false });
+  if (!overview || !map.worldSize || !art || overview.sample.matches === 0) return ogResponse(fallbackCard(locale, title), { complete: false, key: ogKey(url) });
 
   const cells = plotCells(overview[layer] ?? [], overview.cell_cm, map.worldSize);
   const max = cells.reduce((m, c) => Math.max(m, c.n), 0);
@@ -69,5 +69,5 @@ export async function mapCard(request: Request) {
       </div>
     </Frame>
   );
-  return ogResponse(card, { complete: !overview.thin, download: downloadName(url, `${map.name}-${layer}`) });
+  return ogResponse(card, { complete: !overview.thin, key: ogKey(url), download: downloadName(url, `${map.name}-${layer}`) });
 }

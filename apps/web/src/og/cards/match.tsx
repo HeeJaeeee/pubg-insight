@@ -1,6 +1,6 @@
 import { resolveGameMode, resolveMap } from "@/v2/assets/registry";
 import { fmt, formatDuration } from "@/v2/model/player";
-import { C, Frame, Stat, asset, downloadName, fallbackCard, ogApi, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr } from "@/og/render";
+import { C, Frame, Stat, asset, downloadName, fallbackCard, ogApi, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr, ogKey } from "@/og/render";
 
 const SIDE = 630;
 
@@ -20,7 +20,7 @@ export async function matchCard(request: Request) {
 
   const match = await api.GET("/api/v1/matches/{platform}/{match_id}", { params: { path: { platform, match_id: matchId } } }).then((r) => r.data).catch(() => undefined);
   const me = match?.participants?.find((p) => p.player_name.toLowerCase() === name.toLowerCase());
-  if (!match || !me) return ogResponse(fallbackCard(locale, name), { complete: false });
+  if (!match || !me) return ogResponse(fallbackCard(locale, name), { complete: false, key: ogKey(url) });
 
   const map = match.map_name ? resolveMap(match.map_name) : null;
   const art = await asset(map?.stem ? `/og/maps/${map.stem}.jpg` : undefined);
@@ -57,5 +57,5 @@ export async function matchCard(request: Request) {
       </div>
     </Frame>
   );
-  return ogResponse(card, { complete: match.state === "ready", download: downloadName(url, `${name}-${matchId.slice(0, 8)}`) });
+  return ogResponse(card, { complete: match.state === "ready", key: ogKey(url), download: downloadName(url, `${name}-${matchId.slice(0, 8)}`) });
 }

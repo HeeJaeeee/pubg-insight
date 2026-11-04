@@ -1,5 +1,5 @@
 import { buildAttachmentSlots, buildLoadout, fmt } from "@/v2/model/player";
-import { C, Frame, Stat, attachmentImage, weaponImage, downloadName, fallbackCard, ogApi, ogItemId, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr } from "@/og/render";
+import { C, Frame, Stat, attachmentImage, weaponImage, downloadName, fallbackCard, ogApi, ogItemId, ogLocale, ogPlatform, ogPlayerName, ogResponse, tr, ogKey } from "@/og/render";
 
 /** Player loadout card: the selected (or most used) gun and its most used part per slot. */
 export async function partsCard(request: Request) {
@@ -15,7 +15,7 @@ export async function partsCard(request: Request) {
   const weapons = await api.GET("/api/v1/players/{platform}/{player_name}/weapons", { params: { path } }).then((r) => r.data).catch(() => undefined);
   const loadout = buildLoadout(weapons);
   const weapon = loadout.combat.find((w) => w.identity.id === requested) ?? loadout.combat[0];
-  if (!weapon) return ogResponse(fallbackCard(locale, name), { complete: false });
+  if (!weapon) return ogResponse(fallbackCard(locale, name), { complete: false, key: ogKey(url) });
 
   const attachments = await api
     .GET("/api/v1/players/{platform}/{player_name}/weapons/{weapon_item_id}/attachments", { params: { path: { ...path, weapon_item_id: weapon.identity.id } } })
@@ -69,5 +69,5 @@ export async function partsCard(request: Request) {
       </div>
     </Frame>
   );
-  return ogResponse(card, { complete: weapons?.state === "ready", download: downloadName(url, `${name}-${weapon.identity.name}`) });
+  return ogResponse(card, { complete: weapons?.state === "ready", key: ogKey(url), download: downloadName(url, `${name}-${weapon.identity.name}`) });
 }

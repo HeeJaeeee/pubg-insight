@@ -1,7 +1,7 @@
 import type { RecentMatches, WeaponAnalyticsCollection } from "@/api/product";
 import { bestIndexes, parseCompareTokens, topWeapon, type CompareRow } from "@/v2/model/compare";
 import { fmt } from "@/v2/model/player";
-import { C, Frame, weaponImage, downloadName, fallbackCard, ogApi, ogLocale, ogPlayerName, ogResponse, tr } from "@/og/render";
+import { C, Frame, weaponImage, downloadName, fallbackCard, ogApi, ogLocale, ogPlayerName, ogResponse, tr, ogKey } from "@/og/render";
 
 const mean = (xs: (number | null | undefined)[]) => {
   const v = xs.filter((x): x is number => x != null);
@@ -15,7 +15,7 @@ export async function compareCard(request: Request) {
   const locale = ogLocale(url.searchParams.get("locale"));
   const targets = parseCompareTokens(url.searchParams.getAll("p")).filter((t) => ogPlayerName(t.playerName));
   const title = tr(locale, "플레이어 비교");
-  if (targets.length < 2) return ogResponse(fallbackCard(locale, title), { complete: false });
+  if (targets.length < 2) return ogResponse(fallbackCard(locale, title), { complete: false, key: ogKey(url) });
 
   const players = await Promise.all(
     targets.map(async ({ platform, playerName }) => {
@@ -29,7 +29,7 @@ export async function compareCard(request: Request) {
       return { name: matches?.player_name ?? playerName, played, weapon, ready: matches?.state === "ready" };
     }),
   );
-  if (players.filter((p) => p.played.length > 0).length < 2) return ogResponse(fallbackCard(locale, title), { complete: false });
+  if (players.filter((p) => p.played.length > 0).length < 2) return ogResponse(fallbackCard(locale, title), { complete: false, key: ogKey(url) });
 
   const rows: CompareRow[] = [
     { key: "place", group: "", label: "평균 순위", better: "low", values: players.map((p) => mean(p.played.map((m) => m.placement))), format: (v) => (v == null ? "—" : `#${v.toFixed(1)}`) },
@@ -79,5 +79,5 @@ export async function compareCard(request: Request) {
       </div>
     </Frame>
   );
-  return ogResponse(card, { complete: players.every((p) => p.ready), download: downloadName(url, `compare-${players.map((p) => p.name).join("-")}`) });
+  return ogResponse(card, { complete: players.every((p) => p.ready), key: ogKey(url), download: downloadName(url, `compare-${players.map((p) => p.name).join("-")}`) });
 }

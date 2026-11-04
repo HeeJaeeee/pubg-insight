@@ -48,7 +48,16 @@ export function ogApi(request: Request) {
   const ip = request.headers.get("x-real-ip")?.trim();
   return createClient<paths>({
     baseUrl: process.env.API_INTERNAL_URL || "http://127.0.0.1:8000",
-    fetch: (input) => fetchWithTimeout(input, 4_000),
+    // analytics for a cold player can take several seconds; one retry covers an API restart or a busy moment
+    fetch: async (input) => {
+      try {
+        const first = await fetchWithTimeout(input.clone(), 10_000);
+        if (first.status < 500 && first.status !== 429) return first;
+      } catch {
+        /* retry below */
+      }
+      return fetchWithTimeout(input, 10_000);
+    },
     headers: ip && /^[0-9a-fA-F.:]{2,45}$/.test(ip) ? { "x-real-ip": ip } : {},
   });
 }
@@ -189,17 +198,39 @@ export interface OgOptions {
   download?: string | null;
   /** Data-backed card (cached longer) vs the branded fallback. */
   complete: boolean;
+  /** Card identity (see `ogKey`): a complete card is remembered, and an incomplete one is replaced by it. */
+  key?: string;
 }
 
-export async function ogResponse(element: ReactNode, { download, complete }: OgOptions): Promise<Response> {
+/** Same subject, same card: the URL without the download flag. */
+export function ogKey(url: URL): string {
+  const u = new URL(url.href);
+  u.searchParams.delete("download");
+  return u.pathname + u.search;
+}
+
+// Link-unfurl bots (Discord) cache whatever image they last got; a transient API failure used to replace a good card
+// with the empty branded one. Keep the last data-backed PNG per card and serve it while the data is unavailable.
+const LAST_GOOD_MAX = 300;
+const lastGood = new Map<string, ArrayBuffer>();
+function remember(key: string, png: ArrayBuffer) {
+  lastGood.delete(key);
+  lastGood.set(key, png);
+  if (lastGood.size > LAST_GOOD_MAX) lastGood.delete(lastGood.keys().next().value as string);
+}
+
+export async function ogResponse(element: ReactNode, { download, complete, key }: OgOptions): Promise<Response> {
   const headers: Record<string, string> = {
     "Cache-Control": complete ? "public, max-age=600, stale-while-revalidate=3600" : "public, max-age=60",
     "X-Content-Type-Options": "nosniff",
   };
   if (download) headers["Content-Disposition"] = `attachment; filename="${download.replace(/[^A-Za-z0-9_.-]/g, "_")}.png"`;
+  const kept = !complete && key ? lastGood.get(key) : undefined;
+  if (kept) return new Response(kept, { headers: { "Content-Type": "image/png", ...headers } });
   const fontData = await loadFonts();
   // Render to bytes inside the queue so the resvg/satori peak happens one card at a time.
   const png = await renderQueue(() => new ImageResponse(element as React.ReactElement, { ...OG_SIZE, fonts: fontData }).arrayBuffer());
+  if (complete && key) remember(key, png);
   return new Response(png, { headers: { "Content-Type": "image/png", ...headers } });
 }
 
