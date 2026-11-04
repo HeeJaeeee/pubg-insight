@@ -257,3 +257,8 @@
 .link:hover {
   text-decoration: underline;
 }
+
+/* Light theme: the dark minimap at 0.28 turns paper mid-grey and the small meta lines lose contrast. */
+:global(html[data-v2-theme="light"]) .mapArt {
+  opacity: 0.14;
+}
