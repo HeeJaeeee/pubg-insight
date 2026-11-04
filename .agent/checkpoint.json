@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-03T15:33:55.081194+00:00",
+  "created_at": "2026-11-04T01:09:54.916167+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "released web uppercase logo",
+  "summary": "released web og last-good cards",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "f3d1c5c21345e1ba180eaeff84f50b2c6884266e40be9c9696df594e6b74ac57",
@@ -11171,12 +11171,12 @@
     "apps/web/src/motion/v2/gsap.ts": "0e97356a30dc148431da49f47c57c6dc3146ce0e8a6039b7c018adcd5713df6e",
     "apps/web/src/motion/v2/index.ts": "3859dc1ec28830633de8c11af9bb7077c457e190b34b108a42962f39a431b865",
     "apps/web/src/motion/v2/viewTransition.tsx": "eff7d78fa52e4665d5e98bb0c65251e980dc92ef6aef3e73849d2ab399e73b8f",
-    "apps/web/src/og/cards/compare.tsx": "8fd11a729d61e97a15a179f61e86ebb4ae0fd7fedae6666082c7f56c79e07780",
-    "apps/web/src/og/cards/map.tsx": "144c4a1b666ef2521b904c3fdc42444f6761f036b4b4210b1e3012d4b625037b",
-    "apps/web/src/og/cards/match.tsx": "230abf6462980d15847326359fd95f36412c024f58816224bcf86e4de93ce9cb",
-    "apps/web/src/og/cards/parts.tsx": "599d1e52d1860f09cbfebfcd8b3dc4a5b5e263ce28c67b447b9e8781109ed8f2",
+    "apps/web/src/og/cards/compare.tsx": "e879e52b8e336a5ae76ffe826d71a15a55db4d336ec501929777963293720842",
+    "apps/web/src/og/cards/map.tsx": "9b688d9f189790cffd5a55ebeaa15def2eb1353cd5d68c3197372493746b6b73",
+    "apps/web/src/og/cards/match.tsx": "d279133a2011b663772e9bc420a410a1cfc7a60f25e00e5d2c9e808b0f5787b9",
+    "apps/web/src/og/cards/parts.tsx": "80ba83420c9e3b15adaaaa51223b1e74ceefdd7633e2dfa1cf4d1b2788fa4103",
     "apps/web/src/og/metadata.ts": "991713ce4347fe45999efbc0e152b8fc6e32cad70a0f9899a4ac83f432185bd4",
-    "apps/web/src/og/render.tsx": "cd04c4603b34bd59dc6907203813d9474c76b739dc3ab7ec053f426f302568c3",
+    "apps/web/src/og/render.tsx": "96cbf8702e91633021b296550268a4be145b231e8886084fd6d94d0981f3c94b",
     "apps/web/src/og/shared.ts": "d80c6137edd3e9aec4f8a3a548a453316104d04da769768b37987eb24fd15eb5",
     "apps/web/src/proxy.ts": "ad3c16ad69d7b0e41540c992664db5d157f6cfb4c838d1b9fb7f6211e84daaa0",
     "apps/web/src/seo.ts": "0a1a9e90df08732fbe76a979b02a84cef9be5d7b42a23153eb64f1ef7dfbc4fa",
@@ -11938,5 +11938,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "0e3c1dc70aa912814ee335d99c60c81fbe0ab996a3611a9460d12e295576db7f"
+  "manifest_digest": "1d780c1d2f64ba95faa651f82f6b0185adbd677cb9389a6e32fac766a394ab88"
 }
