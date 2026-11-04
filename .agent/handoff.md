@@ -1,3 +1,6 @@
+# light-mode rework + default dark - 2026-11-04
+Live: web b9164846 (rollback 860d6e35), api unchanged 41d493e2. Photos/heroes are dark islands in light, yellow only as fill (signal-text = ink on paper), default theme dark (unset = dark, "system" explicit). lm-verify still partial (see workplan blocker).
+
 # api-health-states closed - 2026-11-04
 Live: api 41d493e2 (rollback 68941c18), web 860d6e35 (rollback 688afa0f). Compare rank-failed state, mobile search header mark-only (<=480px), light inactive mode strip, light match hero wash shipped. Pre-season: decided no API change (contract 12b). Current = light-mode lm-verify (PARTIAL, see workplan blocker). Kakao/NA empty boards: refresh jobs run (11:09 UTC), PUBG returns nothing for them yet.
 
