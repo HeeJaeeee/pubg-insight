@@ -1,3 +1,6 @@
+# light-mode remaining screens - 2026-11-04
+Live web e9862eb1 (rollback b9164846): recent-match row art dimmed. Remaining unverified: account/admin (sign-in), privacy/terms.
+
 # light-mode rework + default dark - 2026-11-04
 Live: web b9164846 (rollback 860d6e35), api unchanged 41d493e2. Photos/heroes are dark islands in light, yellow only as fill (signal-text = ink on paper), default theme dark (unset = dark, "system" explicit). lm-verify still partial (see workplan blocker).
 
