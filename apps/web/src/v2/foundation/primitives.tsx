@@ -25,15 +25,17 @@ export interface StageProps extends HTMLAttributes<HTMLDivElement> {
   vignette?: boolean;
   /** Spotlight cone behind an inspected object. Off for text-led heroes (Compare, Leaderboard, Match). */
   spotlight?: boolean;
+  /** Dark island in the light theme (photo heroes); plain paper otherwise. */
+  dark?: boolean;
   /** Ref for the light-sweep layer driven by the motion boundary. */
   sweepRef?: Ref<HTMLDivElement>;
   children?: ReactNode;
 }
 
 /** Lit inspection stage: spotlight, cone, floor, reflection pool, vignette (ART_DIRECTION §5). */
-export function Stage({ floor = true, scanlines = false, vignette = true, spotlight = true, sweepRef, className, children, ...rest }: StageProps) {
+export function Stage({ floor = true, scanlines = false, vignette = true, spotlight = true, dark = false, sweepRef, className, children, ...rest }: StageProps) {
   return (
-    <div className={cx(styles.stage, className)} data-v2-stage="" data-v2-dark="" data-spot={spotlight ? undefined : "off"} {...rest}>
+    <div className={cx(styles.stage, className)} data-v2-stage="" data-v2-dark={dark ? "" : undefined} data-spot={spotlight ? undefined : "off"} {...rest}>
       {floor ? <div className={styles.floor} aria-hidden="true" /> : null}
       <div className={styles.pool} aria-hidden="true" />
       <div className={styles.stageContent}>{children}</div>

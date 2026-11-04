@@ -765,3 +765,9 @@
 :global(html[data-v2-theme="light"]) .bench .stage:not([data-v2-dark]) {
   background: var(--v2-white);
 }
+
+/* Light theme: the loading ring is dark ink on white (a yellow ring vanishes on paper). */
+:global(html[data-v2-theme="light"]) .stageSpinner {
+  border-color: rgb(0 0 0 / 16%);
+  border-top-color: var(--v2-ink);
+}

@@ -51,7 +51,7 @@ export function FormRibbon({ model, matchHref, scopeLabel = null, total, unknown
   const count = model.points.length;
 
   return (
-    <section ref={scope} className={styles.scene} data-v2-dark="" aria-labelledby="v2-form-title">
+    <section ref={scope} className={styles.scene} aria-labelledby="v2-form-title">
       <header className={styles.head} data-v2-enter>
         <div>
           <h2 id="v2-form-title" className={styles.title}>

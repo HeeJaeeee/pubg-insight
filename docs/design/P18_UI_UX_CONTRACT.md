@@ -211,6 +211,10 @@ User feedback: light mode had too much white (photos washed to paper), lower rea
 - On paper, yellow is only a fill, underline marker or bar. No yellow text on paper: `--v2-signal-text` resolves to ink in light. `--v2-signal-hot` stays a bright fill hover.
 - Verification: settled screenshots (reduced motion) dark vs light at 1400 and 375.
 
+## 12a-3. Light theme: white paper (2026-11-04, user feedback)
+
+Light mode canvas is white (`--v2-canvas: #fff`). Plain Stage heroes (leaderboard, weapon ranking, compare) and the recent-matches band and loadout section are white. Only photo heroes (match hero, identity insignia, 404/auth/loading screens) stay dark islands. Win/top-10/other bars use amber, brand yellow and grey on white. Loading rings are dark ink in light.
+
 ## 12b. Data-source states (amendment 2026-11-04)
 
 Evidence: `docs/reports/2026-11-04-pubg-api-season-health-analysis.md`, cross-checked against code and prod. No end time or maintenance window is ever shown (no reliable signal exists); an empty list or a 404 never proves maintenance or a pre-season.

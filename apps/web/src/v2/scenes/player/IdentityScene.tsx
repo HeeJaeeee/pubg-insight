@@ -107,7 +107,7 @@ export function IdentityScene({ playerName, platform, model, sync, actions, sele
 
   return (
     <section ref={scope} className={styles.scene} aria-labelledby="v2-identity-name">
-      <Stage className={styles.insigniaStage} floor={false}>
+      <Stage dark className={styles.insigniaStage} floor={false}>
         <div className={styles.insigniaWrap} data-v2-enter>
           {rank?.insignia ? (
             <img

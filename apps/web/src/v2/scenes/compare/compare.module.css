@@ -280,3 +280,9 @@ td[data-best] .bar span {
     animation-duration: 2400ms;
   }
 }
+
+/* Light theme: the loading ring is dark ink on white (a yellow ring vanishes on paper). */
+:global(html[data-v2-theme="light"]) .weaponSpinner {
+  border-color: rgb(0 0 0 / 16%);
+  border-top-color: var(--v2-ink);
+}

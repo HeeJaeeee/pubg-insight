@@ -116,11 +116,11 @@ body:has(.v2-root) {
    Yellow stays a FILL (dark ink on it); as text it becomes --v2-signal-text (4.5:1+ on every light surface). */
 html[data-v2-theme="light"] .v2-root {
   --v2-white: #fff;
-  --v2-void: #e8e4da;
-  --v2-canvas: #f3f1ec;
-  --v2-steel-1: #faf8f4;
-  --v2-steel-2: #ece9e1;
-  --v2-steel-3: #e0dcd2;
+  --v2-void: #f1efea;
+  --v2-canvas: #ffffff;
+  --v2-steel-1: #f7f6f2;
+  --v2-steel-2: #efede7;
+  --v2-steel-3: #e3e0d8;
   --v2-edge: rgb(0 0 0 / 9%);
   --v2-edge-strong: rgb(0 0 0 / 18%);
   --v2-ink: #1b1d1f;
@@ -134,20 +134,20 @@ html[data-v2-theme="light"] .v2-root {
   --v2-zone: #1a55c4;
   --v2-danger: #b53326;
   --v2-live: #176a3b;
-  --v2-win-fill: #ffb21f;
-  --v2-win-deep: #ff9c0a;
-  --v2-top10-fill: #ffdc52;
-  --v2-top10-deep: #f7c61d;
-  --v2-bar: #d8d3c7;
-  --v2-bar-deep: #cdc7b9;
+  --v2-win-fill: #e8920c;
+  --v2-win-deep: #c97400;
+  --v2-top10-fill: #f2c230;
+  --v2-top10-deep: #d9a800;
+  --v2-bar: #bdbdb7;
+  --v2-bar-deep: #a9a9a3;
   --v2-spot-core: rgb(255 255 255 / 55%);
   --v2-spot-mid: rgb(255 255 255 / 20%);
   --v2-ring-soft: rgb(0 0 0 / 28%);
-  --v2-glass-a: rgb(250 248 244 / 94%);
-  --v2-glass-b: rgb(236 233 225 / 96%);
-  --v2-header-a: rgb(243 241 236 / 94%);
-  --v2-header-b: rgb(243 241 236 / 80%);
-  --v2-hub-end: rgb(236 233 225 / 70%);
+  --v2-glass-a: rgb(255 255 255 / 94%);
+  --v2-glass-b: rgb(247 246 242 / 96%);
+  --v2-header-a: rgb(255 255 255 / 94%);
+  --v2-header-b: rgb(255 255 255 / 80%);
+  --v2-hub-end: rgb(239 237 231 / 70%);
   --v2-tint-danger: rgb(192 57 43 / 12%);
   --v2-tint-live: rgb(29 122 69 / 14%);
   --v2-shadow-deep: rgb(0 0 0 / 22%);
@@ -156,7 +156,7 @@ html[data-v2-theme="light"] .v2-root {
 }
 html[data-v2-theme="light"],
 html[data-v2-theme="light"] body:has(.v2-root) {
-  background: #f3f1ec; /* = light --v2-canvas */
+  background: #ffffff; /* = light --v2-canvas */
   color-scheme: light;
 }
 

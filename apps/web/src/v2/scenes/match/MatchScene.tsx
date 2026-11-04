@@ -87,7 +87,7 @@ export function MatchScene({ match, accountId, playerName, backHref, weaponHref,
 
   return (
     <section ref={scope} className={styles.scene} aria-labelledby="v2-match-title">
-      <Stage className={styles.hero} floor={false} vignette={false} spotlight={false}>
+      <Stage dark className={styles.hero} floor={false} vignette={false} spotlight={false}>
         {map?.art ? <img className={styles.mapArt} src={map.art.src} alt="" aria-hidden="true" /> : null}
         <div className={styles.heroInner}>
           <Link href={backHref} className={styles.back} data-v2-enter>

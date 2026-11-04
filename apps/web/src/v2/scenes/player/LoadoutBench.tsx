@@ -192,7 +192,7 @@ export function LoadoutBench({
 
   return (
     <div className={styles.bench} data-compact={compact} data-stage-only={stageOnly} data-focus={focus ?? undefined}>
-      <Stage className={styles.stage} scanlines data-v2-dark={undefined}>
+      <Stage className={styles.stage} scanlines>
         <div ref={boxRef} className={styles.renderBox}>
           <div ref={renderRef} className={styles.renderInner}>
             {image ? (

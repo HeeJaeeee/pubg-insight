@@ -310,7 +310,7 @@
 /* light theme, plain (non-island) stage: paper, no spotlight, floor grid, vignette, scanlines or light sweep */
 :global(html[data-v2-theme="light"]) .stage:not([data-v2-dark]),
 :global(html[data-v2-theme="light"]) .stage[data-spot="off"]:not([data-v2-dark]) {
-  background: linear-gradient(180deg, var(--v2-steel-1) 0%, var(--v2-steel-2) 100%);
+  background: var(--v2-canvas);
 }
 :global(html[data-v2-theme="light"]) .stage:not([data-v2-dark])::before,
 :global(html[data-v2-theme="light"]) .stage:not([data-v2-dark]) .floor,

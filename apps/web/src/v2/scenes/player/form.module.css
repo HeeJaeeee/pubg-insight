@@ -213,3 +213,8 @@
     display: none;
   }
 }
+
+/* Light theme: the recent-matches band sits on white paper. */
+:global(html[data-v2-theme="light"]) .scene {
+  background: var(--v2-canvas);
+}

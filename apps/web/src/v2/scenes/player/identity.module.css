@@ -363,3 +363,9 @@
 :global(html[data-v2-theme="light"]) .mode:disabled {
   opacity: 0.7;
 }
+
+/* Light theme: the loading ring is dark ink on white (a yellow ring vanishes on paper). */
+:global(html[data-v2-theme="light"]) .syncSpinner {
+  border-color: rgb(0 0 0 / 16%);
+  border-top-color: var(--v2-ink);
+}

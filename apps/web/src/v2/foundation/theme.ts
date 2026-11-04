@@ -4,7 +4,7 @@
  */
 export type ThemePref = "system" | "light" | "dark";
 export const THEME_STORAGE_KEY = "v2-theme";
-export const THEME_COLOR = { dark: "#0b0e10", light: "#f3f1ec" } as const;
+export const THEME_COLOR = { dark: "#0b0e10", light: "#ffffff" } as const;
 
 export function resolveTheme(pref: ThemePref, systemLight: boolean): "light" | "dark" {
   return pref === "light" || (pref === "system" && systemLight) ? "light" : "dark";
