@@ -1283,5 +1283,12 @@
   "상위 3개 무기": "Top 3 weapons",
   "{v0}회 사용": "{v0} uses",
   "분석": "Analysis",
-  "PUBG INSIGHT에서 수집한 {v0}경기 기준 통계입니다．": "Statistics based on {v0} matches collected by PUBG INSIGHT."
+  "PUBG INSIGHT에서 수집한 {v0}경기 기준 통계입니다．": "Statistics based on {v0} matches collected by PUBG INSIGHT.",
+  "시즌 {v0} 갱신 {v1}": "Season {v0}, updated {v1}",
+  "시즌 {v0} 랭킹이 아직 없습니다．": "Season {v0} leaderboard is not available yet.",
+  "랭크 정보를 불러오지 못했습니다": "Couldn't load rank info",
+  "PUBG 공식 데이터를 받지 못하고 있습니다": "Can't get PUBG's official data right now",
+  "서버에 연결하지 못했습니다": "Couldn't reach the server",
+  "PUBG 점검이나 일시 장애일 수 있습니다．": "PUBG may be under maintenance or having a temporary outage.",
+  "플레이어 정보를 불러오지 못했습니다": "Couldn't load this player's info"
 }

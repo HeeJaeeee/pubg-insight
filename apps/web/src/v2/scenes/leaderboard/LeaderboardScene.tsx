@@ -114,6 +114,7 @@ export function LeaderboardScene({ data, shard, onChange, playerHref }: Leaderbo
     [],
   );
   const entries = data?.entries ?? [];
+  const seasonNo = data?.season_id?.match(/(\d+)$/)?.[1];
   const filtered = query.trim() ? entries.filter((e) => e.player_name.toLowerCase().includes(query.trim().toLowerCase())) : entries;
   const sorted = useSorted(filtered, columns, sort);
   const podium = entries.slice(0, 3);
@@ -180,7 +181,7 @@ export function LeaderboardScene({ data, shard, onChange, playerHref }: Leaderbo
           </label>
           <span className={styles.meta}>
             {data
-              ? t("갱신 {v0}", { v0: new Date(data.updated_at).toLocaleString(locale, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) })
+              ? t("시즌 {v0} 갱신 {v1}", { v0: seasonNo ?? "—", v1: new Date(data.updated_at).toLocaleString(locale, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) })
               : ""}
           </span>
         </div>
@@ -189,7 +190,7 @@ export function LeaderboardScene({ data, shard, onChange, playerHref }: Leaderbo
         ) : data === null ? (
           <p className={styles.note}>{t('랭킹을 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.')}</p>
         ) : entries.length === 0 ? (
-          <p className={styles.note}>{t('이 지역에는 이번 시즌 랭킹이 없습니다.')}</p>
+          <p className={styles.note}>{seasonNo ? t('시즌 {v0} 랭킹이 아직 없습니다.', { v0: seasonNo }) : t('이 지역에는 이번 시즌 랭킹이 없습니다.')}</p>
         ) : (
           <>
             <div className={detail.scroll}>

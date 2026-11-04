@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 import { BusyScreen } from "@/v2/scenes/system/BusyScreen";
 import { SystemScreen, systemStyles } from "@/v2/scenes/system/SystemScreen";
-import { isBusyError, matchCombatQueryOptions, playerSummaryInFlight, recentMatchesQueryOptions, type RecentMatchesMode } from "@/api/product";
+import { busyCause, isBusyError, matchCombatQueryOptions, playerSummaryInFlight, recentMatchesQueryOptions, type RecentMatchesMode } from "@/api/product";
 import { patchNotesQueryOptions } from "@/api/patchNotes";
 import { productQueryKeys } from "@/api/queryKeys";
 import { syncStatusOf } from "@/v2/data/syncStatus";
@@ -260,7 +260,7 @@ export default function V2PlayerPage() {
       <>
         {header}
         <main id="main-content">
-          <BusyScreen onRetry={() => void data.player.refetch()} />
+          <BusyScreen cause={busyCause(data.player.error)} onRetry={() => void data.player.refetch()} />
         </main>
         <SiteFooter />
       </>
@@ -333,6 +333,7 @@ export default function V2PlayerPage() {
           player={data.player.data}
           season={data.season.data}
           ranked={data.ranked.data}
+          rankFailed={data.ranked.isError && !data.ranked.data}
           lifetime={data.lifetime.data}
           matches={data.matches.data}
           weapons={data.weapons.data}

@@ -30,6 +30,7 @@ export interface PlayerExperienceProps {
   player: PlayerSummary;
   season: SeasonSummary | null | undefined;
   ranked: RankedSummary | null | undefined;
+  rankFailed?: boolean;
   lifetime: LifetimeSummary | null | undefined;
   matches: RecentMatches | null | undefined;
   weapons: WeaponAnalyticsCollection | null | undefined;
@@ -108,6 +109,7 @@ export function PlayerExperience(props: PlayerExperienceProps) {
         actions={props.actions}
         selectedKey={activeCard?.key ?? null}
         onSelectMode={setModeKey}
+        rankFailed={props.rankFailed}
       />
       <V2ViewTransition key={view} name="v2-player-body" share="auto" enter="auto" default="none">
         <div>

@@ -76,6 +76,7 @@ from pubg_insight.services import combat
 LEADERBOARD_GAME_MODES = frozenset({"solo", "solo-fpp", "duo", "duo-fpp", "squad", "squad-fpp"})
 # PUBG updates leaderboards every 2 hours; serve a snapshot for up to 30 minutes before refreshing.
 LEADERBOARD_TTL_SECONDS = 30 * 60
+LEADERBOARD_MISSING_TTL_SECONDS = 5 * 60
 # weapon/attachment analytics L1 payload shape (attack_count/hit_count/pending_match_count added)
 ANALYTICS_CACHE_SHAPE = "a2"
 from pubg_insight.serving.refresh import RefreshCooldown
@@ -1434,10 +1435,12 @@ class ProductService:
             return LeaderboardResponse.model_validate(cached.payload)
 
         client = self._require_pubg_client()
+        board_missing = False
         try:
             entries = normalize_leaderboard(client.get_leaderboard(shard, resolved_season_id, game_mode))
         except PubgNotFoundError:
             entries = []  # mode/region without a leaderboard this season
+            board_missing = True
         result = LeaderboardResponse(
             shard=shard,
             season_id=resolved_season_id,
@@ -1452,7 +1455,8 @@ class ProductService:
             account_id=None,
             season_id=resolved_season_id,
             payload=result.model_dump(mode="json"),
-            ttl_seconds=LEADERBOARD_TTL_SECONDS,
+            # a 404-empty board is usually a season rollover: recheck soon instead of serving it for the full TTL
+            ttl_seconds=LEADERBOARD_MISSING_TTL_SECONDS if board_missing else LEADERBOARD_TTL_SECONDS,
         )
         return result
 

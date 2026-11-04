@@ -125,3 +125,17 @@ describe("buildAttachmentSlots", () => {
     expect(groups[0]!.choices[0]!.identity.id).toBe("Item_Attach_Weapon_Upper_ACOG_01_C");
   });
 });
+
+describe("buildIdentity after a season reset", () => {
+  it("has no active mode when every mode has zero rounds, and the identity scene must still show Unranked art", async () => {
+    const model = buildIdentity(
+      { game_modes: [{ game_mode: "squad-fpp", rounds_played: 0 }] } as never,
+      { game_modes: [{ game_mode: "squad-fpp", rounds_played: 0 }] } as never,
+      null,
+    );
+    expect(model.primaryKey).toBeNull();
+    expect(model.modes.some((m) => m.active)).toBe(false);
+    const { resolveRank } = await import("../../src/v2/assets/registry");
+    expect(resolveRank(null).insignia?.src).toBeTruthy();
+  });
+});

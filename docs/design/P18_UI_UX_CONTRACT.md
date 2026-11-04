@@ -203,6 +203,16 @@ The v2 surface has a second, independently tuned theme; dark remains the brand d
 - Canvas/SVG drawn over map art (replay, density) is not themed; only the chrome around it flips.
 - Acceptance: every v2 route screenshotted in both themes at 1400 and 375 px, text contrast at least 4.5:1, no unthemed dark island or light-on-light text.
 
+## 12b. Data-source states (amendment 2026-11-04)
+
+Evidence: `docs/reports/2026-11-04-pubg-api-season-health-analysis.md`, cross-checked against code and prod. No end time or maintenance window is ever shown (no reliable signal exists); an empty list or a 404 never proves maintenance or a pre-season.
+
+- Leaderboard: show the season number from `season_id`; an empty board reads "시즌 N 랭킹이 아직 없습니다", not "this region has none". A 404-empty board is cached 5 min, not the full TTL.
+- Player identity: no active mode (season reset) still shows the Unranked insignia. A failed rank query shows "랭크 정보를 불러오지 못했습니다" and keeps the rest of the page.
+- Busy screen branches on cause: `UPSTREAM_*` = "PUBG 공식 데이터를 받지 못하고 있습니다"; status 0 = "서버에 연결하지 못했습니다"; otherwise the overload wording.
+- Compare: only 404 / PLAYER_NOT_FOUND / PLAYER_PRIVACY_PROTECTED is "플레이어를 찾을 수 없습니다"; any other failure is "플레이어 정보를 불러오지 못했습니다".
+- Deferred (needs backend/api deploy approval): `is_offseason` and an upstream-empty flag on the API, regenerated OpenAPI types.
+
 ## 12. Scope boundary
 
 P18 is frontend/product-experience corrective work.

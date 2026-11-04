@@ -147,6 +147,10 @@ Yellow link buttons (홈으로, 랭킹 보기 ...) were light-on-yellow because 
 
 Light theme tokens, `data-v2-dark` islands, header toggle and `/weapons` ranking page implemented (contract section 12a). Backend: `GET /api/v1/weapons/ranking` (background-computed, 6 h fresh, aggregate takes about 5 min on prod). Verification status is tracked in `.agent/workplan.json` (weapon-ranking, light-mode).
 
+## 2026-11-04 api-health-states
+
+Contract 12b added. Web: leaderboard season label and empty copy, identity Unranked fallback and rank-failed line, busy-screen cause, compare failed vs missing. Backend: 404-empty board cached 5 min. Not released. Light-mode lm-verify remains paused.
+
 ## Update rule
 
 This file must be updated at every durable P18 subtask boundary **before the checkpoint**. A step is not considered handoff-ready when this file, `.agent/workplan.json`, and `.agent/handoff.md` disagree.

@@ -49,6 +49,7 @@ function LeaderboardPreview({ data, shard, href, playerHref }: HomeLeaderboard) 
     const t = useTranslations();
   const platform = platformOfShard(shard);
   const top = data?.entries?.slice(0, TOP) ?? [];
+  const seasonNo = data?.season_id?.match(/(\d+)$/)?.[1];
   return (
     <section className={styles.panel} aria-labelledby="v2-home-lb">
       <header className={styles.head}>
@@ -69,7 +70,7 @@ function LeaderboardPreview({ data, shard, href, playerHref }: HomeLeaderboard) 
       ) : data === null ? (
         <p className={styles.note}>{t('랭킹을 불러오지 못했습니다. 잠시 뒤 다시 시도하세요.')}</p>
       ) : top.length === 0 ? (
-        <p className={styles.note}>{t('이 지역에는 이번 시즌 랭킹이 없습니다.')}</p>
+        <p className={styles.note}>{seasonNo ? t('시즌 {v0} 랭킹이 아직 없습니다.', { v0: seasonNo }) : t('이 지역에는 이번 시즌 랭킹이 없습니다.')}</p>
       ) : (
         <ol className={styles.board}>
           {top.map((e) => {

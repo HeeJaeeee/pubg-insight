@@ -588,3 +588,23 @@ class TestProductServiceAttachmentAnalytics:
 
 
 
+
+
+class TestProductServiceLeaderboardMissing:
+    def test_missing_board_is_cached_briefly(self, product_harness, monkeypatch):
+        """A 404 board (season rollover) must not be served empty for the full leaderboard TTL."""
+        from pubg_insight.services import product as product_module
+
+        service = product_harness.service
+        client = MagicMock()
+        client.get_leaderboard.side_effect = PubgNotFoundError("no board")
+        monkeypatch.setattr(service, "_require_pubg_client", lambda: client)
+        monkeypatch.setattr(service, "_resolve_requested_season_id", lambda *a, **k: ("division.bro.official.pc-2018-44", False))
+        stored: list[int] = []
+        monkeypatch.setattr(service, "_store_cache", lambda **kw: stored.append(kw["ttl_seconds"]))
+
+        result = service.leaderboard("pc-as", "squad-fpp")
+
+        assert result.entries == []
+        assert stored == [product_module.LEADERBOARD_MISSING_TTL_SECONDS]
+        assert product_module.LEADERBOARD_MISSING_TTL_SECONDS < product_module.LEADERBOARD_TTL_SECONDS

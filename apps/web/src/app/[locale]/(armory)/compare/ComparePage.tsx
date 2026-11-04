@@ -66,13 +66,20 @@ function Compare() {
       players={data}
       loading={targets.map((_, i) => Boolean(players[i]?.isLoading || seasons[i]?.isLoading))}
       weaponsPending={targets.map((_, i) => Boolean(weapons[i]?.isPending || (weapons[i]?.data && analyticsInFlight(weapons[i]?.data))))}
-      missing={targets.map((_, i) => Boolean(players[i]?.isError))}
+      missing={targets.map((_, i) => Boolean(players[i]?.isError && isUnknownPlayer(players[i]?.error)))}
+      failed={targets.map((_, i) => Boolean(players[i]?.isError && !isUnknownPlayer(players[i]?.error)))}
       onAdd={(platform, playerName) => write(parseCompareTokens([...targets.map((t) => `${t.platform}:${t.playerName}`), `${platform}:${playerName}`]))}
       onRemove={(key) => write(targets.filter((t) => `${t.platform}:${t.playerName.toLowerCase()}` !== key))}
       playerHref={playerPath}
       actions={targets.length >= 2 ? <ShareActions imageHref={ogImagePath("compare", { p: targets.map((t) => `${t.platform}:${t.playerName}`), locale })} /> : undefined}
     />
   );
+}
+
+/** Only a definite "no such player" answer counts as missing; service trouble must not look like one. */
+function isUnknownPlayer(error: unknown): boolean {
+  const e = error as { status?: number; detail?: { code?: string } } | null;
+  return e?.status === 404 || e?.detail?.code === "PLAYER_NOT_FOUND" || e?.detail?.code === "PLAYER_PRIVACY_PROTECTED";
 }
 
 export default function V2ComparePage() {

@@ -142,6 +142,13 @@ export function isBusyError(error: unknown): boolean {
   return status === 0 || status === 502 || status === 503 || status === 504;
 }
 
+/** Why a busy error happened: PUBG's data service (UPSTREAM_*), no connection at all, or plain overload. */
+export function busyCause(error: unknown): "upstream" | "network" | "crowded" {
+  const e = error as { status?: number; detail?: { code?: string } } | null;
+  if (e?.detail?.code?.startsWith("UPSTREAM_")) return "upstream";
+  return (e?.status ?? 0) === 0 ? "network" : "crowded";
+}
+
 export async function fetchPlayerSummary(
   platform: string,
   playerName: string

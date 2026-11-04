@@ -40,6 +40,8 @@ export interface CompareSceneProps {
   weaponsPending?: boolean[];
   /** Per player: true when the player could not be found. */
   missing: boolean[];
+  /** Per player: true when the lookup failed for another reason (service trouble), not because the player is unknown. */
+  failed?: boolean[];
   onAdd: (platform: string, playerName: string) => void;
   onRemove: (key: string) => void;
   playerHref: (platform: string, playerName: string) => string;
@@ -54,6 +56,7 @@ export function CompareScene({
   loading,
   weaponsPending = [],
   missing,
+  failed = [],
   onAdd,
   onRemove,
   playerHref,
@@ -290,6 +293,10 @@ export function CompareScene({
                   {missing[i] ? (
                     <span className={styles.cardNote}>
                       {t("플레이어를 찾을 수 없습니다")}
+                    </span>
+                  ) : failed[i] ? (
+                    <span className={styles.cardNote}>
+                      {t("플레이어 정보를 불러오지 못했습니다")}
                     </span>
                   ) : loading[i] ? (
                     <span className={styles.cardNote}>{t("불러오는 중…")}</span>

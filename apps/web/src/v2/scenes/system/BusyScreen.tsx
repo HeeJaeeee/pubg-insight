@@ -13,13 +13,15 @@ export function busyRetryDelaySeconds(attempt: number): number {
 export interface BusyScreenProps {
   /** Re-run the failed request(s). */
   onRetry: () => void;
+  /** What failed; the default keeps the plain overload wording. */
+  cause?: "upstream" | "network" | "crowded";
 }
 
 /**
  * Overload / timeout fallback: the service answered 502/503/504 (or not at all) even after the
  * in-request backoff. Retries by itself with a growing delay; the player can also retry now.
  */
-export function BusyScreen({ onRetry }: BusyScreenProps) {
+export function BusyScreen({ onRetry, cause = "crowded" }: BusyScreenProps) {
     const t = useTranslations();
   const [attempt, setAttempt] = useState(0);
   const [left, setLeft] = useState(() => busyRetryDelaySeconds(0));
@@ -41,8 +43,11 @@ export function BusyScreen({ onRetry }: BusyScreenProps) {
   return (
     <SystemScreen
       code="Busy"
-      title={t('지금 접속자가 많습니다')}
-      body={t("잠시 뒤 자동으로 다시 불러옵니다. {v0}초 남았습니다.", { v0: left })}
+      title={cause === "upstream" ? t('PUBG 공식 데이터를 받지 못하고 있습니다') : cause === "network" ? t('서버에 연결하지 못했습니다') : t('지금 접속자가 많습니다')}
+      body={
+        (cause === "upstream" ? t('PUBG 점검이나 일시 장애일 수 있습니다.') + " " : "") +
+        t("잠시 뒤 자동으로 다시 불러옵니다. {v0}초 남았습니다.", { v0: left })
+      }
       actions={
         <>
           <button

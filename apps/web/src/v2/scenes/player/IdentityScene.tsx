@@ -5,6 +5,7 @@ import { useMemo, useRef, useState, type ReactNode } from "react";
 import { useNumberRoll, useSceneEntrance } from "@/motion/v2";
 import type { SyncTone } from "@/v2/data/syncStatus";
 import { Label, Stage } from "@/v2/foundation/primitives";
+import { resolveRank } from "@/v2/assets/registry";
 import type { IdentityModel, ModeCard } from "@/v2/model/player";
 import styles from "@/v2/scenes/player/identity.module.css";
 import { PlatformBadge } from "@/v2/shell/PlatformBadge";
@@ -21,6 +22,8 @@ export interface IdentitySceneProps {
   /** Controlled mode card (drives the recent-form graph); omit for local state. */
   selectedKey?: string | null;
   onSelectMode?: (key: string) => void;
+  /** Ranked lookup failed (not "no ranked record"): the rank line says so and the rest of the page stays. */
+  rankFailed?: boolean;
 }
 
 function RollingNumber({ value, decimals = 0, suffix }: { value: number | null; decimals?: number; suffix?: string }) {
@@ -84,7 +87,7 @@ function SyncLine({ tone }: { tone: SyncTone }) {
   );
 }
 
-export function IdentityScene({ playerName, platform, model, sync, actions, selectedKey: controlledKey, onSelectMode }: IdentitySceneProps) {
+export function IdentityScene({ playerName, platform, model, sync, actions, selectedKey: controlledKey, onSelectMode, rankFailed }: IdentitySceneProps) {
     const locale = useLocale();
     const t = useTranslations();
   const scope = useRef<HTMLElement>(null);
@@ -98,7 +101,7 @@ export function IdentityScene({ playerName, platform, model, sync, actions, sele
     [model.modes, selectedKey],
   );
   const hero = active ? heroFor(active) : null;
-  const rank = active?.rank;
+  const rank = active?.rank ?? resolveRank(null);
   const nameSize = playerName.length > 16 ? "long" : playerName.length > 11 ? "mid" : "short";
 
   return (
@@ -149,7 +152,7 @@ export function IdentityScene({ playerName, platform, model, sync, actions, sele
               ) : null}
             </>
           ) : (
-            <span className={styles.rankNone}>{t('이번 시즌 랭크 기록 없음')}</span>
+            <span className={styles.rankNone}>{rankFailed ? t('랭크 정보를 불러오지 못했습니다') : t('이번 시즌 랭크 기록 없음')}</span>
           )}
         </p>
         {actions ? (

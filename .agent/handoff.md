@@ -1,3 +1,6 @@
+# api-health-states implemented - 2026-11-04
+Committed locally, NOT released. Web: leaderboard season label + empty copy, identity Unranked fallback and rank-failed line, busy-screen cause (UPSTREAM/network/crowded), compare failed vs missing. Backend: 404-empty leaderboard cached 5 min (api deploy needs fresh approval). vitest 666 pass (asset-cache-policy baseline fail), tsc clean, pytest new test pass. light-mode lm-verify is PAUSED, not done. Open: is_offseason/upstream flag (ahs-offseason). Live check 2026-11-04: pc-as/pc-kakao/pc-na all season 44, 0 entries (Kakao stale 43 in report is gone).
+
 # compare-weapon released - 2026-11-02
 Live web d6289a84 (rollback ac0e5a0d). Not pushed. Hub 1:1, compare weapon race fix, weapon chips. Fresh-name race not live-reproduced.
 
