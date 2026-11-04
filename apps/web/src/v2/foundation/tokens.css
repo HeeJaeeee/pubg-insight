@@ -115,6 +115,7 @@ body:has(.v2-root) {
 /* Light theme: a tuned paper-and-graphite set, not an inversion. Chosen by <html data-v2-theme="light"> (foundation/theme.ts).
    Yellow stays a FILL (dark ink on it); as text it becomes --v2-signal-text (4.5:1+ on every light surface). */
 html[data-v2-theme="light"] .v2-root {
+  --v2-white: #fff;
   --v2-void: #e8e4da;
   --v2-canvas: #f3f1ec;
   --v2-steel-1: #faf8f4;
