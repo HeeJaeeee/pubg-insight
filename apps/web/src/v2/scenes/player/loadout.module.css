@@ -755,3 +755,13 @@
 :global(html[data-v2-theme="light"]) .utility li img {
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / 25%));
 }
+
+/* Light theme: the weapon and attachment analysis sits on white paper. */
+:global(html[data-v2-theme="light"]) .scene {
+  --v2-canvas: #fff;
+  --v2-steel-1: #fff;
+  background: #fff;
+}
+:global(html[data-v2-theme="light"]) .bench .stage:not([data-v2-dark]) {
+  background: #fff;
+}
