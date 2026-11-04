@@ -363,3 +363,29 @@
   }
 }
 
+
+/* the details/summary needs a visible disclosure cue: a chevron that turns when opened */
+.summary summary {
+  justify-content: space-between;
+  gap: var(--v2-s3);
+  list-style: none;
+}
+.summary summary::-webkit-details-marker {
+  display: none;
+}
+.summary summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate 160ms var(--v2-ease-out), translate 160ms var(--v2-ease-out);
+}
+.summary[open] summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}

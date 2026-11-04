@@ -5,6 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ShareActions } from "@/v2/shell/ShareActions";
 import { cleanup, fireEvent, render, screen, waitFor } from "../helpers/render";
 
+vi.mock("@/v2/shell/useLoginGate", () => ({ useLoginGate: () => ({ signedIn: true, requireLogin: (run: () => void) => run() }) }));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();

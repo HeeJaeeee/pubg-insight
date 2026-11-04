@@ -29,6 +29,7 @@ import { Button, Field } from "@/v2/foundation/primitives";
 import { resolveAttachment, resolveWeapon } from "@/v2/assets/registry";
 import { fmt, type LoadoutWeapon } from "@/v2/model/player";
 import styles from "@/v2/scenes/detail/detail.module.css";
+import { useLoginGate } from "@/v2/shell/useLoginGate";
 
 const pctText = (v: number | null | undefined) => (v == null ? "—" : `${fmt.pct(v)}%`);
 
@@ -169,6 +170,7 @@ export function ComparePanel({
   const { selection } = state;
   const session = useAuthSession();
   const signedIn = Boolean(session.data?.session);
+  const { requireLogin } = useLoginGate();
   const queryClient = useQueryClient();
   const saved = useQuery({ ...comparisonsQueryOptions({ enabled: signedIn }) });
   const mine = useMemo(() => filterSavedComparisonsForPlayer(saved.data?.items ?? [], platform, accountId ?? ""), [saved.data, platform, accountId]);
@@ -328,7 +330,11 @@ export function ComparePanel({
 
       <h3 className={styles.blockTitle}>{t("저장한 비교")}</h3>
       {!signedIn ? (
-        <p className={styles.empty}>{t("비교 구성을 계정에 저장하려면 로그인하세요.")}</p>
+        <div>
+          <Button type="button" variant="primary" onClick={() => requireLogin(() => {})}>
+            {t("비교 저장")}
+          </Button>
+        </div>
       ) : (
         <>
           <form

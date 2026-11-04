@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { useTranslations } from "@/i18n/useTranslations";
 import { Button } from "@/v2/foundation/primitives";
+import { useLoginGate } from "@/v2/shell/useLoginGate";
 
 type Status = "copied" | "copyFailed" | "saving" | "saveFailed" | null;
 
@@ -33,6 +34,7 @@ async function fetchPng(href: string): Promise<{ blob: Blob; name: string } | nu
 export function ShareActions({ imageHref }: { imageHref?: string }) {
   const t = useTranslations();
   const [status, setStatus] = useState<Status>(null);
+  const { requireLogin } = useLoginGate();
   useEffect(() => {
     if (!status || status === "saving") return;
     const id = window.setTimeout(() => setStatus(null), 2500);
@@ -70,7 +72,7 @@ export function ShareActions({ imageHref }: { imageHref?: string }) {
         {status === "copied" || status === "copyFailed" ? t(STATUS_COPY[status]) : t("링크 복사")}
       </Button>
       {imageHref ? (
-        <Button variant="ghost" onClick={save} disabled={status === "saving"} aria-busy={status === "saving" || undefined}>
+        <Button variant="ghost" onClick={() => requireLogin(save)} disabled={status === "saving"} aria-busy={status === "saving" || undefined}>
           {status === "saving" || status === "saveFailed" ? t(STATUS_COPY[status]) : t("이미지 저장")}
         </Button>
       ) : null}

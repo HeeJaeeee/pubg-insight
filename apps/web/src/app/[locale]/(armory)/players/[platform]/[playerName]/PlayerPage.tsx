@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 
 import { BusyScreen } from "@/v2/scenes/system/BusyScreen";
 import { SystemScreen, systemStyles } from "@/v2/scenes/system/SystemScreen";
+import { useLoginGate } from "@/v2/shell/useLoginGate";
 import { busyCause, isBusyError, matchCombatQueryOptions, playerSummaryInFlight, recentMatchesQueryOptions, type RecentMatchesMode } from "@/api/product";
 import { patchNotesQueryOptions } from "@/api/patchNotes";
 import { productQueryKeys } from "@/api/queryKeys";
@@ -213,6 +214,7 @@ export default function V2PlayerPage() {
     ...matchCombatQueryOptions(platform, selectedCombatMatch ?? "", accountId),
     enabled: view === "detail" && Boolean(selectedCombatMatch && accountId),
   });
+  const { requireLogin } = useLoginGate();
   const account = usePlayerAccount(platform, playerName, data.player.data?.account_id ?? undefined);
   // per-mode recent form: the selected mode card's newest 32 from the server's stored history
   const [formMode, setFormMode] = useState<RecentMatchesMode | null>(null);
@@ -359,13 +361,9 @@ export default function V2PlayerPage() {
               <RefreshControl platform={platform} playerName={data.player.data.player_name || playerName} updatedAt={data.player.data.updated_at} />
               <CompareLauncher self={{ platform, playerName: data.player.data.player_name || playerName }} compareHref={comparePath} />
               <ShareActions imageHref={ogImagePath("parts", { platform, name: data.player.data.player_name || playerName, weapon: data.weaponId, locale })} />
-              {account.isAuthenticated ? (
-                <>
-                  <Button variant="ghost" aria-pressed={account.isFavorite} onClick={() => account.toggleFavorite.mutate()} disabled={account.toggleFavorite.isPending}>
-                    {account.isFavorite ? t("★ 즐겨찾기됨") : t('☆ 즐겨찾기')}
-                  </Button>
-                </>
-              ) : null}
+              <Button variant="ghost" aria-pressed={account.isAuthenticated && account.isFavorite} onClick={() => requireLogin(() => account.toggleFavorite.mutate())} disabled={account.toggleFavorite.isPending}>
+                {account.isAuthenticated && account.isFavorite ? t("★ 즐겨찾기됨") : t('☆ 즐겨찾기')}
+              </Button>
             </>
           }
         />

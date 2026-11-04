@@ -192,8 +192,7 @@ function Login() {
   return (
     <AuthFrame
       eyebrow="Sign In"
-      title={t('로그인')}
-      lead={<p>{t('즐겨찾기, 최근 검색, 비교 저장을 어느 기기에서나 이어서 쓸 수 있습니다.')}</p>}
+      title={t('로그인')}
       footer={
         <>
           <span>{t('계정이 없나요?')}</span>

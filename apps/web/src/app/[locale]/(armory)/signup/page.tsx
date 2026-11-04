@@ -161,8 +161,7 @@ function Signup() {
   return (
     <AuthFrame
       eyebrow="Create Account"
-      title={t('회원가입')}
-      lead={<p>{t('전적 조회는 로그인 없이도 쓸 수 있습니다. 가입하면 즐겨찾기와 비교 저장을 쓸 수 있습니다.')}</p>}
+      title={t('회원가입')}
       footer={
         <>
           <span>{t('이미 계정이 있나요?')}</span>

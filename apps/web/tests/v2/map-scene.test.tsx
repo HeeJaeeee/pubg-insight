@@ -15,6 +15,8 @@ vi.mock("@/motion/v2", async (orig) => ({ ...(await orig<object>()), prefersRedu
 vi.mock("@/v2/scenes/home/HomePreview", () => ({ HomePreview: () => null }));
 vi.mock("@/i18n/navigation", () => ({ Link: (p: React.ComponentProps<"a">) => <a {...p} />, useRouter: () => ({ push() {} }) }));
 
+vi.mock("@/v2/shell/useLoginGate", () => ({ useLoginGate: () => ({ signedIn: true, requireLogin: (run: () => void) => run() }) }));
+
 beforeEach(() => {
   vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 });

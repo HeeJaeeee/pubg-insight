@@ -10,8 +10,16 @@
   max-width: 420px;
   min-height: 44px;
   white-space: normal;
+  position: relative;
   background: var(--v2-void);
+}
+/* border painted above the platform and submit fills, so it stays whole on all four sides */
+.form::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   box-shadow: inset 0 0 0 1px rgb(242 194 48 / 55%);
+  pointer-events: none;
 }
 
 .platform {
