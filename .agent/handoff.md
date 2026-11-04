@@ -1,3 +1,6 @@
+# api-health-states released - 2026-11-04
+Live: api 41d493e2 (rollback 68941c18), web 688afa0f (rollback 41d493e2 / 87b582b7). Evidence .agent/evidence/2026-11-04-api-health-states.md. Open: ahs-offseason (is_offseason flag + OpenAPI), ahs-compare-ranked. Another session has uncommitted weapon-modding entries in workplan.json/checkpoint.json: do not sweep them.
+
 # api-health-states implemented - 2026-11-04
 Committed locally, NOT released. Next: ahs-perceptual screenshots, then web release. Live check: kwonyeoungeun seasons/current = season 44 all modes 0 rounds, ranked game_modes [] (reset path confirmed). Web: leaderboard season label + empty copy, identity Unranked fallback and rank-failed line, busy-screen cause (UPSTREAM/network/crowded), compare failed vs missing. Backend: 404-empty leaderboard cached 5 min (api deploy needs fresh approval). vitest 666 pass (asset-cache-policy baseline fail), tsc clean, pytest new test pass. light-mode lm-verify is PAUSED, not done. Open: is_offseason/upstream flag (ahs-offseason). Live check 2026-11-04: pc-as/pc-kakao/pc-na all season 44, 0 entries (Kakao stale 43 in report is gone).
 

@@ -151,6 +151,10 @@ Light theme tokens, `data-v2-dark` islands, header toggle and `/weapons` ranking
 
 Contract 12b added. Web: leaderboard season label and empty copy, identity Unranked fallback and rank-failed line, busy-screen cause, compare failed vs missing. Backend: 404-empty board cached 5 min. Not released. Light-mode lm-verify remains paused.
 
+## 2026-11-04 api-health-states released
+
+Released (api 41d493e2, web 688afa0f). Light-theme system/auth/loading screens use a pale wash behind dark ink. See .agent/evidence/2026-11-04-api-health-states.md.
+
 ## Update rule
 
 This file must be updated at every durable P18 subtask boundary **before the checkpoint**. A step is not considered handoff-ready when this file, `.agent/workplan.json`, and `.agent/handoff.md` disagree.
