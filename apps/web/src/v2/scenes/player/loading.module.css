@@ -193,3 +193,9 @@
   line-height: 1.6;
   color: var(--v2-ink-3);
 }
+
+/* Light theme: pale wash instead of the dark photo, so dark ink stays readable. */
+:global(html[data-v2-theme="light"]) .art {
+  opacity: 0.28;
+  filter: saturate(0.3) brightness(1.15);
+}
