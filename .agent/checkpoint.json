@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-05T02:09:50.544822+00:00",
+  "created_at": "2026-11-05T02:12:42.257593+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "tour hole tracking and weapon flyer scroll fix",
+  "summary": "tour layer portal",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "aba3132662dc9b6dde83decb1ea703d7d5e8d1fc208d6be544996377ca946614",
@@ -11397,7 +11397,7 @@
     "apps/web/src/v2/shell/shell.module.css": "f4d36ee71597b9e50aea98bbf29ff847b2225ab8516f880ac1a75131bd644b95",
     "apps/web/src/v2/shell/useAnchorLanding.ts": "374a6aeef48e337cd437e2f0717a018ef968228211d1a767321fbefc93c1c60a",
     "apps/web/src/v2/shell/useLoginGate.ts": "72e00daefdada25c1825f1695b27bc2c3e5e4e09e45f2dbe581ef0addece9dfc",
-    "apps/web/src/v2/tour/TourLayer.tsx": "de38da47188908679bb16ff1779129cdfa0ca7f7df9d0603228a0f82bee33cca",
+    "apps/web/src/v2/tour/TourLayer.tsx": "27845c9a7a36e5b3ebd81c6bd762d7bda3c2aca972224381203de282ad714134",
     "apps/web/src/v2/tour/tour.module.css": "7d40234fd11ae915d488e053497136646ba5c0368224b132a165b6b42e7d5b6e",
     "apps/web/src/v2/tour/tour.ts": "42dfc2aa29ff2c440601030669e5d587a3a88d219c532490909ae54dd1a821fa",
     "apps/web/stories/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -11952,5 +11952,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "16cb1090b1c6cab620033e8c7faf31f365c546872b87cab9c9706080b0e50002"
+  "manifest_digest": "35f884e376ee572486c02ba3e2197da1a7a1c478ab2aa152904d30d12c1641b4"
 }

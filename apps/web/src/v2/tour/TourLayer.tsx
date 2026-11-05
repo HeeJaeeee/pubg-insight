@@ -1,5 +1,6 @@
 "use client";
 import { Fragment, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { useTranslations } from "@/i18n/useTranslations";
 import {
@@ -153,7 +154,8 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
   const hole = { top: Math.max(0, box.top - 4), left: Math.max(0, box.left - 4), width: box.width + 8, height: box.height + 8 };
   const cardLeft = Math.min(Math.max(12, box.left), Math.max(12, window.innerWidth - 332));
 
-  return (
+  // portal to <body>: a transformed or filtered ancestor would otherwise turn `position: fixed` into page-relative
+  return createPortal(
     <>
       <div className={styles.dim} aria-hidden="true">
         {/* four panes around the highlighted element swallow clicks on the dark area; the element itself stays live */}
@@ -195,6 +197,7 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
           ) : null}
         </div>
       </div>
-    </>
+    </>,
+    document.body,
   );
 }
