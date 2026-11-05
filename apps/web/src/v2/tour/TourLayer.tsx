@@ -137,6 +137,25 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state?.step, here]);
 
+  // Whatever the geometry says, a pointer event outside the highlighted element and the card never reaches the page.
+  useEffect(() => {
+    if (!state || !step || !here) return;
+    const block = (e: Event) => {
+      const el = findTarget(step);
+      const target = e.target;
+      if (!(target instanceof Node)) return;
+      if ((el && el.contains(target)) || (target instanceof Element && target.closest("[data-v2-tour-card]"))) return;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    const events = ["click", "dblclick", "pointerdown", "mousedown", "mouseup", "touchstart", "contextmenu"];
+    for (const name of events) document.addEventListener(name, block, true);
+    return () => {
+      for (const name of events) document.removeEventListener(name, block, true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state?.step, here]);
+
   useEffect(() => {
     if (!state) return;
     const onKey = (e: KeyboardEvent) => {
@@ -154,7 +173,7 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
   const hole = { top: Math.max(0, box.top - 4), left: Math.max(0, box.left - 4), width: box.width + 8, height: box.height + 8 };
   const cardLeft = Math.min(Math.max(12, box.left), Math.max(12, window.innerWidth - 332));
 
-  // portal to <body>: a transformed or filtered ancestor would otherwise turn `position: fixed` into page-relative
+  // portal to the v2 root (not an inner scene): it carries the theme tokens, and no scene transform can reach it
   return createPortal(
     <>
       <div className={styles.dim} aria-hidden="true">
@@ -172,6 +191,7 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
         aria-label={t("사용법 안내")}
         aria-live="polite"
         data-v2-dark=""
+        data-v2-tour-card=""
         style={{ top: cardTop, left: cardLeft }}
       >
         <span className={styles.count}>{`${index} / ${total}`}</span>
@@ -198,6 +218,6 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
         </div>
       </div>
     </>,
-    document.body,
+    document.querySelector<HTMLElement>("[data-v2-root]") ?? document.body,
   );
 }

@@ -99,6 +99,26 @@ describe("TourLayer", () => {
     host.remove();
   });
 
+  it("a click outside the highlighted element and the card never reaches the page", async () => {
+    let outside = 0;
+    let inside = 0;
+    const out = document.createElement("button");
+    out.addEventListener("click", () => outside++);
+    document.body.append(out);
+    const { container } = page();
+    container.querySelector("nav")!.addEventListener("click", () => inside++);
+    await waitFor(() => expect(screen.getByText("Two modes")).toBeTruthy());
+    fireEvent.click(out);
+    expect(outside).toBe(0);
+    fireEvent.click(container.querySelector("nav")!);
+    expect(inside).toBe(1);
+    fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+    expect(tourSeen()).toBe(true);
+    fireEvent.click(out);
+    expect(outside).toBe(1);
+    out.remove();
+  });
+
   it("resetTour re-arms a tour that was finished", () => {
     markTourSeen();
     expect(tourSeen()).toBe(true);
