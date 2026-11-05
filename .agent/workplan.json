@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "api-health-states",
-  "current_step_id": "ahs-perceptual",
+  "current_task_id": "light-mode",
+  "current_step_id": "lm-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1526,14 +1526,99 @@
           "title": "Both-theme screenshots 1400/375 on all routes + contrast",
           "status": "in_progress",
           "evidence": "Local dev render, light: lab home/player(+detail, compare picker)/compare/leaderboard/match; real home/login/signup/leaderboards/patch-notes/compare/notices/weapons; contrast checker (gradient-aware, negative control flagged 43) 0 failures at the end after ink-3 fix; mobile 375 header; ranking tabs. NOT done: Korean render (dev server /ko redirect loop), replay/combat map/map page/account/admin routes, dark screenshot sweep beyond lab player, real iOS device. Dark has 2 pre-existing ink-3 on steel-3 contrasts of 4.2."
+        },
+        {
+          "id": "lm-rework",
+          "title": "User feedback 2026-11-04: dark hero/photo islands, yellow as fill only, revert pale washes",
+          "status": "done",
+          "evidence": "dark hero islands, yellow fill only, default dark; web b9164846"
         }
       ],
-      "blocker": "paused for api-health-states by user request 2026-11-04; resume at lm-verify"
+      "blocker": "lm-verify nearly done: all public routes checked light (1400/375): home, leaderboards, player (bars band dark island, loadout white), match, weapons, patch-notes, notices, compare, map, detail, login, signup, privacy, terms, reset-password, verified, 404, busy. Not coverable without sign-in: account, admin/*, welcome (redirect to login)."
+    },
+    {
+      "id": "weapon-modding-feasibility",
+      "title": "Plan: 3D / 2D weapon attachment modding feasibility (research only, no implementation)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "wm-research",
+          "title": "Web + code research, verdict per option recorded in docs/plans",
+          "status": "done",
+          "evidence": "docs/plans/2026-11-04-weapon-modding-feasibility.md"
+        },
+        {
+          "id": "wm-asset-shape",
+          "title": "Download sample official attachment PNGs and test composite on M416",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-04-weapon-modding-composite-test.png; sections 4 of plan"
+        },
+        {
+          "id": "wm-camera-matched-test",
+          "title": "Composite official attachment icons onto camera-matched official weapon icons (M416, AKM, Kar98k); per-slot verdict",
+          "status": "done",
+          "evidence": "Official clean side-view (_h.png) + icons: muzzle/scope/grip plausible, mag/stock leave baked parts; user rejected 2D overlay approach (plan section 5)"
+        },
+        {
+          "id": "wm-prior-art",
+          "title": "Prior-art table (tools, 2D/3D, asset source, publisher stance) + read api-assets Terms/Player-created Content",
+          "status": "done",
+          "evidence": "Superseded: reopened as wm-prior-art-3d (partial pass only)"
+        },
+        {
+          "id": "wm-2d-overlay-rejected",
+          "title": "User decision: 2D overlay compositing banned",
+          "status": "done",
+          "evidence": "docs/plans/2026-11-04-weapon-modding-feasibility.md section 5"
+        },
+        {
+          "id": "wm-krafton-refused",
+          "title": "Record Krafton permission refused; extracted/PUBG-derived 3D permanently closed",
+          "status": "done",
+          "evidence": "user report 2026-11-04"
+        },
+        {
+          "id": "wm-prior-art-3d",
+          "title": "Verify non-PUBG prior art by opening it (tarkovbot network, ar15 gunsmith, iGun, others)",
+          "status": "done",
+          "evidence": "plan section 6: TarkovBOT three.js, Gunstruction Unity WebGL opened; no PUBG case found"
+        },
+        {
+          "id": "wm-3d-coverage",
+          "title": "Real-firearm 3D coverage matrix for slotAnchors roster: license, provenance, tri count, source counts (any vs single pack)",
+          "status": "done",
+          "evidence": "plan section 7: TastyTony 52 models all CC-BY, 38/52 roster; attachments absent; part separability unverified"
+        },
+        {
+          "id": "wm-fix-counts",
+          "title": "Recount roster coverage by mount-point fit (as-is vs needs edits)",
+          "status": "done",
+          "evidence": "plan section 7.1-7.4 and .agent/evidence/2026-11-04-tastytony-*.jpg"
+        },
+        {
+          "id": "wm-mesh-isolate",
+          "title": "Isolate HK416 meshes one by one; material vs part split",
+          "status": "done",
+          "evidence": "plan section 7.1-7.4 and .agent/evidence/2026-11-04-tastytony-*.jpg"
+        },
+        {
+          "id": "wm-attachment-sources",
+          "title": "Attachment source scan: distinct api-assets types vs CC-BY/CC0 sketchfab authors, style match",
+          "status": "done",
+          "evidence": "plan section 7.1-7.4 and .agent/evidence/2026-11-04-tastytony-*.jpg"
+        },
+        {
+          "id": "wm-style-shots",
+          "title": "Style screenshots TastyTony vs PUBG _h renders in .agent/evidence",
+          "status": "done",
+          "evidence": "plan section 7.1-7.4 and .agent/evidence/2026-11-04-tastytony-*.jpg"
+        }
+      ]
     },
     {
       "id": "api-health-states",
       "title": "PUBG API outage / maintenance / season-reset states (report cross-checked by advisor)",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "ahs-contract",
@@ -1556,22 +1641,76 @@
         {
           "id": "ahs-perceptual",
           "title": "Screenshots (empty leaderboard, no-active-mode identity, busy upstream) in both themes, 1400/375",
-          "status": "pending"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-04-api-health-states.md"
         },
         {
           "id": "ahs-compare-ranked",
           "title": "Compare: failed ranked/season query still reads as no rank record",
-          "status": "pending"
+          "status": "done",
+          "evidence": "compare rankFailed + tests/v2/compare-rank-failed.test.tsx"
         },
         {
           "id": "ahs-release",
           "title": "Web release then api release (each needs approval; web pre-authorized)",
-          "status": "pending"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-04-api-health-states.md"
         },
         {
           "id": "ahs-offseason",
           "title": "is_offseason + upstream-empty flag on API, OpenAPI regen",
-          "status": "pending"
+          "status": "done",
+          "evidence": "decision: no API change (patch 44.1 has no preseason; API answered during maintenance); contract 12b"
+        },
+        {
+          "id": "ahs-light-screens",
+          "title": "Light theme: system/auth/loading screens pale wash",
+          "status": "done",
+          "evidence": "41d493e"
+        }
+      ]
+    },
+    {
+      "id": "player-tour",
+      "title": "First-visit player tour (cookie pi_tour)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "pt-design",
+          "title": "Design draft",
+          "status": "done",
+          "evidence": "docs/plans/2026-11-04-player-tour.md"
+        },
+        {
+          "id": "pt-impl",
+          "title": "Implement TourLayer + tests",
+          "status": "done",
+          "evidence": "src/v2/tour, tests/v2/player-tour.test.tsx, ADR 0006"
+        },
+        {
+          "id": "pt-verify",
+          "title": "Verify on dev and prod",
+          "status": "done",
+          "evidence": "dev full flow + prod step 1 and skip cookie"
+        }
+      ]
+    },
+    {
+      "id": "patch-notes-44-1",
+      "title": "Patch 44.1 stuck in review: cross-verify extraction, admin menu link",
+      "status": "done",
+      "steps": [
+        {
+          "id": "pn441-verify",
+          "title": "Read 44.1 body: LMG meta-rotation revert is prose only (0 changes, review). 42.3/43.1/43.2 re-checked by golden tests",
+          "status": "done",
+          "evidence": "backend/tests/test_patchnote_extract.py, fixture 11338"
+        },
+        {
+          "id": "pn441-admin-link",
+          "title": "Account menu link to /admin/patch-notes",
+          "status": "done",
+          "evidence": "AccountScene.tsx, tests/auth/p27-admin-totp-enforcement.test.ts"
         }
       ]
     }

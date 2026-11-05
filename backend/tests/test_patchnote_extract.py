@@ -110,3 +110,17 @@ def test_weapon_heading_with_stat_label_before_the_colon() -> None:
     # a weapon list before the colon still names weapons, not a stat
     named = extract(_note_html("M249, RPD: 1.1배 → 1.0배", heading="LMG 밸런스 조정"))
     assert [c.items for c in named.changes] == [("M249", "RPD")]
+
+
+def test_44_1_meta_rotation_end_is_prose_only_and_waits_for_review() -> None:
+    """The LMG revert names no number: nothing is invented as a change, the sentences stay visible to the reviewer."""
+    result = extract(_note("11338"))
+    assert result.title == "패치 노트 - 업데이트 44.1"
+    assert result.sections == ("LMG 메타 로테이션 종료",)
+    assert result.changes == ()
+    assert result.needs_review
+    unparsed = " ".join(result.unparsed)
+    assert "8월 업데이트 이전 수준으로 조정됩니다" in unparsed
+    assert "RPD는 타 LMG 총기들과 유사한 수준" in unparsed
+    # the vehicle-balance numbers after the weapon region are not weapon changes
+    assert "8~15%" not in unparsed
