@@ -1,5 +1,7 @@
 # v2 localization recovery, 2026-09-30
 
+**Historical chronology, reconciled 2026-11-05:** the pending/in-progress statements below are successive September investigation and candidate notes. Both localization recovery tasks are DONE in the persistent ledger and were superseded by later releases, including serving v2 at root (`3b970f1`, 2026-10-08). Preserve the original 595–606 test outcomes and verification limits; they are not today's counts or an unfinished deployment instruction. See [current status](../CURRENT_STATUS.md) and [available history](../CHANGELOG.md).
+
 ## Contract
 Restore localized v2 routes without changing the product architecture or database schema.
 Korean and English must use consistent locale-aware navigation and render without screen-boundary errors.

@@ -4,6 +4,8 @@
 
 **Live:** https://pubginsight.com  ·  **운영:** OCI ARM64 단일 호스트 (Docker Compose + Apache2)  ·  **언어:** 한국어 / English
 
+**현재 상태(2026-11-05):** 웹 `35db219`, API/워커 `41d493e`, DB 마이그레이션 `20261101_0010`. [현재 구현·검증·남은 작업](docs/CURRENT_STATUS.md), [전체 206개 커밋 기준 이력](docs/CHANGELOG.md), [문서 지도와 역사적 기록 구분](docs/DOCUMENTATION_INDEX.md)을 참조하세요. 이후 문서 커밋의 푸시는 애플리케이션 배포와 별개입니다.
+
 <p align="center">
   <img src="docs/readme/home-replay.png" alt="홈 화면: 검색과 2D 리플레이 미리보기" width="900">
 </p>
@@ -12,7 +14,7 @@
 |---|---|---|
 | <img src="docs/readme/home-parts.png" alt="M416 파츠 스테이지" width="320"> | <img src="docs/readme/home-part-card.png" alt="파츠를 누르면 그 자리에서 뜨는 분석 카드" width="320"> | <img src="docs/readme/mobile-home.png" alt="모바일 홈" width="150"> |
 
-> 스크린샷의 미리보기 데이터는 실제 경기를 **익명화**한 데이터와 예시 수치입니다.
+> 2026-11-05 운영 화면입니다. 홈 리플레이는 실제 경기를 **익명화**한 데이터, 파츠 시연은 예시 수치입니다. 시연 슬라이드는 리플레이·파츠·맵 분석의 3개이며 수동으로 전환합니다.
 
 ---
 
@@ -57,19 +59,26 @@
 - **2D 리플레이:** 공식 맵 아트(타일 피라미드) 위에서 100명 전원의 경로, 화이트·블루 존, 교전선을 시간축으로 재생합니다.
   - 1×/4×/8×/16× 배속, 특정 플레이어 따라가기, 휠·핀치·드래그·키보드 줌(최대 24배)을 지원합니다.
 - **랭킹** (지역 샤드별 랭크 TOP 500), **플레이어 비교** (최대 4명), **무기·생존 마스터리**를 제공합니다.
-- **분석 대기 상태:** 첫 검색에서 텔레메트리 수집이 끝나지 않았으면 "부분 결과 + 예상 대기 시간(ETA)"을 정직하게 표시합니다.
+- **분석 대기 상태:** 수집·분석 상태와 예상 시간을 표시하고, 일부 실패 시 재시도 또는 분석된 기록 먼저 보기를 제공합니다. 예상 대기가 60초 이상이면 “현재 대기열이 많아 분석이 평소보다 오래 걸리고 있습니다.”를 표시합니다.
+- **맵 분석:** `/maps/{slug}`에서 수집된 경기의 100m 착지·사망 분포, 교전 거리, 주요 무기를 확인합니다.
+- **무기 랭킹:** `/weapons`에서 AR/SMG/SR/DMR/SG별 서비스 수집 표본의 사용·성과를 봅니다.
+- **패치노트:** `/patch-notes`에 공식 한국어 원문을 규칙으로 추출한 무기별 변경과 버프/너프를 제공합니다. 확신할 수 없는 항목은 관리자 검토로 보내며 생성형 요약 모델을 쓰지 않습니다.
+- **공유 카드:** 파츠·맵·비교·경기 링크 미리보기와 링크 복사/PNG 저장을 지원합니다. 경기 공유는 경기 링크를 사용합니다.
 
 ### 계정 (Better Auth)
 - 이메일·비밀번호 가입, 이메일 인증, 비밀번호 재설정을 지원합니다.
   - 15자 이상 패스프레이즈를 허용하고, 유출 비밀번호(HIBP k-익명성)를 검사합니다.
 - Google·Discord·Kakao OAuth를 지원합니다. 같은 이메일로 자동 연결하지 않고 명시적으로 연결합니다.
 - TOTP 2FA와 백업 코드를 지원합니다(관리자는 필수). 세션 목록과 강제 종료, 계정 삭제도 제공합니다.
-- 즐겨찾기, 최근 검색, 기본 플레이어, 테마, 저장된 비교를 지원합니다.
-- 관리자 기능: 공지사항 CRUD, 사용자 관리(제재), PUBG API 사용량 패널(분당 한도 오버라이드)
+- 즐겨찾기, 최근 검색, 기본 플레이어, 저장된 비교를 지원합니다. 기본 플레이어·즐겨찾기 경기 보관, 랭크 이력 그래프, 주무기 패치 알림도 제공합니다.
+- 회원 전용 버튼은 비회원에게도 보이며 누르면 로그인으로 이어집니다. 기존 공개 전적 조회는 유지합니다.
+- 첫 방문 플레이어·경기 튜토리얼과 계정 메뉴의 튜토리얼 다시 보기를 제공합니다. 테마는 헤더에서 다크·라이트·시스템을 선택하고 브라우저에 저장하며, 기본은 다크입니다.
+- 관리자 기능: 공지사항 CRUD, 사용자 관리(제재·세션), PUBG API 사용량 패널(분당 한도 오버라이드), 패치노트 검토·게시
 
 ### 국제화·SEO
 - next-intl 기반 한국어(기본)·영어 라우팅(`/`, `/en/...`)을 제공합니다.
 - 사이트맵·hreflang, 정규 URL, `noindex` 정책, WebSite JSON-LD를 적용했습니다.
+- 한글은 **NanumSquare Neo**, 영문 본문/UI는 **Pretendard**, 영문 제목·수치는 **Barlow Condensed**를 사용합니다. 모두 라이선스를 포함해 자체 제공하며, 독립된 공유 이미지 렌더러의 글꼴은 별도입니다.
 
 ---
 
@@ -157,7 +166,7 @@ PUBG 개발자 키는 플레이어·시즌·마스터리·랭킹 엔드포인트
 - 실패 분류는 일시(Transient), 영구(Permanent), 레이트리밋(retry_after 포함)으로 나눠 재시도 정책을 다르게 적용합니다.
 
 ### 5.3 2D 리플레이 렌더링
-- **보간:** 경로 샘플(약 10초 간격)을 이진 탐색과 선형 보간으로 처리합니다 (`positionAt`). 사망 이후 위치는 고정합니다.
+- **공간 파서 v3:** 이벤트 시간축과 살아 있는 지상 이동을 사용해 리스폰 비행·시계 어긋남을 제거하고 사망 시점을 저장합니다. 경로 샘플을 이진 탐색·보간(`positionAt`)하되 사망/재배치 상태를 반영합니다. 이전 v2도 제공하므로 오래된 데이터의 제약이 남습니다. 무기 증거 파서·지표 버전 `1.0.0`과는 별개입니다.
 - **재생 루프:** `requestAnimationFrame`으로 돌리되 상태 갱신은 초당 약 20회로 묶었습니다. 100명 SVG 마커의 렌더 비용을 낮추기 위해서입니다.
 - **지도 뷰포트 훅** ([`mapViewport.tsx`](apps/web/src/v2/scenes/combat/mapViewport.tsx))
   - 포인터 기준 휠 줌, 두 손가락 핀치, 드래그 팬, `+ − 0`·방향키 조작을 지원하고 모두 지도 경계 안으로 고정됩니다.
@@ -189,21 +198,25 @@ PUBG 개발자 키는 플레이어·시즌·마스터리·랭킹 엔드포인트
 
 | 구분 | 규모 |
 |---|---|
-| Web 단위·컴포넌트 (Vitest) | 테스트 파일 114개, 테스트 601개 |
+| Web 단위·컴포넌트 (Vitest) | 138개 파일. 2026-11-05 글꼴 릴리스에서 690개 테스트 PASS; 이번 문서 작업에서도 `verify-ui` PASS |
 | Web E2E·시각·지오메트리·모션 (Playwright) | 스펙 50개 (인증 흐름, P18 지각 계약, 반응형, reduced-motion, Web Vitals 등) |
-| Backend (pytest) | 테스트 파일 45개: PUBG 클라이언트·예산·레이트리밋, 수집 파이프라인, 시즌 요약, 전투 텔레메트리, 스키마, 관측성 |
-| 운영 (pytest) | 백업·복원, systemd, 보안 계약 |
+| Backend (pytest) | 테스트 파일 51개: PUBG 클라이언트·예산·레이트리밋, 수집 파이프라인, 시즌 요약, 전투 텔레메트리, 스키마, 관측성 |
+| 운영 (pytest) | 테스트 파일 8개: 백업·복원, systemd, 보안 계약 |
 | 정적 분석 | mypy `strict`, ruff, tsc, ESLint, Stylelint |
 
 모든 게이트는 단일 진입점으로 실행합니다. 이 저장소에는 Turborepo나 Nx를 쓰지 않습니다.
 
 ```bash
 python tools/projectctl.py doctor      # 런타임 버전 고정 확인 (Node 24.14 + pnpm 10.18, Python 3.13)
-python tools/projectctl.py verify      # 전체 게이트
-python tools/projectctl.py verify-contract | verify-security | verify-ui | verify-backend ...
+python tools/projectctl.py verify      # 실행 프로토콜의 집계 검사; 아래 기능별 검사를 대체하지 않음
+python tools/projectctl.py verify-contract
+python tools/projectctl.py verify-security
+python tools/projectctl.py verify-ui
 ```
 
 ---
+
+검사 파일 수는 소스 목록이며 전체 실행 통과 수와 다릅니다. 현재 호스트의 `doctor`는 버전·Docker·줄바꿈 해시 문제로 9 PASS / 5 FAIL입니다. `verify-backend`와 `handoff`는 현재 BLOCKED placeholder이며, 실제 제공 명령과 검증 한계는 [품질 게이트](docs/quality/QUALITY_GATES.md), [현재 상태](docs/CURRENT_STATUS.md)에 기록합니다.
 
 ## 7. 배포와 운영
 
@@ -212,12 +225,14 @@ python tools/projectctl.py verify-contract | verify-security | verify-ui | verif
   2. 이미지 아키텍처와 revision 라벨을 검증합니다.
   3. compose 파일을 백업한 뒤 웹 컨테이너만 교체합니다.
   4. 헬스 체크와 스모크 URL을 확인합니다. 하나라도 실패하면 **이전 이미지로 자동 롤백**합니다.
-  5. 마지막에 api, worker, postgres, redis 컨테이너 ID가 그대로인지 확인합니다.
+  5. 스크립트가 API와 PostgreSQL 컨테이너 ID 유지를 검증합니다. 워커·Redis까지 ID 단언을 한다고 일반화하지 않으며, 별도 운영 목록으로 상태를 확인합니다.
 - **백업** ([`infra/backup`](infra/backup/README.md))
   - PostgreSQL 18 커스텀 포맷 덤프에 SHA-256과 스키마·테이블 수 매니페스트를 붙입니다.
   - 복원 스모크는 일회용 DB에만 복원해 검증하고 삭제합니다.
   - 보존 정책은 일간 7개, 주간 4개입니다 (systemd 타이머).
-- **증거 기반 릴리스:** 배포할 때마다 SHA, 롤백 대상, 스모크 결과, 라이브 확인 결과를 `.agent/evidence/`에 남깁니다. 운영 세부 정보가 들어 있어 버전 관리에서는 제외합니다.
+- **백엔드 릴리스** ([`infra/release/backend-release.sh`](infra/release/backend-release.sh)): API·워커의 같은 SHA, 사전 백업과 additive 마이그레이션, 애플리케이션 롤백을 별도로 처리합니다. 웹 푸시로 백엔드가 배포되지는 않습니다.
+- **증거 기반 릴리스:** SHA·롤백·검증을 `.agent/evidence/`에 남깁니다. 기본적으로 Git에서 제외하되, 비밀을 검토한 선택적 증거는 명시적으로 버전 관리할 수 있습니다. 민감한 로컬 원본과 커밋된 공개 증거를 구분합니다.
+- Windows 체크아웃에서 릴리스 입력을 복사하면 **스크립트와 smoke 목록 모두 LF**인지 확인합니다. CRLF URL 검사 실패와 자동 복구 기록을 현재 릴리스 문서에 남겼습니다.
 - **장애 대응:** Apache 폴백 페이지(`busy.html` / `busy.json`)를 두고, PUBG 한도를 소진하면 정직한 대기 상태를 보여 줍니다.
 
 ---
@@ -232,7 +247,7 @@ python tools/projectctl.py verify-contract | verify-security | verify-ui | verif
 | `.agent/task.yaml` | 현재 작업의 범위, 사용자 승인 문구, 제약 |
 | `.agent/workplan.json` | 작업·하위 단계 원장 (DONE / 현재 / 예정과 증거) |
 | `.agent/checkpoint.json` | 마지막 검증 시점의 소스 매니페스트 다이제스트 |
-| `.agent/handoff.md`, `.agent/evidence/` | 인계 메모, 배포·검증 증거 (evidence는 로컬 전용) |
+| `.agent/handoff.md`, `.agent/evidence/` | 인계 메모, 배포·검증 증거 (기본 로컬 제외, 선택적 공개 증거는 커밋) |
 
 - `python tools/projectctl.py context`는 원장과 체크포인트를 실제 Git 상태와 대조합니다.
   - 체크포인트 이후 바뀐 파일은 `UNCHECKPOINTED_CHANGES`로 보여 줍니다. 앞선 에이전트가 할당량 소진 등으로 중단되어도 다음 에이전트가 정확히 복구할 수 있습니다.
@@ -275,14 +290,16 @@ docs/                      제품·아키텍처·데이터·API 계약, ADR, 디
 필요한 런타임: Node 24.14 + `corepack pnpm` 10.18, Python 3.13 (+ [uv](https://docs.astral.sh/uv/)), Docker.
 
 ```bash
-cp .env.example .env                       # PUBG_API_KEY 등 채우기 (값은 커밋 금지)
-docker compose -f infra/compose.yaml -f infra/compose.local.yaml up -d   # PostgreSQL, Redis, Mailpit
-cd backend && uv sync && uv run alembic upgrade head
-uv run uvicorn pubg_insight.api.app:app --reload --port 8000
-uv run rq worker --with-scheduler --url "$REDIS_URL" --serializer json pubg-insight pubg-insight-backfill
-corepack pnpm install && corepack pnpm --dir apps/web dev
-python tools/projectctl.py doctor          # 버전 고정 확인
+cp .env.example .env                       # 로컬 전용 값 작성; 비밀은 커밋 금지
+corepack pnpm install --frozen-lockfile
+uv --directory backend sync --locked
+docker compose --env-file .env -f infra/compose.yaml -f infra/compose.local.yaml up -d postgres redis mailpit
+python tools/projectctl.py doctor
 ```
+
+호스트 API·워커를 실행하기 전에 `.env`의 변수를 해당 프로세스 환경에 전달합니다. 웹은 실행 디렉터리인 `apps/web`에서 Next가 읽는 로컬 환경 파일을 별도로 준비합니다. PostgreSQL `app` 스키마는 `backend/alembic`, `auth` 스키마는 Better Auth의 계획·적용 경계가 각각 소유합니다. `alembic upgrade head`만으로 인증 스키마까지 준비되지는 않습니다.
+
+환경 변수를 불러온 뒤 저장소 루트의 별도 터미널에서 API는 `uv --directory backend run uvicorn pubg_insight.api.app:app --reload --port 8000`, 워커는 `uv --directory backend run rq worker --with-scheduler --url "$REDIS_URL" --serializer json pubg-insight pubg-insight-backfill`, 웹은 `corepack pnpm --dir apps/web dev`로 실행합니다. 워커 예시의 `$REDIS_URL`은 POSIX 셸 표기이며 PowerShell에서는 `$env:REDIS_URL`을 사용합니다. 로컬 주소·리다이렉트·메일/Turnstile 설정은 아래 환경 문서를 따릅니다. 위 설치 예시는 이 문서 작업에서 새 로컬 DB를 만들거나 실행해 검증한 절차가 아닙니다.
 
 환경 변수 전체 목록과 모드별 차이는 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)와 [`.env.example`](.env.example)에 있습니다.
 
@@ -292,6 +309,9 @@ python tools/projectctl.py doctor          # 버전 고정 확인
 
 | 문서 | 내용 |
 |---|---|
+| [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md) | 현재 소스·운영 이미지·검증 결과·미검증 범위 |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | 복구 기준점부터 206개 커밋 전체와 변화 요약 |
+| [docs/DOCUMENTATION_INDEX.md](docs/DOCUMENTATION_INDEX.md) | 전체 문서 분류와 과거 기록의 적용 범위 |
 | [docs/PRODUCT.md](docs/PRODUCT.md) | 제품 범위, 보안 기준, UX 모델 (Primary / Dense 2계층) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 런타임 토폴로지, 스키마·인증·라우팅 소유권 |
 | [docs/DATA_DEFINITIONS.md](docs/DATA_DEFINITIONS.md) | 지표 정의와 표본·부분 데이터 규칙 |

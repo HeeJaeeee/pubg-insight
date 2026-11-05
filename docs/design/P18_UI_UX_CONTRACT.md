@@ -6,6 +6,8 @@
 
 This file is the durable visual/interaction Source of Truth for P18. It is not a mood board. Every P18 implementation step and every later P19 production acceptance must preserve it unless a new evidence-backed contract amendment is explicitly recorded.
 
+**Current scope — 2026-11-05:** original P18/P19 phase and production-boundary statements are historical; the current root-routed Armory uses the accepted scoped exceptions in [ADR 0003](../adr/0003-frontend-v2-armory-track.md), [ART_DIRECTION.md](v2/ART_DIRECTION.md) and the dated amendments below. Current deployment/verification status is [CURRENT_STATUS.md](../CURRENT_STATUS.md); continuation authority is `.agent/task.yaml` / `.agent/workplan.json` / `.agent/handoff.md`. No current whole-product or physical-device acceptance is inferred from the original phase results. Official-source assets remain the default with only the existing manifest-backed flare/insignia exceptions documented in ART_DIRECTION.
+
 ## 1. Product hierarchy
 
 PUBG Insight must look like PUBG data being inspected, not like a generic SaaS site describing a PUBG analytics product.
@@ -190,6 +192,8 @@ After **every durable P18 step**:
 6. checkpoint with `projectctl checkpoint`;
 7. require `projectctl verify-state => CHECKPOINT_MATCH`.
 
+Continuation transport clarification (2026-11-05): step 5's `.ai-bridge/current-plan.md` / `.ai-bridge/agent-status.md` are legacy paths absent from the recovered checkout. Do not recreate them or infer a missing shared state from their absence. The current AGENTS contract uses `.agent/task.yaml`, `.agent/workplan.json`, `.agent/checkpoint.json` and `.agent/handoff.md`; this P18 progress file remains synchronized when a task changes P18 state.
+
 Any new visual decision that changes this contract must be written here **before** implementation and justified by evidence. Silent drift is not allowed.
 
 ## 12a. Light theme (amendment 2026-11-03)
@@ -218,6 +222,10 @@ Light mode canvas is white (`--v2-canvas: #fff`). Plain Stage heroes (leaderboar
 ## 12c. First-visit tour (amendment 2026-11-04, ADR 0006)
 
 The only place helper copy is allowed: a dismissible tour on the player and match pages, once per browser (cookie `pi_tour`). Dim layer with a 2px yellow outline on the target, a dark card with step count, title, one line, Next/Done and Skip. Never blocks the page; docks to the bottom at 720px and below; Esc skips; reduced motion respected (no animation).
+
+### 12c-2. User-requested tour correction (2026-11-05)
+
+The user amended the initial nonblocking wording in `3c7cfbb`: while the tour runs, clicks outside the highlighted target and tour card are blocked. Target interactions, Next/Done, Skip and Esc remain available. The card copy supports explicit bold spans and line breaks rather than a mandatory single line. Step changes smoothly scroll the target into view; reduced motion uses an immediate scroll. Account's 튜토리얼 action clears the seen cookie/session progress and opens an available default/favorite/recent player to replay the tour. `e1c8250`, `5444d63`, `bd2d91f` and `bdb082a` repair target replacement, portal/theme, event capture and clipped-hole geometry. This amendment records shipped user direction; it does not claim the authenticated Account action or physical mobile experience has received fresh verification.
 
 ## 12b. Data-source states (amendment 2026-11-04)
 
@@ -250,4 +258,4 @@ By default:
 - no visual-golden rewrite merely to hide a mismatch;
 - no production mutation.
 
-Production remains P17 until P19.
+Historical P18 boundary: production remained P17 until P19. This sentence does not describe the current Armory deployment; use the current status and ledger links above.

@@ -1,3 +1,13 @@
+# Repository-wide documentation reconciliation — 2026-11-05 VERIFIED, PUSH NEXT
+
+Current task repository-docs-sync/rds-push. User explicitly authorizes updating all repository/docs from complete available history and pushing main. Implementation/documentation audit finished:206commits indexed,86baselineMarkdown reviewed,91currentMarkdown links/control chars clean; current/status/history/index and historical notices,4freshREADME screenshots. Feature/design,operations/quality and independent final review complete with no remaining blockers. API contract3/3PASS, finalUIgatePASS, strict pin positive/negative checksPASS. Whole verify15PASS/5FAIL: unchanged hostNode/uv/pnpmNode/Docker/protocolCRLF limitations; not whole-productGREEN.
+
+Only non-documentation tool change: projectctl's exact Next expected literal aligned with approved dc87060 (16.4.1). No app/dependency/lock/infra/test/frozen-protocol changes, no deployment. tools/week6_lab.db untouched.
+
+NEXT EXACT STEP: explicitly stage only reviewed docs/images/continuation metadata plus projectctl one-line approved-pin correction and selected audit validation; checkpoint/commit, fetch, non-force push main, verify remote exact SHA, record closeout and restore prior blocked light-mode/lm-verify pointer. Do not leave only local commits. Existing sign-in/physical-device and next-patch observation limitations remain separate.
+
+--- Historical handoffs ---
+
 # Typography + queue notice — 2026-11-05 COMPLETE
 
 DONE and deployed: web `35db219b7c8b47bed052a31e0be5aa3461296850`; previous/rollback `725323e29abe913c72f43cced7d856dbc509d4ca`; API/workers unchanged `41d493e2e8adfc93edcc5cb33561df665a395e34`. Korean=NanumSquare Neo, Latin UI=Pretendard, Latin display/numerals=Barlow Condensed. Queue sentence: 현재 대기열이 많아 분석이 평소보다 오래 걸리고 있습니다.

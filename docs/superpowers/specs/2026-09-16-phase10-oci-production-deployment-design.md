@@ -1,5 +1,7 @@
 # Phase 10 OCI Production Deployment Design
 
+> **과거 단계 기록 / Historical scope (reviewed 2026-11-05):** This is the original September phase plan/specification, not the current task or deployment status. Original dates, unchecked steps, version references and acceptance results are preserved. The v2 route promotion and later user amendments supersede conflicting implementation-status statements. See [current implementation and verification](../../CURRENT_STATUS.md), [complete available commit history](../../CHANGELOG.md), and the active `.agent` ledger. Do not restart this phase from its old checkboxes.
+
 **Status:** Frozen implementation design candidate for `P10-oci-production-deployment`  
 **Date:** 2026-09-16 KST  
 **Inventory evidence:** `.agent/evidence/2026-09-16-phase10-p10-01-02-production-inventory.md`  

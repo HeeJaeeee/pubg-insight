@@ -2,11 +2,19 @@
 
 **Status:** Phase 1 frozen normalized-domain and metric contract. Upstream evidence is pinned in `.agent/evidence/2026-09-09-phase1-p1-02-upstream-evidence.md`.
 
+**Current reading (2026-11-05):** the Phase 1 weapon/attachment formulas and versions below remain frozen. Spatial replay, map aggregates and global ranking are separate extensions; they do not rename or silently revise the original metrics. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for release and verification limits.
+
 ## Contract versions
 - `parser_version`: `1.0.0` (normalized-telemetry parser semantics defined in this document)
 - `metric_definition_version`: `1.0.0` (weapon/attachment formulas defined in this document)
 
 Any semantic change to normalization or formulas requires a version increment, test updates, and fresh evidence. Provenance fields are therefore `parser_version=1.0.0` / `metric_definition_version=1.0.0` for every Phase 1 aggregate.
+
+### Separate spatial telemetry version
+
+`backend/src/pubg_insight/telemetry/combat.py` uses `TELEMETRY_VERSION=3` (`38f1e95`); this is distinct from both `1.0.0` constants in `analytics/metrics.py`. Spatial v3 uses the event clock from `LogMatchStart`, records living ground movement rather than corpse/redeploy-flight samples, and exposes all `death_times` for respawn-aware replay. The route gate is 5 seconds (upstream positions arrive about every 10 seconds with jitter), capped at 240 route points per player and 240 zone samples. Do not describe the gate as a guaranteed 5-second upstream cadence.
+
+Minimum served spatial version is 2. Old v2 rows stay available; only matches within the 13-day reparse window are eligible for repair because older upstream telemetry may be gone. The web interpolates gaps for living v3 players; legacy rows retain the conservative 60-second gap hold (`c1b7070`, `ReplayView.tsx`). Historical map/mode validation cannot certify absent Paramo/Haven/event-mode samples.
 
 ## Upstream evidence rule
 Normalized fields are derived only from the authoritative vocabulary pinned in the upstream-evidence file (official PUBG `api-documentation-content` and `api-assets`, pinned blob SHAs). A needed upstream field/event shape that cannot be traced to those sources is a BLOCKED condition; fabricating it is prohibited. Raw upstream payload shapes are never public API/UI contracts.
@@ -64,7 +72,21 @@ Same attack-chain evidence and per-player rules as the weapon metrics above, sum
 - `class_share`: `uses / sum(uses of all weapons in the same class)`, computed in the web layer from the registry class (AR, SMG, SR, DMR, SG). Sums to 100% inside a class. It is a share of weapon-user records, not of players: one player-match using two weapons counts in both. The per-player `usage_rate` (always 100%) is not used here.
 - `kills`, `damage`, `attacks`: per-player rules above, summed. `kills_per_use = kills / uses`, `damage_per_use = damage / uses`.
 - `avg_placement`, `top10_rate`: over (match, player) uses that have a placement. Descriptive only, never causal.
-- Sample: matches this site collected (tracked players' matches), not all of PUBG. A weapon with fewer than 30 uses is hidden. Cache 6 h.
+- Sample: qualifying complete matches this site collected, including public searches as well as tracked players; the query is not restricted to member-tracked accounts and does not represent all of PUBG. A weapon with fewer than 30 uses is hidden. Cache 6 h.
+
+- Serving (`services/weapon_ranking.py`): fresh for 6 h, stale retained up to 48 h while a background recomputation runs. Cold results explicitly report not-ready; computation is off the request path and guarded by a cross-process Redis marker (`737a756`, `68941c1`). These serving states do not change the metric formulas.
+
+## Per-map overview (`GET /api/v1/maps`, `/api/v1/maps/{map_name}`)
+
+Added by `64e0894`, implemented in `services/map_overview.py`. The sample is complete stored real matchmaking (`official`/`competitive`, solo/duo/squad including FPP, spatial telemetry version ≥2), not all PUBG matches. AI accounts are excluded from player-position/combat aggregates. There is no extrapolation to a population-wide hot-drop ranking.
+
+- Landing and death coordinates are grouped into 100 m cells (`CELL_CM=10000`); UI layers use log-scaled density steps and one layer at a time.
+- Sample size below 30 matches is marked thin. The response also carries collection range, kill-distance statistics and a top-ten weapon table; no invented place names are inferred from cell positions.
+- List cache TTL is 1 h; per-map overview TTL is 6 h. The nine lobby map keys are explicitly bounded in source; unknown keys produce `MAP_NOT_FOUND`.
+
+## Member archive and rank history
+
+Added by `af90a8c`: `archive/store.py` tracks a member's default player plus up to ten newest favorites, deduplicated. The six-hour sweep queues discovery and saves ranked snapshots; it preserves collected match data rather than promising recovery of already expired upstream matches. `/api/v1/me/archive` reports stored complete-match counts and last-check timestamps. `/api/v1/me/rank-history` is owner-scoped to tracked players, accepts 7–365 days (default 120), and returns the stored seasonal snapshots. It does not fabricate unobserved historical rank points.
 
 ## Attachment metrics (metric definition `1.0.0`)
 Attachment analytics evaluate weapon+attachment state, not inventory presence.

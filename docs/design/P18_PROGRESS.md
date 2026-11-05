@@ -1,7 +1,7 @@
 # P18 Progress — Anti-Slop / Image-led Interaction
 
-**Last updated:** 2026-09-24 KST  
-**Production boundary:** P17 remains live; P18 is development-checkout only.  
+**Historical P18 baseline:** 2026-09-24 KST; current-state reconciliation 2026-11-05
+**Historical production boundary:** P17 remained live during the original P18 development phase; this is not today's release status. See [CURRENT_STATUS](../CURRENT_STATUS.md) and [CHANGELOG](../CHANGELOG.md).
 **Binding contract:** `docs/design/P18_UI_UX_CONTRACT.md`
 
 ## Durable step ledger
@@ -133,9 +133,9 @@ At 1440×900 after the corrective Home rebuild:
 - no production mutation occurred during P18; P17 remains live.
 - P18 is accepted in the development checkout and closed.
 
-## Continuation target
+## Historical continuation target (September P18 closure)
 
-**P19-00 — Release issuance / accepted-source inventory.**
+**P19-00 — Release issuance / accepted-source inventory (at that time).** Current continuation is governed by `.agent/task.yaml` and `.agent/workplan.json`; do not resume this historical target.
 
 P19-00 may inventory and freeze the accepted P18 source and P17 rollback anchor. Exact production artifacts and any live mutation remain gated by later P19 steps; production is still P17.
 
@@ -174,3 +174,19 @@ Korean-only Neo; prior Latin UI Pretendard and display/numerals Barlow restored.
 ### 2026-11-05 typography released and live-verified
 
 DONE: web `35db219b7c8b47bed052a31e0be5aa3461296850`, rollback `725323e29abe913c72f43cced7d856dbc509d4ca`; API unchanged. Seven smoke URLs 200; fresh UI gate PASS; 36 unstubbed public views at canonical 1440/1024/390 in both themes confirm exact Korean/Latin role font selection, no page errors/document overflow, and search. Mobile theme click + English home + console checks PASS. Exact queue sentence confirmed in deployed catalog; prolonged live queue state not forced. CRLF smoke-list failure safely rolled back; normalized only the copied server input and reran the canonical release. Evidence `.agent/evidence/2026-11-05-nanum-square-neo.md`. Continuation pointer restored to existing blocked `light-mode / lm-verify` (sign-in-only account/admin/welcome and physical-device limits remain).
+
+## 2026-11-05 repository documentation audit
+
+User requested all available committed history reconciled into current docs and push. Baseline: 206 commits (recovered 5f00ad6 through 975f151), 86 tracked Markdown files; no broken relative Markdown targets; fresh UI gate PASS. Independent source-based audits found stale phase/runtime/route/API/feature/dependency and release-status statements. Read-only live inventory confirms web35db219, API/workers41d493e, schema20261101_0010, spatial parser3, active archive/patch-note/backup timers. Current repository-docs-sync / rds-update; no runtime code or dependency changes.
+
+### 2026-11-05 repository documents reconciled
+
+Current feature/design/API/operations/dependency documents updated against all206 available commits, with86 baseline Markdown classified and91 current Markdown relative-link checks clean. Added CURRENT_STATUS/CHANGELOG/DOCUMENTATION_INDEX and dated audit report; old plans and acceptance records explicitly scoped historical, frozen protocol unchanged. Four README screenshots recaptured live. Contract gate3/3PASS; doctor9PASS/5FAIL host limitations recorded. Current repository-docs-sync / rds-verify before authorized commit/push.
+
+### 2026-11-05 strict baseline metadata reconciled
+
+Full verify exposed stale Next expected16.3.4 although approved security commitdc87060 and current manifest/lock are16.4.1. Corrected only the exact expected-version literal; strict comparison still rejects oldNext and unrelatedReact drift. No app/dependency/protocol/infra change or waived doctor failures. Final independent review also corrected ranking sample wording and local API/worker command context. Current repository-docs-sync/rds-verify.
+
+### 2026-11-05 documentation verification complete
+
+Independent final review reports no remaining blocking findings after source-backed corrections. Final UI gatePASS, contract3/3PASS,91Markdown targets/control checks clean,206commit index exact, strict Next pin negative controls preserved. Whole verify15PASS/5FAIL retains known host limitations. No deployment/app/dependency changes. Current repository-docs-sync/rds-push under explicit user authorization.

@@ -1,5 +1,7 @@
 # Phase 18 — Anti-Slop / Image-led Interaction Corrective Rearchitecture
 
+> **과거 단계 기록 / Historical scope (reviewed 2026-11-05):** This is the original September phase plan/specification, not the current task or deployment status. Original dates, unchecked steps, version references and acceptance results are preserved. The v2 route promotion and later user amendments supersede conflicting implementation-status statements. See [current implementation and verification](../../CURRENT_STATUS.md), [complete available commit history](../../CHANGELOG.md), and the active `.agent` ledger. Do not restart this phase from its old checkboxes.
+
 **Date:** 2026-09-24 KST  
 **State:** active  
 **Goal:** replace the shipped generic SaaS/AI-default visual composition with a PUBG-specific, object-first, image-led analytical interface while preserving accepted data/auth/cache semantics.

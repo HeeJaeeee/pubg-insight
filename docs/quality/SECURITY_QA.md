@@ -2,6 +2,8 @@
 
 **Status:** Phase 12 production-release security acceptance baseline (2026-09-20 KST)
 
+2026-11-05 reconciliation: the requirements below remain the security acceptance boundary; dated phase acceptance does not certify today's artifacts or a fresh vulnerability scan. See [current status](../CURRENT_STATUS.md) and [available history](../CHANGELOG.md) for later dependency releases, live identity and verification limits.
+
 Applicable security gates include:
 - server-only PUBG API key and other secrets
 - no client secret exposure

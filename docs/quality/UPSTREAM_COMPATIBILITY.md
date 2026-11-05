@@ -2,6 +2,8 @@
 
 **Status:** Phase 0 baseline
 
+2026-11-05 reconciliation: these are continuing compatibility requirements. Health/readiness does not prove live PUBG availability or current season/ranking correctness; see [current status](../CURRENT_STATUS.md) for dated observations and verification limits.
+
 ## PUBG data service
 - Core quality gates use deterministic repository fixtures rather than live-service availability.
 - Rate-limit and retry metadata from the upstream service is respected.

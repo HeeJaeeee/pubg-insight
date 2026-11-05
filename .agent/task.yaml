@@ -1,14 +1,16 @@
-task_id: light-mode
+task_id: repository-docs-sync
 issued_by: user
 issued_at: 2026-11-05
-scope: Resume the previously blocked light-mode / lm-verify continuation after completing the user-requested typography and queue-notice release. Remaining account, admin and welcome checks require a signed-in session; physical-device checks remain unverified. Do not restart completed typography work.
-authorization: Preserve the existing light-mode verification scope. The typography task is complete and live at web 35db219b7c8b47bed052a31e0be5aa3461296850. No new implementation, API release or git push is authorized by this continuation record.
+scope: Audit all repository/docs information against the complete available Git history and current source, update stale current-state statements, preserve clearly dated historical evidence, commit and push main. Includes prior work beyond this chat.
+authorization: User explicitly authorizes documentation updates, local commits and push to origin. Read-only production inventory is authorized; no runtime deployment, application logic, dependency or infrastructure changes. A source-backed metadata correction is allowed solely for tools/projectctl.py structural_checks exact Next expectation from16.3.4 to the already-approved dc87060 pin16.4.1; retain all assertions and other frozen versions.
 required_docs:
   - AGENTS.md
-  - docs/design/P18_UI_UX_CONTRACT.md
   - docs/DEPENDENCY_BASELINE.md
+  - docs/design/P18_UI_UX_CONTRACT.md
+  - docs/quality/QUALITY_GATES.md
+  - docs/quality/HANDOFF_PROTOCOL.md
 constraints:
-  - No npm or pip dependency changes. Preserve the completed typography decision in ADR 0007.
-  - Do not weaken tests, visual, accessibility or performance gates.
-  - Preserve prior research changes and tools/week6_lab.db.
-  - No backend, schema, API, metric, auth or motion changes.
+  - Preserve frozen protocol decisions, historical test outcomes, original dates and unverified/blocker distinctions.
+  - No application code, dependency, database, service or secret changes.
+  - No force push or history rewrite. Fetch before push and verify remote HEAD.
+  - Preserve tools/week6_lab.db and unrelated files; do not stage broad directories.

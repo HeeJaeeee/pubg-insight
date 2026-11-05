@@ -5,6 +5,14 @@
 **Protocol path:** Exception Protocol → UI language / motion language / dependency / design-contract impact → ADR
 **Branch:** `redesign/frontend-v2` (git worktree `E:\Dev\PUBG Insight-v2`, forked from `07775e6` = P30 candidate `2e92dc7` + P30 security-policy binding only)
 
+## Current implementation / supersession record — 2026-11-05
+
+This accepted ADR records the 2026-09-27 track decision; its branch, worktree, pending-approval and planned-removal wording is historical. The recovered Armory is now on `main` and served at the site root (`3b970f1`), with presentation in `src/v2` and lab files in `src/app/[locale]/lab`. Legacy `src/ui/product` and `src/ui/statistics` still exist: the later dead-code audit (`0a31f7d`) removed only a proven orphan rather than the wholesale removal anticipated below. Do not delete the rest based on this original plan alone.
+
+Subsequent user-approved amendments supersede the original dark-only/system-font choices: P18 §12a–12a-3 implements light plus dark, with unset=dark and explicit system preference (`737a756`, `b916484`, `6b2f728`); ADR 0007 retains Latin Pretendard/Barlow and uses Korean-only NanumSquare Neo (`35db219`). Home replay autoplay/map reveal and tutorial helper-copy/outside-click behavior are scoped exceptions in P18 §3 and §12c–12c-2. Official-source art remains the default; the existing flare and Crystal/Survivor community-source replacements are explicitly bounded and provenance-recorded in [ART_DIRECTION.md](../design/v2/ART_DIRECTION.md), not asserted to be official. These records do not authorize unrelated design/dependency/scope changes or certify a new P31.
+
+Use [CURRENT_STATUS.md](../CURRENT_STATUS.md) and `.agent` for present release/continuation state. Original decisions and rationale below remain intact.
+
 ## Context
 
 P29 certified the product as 62/62 COMPLETE. The user reviewed the resulting frontend and judged it wireframe-level ("AI slop"). Fresh review of the P29 capture `test-results/p29-visual/players_steam_WiskyNINJA-1440-dark.png` agrees. It shows:

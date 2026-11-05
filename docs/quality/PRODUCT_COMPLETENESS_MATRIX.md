@@ -3,6 +3,8 @@
 **Status:** P28 current-build reclassification accepted — authoritative whole-product gate input
 **Date:** 2026-09-26 KST
 
+**Historical scope notice (2026-11-05):** the classifications, 62-row count, evidence keys and PASS counts below describe the September P22–P28 build. They are preserved acceptance records, not current v2/live certification. The recovered history starts on 2026-10-06; the E1/E2 evidence paths below are not present in this checkout. The [2026-10-08 v2 audit](V2_MATRIX_REAUDIT.md) and later changes supersede the old runtime context. See [current status](../CURRENT_STATUS.md) and [available history](../CHANGELOG.md); the whole-product closure requirements remain binding and have not been waived by later route smoke.
+
 ## Status meanings
 
 - `UNASSESSED`: not yet inspected in the P22 recovery audit.

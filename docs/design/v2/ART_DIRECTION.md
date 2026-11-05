@@ -1,5 +1,28 @@
 # PUBG Insight v2 — Art Direction ("Armory")
 
+## Current scope and approved amendments — 2026-11-05
+
+Armory is the current root-routed UI on `main`; the original branch/worktree/draft/dark-only labels below describe its September inception. Keep the original mockups and approval process as historical design evidence. Current release and remaining verification limits are in [CURRENT_STATUS.md](../../CURRENT_STATUS.md); [CHANGELOG.md](../../CHANGELOG.md) records available commits, and `.agent` is the continuation ledger.
+
+- Root routes and optional `/en` replaced `/v2` (`3b970f1`); the old prefixes redirect 307. Presentation remains `src/v2`; lab files now live in `apps/web/src/app/[locale]/lab`.
+- Home now uses a manual **three-slide** replay → parts → map-analysis preview (`bacc1ab`, `109a42f`, `fcbe080`, `097c3d0`). The real visible replay may autoplay under the [P18 §3 exception](../P18_UI_UX_CONTRACT.md); the carousel never auto-rotates. Map tiles link to `/maps/{slug}` (`64e0894`). Combat, 2D replay, mastery, ranking, comparison and member flows reserved by original mockups are implemented; see [PRODUCT.md](../../PRODUCT.md).
+- Dark remains the default, with an independently tuned white-paper light theme. Browser storage `v2-theme` is unset=dark, and system preference applies only when explicitly chosen (`737a756`, `b916484`, `6b2f728`; P18 §12a–12a-3). Plain heroes, bars and loadout use paper in light; photo/map heroes remain dark islands. The initial “dark only” restriction is superseded by those approved amendments.
+- Typography §4 already records the latest decision: Korean NanumSquare Neo, Latin UI Pretendard, Latin display/numerals Barlow; OG retains its independent fonts (ADR 0007).
+- First-visit tutorial is a scoped helper-copy exception. The 2026-11-05 user amendment blocks outside-target clicks, supports bold/line breaks and smooth step scroll, and adds Account replay; see [ADR 0006](../../adr/0006-first-visit-player-tour.md) and P18 §12c-2.
+
+### Bounded existing third-party asset provenance exceptions
+
+Official images remain the default under §8 and the product contract. Existing user-directed replacements in `apps/web/src/v2/assets/news-art.generated.json` are explicitly **community-sourced**, not official-source assets:
+
+| Item | Recorded source | Change / local materialization |
+|---|---|---|
+| Emergency Cover Flare (`Item_Weapon_CoverStructDropHandFlare_C`) | namu.wiki item page and `i.namu.wiki` transparent image | `1e4da12` (2026-11-02); replaces the earlier sand-background official screenshot crop; local 512×512 WebP |
+| Crystal and Survivor ranked insignias | pubg.op.gg leaderboard and `s-pubg.op.gg/images/tier/competitive/` | `35778b2` (2026-11-01); replaces the small official screenshot crops with locally stored 512×512 renders |
+
+The manifest retains source/local URLs, source hash and output hash; `tools/import_news_item_art.mjs` records the import logic. There is no runtime hotlink. This bounded record does not approve other community sources, fabricate official provenance, settle a new license determination or permit generated PUBG imagery. The existing approved Kakao platform mark also has its separate public-domain source record in `platform-icons.generated.json`.
+
+## Original track header and design baseline
+
 **Status:** 초안 — 사용자 승인 대기 (Task 1)
 **Track:** `redesign/frontend-v2` (P30/P31과 분리된 별도 트랙, ADR 0003)
 **Theme:** 다크 단일

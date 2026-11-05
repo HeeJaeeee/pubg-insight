@@ -1,8 +1,23 @@
 # PUBG Insight Development Roadmap
 
-**Status:** Superseded by the v2 Armory track (ADR 0003): v2 is served at the site root since 2026-10-08 (web `3b970f1`); P29-P31 gates are not pursued. See `docs/plans/2026-10-08-post-unprefix-proposal.md` and `docs/quality/V2_MATRIX_REAUDIT.md`.
-**Date:** 2026-09-25 KST
-**Current active phase:** none; work is task-contract driven (see `.agent/task.yaml`)
+**현재 문서 기준:** 2026-11-05. 개발은 `.agent/task.yaml`과 `.agent/workplan.json`의 작업 계약으로 진행한다. v2는 2026-10-08부터 루트 경로에서 운영한다. P29–P31의 옛 인증 경로는 v2 전환으로 대체됐으며, 당시 62행 완료를 현재 제품 전체 인증으로 재사용하지 않는다.
+
+현재 운영은 웹 `35db219`, API/워커 `41d493e`, Alembic `20261101_0010`이다. 이번 문서 감사와 push는 별도 작업이고 배포가 아니다. [현재 구현·검증 상태](CURRENT_STATUS.md), [전체 변경 이력](CHANGELOG.md), [문서별 성격](DOCUMENTATION_INDEX.md)을 우선한다.
+
+## 현재 작업과 보류 범위
+
+- 진행 원천: `.agent/task.yaml` / `.agent/workplan.json`. 문서 동기화와 push는 사용자 2026-11-05 요청으로 진행한다.
+- 완료된 후속 제품 작업: 루트 경로 v2, 비교/저장 비교, 브랜드·SEO, 리플레이 공간 파서 v3, 홈 3개 시연, 패치노트 수집·검토·배지, 맵 분포, 회원 보관·랭크 이력·패치 알림, 공유 카드, 무기 랭킹, 라이트 테마, 원천 오류 상태, 튜토리얼, 한글 Neo/기존 영문 분리.
+- 남은 검증: `light-mode / lm-verify`의 실제 로그인 전용 화면과 실기기. 기존 공개 경로 검사와 11월 5일 36개 실사이트 글꼴 화면 검사를 넘어 전체 완료로 확대하지 않는다.
+- 외부 시점 대기: `patch-notes-followups`의 다음 무기 패치 전후 사용량 관측.
+- 조사만 완료: 3D/2D 모딩 가능성. 별도 제품 구현으로 간주하지 않는다.
+- 환경 제한: 로컬 `doctor` 9 PASS / 5 FAIL. 고정 버전·Docker·프로토콜 바이트 차이를 문서로 기록하며 검사 완화를 하지 않는다.
+
+## 아래 단계 기록의 성격
+
+아래 P0–P31 내용은 **2026년 9월 개발·승격 계획 및 당시 결과**다. 그 안의 “현재 P21”, 롤백 SHA, DB 0004, ACTIVE/PLANNED와 미완료 체크박스는 당시 시점의 기록으로 보존한다. 오늘의 운영 상태나 자동 실행할 다음 작업으로 해석하지 않는다. 기록 이전 Git 객체·로컬 증거가 복구 체크아웃에 없을 수 있으며, 원래 검증 결과를 다시 통과시켰다고 주장하지 않는다.
+
+---
 
 ## 1. Roadmap rule
 

@@ -1,8 +1,10 @@
 # PUBG Insight Quality Gates
 
-**Status:** Phase 11 final-acceptance executable-gate baseline (2026-09-20 KST)
+**Status:** Executable gate reference reconciled 2026-11-05; phase acceptance requirements retain their historical scope
 
 The canonical command entrypoint is `python tools/projectctl.py <command>`. A gate may report BLOCKED when an external prerequisite is unavailable; it must not silently downgrade a required check.
+
+See [current status](../CURRENT_STATUS.md) for fresh results and remaining verification, and [available history](../CHANGELOG.md) for later changes. Old phase outcomes and test counts do not certify the current product. `python tools/projectctl.py --help` lists the actual command surface: `verify-backend` and `handoff` are registered placeholders that return BLOCKED; `verify-product-completeness` below describes a required equivalent whole-product gate, not an implemented CLI command. Use the explicit handoff procedure in [HANDOFF_PROTOCOL](HANDOFF_PROTOCOL.md).
 
 ## Phase 0 gates
 ### doctor
@@ -58,7 +60,8 @@ Materialized protocol-owned gate families include:
 - `verify-parity`
 - `visual`
 - `release-check`
-- `handoff`
+
+The protocol also reserves `handoff`, but its current handler is a BLOCKED placeholder, not a materialized gate.
 
 These names are protocol-owned. Implementations must remain thin command aggregators, not an LLM orchestration platform.
 

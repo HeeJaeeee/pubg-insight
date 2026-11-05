@@ -902,7 +902,7 @@ def structural_checks() -> list[Check]:
         web_package = json.loads((ROOT / "apps/web/package.json").read_text(encoding="utf-8"))
         dependencies = {**web_package.get("dependencies", {}), **web_package.get("devDependencies", {})}
         expected = {
-            "next": "16.3.4",
+            "next": "16.4.1",
             "react": "19.2.0",
             "react-dom": "19.2.0",
             "typescript": "5.9.3",

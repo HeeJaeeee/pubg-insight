@@ -1,5 +1,7 @@
 # Phase 8 Responsive, Motion, Accessibility, and Web Vitals Hardening Implementation Plan
 
+> **과거 단계 기록 / Historical scope (reviewed 2026-11-05):** This is the original September phase plan/specification, not the current task or deployment status. Original dates, unchecked steps, version references and acceptance results are preserved. The v2 route promotion and later user amendments supersede conflicting implementation-status statements. See [current implementation and verification](../../CURRENT_STATUS.md), [complete available commit history](../../CHANGELOG.md), and the active `.agent` ledger. Do not restart this phase from its old checkboxes.
+
 > **For agentic workers:** Implement task-by-task from the repository ledger (`.agent/workplan.json`). Because this checkout remains on an unborn `main` baseline, durable `.agent` checkpoints replace per-task Git commits; do not invent commits or reset the existing source tree.
 
 **Goal:** Harden every accepted production surface across canonical 390/1024/1440 viewports and Dark/Light themes, enforce 200% zoom/reflow and >= 44px mobile touch targets, make keyboard navigation and semantic accessibility deterministic with visible focus and skip links, guarantee `prefers-reduced-motion` equivalence, and enforce reproducible production-build Web Vitals budgets.

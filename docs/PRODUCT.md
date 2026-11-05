@@ -3,6 +3,26 @@
 **Status:** Phase 0 frozen product baseline
 **Date:** 2026-09-08 KST
 
+## Current implementation supplement — 2026-11-05
+
+The numbered requirements below remain the frozen product baseline, including the whole-product acceptance rule. Their phase dates are historical, not current implementation or release status. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for current release/verification limits and [CHANGELOG.md](CHANGELOG.md) for the available recovered commit history.
+
+The current Armory UI is served at the site root (`apps/web/src/app/[locale]/(armory)`), not a `/v2` prefix. Korean is the default unprefixed locale; English uses `/en`. Old `/v2/*` and `/en/v2/*` links redirect temporarily (307) to the corresponding root routes (`3b970f1`).
+
+| Surface | Implemented behavior / source |
+|---|---|
+| Home `/` | Player search, favorites/recent/default-player utilities, ranking/compare entry, notice/patch/weapon-alert strips, linked map strip, manual replay → parts → map-analysis preview carousel (`v2/scenes/home`, `bacc1ab`, `109a42f`, `fcbe080`) |
+| Player and nested match pages | Season/ranked/lifetime, recent and stored per-mode history, weapon/attachment analysis and saved recipes in detail mode, combat map/feed, mastery, 2D replay/follow/pan/zoom, manual refresh with real progress/ETA (`v2/scenes/player`, `detail`, `combat`, `loadout`; `868aee5`, `38f1e95`, `c1b7070`) |
+| `/leaderboards`, `/compare` | Regional ranked board, player comparison and selected-weapon comparison; Korean navigation calls the board 랭킹 (`113faea`, `d6289a8`) |
+| `/maps/{slug}`, `/weapons` | Collected-match landing/death distributions and top weapons; all-map weapon ranking by AR/SMG/SR/DMR/SG, with explicit sample limitations (`64e0894`, `737a756`) |
+| `/patch-notes`, `/notices` | Official patch changes extracted by fixed rules, per-weapon changes, English stat dictionary, administrator review; notices and administrator CRUD (`7205b2e`, `d7bce49`, `d371351`, `eb0cbf2`, `39974a1`) |
+| Account/member flows | Favorites, history, default player, saved comparison recipes, automatic match archive, rank-history graph, weapon patch alerts, devices/security/connections/export/delete; role + 2FA administrator surfaces (`af90a8c`, `2e2b2af`) |
+| Share and onboarding | Parts/map/compare/match OG cards and share actions; visible member actions lead guests to login; first-visit player/match tour, Account replay, and outside-target click blocking (`5a47ebd`–`2d94225`, `3167be8`, `6cdba67`, `3c7cfbb`) |
+
+Current theme selection is per browser through `localStorage["v2-theme"]`: unset means dark; choosing `system` follows the OS; the toggle cycles dark → light → system (`b916484`). The account preference API separately retains its theme field. Korean product text uses NanumSquare Neo; Latin UI uses Pretendard and Latin display/numerals use Barlow Condensed (ADR 0007). These features and selected release checks do not assert a fresh P31 whole-product certification; authenticated and physical-device verification limits remain explicit.
+
+Official imagery remains the default rule in §5. Existing bounded provenance exceptions are the transparent Emergency Cover Flare from namu.wiki (`1e4da12`) and Crystal/Survivor insignias from pubg.op.gg (`35778b2`), stored locally with source URLs/hashes in `apps/web/src/v2/assets/news-art.generated.json`. They are community-sourced, not official-source assets; this is not authorization to import other unofficial art. See [ART_DIRECTION.md](design/v2/ART_DIRECTION.md) for the dated exception record.
+
 ## 1. Product goal
 PUBG Insight is a PUBG detailed record, weapon, attachment, and match analytics web service. It converts PUBG Game Data Service responses and match telemetry into understandable player-centric analysis without presenting recent-sample statistics as population-wide truth.
 

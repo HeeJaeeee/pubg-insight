@@ -2,6 +2,8 @@
 
 **Status:** Phase 0 baseline
 
+2026-11-05 reconciliation: the matrix below remains an acceptance requirement, not a fresh full-product visual certification. See [current status](../CURRENT_STATUS.md) for the latest limited route/theme/viewport evidence and remaining authenticated/device checks.
+
 ## Canonical matrix
 Major UI routes are reviewed at:
 - 390px dark/light

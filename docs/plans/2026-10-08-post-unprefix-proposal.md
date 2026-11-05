@@ -1,5 +1,9 @@
 ﻿# Post-unprefix proposal (awaiting user approval)
 
+**상태 갱신 — 2026-11-05:** 아래는 10월 8일 제안과 당시 실행 로그다. 이후 A1 감사와 A2 v2 무기/파츠 비교·저장 비교 연결은 `868aee5`로 구현되고 `51ab3bd` 릴리스 기록으로 종료됐다. 서명된 로그인 저장/복원 여정의 실제 재검증과는 구분한다. 공통 웹 릴리스 스크립트는 이후 실제 배포에 사용됐으며 Windows 복사 입력의 LF 주의사항은 [현재 운영 상태](../CURRENT_STATUS.md)와 [릴리스 절차](../quality/RELEASE_RUNBOOK.md)를 따른다. 아래의 '승인 대기/미배포'는 작성 당시 상태이고 새로운 작업 지시가 아니다.
+
+---
+
 Date: 2026-10-08 · Author: advisor review of task `v2-route-unprefix` · Status: **PROPOSAL ONLY — nothing here is authorised or in the ledger.**
 
 Excluded by user decision: `psycopg-binary` bump, cross-player comparison, TypeScript 6.

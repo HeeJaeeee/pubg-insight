@@ -1,5 +1,7 @@
 # Phase 1 Architecture / Data / API Freeze Implementation Plan
 
+> **과거 단계 기록 / Historical scope (reviewed 2026-11-05):** This is the original September phase plan/specification, not the current task or deployment status. Original dates, unchecked steps, version references and acceptance results are preserved. The v2 route promotion and later user amendments supersede conflicting implementation-status statements. See [current implementation and verification](../../CURRENT_STATUS.md), [complete available commit history](../../CHANGELOG.md), and the active `.agent` ledger. Do not restart this phase from its old checkboxes.
+
 > **For agentic workers:** Execute this plan strictly task-by-task from `.agent/workplan.json`. Do not create alternate architecture or reorder tasks. Repository Source of Truth and `.agent/task.yaml` override model preference.
 
 **Goal:** Turn the Phase 0 architecture/data/API skeleton into a source-accurate, versioned, executable Phase 1 contract baseline with deterministic fixtures, metric definitions, OpenAPI generation, generated frontend types, contract drift detection, and fresh evidence.

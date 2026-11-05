@@ -2,6 +2,59 @@
 
 **Status:** Phase 1 frozen initial `/api/v1` contract inventory and Pydantic/OpenAPI/generated-TypeScript source of truth.
 
+## Current inventory — 2026-11-05
+
+The ownership and generated-contract rules remain binding. The Phase 7 table and abbreviated model descriptions later in this document are historical snapshots, not the complete current API. Current `contracts/openapi.json` has **43 product operations plus two health operations**. Exact fields, query constraints and response models come from `backend/src/pubg_insight/api/contract.py` and generated OpenAPI, not a second handwritten schema in this document. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for release/verification limits.
+
+| Endpoint below `/api/v1` | Methods | Access / behavior |
+|---|---|---|
+| `/players/{platform}/{player_name}` | GET | Public identity/ingestion summary |
+| `/players/{platform}/{player_name}/seasons/{season_id}` | GET | Public official season summary; `current` alias |
+| `/players/{platform}/{player_name}/seasons/{season_id}/ranked` | GET | Public official ranked summary; `current` alias |
+| `/players/{platform}/{player_name}/lifetime` | GET | Public official lifetime summary |
+| `/players/{platform}/{player_name}/matches` | GET | Public recent/stored per-mode match list, progress and sample context |
+| `/players/{platform}/{player_name}/refresh` | GET, POST | Public cooldown status / queue manual refresh; never cached |
+| `/matches/{platform}/{match_id}` | GET | Public match detail |
+| `/matches/{platform}/{match_id}/combat` | GET | Public spatial combat detail |
+| `/matches/{platform}/{match_id}/replay` | GET | Public player routes, fights and zones |
+| `/players/{platform}/{player_name}/combat` | GET | Public recent-sample combat aggregate |
+| `/players/{platform}/{player_name}/mastery` | GET | Public weapon/survival mastery |
+| `/leaderboards/{shard}/{game_mode}` | GET | Public regional ranked board |
+| `/players/{platform}/{player_name}/weapons` | GET | Public weapon analytics |
+| `/players/{platform}/{player_name}/weapons/{weapon_item_id}/attachments` | GET | Public attachment analytics |
+| `/me/preferences` | GET, PUT | JWT owner preferences/default player |
+| `/me/favorites` | GET, POST | JWT owner favorites |
+| `/me/favorites/{platform}/{account_id}` | DELETE | JWT owner removal |
+| `/me/history` | GET, POST, DELETE | JWT owner search history |
+| `/me/account-data` | DELETE | JWT owner application-data purge |
+| `/me/archive` | GET | JWT owner tracked players and stored-match status |
+| `/me/rank-history` | GET | JWT owner tracked-player ranked snapshots |
+| `/me/comparisons` | GET, POST | JWT owner saved recipes; metrics are not copied |
+| `/me/comparisons/{comparison_id}` | PATCH, DELETE | JWT owner rename/removal |
+| `/notices` | GET | Public published notices |
+| `/admin/notices` | GET, POST | Admin + enabled 2FA list/create |
+| `/admin/notices/{notice_id}` | PATCH, DELETE | Admin + enabled 2FA update/delete |
+| `/admin/pubg-usage` | GET | Admin + enabled 2FA usage and effective budget |
+| `/admin/pubg-usage/limit` | PUT | Admin + enabled 2FA budget override/clear |
+| `/maps` | GET | Public bounded map sample inventory |
+| `/maps/{map_name}` | GET | Public landing/death distribution, distances/top weapons |
+| `/weapons/ranking` | GET | Public background-computed collected-match weapon ranking |
+| `/patch-notes` | GET | Public published structured official patch changes |
+| `/admin/patch-notes` | GET | Admin + enabled 2FA review inventory |
+| `/admin/patch-notes/{news_id}/approve` | POST | Admin + enabled 2FA approval |
+
+`GET /health/live` and `GET /health/ready` are outside the product prefix. Readiness verifies PostgreSQL/Redis, not upstream PUBG availability or analytics completeness. Better Auth `/api/auth/*`, Next account-coordination `/api/account/*`, and generated image `/api/og/{parts|map|compare|match}` routes are owned by Next.js and are not included in this FastAPI inventory.
+
+Source registration: `backend/src/pubg_insight/api/app.py` and its product/account/comparison/notice/usage/map/weapon/patch routers. Extensions include `38f1e95` (spatial v3/death times), `d7bce49` (patch API), `64e0894` (maps), `af90a8c` (archive/rank history), and `737a756` (weapon ranking); features already in the recovered `5f00ad6` baseline are not inferred to originate in that recovery commit.
+
+### Current admission, refresh and unavailable-data behavior
+
+- Redis fixed-window admission is per trusted client IP: general 120/minute, player-summary 30/minute, refresh POST 6/minute (`security.py`). Over-limit returns 429 `API_RATE_LIMITED` with `Retry-After`; unavailable admission control returns 503 `ABUSE_CONTROL_UNAVAILABLE`. Parity/production require Apache's trusted `X-Real-IP`; arbitrary forwarded chains are not trusted.
+- Manual refresh also has a per-player cooldown shared across callers, default 120 seconds (`settings.py`, `serving/refresh.py`). A refresh queues discovery/summary work; it does not make upstream calls on the request path. GET cooldown status is an ordinary admission read.
+- Upstream metered-call budgeting is separate: API and workers share a Redis budget, with effective limit from administrator override, then observed PUBG header, then configured default 10/minute. The default interactive reserve is 3; match-document/telemetry reads are counted separately from PUBG's metered requests (`pubg/budget.py`).
+- Privacy-protected player lookup returns 403 `PLAYER_PRIVACY_PROTECTED` (`097345b`), not an internal 500. Upstream/network failures are distinct from player-not-found. An empty leaderboard is not proof of maintenance or preseason; empty boards cache 5 minutes instead of the normal 30. No `is_offseason` response field has been added (P18 §12b).
+- Original weapon parser/metric provenance stays `1.0.0`/`1.0.0`; separate spatial `telemetry_version=3` and compatibility with v2 are described in [DATA_DEFINITIONS.md](DATA_DEFINITIONS.md). Current screen theme uses browser storage; persisted account `theme_mode` remains a separate API capability.
+
 ## Source-of-truth direction
 
 ```text
@@ -24,7 +77,7 @@ Rules:
 - `/api/v1/*`: FastAPI (product analytics API).
 - `/*`: Next.js UI.
 
-## `/api/v1` endpoint inventory (Phase 7 Detailed Statistics)
+## Historical `/api/v1` inventory (Phase 7 Detailed Statistics)
 
 Phase 5 materialized real response contracts for the five vertical slice endpoints. Phase 11 ADR 0002 replaces the previously reserved Season, Ranked, and Lifetime `not_implemented` declarations with truthful typed summary contracts backed by official PUBG season/player-season/ranked/lifetime responses.
 
@@ -56,9 +109,9 @@ Phase 7 keeps dense public analytics on the existing player/match/weapon/attachm
 | `/api/v1/me/comparisons/{comparison_id}` | PATCH | Rename one owner-scoped saved comparison | JWT Bearer | `UpdateSavedComparisonRequest` -> `SavedComparisonItem` |
 | `/api/v1/me/comparisons/{comparison_id}` | DELETE | Delete one owner-scoped saved comparison | JWT Bearer | `AccountOperationStatus` |
 
-Public inventory excludes: Better Auth auth endpoints (owned by `/api/auth/*` via Next.js), tournaments, clans, samples, mastery, leaderboards, status — out of approved product scope.
+At the Phase 7 inventory date, the public inventory excluded tournaments, clans, samples, mastery, leaderboards and status. Mastery and leaderboards were subsequently implemented and are included in the current inventory above. Better Auth endpoints remain owned exclusively by Next.js under `/api/auth/*`.
 
-## Contract response models (canonical Pydantic)
+## Historical response-model summary (canonical definitions remain Pydantic)
 
 - `ServingState`: `Literal["pending", "partial", "ready", "stale"]` — explicit closed lifecycle state for asynchronous ingestion/freshness.
 - `ProductErrorEnvelope`: `code`, `message`, optional `state`, optional `details` — stable, non-sensitive product error envelope.
@@ -117,7 +170,7 @@ Product APIs must distinguish at least:
 
 Account-enumeration-sensitive auth responses are owned by Better Auth/web policy and remain generic where required.
 
-## Phase 2+ deliverables
+## Historical Phase 2+ deliverables
 - Fixture-backed real response bodies for the initial endpoint inventory as ingestion lands.
 - Contract drift test extension to cover new schemas.
 - Deterministic fixture-backed contract examples per endpoint.

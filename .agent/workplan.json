@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "light-mode",
-  "current_step_id": "lm-verify",
+  "current_task_id": "repository-docs-sync",
+  "current_step_id": "rds-push",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1834,6 +1834,42 @@
         }
       ],
       "evidence": ".agent/evidence/2026-11-05-nanum-square-neo.md; live web 35db219; 7 smoke URLs / 36 real public views PASS; API unchanged; no push"
+    },
+    {
+      "id": "repository-docs-sync",
+      "title": "Reconcile all repository documentation with complete available commit history and push main (user 2026-11-05)",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "rds-audit",
+          "title": "Audit all tracked Markdown and supporting repository docs against 206 available commits, actual code and read-only live inventory; independent feature and operations audits",
+          "status": "done",
+          "evidence": "206-commit review; all tracked Markdown inventory; independent feature/design and operations/quality audits; baseline link check 0 broken; verify-ui PASS; live web/API/schema/timer read-only inventory"
+        },
+        {
+          "id": "rds-update",
+          "title": "Update current README, contracts, status, dependency/operations docs and comprehensive history without rewriting dated historical evidence",
+          "status": "done",
+          "evidence": "docs/CURRENT_STATUS.md, CHANGELOG.md (206 commits), DOCUMENTATION_INDEX.md (86 baseline docs); independent audits implemented; 91 relative-link targets checked with no missing files; current README screenshots4; contract gate3/3PASS"
+        },
+        {
+          "id": "rds-pin-sync",
+          "title": "Synchronize only projectctl strict Next expected-version metadata with already-approved dc87060 security release16.4.1; retain exact checks and prove negative controls",
+          "status": "done",
+          "evidence": "Approved-pin assertion observed RED before edit; GREEN after exact one-line Next metadata16.4.1 sync; negative controls oldNext16.3.4 and otherReact19.2.1 both rejected. No dependency/library/gate policy change."
+        },
+        {
+          "id": "rds-verify",
+          "title": "Verify documentation links, history references, source claims and applicable repository gates; checkpoint and commit",
+          "status": "done",
+          "evidence": "Independent final review no blockers after2doc fixes;91Markdown targets0missing,206commit index exact,86baseline docs covered; UI PASS, contract3/3PASS, strict pin positive+negative controlsPASS; fullverify15PASS5knownhostFAIL, no waiver; protected source/locks/protocol unchanged except approved Next expected literal."
+        },
+        {
+          "id": "rds-push",
+          "title": "Push reviewed main commits to origin and verify exact remote HEAD; persist final handoff",
+          "status": "in_progress"
+        }
+      ]
     }
   ]
 }

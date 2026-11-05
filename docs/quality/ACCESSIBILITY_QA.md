@@ -2,6 +2,8 @@
 
 **Status:** Phase 0 baseline
 
+2026-11-05 reconciliation: these remain acceptance requirements, not a claim that every current route has passed them. See [current status](../CURRENT_STATUS.md) for observed coverage and remaining checks.
+
 Required floor for applicable UI work:
 - semantic HTML
 - keyboard navigation

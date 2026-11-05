@@ -1,5 +1,7 @@
 # PUBG Insight 프로젝트 전체 정의서
 
+> **2026-11-05 현재 상태 안내:** 아래는 2026-09-08 수업용 v1.0 정의서와 당시 조사·팀·일정의 원문이다. 현재 구현 전체의 유일한 운영 기준 문서로 사용하지 않는다. 실제 서비스는 [현재 구현·운영 상태](../CURRENT_STATUS.md), [전체 변경 이력](../CHANGELOG.md), 저장소의 제품/아키텍처/데이터/API 계약과 후속 ADR을 따른다. 수업 제출 HWP/PDF/DOCX와 이전 스프린트 보고서는 해당 제출일의 기록으로 보존하며 이번 운영 문서 감사에서 내용을 다시 작성하거나 새로 검증하지 않았다.
+
 > 문서 목적: 이 파일은 **PUBG Insight 프로젝트에 관해 지금까지 확정·논의·검증한 모든 정보, 구현 범위, 데이터 정의, 아키텍처, UI/UX 원칙, 기술 스택 선정 이유, 대안 검토, AI/Vibe Coding 운영 규칙, 위험요소, 일정, 인수 기준, 외부 근거와 결정 이력**을 하나의 기준 문서로 보존한다. 요약본이 아니라 프로젝트의 단일 기준점(Single Source of Truth)이다.
 >
 > 조사 기준일: **2026-09-08**
@@ -17,7 +19,7 @@
 | 성과목표 | **프로그램등록** |
 | 문서 버전 | v1.0 |
 | 작성 기준일 | 2026-09-08 |
-| GitHub Repository | 프로젝트 생성 시 확정. PRD에는 URL 자리표시자를 유지하고, 생성 즉시 실제 URL로 교체한다. |
+| GitHub Repository | [HeeJaeeee/pubg-insight](https://github.com/HeeJaeeee/pubg-insight) — 저장소 확정 정보는 2026-11-05 갱신; 아래 원문 기준일은 유지한다. |
 | 주요 외부 데이터 | PUBG Game Data Service API, Match, Season/Ranked/Lifetime Stats, Weapon Mastery, Match Telemetry |
 | 배포 목표 | Oracle Cloud Infrastructure(OCI) 기반 단일 소규모 프로덕션 배포 |
 | 프론트엔드 품질 원칙 | AI 양산형/템플릿형 UI 금지, 실제 브라우저 구현 기반, 시각 회귀 테스트 필수 |

@@ -2,6 +2,8 @@
 
 **Status:** Phase 0 contract skeleton; implementation begins in Phase 2.
 
+**Current scope — 2026-11-05:** the status above describes the original skeleton. Current Motion and GSAP implementations both stay inside `apps/web/src/motion/`, including `v2/`; [ADR 0003](../adr/0003-frontend-v2-armory-track.md) and [ART_DIRECTION §7](v2/ART_DIRECTION.md) record the accepted Armory timing exceptions. [P18 §3/§6](P18_UI_UX_CONTRACT.md) records the visible replay-demo autoplay and map-density reveal exceptions, with reduced-motion final-state equivalence. These scoped exceptions do not authorize blanket reveal, fake progress or unrelated ambient motion.
+
 Motion is part of interaction architecture. It must communicate selection, spatial continuity, data change, expansion, navigation continuity, progress, or feedback.
 
 ## Ownership boundary

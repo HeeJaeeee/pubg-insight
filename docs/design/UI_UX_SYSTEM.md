@@ -2,6 +2,8 @@
 
 **Status:** Phase 2 frozen semantic-role/token/typography contract
 
+**Current scope — 2026-11-05:** this is the original Phase 2 baseline. For the current Armory presentation, [ADR 0003](../adr/0003-frontend-v2-armory-track.md) and [ART_DIRECTION.md](v2/ART_DIRECTION.md) supersede its listed typography/radius/light-gradient/palette/motion clauses. The original system-font and `data-theme` behavior below is not the current v2 font/theme implementation. P18 [§12a–12d](P18_UI_UX_CONTRACT.md) govern independently tuned light/dark, unset=dark (`data-v2-theme`, browser `v2-theme`), first-visit tour and Korean-only NanumSquare Neo with retained Latin faces. The account API's theme field exists separately. Official-source imagery remains the default with only the explicitly recorded flare/insignia provenance exceptions in ART_DIRECTION. Frozen original values and phase outcomes are retained below for traceability.
+
 ## Product-specific hierarchy
 The interface is structured around PUBG objects, not dashboard containers:
 1. player

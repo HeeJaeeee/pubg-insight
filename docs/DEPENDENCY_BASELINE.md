@@ -1,9 +1,9 @@
 # PUBG Insight Dependency Baseline
 
-**Status:** Phase 0 frozen candidate
+**Status:** Repository dependency baseline reconciled 2026-11-05; historical compatibility results retain their original scope
 **Probe date:** 2026-09-08 KST
 
-This file records only versions and package identities verified against the active local toolchain/registries during Phase 0. Runtime dependencies must later be materialized into lockfiles before Phase 0 can exit GREEN.
+The pins below originate in Phase 0 and subsequent approved changes. Current manifests and lockfiles are authoritative; the dated install/build results below are historical evidence, not a fresh install certification. See [current status](CURRENT_STATUS.md) and [available history](CHANGELOG.md).
 
 ## Toolchain
 - Node.js: `24.14.0`
@@ -16,7 +16,9 @@ This file records only versions and package identities verified against the acti
 - Docker Compose: `5.5.1`
 - Docker Linux daemon: `29.7.2`, responding on `desktop-linux`; fresh 2026-09-09 continuation probe confirms Linux/WSL2 runtime readiness.
 
-`.node-version` and `.python-version` must match the Node/Python pins above. Because a stale WinGet Node 24.13.1 installation still owns the bare `pnpm` shim on this host, repository package-manager commands use `corepack pnpm`; fresh evidence confirms that path runs pnpm 10.18.0 under Node 24.14.0.
+`.node-version` and `.python-version` must match the Node/Python pins above. The September host probe found a stale WinGet Node 24.13.1 `pnpm` shim and verified `corepack pnpm` under Node 24.14.0. That machine inventory is historical: the November font acceptance recorded host Node 24.19, while both Dockerfile stages still pin 24.14.0. Verify the actual host pairing before a local gate; do not infer it from the pins or the old probe.
+
+The 2026-11-05 documentation audit's fresh `doctor` returned 9 passing/5 failing checks: host Node 24.19 versus 24.14.0, uv 0.12.23 versus 0.10.9, pnpm 10.18.0 running under that host Node, Docker CLI 29.8.1 with no available Linux daemon, and the raw-CRLF frozen-protocol hash mismatch. These are current host limitations; the doctor runtime/protocol checks, dependency declarations and frozen pins were not changed to make those failures pass.
 
 ## Frontend/runtime pins
 - `next`: `16.4.1` (security update 2026-10-31, was 16.3.4)
@@ -53,7 +55,7 @@ This file records only versions and package identities verified against the acti
 - `httpx`: `0.28.1`
 - `rq`: `2.12.0`
 - `uvicorn`: `0.52.4`
-- `psycopg[binary]`: `3.3.5`
+- `psycopg[binary]`: `3.3.6` (already present in the recovered 2026-10-06 baseline)
 - `redis` (Python client): `8.1.0`
 - `pytest`: `9.1.1`
 - `ruff`: `0.16.6`
@@ -76,9 +78,9 @@ This file records only versions and package identities verified against the acti
   - frontend runtime: `@better-auth/redis-storage@1.7.3`, `ioredis@5.11.1`, `nodemailer@10.0.7`;
   - frontend dev: `auth@1.7.3` (Better Auth CLI identity; binaries `auth`/`better-auth`);
   - backend runtime: `PyJWT[crypto]==2.14.0` (security update 2026-10-31, was 2.13.0);
-  - canonical `pnpm-lock.yaml` SHA-256: `20ee76278ce48d575951ec14a46849625f0f7b36d1d944b50bdb108e42b2b8ac`;
-  - canonical `backend/uv.lock` SHA-256: `d86fe9dae0d2b9082c02136dd049fd9afb1a1ecf2a79a0374ebb7cf18df18f22`.
-- Phase 3 delta compatibility gates: frozen pnpm/uv installs, frontend typecheck/build, backend pytest/Ruff/strict-mypy, and Better Auth CLI help all pass.
+  - historical Phase 3 `pnpm-lock.yaml` SHA-256: `20ee76278ce48d575951ec14a46849625f0f7b36d1d944b50bdb108e42b2b8ac`;
+  - historical Phase 3 `backend/uv.lock` SHA-256: `d86fe9dae0d2b9082c02136dd049fd9afb1a1ecf2a79a0374ebb7cf18df18f22`.
+- Historical Phase 3 delta compatibility gates passed: frozen pnpm/uv installs, frontend typecheck/build, backend pytest/Ruff/strict-mypy, and Better Auth CLI help.
 - Next.js 16.4.1 declares Node `>=20.9.0`; local Node 24.14.0 satisfies it.
 - Next.js 16.4.1 accepts React 19.
 - Better Auth 1.7.3 declares Next `^14 || ^15 || ^16`, React `^18 || ^19`, and optional Vitest peer `^2 || ^3 || ^4`; Phase 0 therefore pins Vitest 4.1.11 rather than incompatible Vitest 5.
@@ -109,14 +111,27 @@ The protocol uses the product name "Astryx 0.5.2". The actual package identity i
 
 The approved Astryx stack also requires the matching theme and StyleX peer dependency listed above.
 
-## Lockfile gate
-The dependency lock/install gate is GREEN as of 2026-09-09 KST:
+## Current lockfile identity (2026-11-05)
+
+The checked-in files and current worktree bytes agree at these SHA-256 values (last changed by security update `dc87060`):
+
+- `pnpm-lock.yaml`: `30508ac1888d0663f35ae495c3aef9eb61fe87c6fb6bf1ecf3a122bf56e73dfa`.
+- `backend/uv.lock`: `c4094ab35bd05218d61fcb45f88a94228fbce5d597cdac32fe27e590feae44ec`.
+
+This identity check does not claim that a frozen install ran during the documentation audit.
+
+## Historical Phase 0 lockfile gate
+The dependency lock/install gate was GREEN on 2026-09-09 KST:
 - `pnpm-lock.yaml` is canonical at SHA-256 `ef6d479cb498297e4b84350f7cc9fed1055939d3c086bb0745f59944eef8d4db` and `corepack pnpm install --frozen-lockfile` succeeds.
 - `backend/uv.lock` is canonical at SHA-256 `b927cbf864c01afbdede34bb02c4e12ef4c8872d96dbb3914f881552e9472630` and `uv sync --locked` succeeds with 42 packages.
 - frontend `tsc --noEmit` and Next production build pass from the locked graph.
 - backend pytest, Ruff, and strict mypy pass from the locked graph.
 
-Phase 0 itself remains PARTIAL pending Docker-backed Local Fast and Parity verification. The fresh 2026-09-09 continuation probe passes all 14 doctor checks and confirms Docker Linux daemon 29.7.2 on WSL2. See `.agent/workplan.json` for the current runtime step. No `latest`, canary, prerelease, or floating production tag may be substituted to bypass any gate.
+At that September checkpoint, Phase 0 was PARTIAL pending Docker-backed Local Fast and Parity verification; its continuation probe passed all 14 doctor checks and confirmed Docker Linux daemon 29.7.2 on WSL2. This is not the current ledger pointer. No `latest`, canary, prerelease, or floating production tag may be substituted to bypass any gate.
+
+## Existing localization and tooling additions
+
+Both root and Web manifests declare runtime `next-intl` as `^4.14.8` (locked to `4.14.8`) and dev-only `ts-morph` as `^28.0.0` (locked to `28.0.0`). These ranges already exist in the recovered checkout; this audit neither converts them to exact declarations nor upgrades them. The lockfile remains required for reproducible installation.
 
 ## Frontend v2 track additions (ADR 0003, branch `redesign/frontend-v2`)
 
@@ -140,3 +155,7 @@ Trivy 0.76.1 (`--ignore-unfixed`, HIGH/CRITICAL) on the live images flagged advi
 ## Typography selection 2026-11-05 (ADR 0007)
 
 Active Korean product-screen font: official NAVER NanumSquare Neo static WOFF2 Light/Regular/Bold/ExtraBold/Heavy under `apps/web/src/v2/fonts/nanum-square-neo/`, with NAVER copyright and SIL OFL 1.1. No npm/pip dependency change. Pretendard remains active for Latin UI/body; Barlow Condensed remains active for Latin display/numerals. Neo is limited to Korean unicode ranges. Separate OG TTFs remain active.
+
+## Approved pin metadata reconciliation (2026-11-05)
+
+`dc87060` already changed Next to16.4.1 in the manifest and lock; `tools/projectctl.py` structural checks still expected16.3.4. This audit corrected only that exact expected value to16.4.1. The equality check remains strict: injected16.3.4 and unrelated React19.2.1 drift both fail. No dependency was upgraded and no doctor failure or gate policy was waived.

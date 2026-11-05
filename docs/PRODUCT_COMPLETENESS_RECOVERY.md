@@ -1,9 +1,11 @@
 # PUBG Insight Product Completeness Recovery Roadmap
 
-**Status:** Authoritative recovery roadmap; P29 whole-product certification active
+**Status:** Historical recovery roadmap and retained whole-product acceptance requirements
 **Date:** 2026-09-25 KST
-**Current phase:** P29 — Whole-Product Completeness Gate in Development / Local Parity
-**Production baseline during recovery:** P21 runtime `461f79807b93d3a3bb5a908df35a46e397c130d6`
+**Historical continuation at this record:** P29 — Whole-Product Completeness Gate in Development / Local Parity
+**Production baseline during September recovery:** P21 runtime `461f79807b93d3a3bb5a908df35a46e397c130d6`
+
+**Reconciled 2026-11-05:** this roadmap preserves the September audit, repairs, status counts and acceptance rules. Its references to the "current" App Router, P21 production and active P29 are scoped to that historical build. The current checkout has a Match Detail route and later v2 releases; see [current status](CURRENT_STATUS.md), [available history](CHANGELOG.md) and the [October v2 audit](quality/V2_MATRIX_REAUDIT.md). Historical COMPLETE rows and later narrow release smoke do not establish fresh whole-product/P31 certification. Current work is selected by `.agent/workplan.json`, not this old phase pointer.
 
 ## 1. Why this roadmap exists
 

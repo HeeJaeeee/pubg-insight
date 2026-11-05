@@ -2,6 +2,10 @@
 
 Status: Accepted (user chat approval 2026-10-09: "fix everything, get advisor verification, we can roll back anyway"). Rollback image: `pubg-insight-web:0a31f7df895d0377f51f0ea335820c5b098d0d94`.
 
+## Subsequent implementation record — 2026-11-05
+
+The changes and deliberately retained composition below describe the 2026-10-09 correction, not the current release/rollback inventory. The Home sample label and old demo treatment were removed by `10501f8`/`109a42f`; the Home map strip became real `/maps/{slug}` navigation in `64e0894`; ADR 0007 later changed Korean typography while retaining the Latin faces. Thus the old “예시” and “decorative, no destination” descriptions are historical. The recurring-tells rules remain active; [ADR 0006](0006-first-visit-player-tour.md) records the bounded tutorial-copy exception. Current [ART_DIRECTION.md](../design/v2/ART_DIRECTION.md) and [CURRENT_STATUS.md](../CURRENT_STATUS.md) resolve later visual and release state.
+
 ## Context
 A live audit (see the 2026-10-09 report) found unfinished-template tells. The v2 art direction (`docs/design/v2/ART_DIRECTION.md`) defines the visual language, so each change below was checked against it.
 

@@ -1,5 +1,7 @@
 # Backup Boundary
 
+**Reconciled 2026-11-05:** the Phase 9/10 sections distinguish the original rollout stages. The current adapter supports both `local` and `oci`; read-only production inventory confirmed daily and weekly backup timers active. That timer observation is not a fresh dump/download/isolated-restore test. See [current status](../../docs/CURRENT_STATUS.md), [release procedures](../../docs/quality/RELEASE_RUNBOOK.md) and [available history](../../docs/CHANGELOG.md).
+
 Phase 9 owns the pre-deployment PostgreSQL backup/restore hardening boundary. PostgreSQL is the authoritative backup target; Redis remains non-authoritative queue/cache/rate-limit/session-support state.
 
 ## Phase 9 local adapter
@@ -10,7 +12,7 @@ The executable Phase 9 tooling lives under `tools/ops/`:
 - `restore_smoke.py` verifies the artifact checksum before restore, refuses the active source logical database as a target, restores only into `source_restore_*`, compares schemas/table counts/app Alembic head, and drops only that disposable target.
 - `python tools/projectctl.py verify-backup-restore --proof <proof.json>` validates an explicit proof artifact only. It does not start Docker, create a backup, restore a database, run migrations, or call external services.
 
-Phase 9 supports the credential-free destination kind `local` only. Real private OCI Object Storage credentials, bucket upload, lifecycle policy activation, and production scheduling remain Phase 10 prerequisites.
+At Phase 9 the adapter supported the credential-free destination kind `local` only. Private OCI Object Storage access, bucket upload, retention activation, and production scheduling were Phase 10 prerequisites, subsequently implemented through the Instance Principal adapter below.
 
 ## Retention
 
@@ -24,7 +26,7 @@ Retention is selected from backup metadata, not from credential-bearing environm
 
 ## Safety invariants
 
-- Never restore into the active Local Fast/future production logical database.
+- Never restore into the active Local Fast or production logical database.
 - Never use `pg_restore --clean`, `pg_restore --create`, database reset, volume deletion, or Alembic downgrade as part of restore smoke.
 - Verify the dump SHA-256 before creating the disposable target.
 - A successful restore proof requires both `auth` and `app` schemas, exact table-count equality, the same app Alembic head, and confirmed disposable-target cleanup.
@@ -52,4 +54,4 @@ Generation object names are deterministic:
 
 Before the first production write, the OCI host must have an Oracle-supported OCI CLI installation and must prove `oci os ns get --auth instance_principal` returns the frozen namespace. Bucket/prefix listing is also read-only prerequisite evidence. A missing CLI or 401/403 remains BLOCKED; it must never be replaced with static user keys.
 
-Phase 10 repository support now includes exact three-object upload, remote presence/size verification, deterministic generation download with dump SHA-256 validation, and 7-daily + 4-weekly retention over explicit successful generation keys only. `infra/systemd/` contains the daily/weekly service/timer templates for 03:15 KST and Sunday 04:15 KST with `Persistent=true`; these templates are not installed or enabled until the first manual production backup + isolated restore proof is GREEN. Phase 9 local artifacts and image/checkpoint identities are not production release identities.
+Phase 10 repository support includes exact three-object upload, remote presence/size verification, deterministic generation download with dump SHA-256 validation, and 7-daily + 4-weekly retention over explicit successful generation keys only. `infra/systemd/` contains daily/weekly service/timer templates for 03:15 KST and Sunday 04:15 KST with `Persistent=true`; their original installation prerequisite was a GREEN manual production backup + isolated restore proof. Both timers were observed active on 2026-11-05. The service uses the host OCI CLI and removes its local dump/sidecars after a successful run; archived production proofs may refer to host-only paths absent from this checkout. Phase 9 local artifacts and image/checkpoint identities are not production release identities.

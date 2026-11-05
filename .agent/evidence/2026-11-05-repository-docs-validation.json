@@ -1,0 +1,18 @@
+{
+  "markdown_files": 91,
+  "baseline_indexed_documents": 86,
+  "indexed_commits": 206,
+  "broken_relative_targets": [],
+  "control_characters": [],
+  "ui_gate": "PASS",
+  "contract_gate": "3 PASS",
+  "strict_pin_positive_negative_controls": "PASS",
+  "aggregate_verify": {
+    "passed": 15,
+    "failed": 5,
+    "failures": "existing host Node/uv/pnpm Node/Docker daemon/protocol CRLF byte hash"
+  },
+  "independent_review": "no remaining blocking findings",
+  "protected_files_unchanged": true,
+  "only_tool_source_change": "strict Next expectation16.3.4 to approved16.4.1; equality policy unchanged"
+}

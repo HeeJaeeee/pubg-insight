@@ -1,5 +1,9 @@
 # Plan: light mode + all-map weapon ranking (not implemented)
 
+**상태 갱신 — 2026-11-05:** 라이트 테마와 `/weapons`는 `737a756`·`68941c1` 이후 배포됐다. 기본 테마는 후속 사용자 결정 `b916484`에 따라 **다크**, OS 연동은 system 선택 시에만 적용한다. 실제 저장 경계는 `localStorage["v2-theme"]`와 `data-v2-theme`이며 아래의 초기 cookie/속성/자동 시스템 기본안과 다르다. 무기 랭킹은 전체 맵의 서비스 수집 경기 표본으로 현재 계약을 따른다. 로그인 전용/실기기 라이트 검증은 남았다. 아래는 초기 설계와 예상 작업량 기록이며 [현재 상태](../CURRENT_STATUS.md), [P18 후속 개정](../design/P18_UI_UX_CONTRACT.md)을 우선한다.
+
+---
+
 Status: PLAN ONLY (user 2026-11-03: record, do not implement yet). Decisions below were made by the advisor role.
 
 ## 1. Light mode

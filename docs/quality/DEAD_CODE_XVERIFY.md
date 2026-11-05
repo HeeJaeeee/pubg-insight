@@ -1,5 +1,7 @@
 ﻿# Dead-code cross-verification (2026-10-08)
 
+Historical audit: file/reference counts, 593 tests and build identity below apply to this October 8 change. They are not a current reachability scan or permission for further deletion. See [current status](../CURRENT_STATUS.md) and [available history](../CHANGELOG.md) for later work.
+
 Question: which source can be deleted because nothing needs it? Three independent checks:
 
 1. **Production reachability** (import graph from `src/app`, `proxy.ts`, `i18n.ts`): 65 of 294 `src` files are unreachable.

@@ -1,5 +1,23 @@
 # Frontend v2 ("Armory") — Progress
 
+## Current reading — 2026-11-05
+
+This is a chronological record of the original Armory rounds. Its old E: worktree, `/v2` links, IN REVIEW states, “not deployed” findings and prospective feature slots describe the round where they were written. They are not the current task or release status. The recovered checkout is now `main`; durable continuation is `.agent`, and current release/limits are [CURRENT_STATUS.md](../../CURRENT_STATUS.md). [CHANGELOG.md](../../CHANGELOG.md) covers all available recovered history, without claiming the older original hashes are present locally.
+
+Current source-backed changes since the original rounds:
+
+- Root route swap (`3b970f1`, 2026-10-08): `/players`, nested matches, `/compare`, `/leaderboards`, auth/account/admin/legal routes; `/v2/*` and `/en/v2/*` are 307 compatibility redirects. Match fields and ranked tier fixes are included in the recovered implementation; old Task 8/Findings “not deployed” labels below are historical, not a release request.
+- Home preview now has replay, parts and map analysis, with no automatic carousel rotation; replay supports follow/zoom/drag, and map tiles navigate to map density pages (`bacc1ab`, `109a42f`, `64e0894`, `fcbe080`). The old dialog/auto-M416-demo descriptions below are superseded.
+- Spatial replay parser is v3, distinct from frozen weapon parser/metrics `1.0.0`; old v2 rows remain servable with bounded reparsing (`38f1e95`, `c1b7070`). See [DATA_DEFINITIONS.md](../../DATA_DEFINITIONS.md) for evidence/window/cadence limits.
+- Weapon/attachment comparison recipes have save/apply in detail mode (`868aee5`). Member archive, rank history, patch alerts, patch-note extraction/review and per-weapon display, map analysis, share cards, and all-map weapon ranking were added later (`af90a8c`, `d7bce49`, `eb0cbf2`, `64e0894`, `5a47ebd`–`2d94225`, `737a756`).
+- Light theme is implemented; unset preference is dark, `system` is explicit. Korean uses NanumSquare Neo; Latin retains Pretendard/Barlow. Public-route typography checks do not close the existing authenticated/physical-device light-mode verification limits.
+- Tutorial supports Account replay, bold/line-break copy, smooth target scrolling and blocks outside-target clicks (`6cdba67`, `3c7cfbb`, `bd2d91f`, `bdb082a`). Parts OG outage behavior and image URL versioning were corrected (`1c4868a`, `725323e`).
+- Original official screenshot crops for the flare and Crystal/Survivor insignias were replaced with the bounded community-sourced transparent renders recorded in [ART_DIRECTION.md](ART_DIRECTION.md) (`1e4da12`, `35778b2`). The old crop-size/source statements below are historical.
+
+No original round's test count, approval, date or unverified result below is promoted to fresh acceptance by this reconciliation.
+
+## Historical track and rounds
+
 Single tracker for the v2 track (ADR 0003). Branch `redesign/frontend-v2`, worktree `E:\Dev\PUBG Insight-v2`.
 Since round 17 the track is registered in the main-checkout ledger (`E:\Dev\PUBG Insight\.agent`, task `V2-armory-production`); P30 there is blocked as superseded by this track.
 

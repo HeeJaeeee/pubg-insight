@@ -1,5 +1,7 @@
 # Phase 7 Detailed Statistics and Advanced Comparison Implementation Plan
 
+> **과거 단계 기록 / Historical scope (reviewed 2026-11-05):** This is the original September phase plan/specification, not the current task or deployment status. Original dates, unchecked steps, version references and acceptance results are preserved. The v2 route promotion and later user amendments supersede conflicting implementation-status statements. See [current implementation and verification](../../CURRENT_STATUS.md), [complete available commit history](../../CHANGELOG.md), and the active `.agent` ledger. Do not restart this phase from its old checkboxes.
+
 > **For agentic workers:** implement task-by-task from the repository ledger. Because this checkout intentionally remains on an unborn `main` baseline, durable `.agent` checkpoints replace per-task Git commits; do not invent commits or reset the existing source tree.
 
 **Goal:** Add an explicit Dense Statistics Layer with complete frozen recent-sample provenance, compatible weapon/attachment comparison, and authenticated saved-comparison recipes without creating a second analytics truth source.

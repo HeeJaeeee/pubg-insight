@@ -2,6 +2,8 @@
 
 **Status:** Phase 2 frozen visual-language rationale record
 
+**Current scope — 2026-11-05:** the Phase 2/P16 rationale and dated acceptance below remain historical evidence. Current Armory tokens live in `apps/web/src/v2/foundation/tokens.css`; [ADR 0003](../adr/0003-frontend-v2-armory-track.md) and [ART_DIRECTION.md](v2/ART_DIRECTION.md) define its accepted palette/shape/motion differences. The current source manifest also records bounded community-source flare and Crystal/Survivor insignia exceptions in ART_DIRECTION; those files must not be described as official-source art. This does not broaden the default official-image requirement or certify today's full visual matrix.
+
 Visual references are evidence, not a license to copy unrelated dashboard conventions.
 
 ## Reference classes

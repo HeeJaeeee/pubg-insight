@@ -1,6 +1,16 @@
 # PUBG Insight Release Runbook Baseline
 
-**Status:** Phase 11 final-acceptance runbook over the accepted Phase 10 production release (2026-09-20 KST).
+**Status:** Release procedures reconciled 2026-11-05; dated phase/release entries below are historical records
+
+See [current production status](../CURRENT_STATUS.md) for observed runtime identities and limitations, and [available history](../CHANGELOG.md) for the complete available committed history. Every old "current"/"production runs" identity, rollback target, scan and PASS count below applies only to its named release date. September objects and evidence not present in the recovered checkout cannot be freshly verified from these records. Compose `.before-*` backups and `.ai-bridge/runtime/*` activation scripts named in those entries are historical host artifacts, not supported local repository commands. Do not select today's rollback target from an old entry.
+
+## Current checked-in release adapters
+
+- `infra/release/web-release.sh` builds the supplied Git-SHA source as ARM64, verifies its revision label, reads the previous running Web tag, pins/recreates only Web, waits for health and checks supplied `NAME URL` smoke lines (or readiness alone if omitted), with rollback on activation/smoke failure. It captures/asserts API and PostgreSQL container IDs only; worker/Redis identity, volume preservation and product/browser correctness require separate evidence. The script comment's broader assertion claim exceeds those executable checks.
+- `infra/release/backend-release.sh` builds API/workers as ARM64, checks expected pre/post app Alembic heads, requires successful execution of the daily backup unit, applies a forward migration from the supplied source, recreates API/workers and runs health/optional public and anonymous-admin smoke. It checks PostgreSQL/Redis container and mount identities plus the Web container ID. Its application rollback preserves the forward schema and requires proven additive compatibility. Successful backup-unit execution alone is not checksum/download/isolated-restore proof.
+- Inputs live under each script's `REL` directory; source is an archive of the exact full SHA. Supply the documented public Turnstile build input for Web. Copied shell scripts **and input lists** from Windows must use LF: the 2026-11-05 release rejected CRLF smoke URLs, rolled back, then passed with identical LF-only URLs. Never strip or print production secrets to prepare a release.
+- These adapters do not execute all contract/security/visual/whole-product gates. Run the applicable checks and preserve their evidence separately. A health/HTTP-200 smoke does not certify all UI, authenticated flows, upstream availability or physical devices.
+- The checked-in production Compose template uses `${PUBG_INSIGHT_IMAGE_TAG}` for Web and backend. The actual host release file has a literal Web tag that the Web adapter replaces, independently of the API/worker tag; it is not byte-identical to the template after a split release. Old all-service `PUBG_INSIGHT_IMAGE_TAG=<sha>` rollback examples below describe their historical topology and must not be copied as a current Web rollback procedure.
 
 Release order is fixed at the protocol level:
 1. frozen dependency check
@@ -342,14 +352,14 @@ Before running the Phase 9 aggregate gate, the operator must already have:
 - a valid isolated backup/restore proof and its referenced artifact/metadata/manifest;
 - a valid local rollback proof.
 
-Run for an existing production database:
+Set `PUBG_INSIGHT_IMAGE_TAG` explicitly to the accepted production artifact for security scanning; `--parity-image-tag` separately identifies the same-source native Local Parity/capacity images. Run for an existing production database:
 ```text
-python tools/projectctl.py release-check --backup-proof <restore-proof.json> --rollback-proof <rollback-proof.json> --env-file .env.example
+python tools/projectctl.py release-check --backup-proof <restore-proof.json> --rollback-proof <rollback-proof.json> --parity-image-tag <same-source-native-tag> --env-file .env.example
 ```
 
 For the approved Protocol v1.1 first-production exception, use the mutually exclusive machine-readable absence proof instead:
 ```text
-python tools/projectctl.py release-check --first-production-absence-proof <absence-proof.json> --rollback-proof <rollback-proof.json> --env-file .env.example
+python tools/projectctl.py release-check --first-production-absence-proof <absence-proof.json> --rollback-proof <rollback-proof.json> --parity-image-tag <same-source-native-tag> --env-file .env.example
 ```
 
 The absence proof must identify `mcserver`, project `pubg-insight`, container `pubg-insight-postgres-1`, volume `pubg-insight-postgres-data`, both existence flags as false, and a full candidate Git SHA. It is not a substitute once authoritative production PostgreSQL state exists. Phase 10 first bootstrap is complete, so this exception is now historical for the accepted production environment; future state-changing releases require the normal verified backup-before-migration path.
@@ -387,7 +397,7 @@ Phase 0 does not fabricate deployment credentials, domains, TLS configuration, o
 
 ## v2 round 18 release (2026-09-30 00:27 KST)
 
-Production runs 8a65bb6e1ba4e1a9b0ac67914270bcb4034d616.
+The recovered record contains the 39-character SHA suffix `8a65bb6e1ba4e1a9b0ac67914270bcb4034d616`, preceded by a backspace control character. Its full historical SHA is unverified; this is not a usable release target.
 
 - OCI Server directly deployed with local SSH private key.
 - Acceptance ALL PASS; Smoke tests 200 OK.
@@ -395,7 +405,7 @@ Production runs 8a65bb6e1ba4e1a9b0ac67914270bcb4034d616.
 
 ## v2 round 19 release (2026-09-30 00:53 KST)
 
-Production runs 9d869022645607db3a1ef96c21e640b790d9703.
+The recovered record contains the 39-character SHA suffix `9d869022645607db3a1ef96c21e640b790d9703`, preceded by a form-feed control character. Its full historical SHA is unverified; this is not a usable release target.
 
 - Fixes Footer text line breaking.
 - Setup next-intl infrastructure for full site translation.

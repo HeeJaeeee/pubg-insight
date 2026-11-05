@@ -2,6 +2,18 @@
 
 **Status:** Phase 1 frozen architecture ownership contract
 
+## Current implementation map — 2026-11-05
+
+The ownership/authentication/parity boundaries below remain binding. Statements about what Phase 1 had not implemented describe that phase only. Current release identity and verification limits are tracked in [CURRENT_STATUS.md](CURRENT_STATUS.md), not inferred from this original baseline.
+
+- Current public UI routes live in `apps/web/src/app/[locale]/(armory)/`; presentation is `apps/web/src/v2/`. The Armory is at `/`, with optional `/en`, and old `/v2` routes redirect 307 (`3b970f1`). Lab routes are `apps/web/src/app/[locale]/lab/` and remain production-gated.
+- Astryx imports remain in `src/ui`; Motion and GSAP imports remain in `src/motion`, including `src/motion/v2` (ADR 0003). Current screen fonts and theme are governed by P18 amendments 12a–12d and ADR 0007, rather than the original system-font/dark-only design snapshots.
+- Product REST still flows from Pydantic to `contracts/openapi.json`, generated TypeScript and `src/api`. Implemented endpoint families are listed in [API_CONTRACT.md](API_CONTRACT.md); these include combat/replay, mastery, rankings, maps, notices, patch notes and member archive/history beyond the original vertical slice.
+- Patch discovery/extraction/review is under `backend/src/pubg_insight/patchnotes` and `services/patch_notes.py` (ADR 0005); `infra/systemd/pubg-insight-patchnotes.timer` schedules sync. The member sweep under `archive/` is scheduled by `pubg-insight-archive.timer`, collecting default/favorite players and rank snapshots (`af90a8c`). Both timers run every six hours with separate offsets; timer installation status requires live inventory.
+- Map aggregates read already stored complete matchmaking rows and cache results. Global weapon ranking computes its heavy aggregate in a background thread, with Redis freshness/stale retention and a cross-process single-flight marker (`services/map_overview.py`, `services/weapon_ranking.py`, `64e0894`, `737a756`, `68941c1`). This is separate from RQ ingestion jobs.
+- Next.js owns `/api/og/[kind]` (`parts`, `map`, `compare`, `match`) and account coordination routes under `/api/account/*`; these are not FastAPI product REST endpoints. OG rendering reads the product API through `API_INTERNAL_URL`, forwards the trusted Apache-set client IP, and serializes image rendering per web process. Last-good PNGs are bounded process-local memory, not durable storage; the parts card returns 503/no-store on an API outage when no remembered image exists (`8ea44cc`, `b9f97cc`, `87b582b`, `1c4868a`).
+- Current display preference is browser-local `v2-theme`, unset=dark; the account API's stored `theme_mode` is a separate persistence capability. No JWT is stored there.
+
 ## Runtime topology
 
 ```text
