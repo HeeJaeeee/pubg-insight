@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-05T11:59:00.518729+00:00",
-  "current_task_id": "account-copy-20261105",
-  "current_step_id": "account-copy-release",
-  "summary": "Account copy and dates verified; release next",
+  "created_at": "2026-11-05T12:00:52.416814+00:00",
+  "current_task_id": "light-mode",
+  "current_step_id": "lm-verify",
+  "summary": "Account copy deployed and verified; resume blocked light-mode verification",
   "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "0439d9829dbdb4fc5da18e68c7ce8705db7d7ed2bb36d505d6b91ada62f9df8c",
-    ".agent/workplan.json": "5eed02ba64c1fcc7b0bf8e2e8516f9db6d30493854535200bb1df8dc54a48fc4",
+    ".agent/task.yaml": "24975b9c6c1e148c715ad8cabdcb3ffffe084285b4f82e16aea0cc71f7aaabaa",
+    ".agent/workplan.json": "2c81f4991b102dbf35be0d61816ca230324b7bbc6767c22f64611390f8cf9226",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11967,5 +11967,5 @@
     "tools/projectctl.py": "cbec5f4fe7d1b819f60d0d2a3b52b51c9ac629892dc91cd48e69a22218875297",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "e3452a21c7aa4e2f22a25eb20da42e9483e30721dbacf9778d40d351becc3497"
+  "manifest_digest": "ef21248e74aacbca69c928b6a3a9a63848714deaf641667ffc52f0f156e28d00"
 }

@@ -1,3 +1,9 @@
+# Account copy update — 2026-11-05 COMPLETE
+
+Web a62b027 deployed healthy; seven smoke URLs 200, production build and TypeScript PASS, UI suite PASS. Account copy, line breaks and profile dates updated in Korean and English. Authenticated live screen not verified. API and PostgreSQL container identities unchanged. Rollback web 35db219. NEXT EXACT STEP: light-mode / lm-verify remains blocked on signed-in session and physical device.
+
+--- Historical handoffs ---
+
 # Repository-wide docs/history synchronization — 2026-11-05 COMPLETE AND PUSHED
 
 DONE: user-requested full available206-commit history and all86baselineMarkdown audit,91currentMarkdown link/control validation, feature/design/API/operations/dependency corrections, explicit historical scope,4freshREADMEscreenshots. Content commit `4066cc801c7036ec80bee7e2b6a4fb4c9a833918` and preceding typography commits were pushed without force; `git ls-remote origin refs/heads/main` exactly matched localHEAD. Final closeout metadata is kept in the following commit and remote equality is verified again after its push.

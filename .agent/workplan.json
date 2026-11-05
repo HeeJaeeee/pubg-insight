@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "account-copy-20261105",
-  "current_step_id": "account-copy-release",
+  "current_task_id": "light-mode",
+  "current_step_id": "lm-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1876,7 +1876,7 @@
     {
       "id": "account-copy-20261105",
       "title": "Update account copy and dates; verify, deploy and push",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "account-copy-implement",
@@ -1893,7 +1893,8 @@
         {
           "id": "account-copy-release",
           "title": "Commit, deploy web, verify live and push",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "Web a62b027 deployed healthy; seven smoke URLs 200; API and PostgreSQL identities unchanged; production build and TypeScript passed. Authenticated live screen not verified."
         }
       ]
     }
