@@ -60,7 +60,9 @@ describe("English account and numeric display", () => {
     expect(within(screen.getByRole("region", { name: "Login Connections" })).getByText("Kakao")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Connect Google" })).toBeTruthy();
     expect(container.textContent).not.toMatch(/[가-힣]/);
-    expect(screen.getByText("Terms of Service 1.0")).toBeTruthy();
+    expect(screen.getByText("Terms agreed on")).toBeTruthy();
+    expect(screen.getByText("Joined on")).toBeTruthy();
+    expect(screen.queryByText("Terms of Service 1.0")).toBeNull();
   });
   it("separates weapon statistic labels from zero kills and damage values", () => {
     render(<NextIntlProvider locale="en" messages={en}><MatchScene match={match} playerName="ExamplePlayer" accountId="account.player" backHref="/players/steam/ExamplePlayer" weaponHref={() => "/players/steam/ExamplePlayer"} combat={null} /></NextIntlProvider>);

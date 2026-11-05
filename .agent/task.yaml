@@ -1,14 +1,13 @@
-task_id: light-mode
+task_id: account-copy-20261105
 issued_by: user
 issued_at: 2026-11-05
-scope: Resume previously blocked light-mode / lm-verify only when its missing signed-in session or physical-device access is available. Repository-wide documentation reconciliation and push requested by the user are complete; do not restart done audits or typography work.
-authorization: Preserve the existing light-mode verification scope. User 2026-11-05 explicitly authorized the completed docs/history/approved-pin-metadata updates and push, including prior typography commits. No new implementation or runtime deployment is authorized by this continuation record.
+scope: Update account copy and dates as requested; verify, commit, deploy web, and push. Resume blocked light-mode verification afterward.
+authorization: User explicitly authorized SSH, commit, deployment and push.
 required_docs:
   - AGENTS.md
   - docs/CURRENT_STATUS.md
   - docs/DEPENDENCY_BASELINE.md
   - docs/design/P18_UI_UX_CONTRACT.md
 constraints:
-  - No new application, dependency, database, infrastructure or protocol changes.
-  - Preserve tools/week6_lab.db, existing historical evidence and explicit unverified distinctions.
-  - No force push, no fabricated sessions or physical-device acceptance, no gate weakening.
+  - Preserve unrelated changes and existing blocked verification.
+  - No dependency or backend changes.

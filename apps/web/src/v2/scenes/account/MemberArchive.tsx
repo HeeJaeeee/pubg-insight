@@ -29,7 +29,7 @@ export function ArchiveBlock({ enabled }: { enabled: boolean }) {
         </h2>
       </header>
       <p className={styles.muted}>
-        {t("PUBG는 14일이 지난 경기를 지웁니다. 기본 플레이어와 즐겨찾기(최근 {v0}명)의 새 경기는 6시간마다 자동으로 저장되어, 지난 뒤에도 다시 볼 수 있습니다.", { v0: archive.data?.favorites_cap ?? 10 })}
+        {t("기본 플레이어와 즐겨찾기의 경기는 6시간마다 자동으로 저장됩니다.")}
       </p>
       {items.length > 0 ? (
         <ul className={styles.list}>

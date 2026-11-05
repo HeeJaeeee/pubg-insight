@@ -1312,5 +1312,12 @@
   "튜토리얼": "Tutorial",
   "사용법 안내": "Usage tour",
   "끝내기": "Done",
-  "건너뛰기": "Skip"
+  "건너뛰기": "Skip",
+  "약관 동의일": "Terms agreed on",
+  "가입일": "Joined on",
+  "기본 플레이어와 즐겨찾기의 경기는 6시간마다 자동으로 저장됩니다．": "Matches for your default player and favorites are saved automatically every 6 hours.",
+  "저장된 내 정보를 파일로 내려받아 열람할 수 있습니다．": "You can download and view your stored information.",
+  "정정·삭제·처리정지 요구와 처리 내용은": "For requests to correct, delete, or restrict processing and details about how your information is processed, see",
+  "탈퇴하면 정보가 즉시 삭제되며 되돌릴 수 없습니다．": "Deleting your account immediately and permanently deletes your information.",
+  "복구용 백업에 남은 정보는 최대 5주 안에 삭제됩니다．": "Information retained in recovery backups is deleted within five weeks."
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "light-mode",
-  "current_step_id": "lm-verify",
+  "current_task_id": "account-copy-20261105",
+  "current_step_id": "account-copy-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1872,6 +1872,30 @@
         }
       ],
       "evidence": "docs/reports/2026-11-05-repository-documentation-audit.md;84-file content commit4066cc8 pushed with previous2commits; ls-remote main exactly matched4066cc801c7036ec80bee7e2b6a4fb4c9a833918; final closeout metadata follows"
+    },
+    {
+      "id": "account-copy-20261105",
+      "title": "Update account copy and dates; verify, deploy and push",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "account-copy-implement",
+          "title": "Update account text and profile date display",
+          "status": "done",
+          "evidence": "Account copy, line breaks, dates and translations updated; existing account test adjusted"
+        },
+        {
+          "id": "account-copy-verify",
+          "title": "Verify account display and applicable UI gate",
+          "status": "done",
+          "evidence": "Fresh baseline and post-change projectctl verify-ui PASS (690 tests)"
+        },
+        {
+          "id": "account-copy-release",
+          "title": "Commit, deploy web, verify live and push",
+          "status": "in_progress"
+        }
+      ]
     }
   ]
 }

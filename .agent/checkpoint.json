@@ -1,16 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-05T08:48:43.908732+00:00",
-  "current_task_id": "light-mode",
-  "current_step_id": "lm-verify",
-  "summary": "Complete repository docs/history sync pushed4066cc8 and remote verified; blocked continuation restored",
-  "evidence": [
-    "docs/reports/2026-11-05-repository-documentation-audit.md",
-    ".agent/evidence/2026-11-05-repository-docs-validation.json"
-  ],
+  "created_at": "2026-11-05T11:59:00.518729+00:00",
+  "current_task_id": "account-copy-20261105",
+  "current_step_id": "account-copy-release",
+  "summary": "Account copy and dates verified; release next",
+  "evidence": [],
   "manifest": {
-    ".agent/task.yaml": "bc9fce6069a1be24a5884bd212615ee535fd3aab0c64a5acefa20441df53c5f9",
-    ".agent/workplan.json": "d1c0ad7a794869a0c7c664ecd6bf44ea220b40efc9f7095ba576a5e830be2b01",
+    ".agent/task.yaml": "0439d9829dbdb4fc5da18e68c7ce8705db7d7ed2bb36d505d6b91ada62f9df8c",
+    ".agent/workplan.json": "5eed02ba64c1fcc7b0bf8e2e8516f9db6d30493854535200bb1df8dc54a48fc4",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11160,8 +11157,8 @@
     "apps/web/src/i18n/routing.ts": "bc2e96b78061c8966b2a5e2a8077891c025691ad823ce6ce59c133d3e434c8cc",
     "apps/web/src/i18n/useTranslations.ts": "6506b2c33140ad48a17f8314f9c526e01eccf287ff32c4ddc497b6050e28f7eb",
     "apps/web/src/legal/versions.ts": "b66c0dea25cbdac465d2d320d1ed31cb8c1e09c054bc025d8ed6653d93d5be60",
-    "apps/web/src/messages/en.json": "c344a7d34de0bab77032e713463b1a56f92d062c9ec1a83bf3b085cf8d54410e",
-    "apps/web/src/messages/ko.json": "5644a7c6014c4d6ac0d4e130008035f8738525ee5b209d70a650e863ee401d82",
+    "apps/web/src/messages/en.json": "2a2060de4ef65900a840f1b484165075aec2a3db71a0bedd9eba42c219a2ea78",
+    "apps/web/src/messages/ko.json": "3f3a86c56d83d79ed212014476ce8f30857ed8954d44c2be172d872a24ff9881",
     "apps/web/src/motion/config.tsx": "af47156deed7de4363fb6e5e90c1e5fc66d57b7c9b8a335d4ab544993d43bbad",
     "apps/web/src/motion/expansion.tsx": "21446ff124db0b6313308f8a2fc3bcf6897c5f09c07374b3f411dbfb0d758ec7",
     "apps/web/src/motion/imageContinuity.tsx": "8071f8064f8ff413132545546fabf67f93a170e9cda5b888dac2c0c57e9725de",
@@ -11323,8 +11320,8 @@
     "apps/web/src/v2/model/patchText.ts": "21068e750c747291af6c49c4643e5eaf0d755534718e5fa03e1822b1b64995e6",
     "apps/web/src/v2/model/player.ts": "ed6049b91093db1d2e671d2569dc74cce321a648d5a89182325cde217875a1b4",
     "apps/web/src/v2/model/weaponRanking.ts": "e8dfed9f6d414ff4b33e3e69823576eae923392faa31b82eb48f5b69f5f6b4f5",
-    "apps/web/src/v2/scenes/account/AccountScene.tsx": "eb92b1165d3c7e349ac57d1fd9c9552aa6a4ca4d9ec966042761bc75b942211a",
-    "apps/web/src/v2/scenes/account/MemberArchive.tsx": "3f7786abe464055c5a693d6ce755b59fcb7316d76b9bbca5a76de42ebf6ad8c7",
+    "apps/web/src/v2/scenes/account/AccountScene.tsx": "4c7bb30a777e5c0f68a9fd1f07d32078b33f42551438202306534c51f8194e09",
+    "apps/web/src/v2/scenes/account/MemberArchive.tsx": "0f29dace499650b9d3616ac4b30a475ee4beb8797d45977078c6ff05f7286999",
     "apps/web/src/v2/scenes/account/account.module.css": "8531c374b934582c52d69c3e86aadc0a8c256c11d41b1e34adfdf42a49cf6983",
     "apps/web/src/v2/scenes/admin/PubgUsagePanel.tsx": "e947f4c42c1bc39d44e7dd1c162b52b76c82c30f0b6b90bbf027ac8c0958032d",
     "apps/web/src/v2/scenes/admin/UserAdmin.tsx": "e612646c8f580691b434f5b278c53605291111b600e849565f2270ba6b4fba1e",
@@ -11570,7 +11567,7 @@
     "apps/web/tests/v2/coverage.test.ts": "2a939c3ad6109cf4f5f2b4a5dac7ae50b19d4c02c9679ad9cb4f4fd3b96f7cef",
     "apps/web/tests/v2/demo-replay.test.ts": "306647ef3375e319e8f6f408599b6a52ac7de9ef13d7614a5293cd59329cd1c0",
     "apps/web/tests/v2/dynamic-locale.test.tsx": "42be92ced729cdad9977f7ad2a6ba5cdb223f0d69bb2c5b9e9c7b011ca94cf9c",
-    "apps/web/tests/v2/english-display-followup.test.tsx": "1e3f0e4257ed8e9324fdec60c3f118ae4ee2c2b517371376fe2bc4fb9c1226b0",
+    "apps/web/tests/v2/english-display-followup.test.tsx": "1fb07728dfb22c5f11b3b0e02e9987ca0181a552363c33640ed96625298e19e8",
     "apps/web/tests/v2/eta-deadline.test.ts": "0193240efe6375400b672d120c33c8d7618e5826bc1836a2622a1027ec037561",
     "apps/web/tests/v2/favorite-chips.test.tsx": "b614e78bb72c8df33d045c3ac2978f9d109ee381944b83a43f07e34df7b5039f",
     "apps/web/tests/v2/fixtures-patch-corpus.json": "9c77b212f0e048acd29e709a06a4dc9069da087e5809328360258fc9e7f03c40",
@@ -11970,5 +11967,5 @@
     "tools/projectctl.py": "cbec5f4fe7d1b819f60d0d2a3b52b51c9ac629892dc91cd48e69a22218875297",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "6ad506e3acbcf6bc088f7b69e5d78acc468efedfe172941ad21691134546718b"
+  "manifest_digest": "e3452a21c7aa4e2f22a25eb20da42e9483e30721dbacf9778d40d351becc3497"
 }

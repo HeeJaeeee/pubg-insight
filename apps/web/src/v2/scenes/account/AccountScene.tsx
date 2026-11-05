@@ -369,18 +369,16 @@ export function AccountScene() {
               <div>
                 <dt>{t('이메일')}</dt>
                 <dd>
-                  {me.email} {me.emailVerified ? <span className={styles.ok}>{t('인증됨')}</span> : <span className={styles.warn}>{t('미인증')}</span>}
+                  {me.email}
                 </dd>
               </div>
               <div>
-                <dt>{t('약관 동의')}</dt>
-                <dd>
-                  <span className="v2-facts">
-                  <span>{t("가입")}{" "}{when(me.createdAt, locale)}</span>
-                  <span>{t('이용약관')}{' '}{me.termsVersion ?? "—"}</span>
-                  <span>{when(me.termsAcceptedAt, locale)} {t("동의")}</span>
-                </span>
-                </dd>
+                <dt>{t('약관 동의일')}</dt>
+                <dd>{when(me.termsAcceptedAt, locale)}</dd>
+              </div>
+              <div>
+                <dt>{t('가입일')}</dt>
+                <dd>{when(me.createdAt, locale)}</dd>
               </div>
             </dl>
             {noticeFor("profile")}
@@ -824,7 +822,8 @@ export function AccountScene() {
           {/* --------------------------------------------------------------- privacy */}
           <Block id="privacy" eyebrow="Privacy" title={t('개인정보')}>
             <p className={styles.muted}>
-              {t("저장된 내 정보(계정, 로그인 기기, 즐겨찾기, 최근 검색, 저장한 비교)를 파일로 내려받아 열람할 수 있습니다. 정정·삭제·처리정지 요구와 처리 내용은")}{" "}
+              {t("저장된 내 정보를 파일로 내려받아 열람할 수 있습니다.")}<br />
+              {t("정정·삭제·처리정지 요구와 처리 내용은")}{" "}
               <Link href={V2_ROUTES.privacy} className={styles.link}>
                 {t('개인정보 처리방침')}</Link>
               {t("을 확인하세요.")}</p>
@@ -837,7 +836,8 @@ export function AccountScene() {
           {/* ---------------------------------------------------------------- delete */}
           <Block id="delete" eyebrow="Delete Account" title={t('회원 탈퇴')}>
             <p className={styles.muted}>
-              {t("탈퇴하면 계정, 로그인 연결, 즐겨찾기, 최근 검색, 저장한 비교가 즉시 삭제되며 되돌릴 수 없습니다. 장애 복구용 백업에 남은 정보는 최대 5주 안에 순환 삭제됩니다. PUBG 공개 전적은 계정과 관계없이 계속 조회됩니다.")}</p>
+              {t("탈퇴하면 정보가 즉시 삭제되며 되돌릴 수 없습니다.")}<br />
+              {t("복구용 백업에 남은 정보는 최대 5주 안에 삭제됩니다.")}</p>
             <form
               className={styles.sub}
               onSubmit={(e: FormEvent) => {
