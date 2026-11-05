@@ -259,3 +259,7 @@ By default:
 - no production mutation.
 
 Historical P18 boundary: production remained P17 until P19. This sentence does not describe the current Armory deployment; use the current status and ledger links above.
+
+## 12e. Home shortcuts and notice-language availability (2026-11-05, user decision)
+
+Home shows default player on its own first row and favorites on the following row. Recent searches leave these rows and open below the focused nickname input, newest first, up to 20 account-history entries including default/favorite players. The menu uses existing theme tokens, >=44px links, bounded scroll height based on the visible viewport, keyboard arrows/Escape and outside-focus dismissal. No new decorative pills, guest history store or motion language. The English notices page plainly states that notices are available only in Korean, using existing note typography; Korean notice text is retained. Dotted page URLs use the same localized branded HTTP404 as other unmatched pages, while existing assets and machine endpoints remain excluded from locale routing.

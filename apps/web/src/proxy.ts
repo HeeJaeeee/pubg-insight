@@ -26,6 +26,6 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip all paths that should not be internationalized
-  matcher: ['/((?!api|health|_next|_vercel|.*\\..*).*)']
+  // Exclude actual assets/machine routes, not every dotted page or nickname.
+  matcher: ['/((?!(?:api|health|_next|_vercel|assets|fonts|demo|og|_fallback)(?:/|$)|(?:robots\\.txt|sitemap\\.xml|favicon\\.ico|icon\\.svg|apple-icon\\.png|icon-192\\.png|icon-512\\.png|maskable-512\\.png|manifest\\.webmanifest)$).*)']
 };

@@ -1,7 +1,7 @@
 "use client";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "@/i18n/useTranslations";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useSceneEntrance } from "@/motion/v2";
 import { LOBBY_MAPS, mapSlug, resolveMap } from "@/v2/assets/registry";
 import { mapPath } from "@/v2/data/paths";
@@ -46,9 +46,63 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
     const t = useTranslations();
   const router = useRouter();
   const scope = useRef<HTMLDivElement>(null);
+  const searchRoot = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const historyList = useRef<HTMLUListElement>(null);
   const [platform, setPlatform] = useState<string>("steam");
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [menu, setMenu] = useState({ height: 320, above: false });
+  const shortcutRows = [shortcuts.filter((s) => s.kind === "default"), shortcuts.filter((s) => s.kind === "favorite").slice(0, 8)];
+  const hasShortcuts = shortcutRows.some((row) => row.length > 0);
+  const recent = shortcuts.filter((s) => s.kind === "recent").slice(0, 20);
+  const expanded = historyOpen && recent.length > 0;
+
+  useEffect(() => {
+    if (!expanded) return;
+    const position = () => {
+      const rect = searchRoot.current?.getBoundingClientRect();
+      if (!rect) return;
+      const viewport = window.visualViewport;
+      const viewportTop = viewport?.offsetTop ?? 0;
+      const headerBottom = scope.current?.closest("[data-v2-root]")?.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+      const top = Math.max(viewportTop, headerBottom);
+      const bottom = viewportTop + (viewport?.height ?? window.innerHeight);
+      const below = bottom - rect.bottom - 8;
+      const above = rect.top - top - 8;
+      const useAbove = below < 132 && above > below;
+      setMenu({ height: Math.max(0, Math.min(320, useAbove ? above : below)), above: useAbove });
+    };
+    position();
+    window.addEventListener("resize", position);
+    window.addEventListener("scroll", position, true);
+    window.visualViewport?.addEventListener("resize", position);
+    window.visualViewport?.addEventListener("scroll", position);
+    return () => {
+      window.removeEventListener("resize", position);
+      window.removeEventListener("scroll", position, true);
+      window.visualViewport?.removeEventListener("resize", position);
+      window.visualViewport?.removeEventListener("scroll", position);
+    };
+  }, [expanded]);
+
+  function historyKey(event: KeyboardEvent) {
+    const links = Array.from(historyList.current?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
+    const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (event.key === "Escape") {
+      event.preventDefault();
+      input.current?.focus();
+      setHistoryOpen(false);
+    } else if (event.key === "ArrowDown" && expanded) {
+      event.preventDefault();
+      links[Math.min(index + 1, links.length - 1)]?.focus();
+    } else if (event.key === "ArrowUp" && index >= 0) {
+      event.preventDefault();
+      if (index === 0) input.current?.focus();
+      else links[index - 1]?.focus();
+    }
+  }
 
   // Blocks that arrive after sign-in / data (shortcuts, notice and patch strips) enter when they mount; the
   // pre-entrance CSS keeps `[data-v2-enter]` invisible until the hook has run for them.
@@ -62,6 +116,7 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
       return;
     }
     setError(null);
+    setHistoryOpen(false);
     router.push(searchHref(platform, trimmed));
   }
 
@@ -76,6 +131,9 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
             PUBG <span>INSIGHT</span>
           </h1>
 
+          <div ref={searchRoot} className={styles.searchRoot} onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHistoryOpen(false);
+          }}>
           <form className={styles.search} onSubmit={submit} role="search" aria-label={t('플레이어 검색')} data-v2-enter>
             <span className="v2-sr-only" id="v2-home-platform-label">
               {t('플랫폼')}</span>
@@ -89,33 +147,49 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
             <label className="v2-sr-only" htmlFor="v2-home-name">
               {t('PUBG 닉네임')}</label>
             <input
+              ref={input}
               id="v2-home-name"
               className={styles.name}
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                setHistoryOpen(true);
+              }}
+              onFocus={() => setHistoryOpen(true)}
+              onClick={() => setHistoryOpen(true)}
+              onKeyDown={historyKey}
               placeholder={t('PUBG 닉네임')}
               autoComplete="off"
               spellCheck={false}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "v2-home-error" : undefined}
+              aria-controls={expanded ? "v2-home-history" : undefined}
             />
             <Button type="submit" variant="primary" className={styles.submit}>
               {t('검색')}</Button>
           </form>
+          {expanded ? (
+            <ul ref={historyList} id="v2-home-history" className={styles.history} aria-label={t("최근 검색")} onKeyDown={historyKey}
+              data-above={menu.above || undefined} style={{ maxHeight: menu.height }}>
+              {recent.map((s) => (
+                <li key={s.href}><Link href={s.href} onClick={() => setHistoryOpen(false)}>{s.label}</Link></li>
+              ))}
+            </ul>
+          ) : null}
+          </div>
           {error ? (
             <p id="v2-home-error" className={styles.error} role="alert">
               {t(error)}
             </p>
           ) : null}
 
-          <div className={`v2-reveal ${styles.shortcutSlot}`} data-shown={shortcuts.length > 0 || undefined} aria-hidden={shortcuts.length === 0}>
+          <div className={`v2-reveal ${styles.shortcutSlot}`} data-shown={hasShortcuts || undefined} aria-hidden={!hasShortcuts}>
             <div>
-          {shortcuts.length > 0 ? (
+          {hasShortcuts ? (
             <div className={styles.shortcutRows}>
-              {/* default + favorites first; recent searches always start on their own line below */}
-              {[shortcuts.filter((s) => s.kind !== "recent").slice(0, 8), shortcuts.filter((s) => s.kind === "recent").slice(0, 5)].map((row, i) =>
+              {shortcutRows.map((row, i) =>
                 row.length > 0 ? (
-                  <ul key={i} className={styles.shortcuts} aria-label={i === 0 ? t("빠른 이동") : t("최근 검색")}>
+                  <ul key={i} className={styles.shortcuts} aria-label={i === 0 ? t("기본") : t("즐겨찾기")}>
                     {row.map((s) => (
                       <li key={`${s.kind}-${s.href}`}>
                         <Link href={s.href}>

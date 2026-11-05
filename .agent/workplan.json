@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "light-mode",
-  "current_step_id": "lm-verify",
+  "current_task_id": "site-fixes-20261105",
+  "current_step_id": "sf-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1895,6 +1895,42 @@
           "title": "Commit, deploy web, verify live and push",
           "status": "done",
           "evidence": "Web a62b027 deployed healthy; seven smoke URLs 200; API and PostgreSQL identities unchanged; production build and TypeScript passed. Authenticated live screen not verified."
+        }
+      ]
+    },
+    {
+      "id": "site-fixes-20261105",
+      "title": "Fix dotted 404, investigate indexing, English notice warning and home recent-search dropdown; commit deploy push",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "sf-diagnose",
+          "title": "Reproduce production responses, inspect crawler access and baseline",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-05-site-fixes.md"
+        },
+        {
+          "id": "sf-fix",
+          "title": "Regression tests and scoped route/metadata/notices/search changes",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-05-site-fixes.md"
+        },
+        {
+          "id": "sf-verify",
+          "title": "UI gate, build, desktop/mobile both-theme interaction and crawl checks",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-05-site-fixes.md"
+        },
+        {
+          "id": "sf-menu-header",
+          "title": "Browser-found landscape bug: keep upward history menu clear of sticky header; reproduce and fix",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-05-site-fixes.md"
+        },
+        {
+          "id": "sf-release",
+          "title": "Commit, canonical web release, live verification and push",
+          "status": "in_progress"
         }
       ]
     }

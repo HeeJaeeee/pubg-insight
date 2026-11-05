@@ -1,3 +1,15 @@
+# Site fixes ready for release PARTIAL
+
+Current site-fixes-20261105/sf-release. FinalUIgate/build/typecheckPASS;8frontendfixturecontexts and20routechecksPASS; sticky-header overlap fixed, review accessibility finding corrected. Commit scoped source, run canonicalwebrelease to158.179.173.213, verify live thenpush (user-authorized). Evidence `.agent/evidence/2026-11-05-site-fixes.md`. Priorweb/rollbacka62b027;API41d493e2 untouched. SearchConsole exclusion reason unavailable; no indexing certification.
+
+# Site fixes verification PARTIAL
+
+Current site-fixes-20261105/sf-verify. Targeted11tests and build/typecheckPASS; full UI gate failed and must be diagnosed. Browser acceptance pending. User authorizes commit/deploy/push. Existing evidence `.agent/evidence/2026-11-05-site-fixes.md`.
+
+# Site fixes 2026-11-05 PARTIAL
+
+Baseline UI PASS, dotted404 and repeated generic metadata diagnosed; contract12e updated. Current site-fixes-20261105/sf-fix: write failing regressions then implement. User authorizes commit, web deploy, push. Preserve blocked light-mode and tools/week6_lab.db. Evidence `.agent/evidence/2026-11-05-site-fixes.md`.
+
 # Account copy update — 2026-11-05 COMPLETE
 
 Web a62b027 deployed healthy; seven smoke URLs 200, production build and TypeScript PASS, UI suite PASS. Account copy, line breaks and profile dates updated in Korean and English. Authenticated live screen not verified. API and PostgreSQL container identities unchanged. Rollback web 35db219. NEXT EXACT STEP: light-mode / lm-verify remains blocked on signed-in session and physical device.

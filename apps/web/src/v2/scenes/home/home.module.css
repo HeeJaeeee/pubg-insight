@@ -53,11 +53,15 @@
   color: var(--v2-ink);
 }
 
+.searchRoot {
+  position: relative;
+  min-width: 0;
+  margin-top: var(--v2-s4);
+}
 .search {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 0;
-  margin-top: var(--v2-s4);
   padding: 4px;
   background: var(--v2-void);
   box-shadow: inset 0 0 0 1px var(--v2-edge-strong), 0 24px 48px -24px var(--v2-shadow-deep);
@@ -65,6 +69,40 @@
 }
 .search:focus-within {
   box-shadow: inset 0 0 0 1px rgb(242 194 48 / 70%), 0 24px 48px -24px var(--v2-shadow-deep);
+}
+
+.history {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline: 0;
+  z-index: 60;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  background: var(--v2-steel-2);
+  box-shadow: 0 0 0 1px var(--v2-edge-strong), 0 24px 48px -12px var(--v2-shadow-deep);
+}
+.history[data-above] {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+.history a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--v2-s2) var(--v2-s4);
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: var(--v2-ink-2);
+}
+.history a:hover,
+.history a:focus-visible {
+  outline: none;
+  background: var(--v2-steel-3);
+  box-shadow: inset 2px 0 0 var(--v2-signal);
+  color: var(--v2-ink);
 }
 
 .platform {
@@ -503,7 +541,7 @@ a.mapTile:focus-visible {
   font-size: 15px;
 }
 
-/* default + favorites on the first line, recent searches on the line below */
+/* Default player and favorites each occupy a row. */
 .shortcutRows {
   display: grid;
   gap: var(--v2-s2);

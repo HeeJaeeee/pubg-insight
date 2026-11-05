@@ -1,13 +1,35 @@
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
-import proxy from "@/proxy";
+import proxy, { config } from "@/proxy";
+import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { seoHeaders } from "@/seo";
+import * as seo from "@/seo";
+const { seoHeaders } = seo;
 
 const q = (s = "") => new URLSearchParams(s);
 
 describe("seo policy", () => {
+  it("provides localized public page metadata and HTML canonical matching the header policy", () => {
+    for (const path of ["/", "/leaderboards", "/weapons", "/notices", "/patch-notes"] as const) {
+      const ko = seo.publicPageMetadata(path, "ko");
+      const en = seo.publicPageMetadata(path, "en");
+      expect(ko.title).not.toBe(en.title);
+      expect(ko.description).toMatch(/[가-힣]/);
+      expect(en.description).not.toMatch(/[가-힣]/);
+      expect(ko.alternates?.canonical).toBe(seo.localizedUrl(path, "ko"));
+      expect(en.alternates?.canonical).toBe(seo.localizedUrl(path, "en"));
+      expect(en.alternates?.languages).toEqual({ ko: seo.localizedUrl(path, "ko"), en: seo.localizedUrl(path, "en"), "x-default": seo.localizedUrl(path, "ko") });
+    }
+  });
+  it("localizes dotted page URLs while leaving assets and machine endpoints alone", () => {
+    for (const url of ["/missing.html", "/en/missing.html", "/nested/page.html", "/players/steam/Player.Name"]) {
+      expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url }), url).toBe(true);
+    }
+    for (const url of ["/robots.txt", "/sitemap.xml", "/assets/file.png", "/fonts/font.woff2", "/demo/replay.json", "/og/icons/x.png", "/_next/static/a.js", "/api/auth/get-session", "/health/ready", "/favicon.ico", "/icon-192.png", "/manifest.webmanifest"]) {
+      expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url }), url).toBe(false);
+    }
+  });
   it("canonicalizes indexable pages to https without the query, with hreflang pairs", () => {
     const { link, robots: tag } = seoHeaders("/en/notices", q("id=abc"));
     expect(tag).toBeUndefined();

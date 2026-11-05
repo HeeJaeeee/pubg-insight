@@ -1,13 +1,15 @@
-task_id: light-mode
+task_id: site-fixes-20261105
 issued_by: user
 issued_at: 2026-11-05
-scope: Resume previously blocked light-mode / lm-verify only when its missing signed-in session or physical-device access is available. Account copy change completed and deployed.
-authorization: Preserve the existing light-mode verification scope.
+scope: Fix dotted-URI branded 404, diagnose and improve crawl/index settings, English notices warning, home default/favorite rows and latest-20 recent dropdown.
+authorization: User explicitly authorizes SSH ubuntu@158.179.173.213 with existing D:/Dev key, scoped changes, commit, deployment and push.
 required_docs:
   - AGENTS.md
   - docs/CURRENT_STATUS.md
   - docs/DEPENDENCY_BASELINE.md
   - docs/design/P18_UI_UX_CONTRACT.md
+  - docs/design/P18_PROGRESS.md
 constraints:
-  - Preserve tools/week6_lab.db and existing evidence.
-  - No fabricated sessions or physical-device acceptance, no gate weakening.
+  - Preserve tools/week6_lab.db and blocked light-mode verification.
+  - No new dependencies, schema or API changes; preserve existing site style.
+  - Do not claim Google indexing without Search Console evidence.

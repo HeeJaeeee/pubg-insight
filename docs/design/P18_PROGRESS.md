@@ -194,3 +194,15 @@ Independent final review reports no remaining blocking findings after source-bac
 ### 2026-11-05 documentation synchronization pushed
 
 DONE:84-file content commit4066cc801c7036ec80bee7e2b6a4fb4c9a833918 pushed and origin/main SHA matched, including prior typography commits. Final closeout metadata follows as a separate commit. Current continuation restored to existing blocked light-mode/lm-verify; fresh sign-in/physical-device limitations are unchanged. No runtime deployment.
+
+## 2026-11-05 site fixes investigation
+
+User-authorized new task site-fixes-20261105; blocked light-mode remains unchanged. Fresh UI baseline PASS; dotted-URL matcher bypass reproduced, live robots/sitemap/home200 and Googlebot-UA requests found in Apache logs. Contract12e records user-specified default/favorite rows, latest20 recent dropdown and English notices language warning. Current sf-fix. Evidence `.agent/evidence/2026-11-05-site-fixes.md`.
+
+### Site fixes implementation checkpoint
+
+Dotted-URL matcher, five public route metadata, English notice warning, default/favorite rows and bounded latest20 history implemented. Targeted11tests/build/typecheckPASS; full UI gate failure under diagnosis. Current site-fixes-20261105/sf-verify, browser desktop/mobile both-theme acceptance pending. Evidence `.agent/evidence/2026-11-05-site-fixes.md`.
+
+### Site fixes local acceptance complete
+
+FinalUIgate/build/typecheckPASS, read-only reviewer finding corrected. Edge8contexts (1440/1024/390/844landscape x dark/light) confirm separate rows, complete20history incl default/favorite, bounded scrolling, keyboard/Escape/20th-link and manual search. Browser-found sticky-header overlap fixed against failing geometry assertion;20route/metadata/asset checksPASS. Frontend account fixtures only; no real authenticated/device or Google index certification. Current site-fixes-20261105/sf-release: commit, canonicalwebrelease, live verification, push.

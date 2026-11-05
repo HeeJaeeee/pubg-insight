@@ -1,0 +1,424 @@
+{
+  "base": "http://127.0.0.1:3100",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "home": 200,
+      "history": 20,
+      "rowsSeparated": true,
+      "box": {
+        "x": 56,
+        "y": 653.03125,
+        "width": 443,
+        "height": 242.96875
+      },
+      "dims": {
+        "client": 243,
+        "scroll": 880
+      },
+      "keyboard": true,
+      "lastClick": true,
+      "manualSearch": true,
+      "notice": true,
+      "errors": [],
+      "logs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "home": 200,
+      "history": 20,
+      "rowsSeparated": true,
+      "box": {
+        "x": 56,
+        "y": 653.03125,
+        "width": 443,
+        "height": 242.96875
+      },
+      "dims": {
+        "client": 243,
+        "scroll": 880
+      },
+      "keyboard": true,
+      "lastClick": true,
+      "manualSearch": true,
+      "notice": true,
+      "errors": [],
+      "logs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "home": 200,
+      "history": 20,
+      "rowsSeparated": true,
+      "box": {
+        "x": 40.953125,
+        "y": 398.9375,
+        "width": 640,
+        "height": 320
+      },
+      "dims": {
+        "client": 320,
+        "scroll": 880
+      },
+      "keyboard": true,
+      "lastClick": true,
+      "manualSearch": true,
+      "notice": true,
+      "errors": [],
+      "logs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "home": 200,
+      "history": 20,
+      "rowsSeparated": true,
+      "box": {
+        "x": 40.953125,
+        "y": 398.9375,
+        "width": 640,
+        "height": 320
+      },
+      "dims": {
+        "client": 320,
+        "scroll": 880
+      },
+      "keyboard": true,
+      "lastClick": true,
+      "manualSearch": true,
+      "notice": true,
+      "errors": [],
+      "logs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "home": 200,
+      "history": 20,
+      "rowsSeparated": true,
+      "box": {
+        "x": 16,
+        "y": 488.125,
+        "width": 343,
+        "height": 320
+      },
+      "dims": {
+        "client": 320,
+        "scroll": 880
+      },
+      "keyboard": true,
+      "lastClick": true,
+      "manualSearch": true,
+      "notice": true,
+      "errors": [],
+      "logs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "home": 200,
+      "history": 20,
+      "rowsSeparated": true,
+      "box": {
+        "x": 16,
+        "y": 488.125,
+        "width": 343,
+        "height": 320
+      },
+      "dims": {
+        "client": 320,
+        "scroll": 880
+      },
+      "keyboard": true,
+      "lastClick": true,
+      "manualSearch": true,
+      "notice": true,
+      "errors": [],
+      "logs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "dark",
+      "home": 200,
+      "history": 20,
+      "rowsSeparated": true,
+      "box": {
+        "x": 33.75,
+        "y": 68,
+        "width": 640,
+        "height": 256.625
+      },
+      "dims": {
+        "client": 257,
+        "scroll": 880
+      },
+      "keyboard": true,
+      "lastClick": true,
+      "manualSearch": true,
+      "notice": true,
+      "errors": [],
+      "logs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "light",
+      "home": 200,
+      "history": 20,
+      "rowsSeparated": true,
+      "box": {
+        "x": 33.75,
+        "y": 68,
+        "width": 640,
+        "height": 256.625
+      },
+      "dims": {
+        "client": 257,
+        "scroll": 880
+      },
+      "keyboard": true,
+      "lastClick": true,
+      "manualSearch": true,
+      "notice": true,
+      "errors": [],
+      "logs": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "path": "/missing-page",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "path": "/missing-page.html",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "path": "/en/missing-page.html",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "path": "/notices.html",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "path": "/nested/path.html",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "title": "PUBG Insight | 배틀그라운드 전적·무기·파츠 분석",
+      "canonical": true
+    },
+    {
+      "path": "/en",
+      "status": 200,
+      "title": "PUBG Insight | Player Stats, Replays &amp; Weapon Analytics",
+      "canonical": true
+    },
+    {
+      "path": "/leaderboards",
+      "status": 200,
+      "title": "플레이어 랭킹 | PUBG Insight",
+      "canonical": true
+    },
+    {
+      "path": "/en/leaderboards",
+      "status": 200,
+      "title": "Player Leaderboards | PUBG Insight",
+      "canonical": true
+    },
+    {
+      "path": "/notices",
+      "status": 200,
+      "title": "공지사항 | PUBG Insight",
+      "canonical": true
+    },
+    {
+      "path": "/en/notices",
+      "status": 200,
+      "title": "Notices | PUBG Insight",
+      "canonical": true
+    },
+    {
+      "path": "/weapons",
+      "status": 200,
+      "title": "무기 랭킹 | PUBG Insight",
+      "canonical": true
+    },
+    {
+      "path": "/en/weapons",
+      "status": 200,
+      "title": "Weapon Rankings | PUBG Insight",
+      "canonical": true
+    },
+    {
+      "path": "/patch-notes",
+      "status": 200,
+      "title": "패치노트 | PUBG Insight",
+      "canonical": true
+    },
+    {
+      "path": "/en/patch-notes",
+      "status": 200,
+      "title": "Patch Notes | PUBG Insight",
+      "canonical": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200
+    },
+    {
+      "path": "/icon-192.png",
+      "status": 200
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200
+    }
+  ]
+}

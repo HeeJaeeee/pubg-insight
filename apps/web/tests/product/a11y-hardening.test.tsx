@@ -42,8 +42,8 @@ describe("Phase 8 Keyboard & Semantic Accessibility Hardening Contract (P8-04-01
 
     it("every route root owns or delegates to a single <main id=\"main-content\"> landmark", () => {
       const directMainRoutes = [
-        join(APP_DIR, "(armory)", "page.tsx"),
-        // player and match route pages are server shells for metadata; the client pages they render own <main>
+        join(SRC_DIR, "v2", "scenes", "home", "HomePage.tsx"),
+        // home, player and match routes delegate their main landmark to client pages from metadata shells
         join(APP_DIR, "(armory)", "players", "[platform]", "[playerName]", "PlayerPage.tsx"),
         join(APP_DIR, "(armory)", "players", "[platform]", "[playerName]", "matches", "[matchId]", "MatchPage.tsx"),
         join(APP_DIR, "(armory)", "account", "page.tsx"),
@@ -58,6 +58,9 @@ describe("Phase 8 Keyboard & Semantic Accessibility Hardening Contract (P8-04-01
           /<main[^>]*id="main-content"/
         );
       }
+      const homeShell = readFileSync(join(APP_DIR, "(armory)", "page.tsx"), "utf8");
+      expect(homeShell).toMatch(/import HomePage from "@\/v2\/scenes\/home\/HomePage"/);
+      expect(homeShell).toMatch(/export default HomePage/);
     });
   });
 

@@ -18,6 +18,7 @@ export function NoticesScene({ notices, openId }: { notices: readonly Notice[] |
       <header className={styles.head}>
         <h1 id="v2-notices-title" className={styles.title}>
           {t('공지사항')}</h1>
+        {locale === "en" ? <p className={styles.sub}>Notices are available in Korean only.</p> : null}
       </header>
       {notices === undefined ? (
         <p className={styles.note} aria-busy="true">
