@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "repository-docs-sync",
-  "current_step_id": "rds-push",
+  "current_task_id": "light-mode",
+  "current_step_id": "lm-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1838,7 +1838,7 @@
     {
       "id": "repository-docs-sync",
       "title": "Reconcile all repository documentation with complete available commit history and push main (user 2026-11-05)",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "rds-audit",
@@ -1867,9 +1867,11 @@
         {
           "id": "rds-push",
           "title": "Push reviewed main commits to origin and verify exact remote HEAD; persist final handoff",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "docs/reports/2026-11-05-repository-documentation-audit.md;84-file content commit4066cc8 pushed with previous2commits; ls-remote main exactly matched4066cc801c7036ec80bee7e2b6a4fb4c9a833918; final closeout metadata follows"
         }
-      ]
+      ],
+      "evidence": "docs/reports/2026-11-05-repository-documentation-audit.md;84-file content commit4066cc8 pushed with previous2commits; ls-remote main exactly matched4066cc801c7036ec80bee7e2b6a4fb4c9a833918; final closeout metadata follows"
     }
   ]
 }

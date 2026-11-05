@@ -295,3 +295,7 @@
 | [`725323e`](https://github.com/HeeJaeeee/pubg-insight/commit/725323e29abe913c72f43cced7d856dbc509d4ca) | fix(web): version og:image URL so unfurl bots drop a cached stand-in card |
 | [`35db219`](https://github.com/HeeJaeeee/pubg-insight/commit/35db219b7c8b47bed052a31e0be5aa3461296850) | feat(web): use NanumSquare Neo for Korean and refine queue notice |
 | [`975f151`](https://github.com/HeeJaeeee/pubg-insight/commit/975f1519610687c365b3528a5e1ed278d0d25c24) | docs: record verified typography release and continuation state |
+
+## 2026-11-05 문서 동기화 후속 기록
+
+위206개 이력 기준점 이후 `4066cc801c7036ec80bee7e2b6a4fb4c9a833918`에서 전체 문서 감사, 현재 상태/문서 지도/전체 커밋 색인,84파일 갱신,README운영 이미지4개와 승인된Next pin메타데이터를 반영하고 원격main일치를 확인했다. 애플리케이션·의존성 업그레이드나 운영 배포는 없다. 종료 기록 자체는 이후 메타데이터 커밋으로 남긴다.

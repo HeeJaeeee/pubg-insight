@@ -1,16 +1,14 @@
-task_id: repository-docs-sync
+task_id: light-mode
 issued_by: user
 issued_at: 2026-11-05
-scope: Audit all repository/docs information against the complete available Git history and current source, update stale current-state statements, preserve clearly dated historical evidence, commit and push main. Includes prior work beyond this chat.
-authorization: User explicitly authorizes documentation updates, local commits and push to origin. Read-only production inventory is authorized; no runtime deployment, application logic, dependency or infrastructure changes. A source-backed metadata correction is allowed solely for tools/projectctl.py structural_checks exact Next expectation from16.3.4 to the already-approved dc87060 pin16.4.1; retain all assertions and other frozen versions.
+scope: Resume previously blocked light-mode / lm-verify only when its missing signed-in session or physical-device access is available. Repository-wide documentation reconciliation and push requested by the user are complete; do not restart done audits or typography work.
+authorization: Preserve the existing light-mode verification scope. User 2026-11-05 explicitly authorized the completed docs/history/approved-pin-metadata updates and push, including prior typography commits. No new implementation or runtime deployment is authorized by this continuation record.
 required_docs:
   - AGENTS.md
+  - docs/CURRENT_STATUS.md
   - docs/DEPENDENCY_BASELINE.md
   - docs/design/P18_UI_UX_CONTRACT.md
-  - docs/quality/QUALITY_GATES.md
-  - docs/quality/HANDOFF_PROTOCOL.md
 constraints:
-  - Preserve frozen protocol decisions, historical test outcomes, original dates and unverified/blocker distinctions.
-  - No application code, dependency, database, service or secret changes.
-  - No force push or history rewrite. Fetch before push and verify remote HEAD.
-  - Preserve tools/week6_lab.db and unrelated files; do not stage broad directories.
+  - No new application, dependency, database, infrastructure or protocol changes.
+  - Preserve tools/week6_lab.db, existing historical evidence and explicit unverified distinctions.
+  - No force push, no fabricated sessions or physical-device acceptance, no gate weakening.
