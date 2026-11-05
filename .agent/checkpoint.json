@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-05T01:47:09.640672+00:00",
+  "created_at": "2026-11-05T01:50:35.854956+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "tour copy v2, smooth scroll, click block, account tutorial",
+  "summary": "tour copy v2 released",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "aba3132662dc9b6dde83decb1ea703d7d5e8d1fc208d6be544996377ca946614",

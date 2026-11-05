@@ -1,3 +1,6 @@
+# tour copy v2 - 2026-11-05
+Live web 3c7cfbbc (rollback 0fa41497). Tour copy w/ **bold** + line break (translation key carries markup), smooth step scroll (rAF-followed highlight, reduced-motion = instant), 4 click-swallowing panes around the hole, Account side menu Tutorial button (resetTour -> default/favorite/recent player). Verified live on prod player page (copy, mid-scroll frame, dark-area click blocked). Unchecked: Account button (sign-in), mobile.
+
 # patch 44.1 admin link - 2026-11-05
 Live web 0fa41497 (rollback 6cdba67a), pushed. Prod DB: 44.1 (11338) status=review (prose-only LMG revert, 0 numeric changes, correct); owner must approve at /admin/patch-notes (new Account menu link). 42.3 also still review. Verified from fixtures: 42.3/43.1/43.2/44.1 golden tests.
 
