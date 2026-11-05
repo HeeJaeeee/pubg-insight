@@ -284,7 +284,7 @@ export function DetailView({
                     })()}
                     <span className={styles.matchIndex}>{i + 1}</span>
                     <span className={styles.matchTime}>
-                      {m.ended_at ? new Date(m.ended_at).toLocaleString(locale, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"}
+                      {m.ended_at ? new Date(m.ended_at).toLocaleString(locale, { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—"}
                     </span>
                   </td>
                   <td>
@@ -359,7 +359,7 @@ export function DetailView({
           <li>{t('공격 횟수: 그 무기로 기록된 공격(발사) 수, 명중 횟수: 그 공격이 다른 플레이어에게 피해를 준 기록 수입니다.')}</li>
           <li>{t('장착 경기: 사격하는 순간 그 파츠가 장착되어 있던 경기 수입니다.')}</li>
           <li>{t('최근 경기 표본이므로 전체 유저 통계가 아닙니다.')}</li>
-          {provenance?.updated_at ? <li>{t("마지막 갱신:")}{" "}{new Date(provenance.updated_at).toLocaleString(locale)}</li> : null}
+          {provenance?.updated_at ? <li>{t("마지막 갱신:")}{" "}{new Date(provenance.updated_at).toLocaleString(locale, { timeZone: "Asia/Seoul" })}</li> : null}
         </ul>
       </details>
     </div>

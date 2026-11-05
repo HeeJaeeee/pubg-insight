@@ -37,7 +37,7 @@ function barHeight(placement: number | null): number {
 }
 
 function describe(p: FormPoint, locale: string, t: ReturnType<typeof useTranslations>): string {
-  const when = p.endedAt ? new Date(p.endedAt).toLocaleString(locale, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : t("시간 미상");
+  const when = p.endedAt ? new Date(p.endedAt).toLocaleString(locale, { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : t("시간 미상");
   const base = p.placement == null ? t("{v0}, 순위 수집 중", { v0: when }) : t("{v0}, {v1}위", { v0: when, v1: p.placement });
   const extra = [p.mapKo ? t(p.mapKo) : null, p.modeKo ? t(p.modeKo) : null, p.kills != null ? t("{v0}킬", { v0: p.kills }) : null].filter(Boolean).join(", ");
   return extra ? `${base}, ${extra}` : base;

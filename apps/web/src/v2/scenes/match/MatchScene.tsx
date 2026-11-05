@@ -103,7 +103,7 @@ export function MatchScene({ match, accountId, playerName, backHref, weaponHref,
           </div>
           <h1 id="v2-match-title" className={styles.title} data-v2-enter>
             {match.ended_at
-              ? new Date(match.ended_at).toLocaleString(locale, { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })
+              ? new Date(match.ended_at).toLocaleString(locale, { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" })
               : t('경기')}
           </h1>
           <div className={styles.meta} data-v2-enter>

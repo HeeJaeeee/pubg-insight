@@ -181,7 +181,7 @@ export function LeaderboardScene({ data, shard, onChange, playerHref }: Leaderbo
           </label>
           <span className={styles.meta}>
             {data
-              ? t("시즌 {v0} 갱신 {v1}", { v0: seasonNo ?? "—", v1: new Date(data.updated_at).toLocaleString(locale, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) })
+              ? t("시즌 {v0} 갱신 {v1}", { v0: seasonNo ?? "—", v1: new Date(data.updated_at).toLocaleString(locale, { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) })
               : ""}
           </span>
         </div>

@@ -114,7 +114,7 @@ export function PlayerCombatPanel({ combat, matches, accountId, selectedMatchId,
                 const map = m.map_name ? resolveMap(m.map_name) : null;
                 const thumb = map?.selection ?? map?.theme ?? map?.art;
                 const when = m.ended_at
-                  ? new Date(m.ended_at).toLocaleString(locale, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })
+                  ? new Date(m.ended_at).toLocaleString(locale, { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })
                   : t("{v0}번째", { v0: i + 1 });
                 return (
                   <li key={m.match_id}>

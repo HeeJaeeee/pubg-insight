@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "site-fixes-20261105",
-  "current_step_id": "sf-seo-release",
+  "current_step_id": "sf-ssr-timezone",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1978,6 +1978,11 @@
           "id": "sf-push",
           "title": "Persist release evidence, push main and verify remote equality",
           "status": "pending"
+        },
+        {
+          "id": "sf-ssr-timezone",
+          "title": "Live browser exposed UTC/KST hydration mismatch; align public date formatting and verify again",
+          "status": "in_progress"
         }
       ]
     }

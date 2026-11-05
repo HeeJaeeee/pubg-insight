@@ -6,7 +6,7 @@ import { NextIntlProvider } from "@/ui/providers/NextIntlProvider";
 import ko from "@/messages/ko.json";
 import en from "@/messages/en.json";
 import { HomeScene, type HomeShortcut } from "@/v2/scenes/home/HomeScene";
-import { NoticesScene } from "@/v2/scenes/notices/NoticesScene";
+import { NoticesScene, noticeDate } from "@/v2/scenes/notices/NoticesScene";
 
 vi.mock("@/motion/v2", () => ({ useSceneEntrance: () => {} }));
 vi.mock("@/v2/scenes/home/HomePreview", () => ({ HomePreview: () => null }));
@@ -51,6 +51,9 @@ describe("home search history", () => {
 });
 
 describe("notices language availability", () => {
+  it("uses the same Korean calendar day on UTC servers and client browsers", () => {
+    expect(noticeDate("2026-11-05T18:00:00Z", "en")).toBe("November 6, 2026");
+  });
   it("explains Korean-only notice content on the English page, including loading", () => {
     render(<NextIntlProvider locale="en" messages={en}><NoticesScene notices={undefined} /></NextIntlProvider>);
     expect(screen.getByText("Notices are available in Korean only.")).toBeTruthy();

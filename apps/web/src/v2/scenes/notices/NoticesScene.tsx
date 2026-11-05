@@ -7,7 +7,7 @@ import type { Notice } from "@/api/notices";
 import styles from "@/v2/scenes/notices/notices.module.css";
 
 export const noticeDate = (iso: string | null | undefined, locale = "ko") =>
-  iso ? new Date(iso).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" }) : "";
+  iso ? new Date(iso).toLocaleDateString(locale, { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric" }) : "";
 
 /** Public notice list. Bodies are plain text (rendered as text, never as HTML). */
 export function NoticesScene({ notices, openId }: { notices: readonly Notice[] | null | undefined; openId?: string | null }) {
