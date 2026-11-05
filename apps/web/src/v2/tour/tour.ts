@@ -18,13 +18,13 @@ export const TOUR_COOKIE_VALUE = "v1";
 const STATE_KEY = "pi_tour_state";
 
 export const TOUR_STEPS: readonly TourStep[] = [
-  { id: "toggle", page: "player", target: '[data-v2-tour="view-toggle"]', mode: "next", title: "두 가지 보기", body: "분석은 핵심만 크게, 세부 통계는 모든 기록을 표로 보여 줍니다." },
-  { id: "bar", page: "player", target: '[data-v2-tour="bar"]', pick: "last", mode: "click", title: "막대 하나가 경기 하나", body: "막대를 눌러 그 경기를 열어 보세요." },
-  { id: "combat", page: "match", target: '[data-v2-tour="combat"]', mode: "next", title: "교전 지도", body: "내가 움직인 길과 킬, 기절 위치를 지도 위에 보여 줍니다." },
-  { id: "replay", page: "match", target: '[data-v2-tour="replay"]', mode: "next", title: "2D 리플레이", body: "경기 전체를 처음부터 다시 재생할 수 있습니다." },
+  { id: "toggle", page: "player", target: '[data-v2-tour="view-toggle"]', mode: "next", title: "두 가지 모드", body: "**분석**은 총과 경기 내용 분석에 좋고,\n**세부 통계**는 전체 경기 통계 분석에 적합합니다." },
+  { id: "bar", page: "player", target: '[data-v2-tour="bar"]', pick: "last", mode: "click", title: "막대 하나가 경기 하나", body: "**막대**를 눌러 최근 경기를 열어보세요." },
+  { id: "combat", page: "match", target: '[data-v2-tour="combat"]', mode: "next", title: "교전 지도", body: "내가 **움직인 경로, 킬, 기절 위치**를 볼 수 있습니다." },
+  { id: "replay", page: "match", target: '[data-v2-tour="replay"]', mode: "next", title: "2D 리플레이", body: "해당 경기의 **모든 구역을 리플레이**로 볼 수 있습니다." },
   { id: "back", page: "match", target: '[data-v2-tour="match-back"]', mode: "click", title: "전적으로 돌아가기", body: "왼쪽 위 닉네임을 눌러 돌아가세요." },
   { id: "part", page: "player", target: '[data-v2-tour="part"]', mode: "click", title: "파츠 눌러 보기", body: "파츠를 하나 눌러 보세요." },
-  { id: "panel", page: "player", target: '[data-v2-tour="part-panel"]', mode: "next", title: "장착했을 때의 성과", body: "장착 경기, 장착률, 장착 시 평균 순위와 TOP 10을 보여 줍니다." },
+  { id: "panel", page: "player", target: '[data-v2-tour="part-panel"]', mode: "next", title: "장착했을 때 통계", body: "**장착 경기, 장착률, 장착 시 평균 순위, TOP 10**의\n확률 통계를 볼 수 있습니다." },
   { id: "weapon", page: "player", target: '[data-v2-tour="weapon"][aria-pressed="false"]', mode: "click", title: "다른 총 눌러 보기", body: "아래에서 다른 총을 눌러 보세요." },
   { id: "done", page: "player", target: '[data-v2-tour="nameplate"]', mode: "finish", title: "총을 바꾸면 분석도 바뀝니다", body: "위의 파츠와 수치가 방금 고른 총 기준으로 바뀝니다." },
 ];
@@ -70,6 +70,16 @@ export function findTarget(step: TourStep, root: ParentNode = document): HTMLEle
   const all = root.querySelectorAll<HTMLElement>(step.target);
   if (all.length === 0) return null;
   return (step.pick === "last" ? all[all.length - 1] : all[0]) ?? null;
+}
+
+/** Re-arms the tour (Account menu): the next player page starts it from step 1. */
+export function resetTour(): void {
+  try {
+    document.cookie = `${TOUR_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    sessionStorage.removeItem(STATE_KEY);
+  } catch {
+    /* blocked: nothing to reset */
+  }
 }
 
 export function tourSeen(): boolean {

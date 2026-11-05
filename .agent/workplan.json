@@ -1713,6 +1713,37 @@
           "evidence": "AccountScene.tsx, tests/auth/p27-admin-totp-enforcement.test.ts"
         }
       ]
+    },
+    {
+      "id": "tour-copy-v2",
+      "title": "Tour copy rewrite (bold/line break), smooth step scroll, dark area click block, Account tutorial replay",
+      "status": "done",
+      "steps": [
+        {
+          "id": "tc-copy",
+          "title": "Rich copy (**bold**, line break) for toggle/bar/combat/replay/panel steps",
+          "status": "done",
+          "evidence": "tour.ts, TourLayer Rich, messages ko/en"
+        },
+        {
+          "id": "tc-scroll",
+          "title": "Smooth scroll between steps, rAF-followed highlight, reduced-motion respected",
+          "status": "done",
+          "evidence": "TourLayer.tsx"
+        },
+        {
+          "id": "tc-block",
+          "title": "Four panes swallow clicks outside the highlighted element",
+          "status": "done",
+          "evidence": "tour.module.css .pane, tests/v2/player-tour.test.tsx"
+        },
+        {
+          "id": "tc-replay",
+          "title": "Account side menu Tutorial button (resetTour + default/favorite/recent player)",
+          "status": "done",
+          "evidence": "AccountScene.tsx, tour.ts resetTour"
+        }
+      ]
     }
   ]
 }

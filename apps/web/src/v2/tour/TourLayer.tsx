@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import { useTranslations } from "@/i18n/useTranslations";
 import {
@@ -20,6 +20,20 @@ import {
 import styles from "@/v2/tour/tour.module.css";
 
 const WAIT_MS = 6000;
+
+/** Card copy: `**bold**` spans and line breaks (the copy is a translation key, so the markup lives in it). */
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("\n").map((line, i) => (
+        <Fragment key={i}>
+          {i > 0 ? <br /> : null}
+          {line.split("**").map((part, j) => (j % 2 === 1 ? <strong key={j}>{part}</strong> : part))}
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 interface Box {
   top: number;
@@ -64,28 +78,37 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
     if (!state || !step || !here) return;
     let el: HTMLElement | null = null;
     let waited = 0;
+    let frame = 0;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const measure = () => {
       if (!el || !el.isConnected) return;
       const r = el.getBoundingClientRect();
       setBox((b) => (b && b.top === r.top && b.left === r.left && b.width === r.width && b.height === r.height ? b : { top: r.top, left: r.left, width: r.width, height: r.height }));
+    };
+    // follow the target every frame so the highlight rides along while the page scrolls smoothly
+    const follow = () => {
+      measure();
+      frame = window.requestAnimationFrame(follow);
     };
     const id = window.setInterval(() => {
       if (!el) {
         el = findTarget(step);
         if (el) {
           const narrow = window.matchMedia("(max-width: 720px)").matches;
-          el.scrollIntoView({ block: narrow ? "start" : "center", behavior: "auto" });
-          if (narrow) window.scrollBy(0, -120);
+          const behavior = calm ? "auto" : "smooth";
+          if (narrow) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 120), behavior });
+          else el.scrollIntoView({ block: "center", behavior });
+          follow();
         } else if ((waited += 200) >= WAIT_MS) {
           window.clearInterval(id);
           update(skipStep(state));
           return;
         }
       }
-      measure();
     }, 200);
     return () => {
       window.clearInterval(id);
+      window.cancelAnimationFrame(frame);
       setBox(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -119,12 +142,18 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
   const { index, total } = progress(state);
   const below = box.top + box.height + 200 < window.innerHeight;
   const cardTop = below ? box.top + box.height + 14 : Math.max(12, box.top - 14 - 168);
+  const hole = { top: Math.max(0, box.top - 4), left: Math.max(0, box.left - 4), width: box.width + 8, height: box.height + 8 };
   const cardLeft = Math.min(Math.max(12, box.left), Math.max(12, window.innerWidth - 332));
 
   return (
     <>
       <div className={styles.dim} aria-hidden="true">
-        <div className={styles.hole} style={{ top: box.top - 4, left: box.left - 4, width: box.width + 8, height: box.height + 8 }} />
+        {/* four panes around the highlighted element swallow clicks on the dark area; the element itself stays live */}
+        <div className={styles.pane} style={{ top: 0, left: 0, right: 0, height: hole.top }} />
+        <div className={styles.pane} style={{ top: hole.top, left: 0, width: hole.left, height: hole.height }} />
+        <div className={styles.pane} style={{ top: hole.top, left: hole.left + hole.width, right: 0, height: hole.height }} />
+        <div className={styles.pane} style={{ top: hole.top + hole.height, left: 0, right: 0, bottom: 0 }} />
+        <div className={styles.hole} style={hole} />
       </div>
       <div
         className={styles.card}
@@ -137,7 +166,9 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
       >
         <span className={styles.count}>{`${index} / ${total}`}</span>
         <strong className={styles.title}>{t(step.title)}</strong>
-        <p className={styles.body}>{t(step.body)}</p>
+        <p className={styles.body}>
+          <Rich text={t(step.body)} />
+        </p>
         <div className={styles.actions}>
           {step.mode === "next" ? (
             <button type="button" className={styles.primary} onClick={() => update(advance(state))}>

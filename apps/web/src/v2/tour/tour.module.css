@@ -4,10 +4,15 @@
   z-index: 90;
   pointer-events: none;
 }
+.pane {
+  position: absolute;
+  background: rgb(0 0 0 / 55%);
+  pointer-events: auto;
+}
 .hole {
   position: absolute;
   border-radius: var(--v2-radius-1);
-  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 55%), 0 0 0 2px var(--v2-signal);
+  box-shadow: 0 0 0 2px var(--v2-signal);
 }
 .card {
   position: fixed;
@@ -34,6 +39,9 @@
   font-size: 14px;
   line-height: 1.6;
   color: var(--v2-ink-2);
+}
+.body strong {
+  color: var(--v2-ink);
 }
 .actions {
   display: flex;

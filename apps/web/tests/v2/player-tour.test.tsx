@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import en from "@/messages/en.json";
 import { NextIntlProvider } from "@/ui/providers/NextIntlProvider";
 import { TourLayer } from "@/v2/tour/TourLayer";
-import { TOUR_COOKIE, TOUR_STEPS, progress, reconcile, skipStep, startState, tourSeen } from "@/v2/tour/tour";
+import { TOUR_COOKIE, TOUR_STEPS, markTourSeen, progress, reconcile, resetTour, skipStep, startState, tourSeen } from "@/v2/tour/tour";
 
 beforeEach(() => {
   Element.prototype.scrollIntoView = () => {};
@@ -50,12 +50,36 @@ function page(withToggle = true) {
 describe("TourLayer", () => {
   it("shows the first step, advances with Next, and Skip writes the cookie", async () => {
     page();
-    await waitFor(() => expect(screen.getByText("Two ways to view")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Two modes")).toBeTruthy());
     expect(screen.getByText("1 / 9")).toBeTruthy();
     expect(tourSeen()).toBe(false);
     fireEvent.click(screen.getByRole("button", { name: "Skip" }));
     expect(tourSeen()).toBe(true);
-    expect(screen.queryByText("Two ways to view")).toBeNull();
+    expect(screen.queryByText("Two modes")).toBeNull();
+  });
+
+  it("bolds the marked words and breaks the line where the copy says so", async () => {
+    const { container } = page();
+    await waitFor(() => expect(screen.getByText("Two modes")).toBeTruthy());
+    const body = container.ownerDocument.querySelector("p")!;
+    expect([...body.querySelectorAll("strong")].map((e) => e.textContent)).toEqual(["Analysis", "Detailed Stats"]);
+    expect(body.querySelectorAll("br")).toHaveLength(1);
+    expect(body.textContent).not.toContain("**");
+  });
+
+  it("the dark area is covered by click-swallowing panes while the highlighted element stays free", async () => {
+    page();
+    await waitFor(() => expect(screen.getByText("Two modes")).toBeTruthy());
+    const panes = document.querySelectorAll('[class*="pane"]');
+    expect(panes).toHaveLength(4);
+    expect(document.querySelector('[class*="hole"]')).toBeTruthy();
+  });
+
+  it("resetTour re-arms a tour that was finished", () => {
+    markTourSeen();
+    expect(tourSeen()).toBe(true);
+    resetTour();
+    expect(tourSeen()).toBe(false);
   });
 
   it("draws nothing when the cookie says the tour was already seen", async () => {

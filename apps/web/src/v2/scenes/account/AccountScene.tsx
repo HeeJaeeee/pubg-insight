@@ -18,6 +18,7 @@ import { authClient } from "@/auth/client";
 import { canUnlinkAccount, isProviderAllowedForLinking } from "@/auth/linking";
 import { ProviderLogo, type OAuthProvider } from "@/ui/auth/ProviderLogo";
 import { playerPath, V2_ROUTES } from "@/v2/data/paths";
+import { resetTour } from "@/v2/tour/tour";
 import { Button, Label } from "@/v2/foundation/primitives";
 import { platformOption } from "@/v2/shell/platforms";
 import { ArchiveBlock, RankHistoryBlock } from "@/v2/scenes/account/MemberArchive";
@@ -279,6 +280,12 @@ export function AccountScene() {
 
   const providers: OAuthProvider[] = ["google", "discord", "kakao"];
   const def = preferences.data?.default_player;
+  // the tutorial runs on a player page: the default player, else a favorite, else a recent search
+  const tourTarget =
+    (def?.player_name ? def : null) ??
+    (favorites.data?.items ?? []).find((f) => f.player_name) ??
+    (history.data?.items ?? []).find((h) => h.player_name) ??
+    null;
   const signOutHere = async () => {
     await authClient.signOut().catch(() => undefined);
     queryClient.clear();
@@ -303,6 +310,19 @@ export function AccountScene() {
                 <a href={`#${id}`}>{t(label)}</a>
               </li>
             ))}
+            <li>
+              <button
+                type="button"
+                disabled={!tourTarget}
+                onClick={() => {
+                  if (!tourTarget?.player_name) return;
+                  resetTour();
+                  router.push(playerPath(tourTarget.platform, tourTarget.player_name));
+                }}
+              >
+                {t("튜토리얼")}
+              </button>
+            </li>
           </ol>
           {me.role === "admin" ? (
             <>
