@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-05T02:43:54.461790+00:00",
+  "created_at": "2026-11-05T02:47:55.435717+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "og parts card 503 on outage",
+  "summary": "og image url versioned",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "aba3132662dc9b6dde83decb1ea703d7d5e8d1fc208d6be544996377ca946614",
@@ -11175,7 +11175,7 @@
     "apps/web/src/og/cards/map.tsx": "9b688d9f189790cffd5a55ebeaa15def2eb1353cd5d68c3197372493746b6b73",
     "apps/web/src/og/cards/match.tsx": "d279133a2011b663772e9bc420a410a1cfc7a60f25e00e5d2c9e808b0f5787b9",
     "apps/web/src/og/cards/parts.tsx": "7699e5c179912fef97550a85e0fd8b32fd2c5ef420c9771ce999b6a3263031b2",
-    "apps/web/src/og/metadata.ts": "991713ce4347fe45999efbc0e152b8fc6e32cad70a0f9899a4ac83f432185bd4",
+    "apps/web/src/og/metadata.ts": "d443439847f8bdc53adc6336fc2cba25494db00bca02bbbd2742121941855780",
     "apps/web/src/og/render.tsx": "e417f733549f81c09573b4fe4c137419fc770339037b209e23170369470a4826",
     "apps/web/src/og/shared.ts": "d80c6137edd3e9aec4f8a3a548a453316104d04da769768b37987eb24fd15eb5",
     "apps/web/src/proxy.ts": "ad3c16ad69d7b0e41540c992664db5d157f6cfb4c838d1b9fb7f6211e84daaa0",
@@ -11952,5 +11952,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "19b6f0e60d821aed8d3598716ca02361465714e9188af739156f0ccfcea5a4e3"
+  "manifest_digest": "80eaed693e3d22ccc30c88c05505dc17b128d645a4410a2201e8ea7a0eb9512e"
 }
