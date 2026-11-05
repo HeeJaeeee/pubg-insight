@@ -7,9 +7,9 @@
 | 구분 | 확인 결과 |
 |---|---|
 | 사이트 | https://pubginsight.com · 한국어 기본 `/`, 영어 `/en` |
-| 웹 | `35db219b7c8b47bed052a31e0be5aa3461296850` · healthy |
+| 웹 | `2a9b89c3f9536be2d79833ed4e464fa99f1c555a` · healthy |
 | API와 워커 3개 | `41d493e2e8adfc93edcc5cb33561df665a395e34` · API healthy, 워커 실행 중 |
-| 웹 롤백 이미지 | `725323e29abe913c72f43cced7d856dbc509d4ca` · 최근 웹 릴리스 기록 기준 |
+| 웹 롤백 이미지 | `cfb345b39024ac3bab815457e4d0ebaa2f8c9c71` · 11월 5일 최종 릴리스 기준 |
 | DB | PostgreSQL `18.6`, `app.alembic_version=20261101_0010` |
 | Redis | 이미지 `8.10.1-alpine` · healthy |
 | 메모리 제한 | 웹 1536 MiB, API 1024 MiB; 워커는 Compose에서 각 2048 MiB |
@@ -66,3 +66,5 @@
 남은 원장 항목은 `light-mode / lm-verify`의 로그인·실기기 검증과 `patch-notes-followups`의 다음 무기 패치 전후 관측이다. 3D/2D 총기 모딩 조사는 조사 완료이며 제품 구현은 아니다. 없는 세션·기기를 가정해 완료로 바꾸지 않는다. 실제 다음 작업은 항상 `.agent/task.yaml`과 `.agent/workplan.json`이 정한다.
 
 과거 수치·스냅샷·계획은 해당 날짜의 기록으로 보존하고 현재 안내와 연결한다. 외부 서비스 상태·가격·법률·폰트 커뮤니티 의견을 이번 문서 감사에서 새로 조사했다고 주장하지 않는다.
+
+11월 5일 후속 사이트·SEO 수정은 배포·푸시 완료했다. 기본/즐겨찾기 행 분리와 최근20개 입력창 메뉴, 영어 공지 언어 안내, 점 포함 경로404, 공개 경기·세부 통계 색인 차단 제거, 동적canonical과 공개 데이터SSR/실제404를 적용했다. 최종58라우트·34사이트맵URL·8브라우저조합 검증 결과와 한계는 [SEO 감사 보고서](reports/2026-11-05-search-indexing-audit.md)에 기록했다.

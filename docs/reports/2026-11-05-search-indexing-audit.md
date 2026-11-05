@@ -1,4 +1,4 @@
-# Read-only SSR and HTTP SEO audit — 2026-11-05
+# Search indexing audit and correction — 2026-11-05
 
 Source HEAD 268b318; bootstrap context and final verify-state both CHECKPOINT_MATCH. No checkout file changes, dependencies, refresh requests, database fixtures, deployment or ingestion jobs created by this audit. HTTP requests use a Googlebot User-Agent string; this is crawler-response testing, not proof of an actual authenticated Google crawl or index inclusion.
 
@@ -77,3 +77,22 @@ Limits: Googlebot UA is response testing, not actual crawl/index proof. GSC cate
 ## First production acceptance and correction
 
 Webcfb345b deployed healthy with9smokeURLs200 andAPI/PGidentitiesunchanged; fallbackdocument copied with backup. Live58routevariants and34sitemapURLsPASS; liveGooglebotcurl12cases confirms true404 and public200/canonical/noindex behavior. Browser caught React418 from UTCserver/KSTbrowser date text after introducing SSR. Public notice/ranking/player/detail/combat/match date formatters now explicitly Asia/Seoul, matching existing service/date convention; midnight-boundary regression added. This corrective release requires fresh live browser acceptance.
+
+## Final live acceptance
+
+Web2a9b89c3f9536be2d79833ed4e464fa99f1c555a healthy, canonicalARM64release9URLs200, API/PGcontainer identities unchanged. Rollbackcfb345b; prior originalUIrollbacka62b027. Updated Apachebusy document has0noindex occurrences; apachectlconfigtestSyntaxOK. Final production Edge8contexts at1440/1024/390/844landscape in dark/light +20HTTProutechecksPASS with0pageerrors after datefix. History account data uses isolated frontend fixtures, not real session certification. Final58routevariants +34sitemapURLsPASS. Code pushed toorigin/main2a9b89c; closeoutmetadata commit follows.
+
+| Googlebot curl case | Before | After |
+|---|---|---|
+| Existing player |200loadingonly|200realSSR,canonical,no publicnoindex|
+| Detailview |200noindex,same title|200indexable,view=detailcanonical,distincttitle|
+| Existing match |200loadingonly,noindex,same title|200realmatchSSR,selfcanonical,unique title|
+| Missing player WiskyNINJA |200|404|
+| Invalidplatform |200|404|
+| Missingmatch |200|404|
+| Map |200no canonical/loading|200realaggregateSSR,canonical|
+| Regionalranking |200clientloading|200realSSR,shardcanonical|
+| Comparison |200loading,canonicaldropsp|200SSR,normalizedpidentitycanonical|
+| Sitemap |16URLs|34URLs,all200,noredirect|
+
+Production measured player0.62s/detail0.94s/match0.28s on initial postdeployprobe; coldlocal11.3s remains a recorded latency limitation rather than a guarantee for arbitrary players. True404/frameworkerrors retain automaticnoindex; auth/private/token utilities and lab exclusion remain individually audited. Pending/empty public successfuldata stays200/indexable; temporary API failure is not made404. GSC exact exampleURLmapping and eventual recrawl/indexing are not certified by these tests. Owner can re-inspect affected canonical URLs and resubmit sitemap in SearchConsole.

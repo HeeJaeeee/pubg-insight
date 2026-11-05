@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "site-fixes-20261105",
-  "current_step_id": "sf-ssr-timezone",
+  "current_task_id": "light-mode",
+  "current_step_id": "lm-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1901,7 +1901,7 @@
     {
       "id": "site-fixes-20261105",
       "title": "Fix dotted 404, investigate indexing, English notice warning and home recent-search dropdown; commit deploy push",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "sf-diagnose",
@@ -1972,19 +1972,20 @@
         {
           "id": "sf-seo-release",
           "title": "Commit and deploy expanded SEO corrections, verify live responses",
-          "status": "in_progress"
+          "status": "done"
         },
         {
           "id": "sf-push",
           "title": "Persist release evidence, push main and verify remote equality",
-          "status": "pending"
+          "status": "done"
         },
         {
           "id": "sf-ssr-timezone",
           "title": "Live browser exposed UTC/KST hydration mismatch; align public date formatting and verify again",
-          "status": "in_progress"
+          "status": "done"
         }
-      ]
+      ],
+      "evidence": "docs/reports/2026-11-05-search-indexing-audit.md"
     }
   ]
 }

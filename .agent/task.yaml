@@ -1,8 +1,8 @@
-task_id: site-fixes-20261105
+task_id: light-mode
 issued_by: user
 issued_at: 2026-11-05
-scope: Original four fixes plus user-expanded exhaustive SEO noindex/robots inventory, canonical/redirect/sitemap route audit, SSR and true404 validation; report file-line behavior-plan table before further source changes.
-authorization: User explicitly authorizes SSH ubuntu@158.179.173.213 with existing D:/Dev key, scoped changes, commit, deployment and push.
+scope: Original site fixes and expanded SEO corrections completed, deployed and pushed. Resume blocked lm-verify only with missing signed-in or physical-device access.
+authorization: Preserve previous light-mode scope; no fabricated session/device acceptance.
 required_docs:
   - AGENTS.md
   - docs/CURRENT_STATUS.md
@@ -10,6 +10,5 @@ required_docs:
   - docs/design/P18_UI_UX_CONTRACT.md
   - docs/design/P18_PROGRESS.md
 constraints:
-  - Preserve tools/week6_lab.db and blocked light-mode verification.
-  - No new dependencies, schema or API changes; preserve existing site style.
-  - Do not claim Google indexing without Search Console evidence.
+  - Preserve tools/week6_lab.db and existing evidence.
+  - Search Console recrawl/index inclusion is external and not certified by HTTP tests.

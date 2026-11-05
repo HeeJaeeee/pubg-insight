@@ -1,0 +1,668 @@
+{
+  "routes": [
+    {
+      "pattern": "(armory)\\page.tsx",
+      "path": "/",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\page.tsx",
+      "path": "/en",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "lab\\page.tsx",
+      "path": "/lab",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/lab"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\page.tsx",
+      "path": "/en/lab",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/lab"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\assets\\page.tsx",
+      "path": "/lab/assets",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/lab/assets"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\assets\\page.tsx",
+      "path": "/en/lab/assets",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/lab/assets"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\compare\\page.tsx",
+      "path": "/lab/compare",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/lab/compare"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\compare\\page.tsx",
+      "path": "/en/lab/compare",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/lab/compare"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\foundation\\page.tsx",
+      "path": "/lab/foundation",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/lab/foundation"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\foundation\\page.tsx",
+      "path": "/en/lab/foundation",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/lab/foundation"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\home\\page.tsx",
+      "path": "/lab/home",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/lab/home"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\home\\page.tsx",
+      "path": "/en/lab/home",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/lab/home"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\leaderboard\\page.tsx",
+      "path": "/lab/leaderboard",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/lab/leaderboard"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\leaderboard\\page.tsx",
+      "path": "/en/lab/leaderboard",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/lab/leaderboard"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\match\\page.tsx",
+      "path": "/lab/match",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/lab/match"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\match\\page.tsx",
+      "path": "/en/lab/match",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/lab/match"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\player\\page.tsx",
+      "path": "/lab/player",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/lab/player"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "lab\\player\\page.tsx",
+      "path": "/en/lab/player",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/lab/player"
+      ],
+      "metaRobots": [
+        "noindex",
+        "noindex, nofollow"
+      ]
+    },
+    {
+      "pattern": "(armory)\\account\\page.tsx",
+      "path": "/account",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/account"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\account\\page.tsx",
+      "path": "/en/account",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/en/account"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\compare\\page.tsx",
+      "path": "/compare",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/compare"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\compare\\page.tsx",
+      "path": "/en/compare",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/compare"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\leaderboards\\page.tsx",
+      "path": "/leaderboards",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/leaderboards"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\leaderboards\\page.tsx",
+      "path": "/en/leaderboards",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/leaderboards"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\login\\page.tsx",
+      "path": "/login",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/login"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\login\\page.tsx",
+      "path": "/en/login",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/en/login"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\notices\\page.tsx",
+      "path": "/notices",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/notices"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\notices\\page.tsx",
+      "path": "/en/notices",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/notices"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\patch-notes\\page.tsx",
+      "path": "/patch-notes",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/patch-notes"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\patch-notes\\page.tsx",
+      "path": "/en/patch-notes",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/patch-notes"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\privacy\\page.tsx",
+      "path": "/privacy",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/privacy"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\privacy\\page.tsx",
+      "path": "/en/privacy",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/privacy"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\reset-password\\page.tsx",
+      "path": "/reset-password",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/reset-password"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\reset-password\\page.tsx",
+      "path": "/en/reset-password",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/en/reset-password"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\signup\\page.tsx",
+      "path": "/signup",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/signup"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\signup\\page.tsx",
+      "path": "/en/signup",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/en/signup"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\terms\\page.tsx",
+      "path": "/terms",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/terms"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\terms\\page.tsx",
+      "path": "/en/terms",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/terms"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\verified\\page.tsx",
+      "path": "/verified",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/verified"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\verified\\page.tsx",
+      "path": "/en/verified",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/en/verified"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\weapons\\page.tsx",
+      "path": "/weapons",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/weapons"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\weapons\\page.tsx",
+      "path": "/en/weapons",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/weapons"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\welcome\\page.tsx",
+      "path": "/welcome",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/welcome"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\welcome\\page.tsx",
+      "path": "/en/welcome",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/en/welcome"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\[...rest]\\page.tsx",
+      "path": "/missing.html",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [],
+      "metaRobots": [
+        "noindex"
+      ]
+    },
+    {
+      "pattern": "(armory)\\[...rest]\\page.tsx",
+      "path": "/en/missing.html",
+      "status": 404,
+      "xrobots": null,
+      "canonical": [],
+      "metaRobots": [
+        "noindex"
+      ]
+    },
+    {
+      "pattern": "(armory)\\players\\[platform]\\[playerName]\\page.tsx",
+      "path": "/players/steam/kwonyeoungeun",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/players/steam/kwonyeoungeun"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\players\\[platform]\\[playerName]\\page.tsx",
+      "path": "/en/players/steam/kwonyeoungeun",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/players/steam/kwonyeoungeun"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\players\\[platform]\\[playerName]\\matches\\[matchId]\\page.tsx",
+      "path": "/players/steam/kwonyeoungeun/matches/37495b2e-b564-4c72-9292-4a95870a942e",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/players/steam/kwonyeoungeun/matches/37495b2e-b564-4c72-9292-4a95870a942e"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\players\\[platform]\\[playerName]\\matches\\[matchId]\\page.tsx",
+      "path": "/en/players/steam/kwonyeoungeun/matches/37495b2e-b564-4c72-9292-4a95870a942e",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/players/steam/kwonyeoungeun/matches/37495b2e-b564-4c72-9292-4a95870a942e"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\maps\\[map]\\page.tsx",
+      "path": "/maps/erangel",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/maps/erangel"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\maps\\[map]\\page.tsx",
+      "path": "/en/maps/erangel",
+      "status": 200,
+      "xrobots": null,
+      "canonical": [
+        "https://pubginsight.com/en/maps/erangel"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\admin\\notices\\page.tsx",
+      "path": "/admin/notices",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/admin/notices"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\admin\\notices\\page.tsx",
+      "path": "/en/admin/notices",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/en/admin/notices"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\admin\\patch-notes\\page.tsx",
+      "path": "/admin/patch-notes",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/admin/patch-notes"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\admin\\patch-notes\\page.tsx",
+      "path": "/en/admin/patch-notes",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/en/admin/patch-notes"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\admin\\users\\page.tsx",
+      "path": "/admin/users",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/admin/users"
+      ],
+      "metaRobots": []
+    },
+    {
+      "pattern": "(armory)\\admin\\users\\page.tsx",
+      "path": "/en/admin/users",
+      "status": 200,
+      "xrobots": "noindex",
+      "canonical": [
+        "https://pubginsight.com/en/admin/users"
+      ],
+      "metaRobots": []
+    }
+  ],
+  "sitemap": [
+    "https://pubginsight.com/",
+    "https://pubginsight.com/en",
+    "https://pubginsight.com/leaderboards",
+    "https://pubginsight.com/en/leaderboards",
+    "https://pubginsight.com/notices",
+    "https://pubginsight.com/en/notices",
+    "https://pubginsight.com/patch-notes",
+    "https://pubginsight.com/en/patch-notes",
+    "https://pubginsight.com/weapons",
+    "https://pubginsight.com/en/weapons",
+    "https://pubginsight.com/compare",
+    "https://pubginsight.com/en/compare",
+    "https://pubginsight.com/terms",
+    "https://pubginsight.com/en/terms",
+    "https://pubginsight.com/privacy",
+    "https://pubginsight.com/en/privacy",
+    "https://pubginsight.com/maps/erangel",
+    "https://pubginsight.com/en/maps/erangel",
+    "https://pubginsight.com/maps/miramar",
+    "https://pubginsight.com/en/maps/miramar",
+    "https://pubginsight.com/maps/taego",
+    "https://pubginsight.com/en/maps/taego",
+    "https://pubginsight.com/maps/vikendi",
+    "https://pubginsight.com/en/maps/vikendi",
+    "https://pubginsight.com/maps/deston",
+    "https://pubginsight.com/en/maps/deston",
+    "https://pubginsight.com/maps/sanhok",
+    "https://pubginsight.com/en/maps/sanhok",
+    "https://pubginsight.com/maps/rondo",
+    "https://pubginsight.com/en/maps/rondo",
+    "https://pubginsight.com/maps/karakin",
+    "https://pubginsight.com/en/maps/karakin",
+    "https://pubginsight.com/maps/paramo",
+    "https://pubginsight.com/en/maps/paramo"
+  ]
+}

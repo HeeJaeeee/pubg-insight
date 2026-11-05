@@ -1,3 +1,7 @@
+# Site fixes and expanded SEO COMPLETE
+
+Web2a9b89c healthy;9smokeURLs200;API/PGidentitiesunchanged. Final58routevariants/34sitemapURLs and8browsercontexts/20checksPASS, UI/buildPASS. Original404/Englishnotice/history20 plus publicnoindex/canonical/SSR/true404 fixed. Apachefallbackupdated; timezonehydrationregression corrected. Codepushed2a9b89c; closeoutmetadata commit/push follows. Evidence docs/reports/2026-11-05-search-indexing-audit.md. NEXT EXACT STEP: previous blockedlight-mode/lm-verify requires real signed-in/physicaldevice access. GSCrecrawl remains external, no inventedindex acceptance. tools/week6_lab.db preserved.
+
 # Expanded SEO ready for release PARTIAL
 
 Current sf-seo-release. FinalUIgate/buildPASS, actualcurl true404+public200SSR/canonical/noindex checksPASS, sitemap34URLs200, browser8contexts/20routechecksPASS. Commit then canonicalwebrelease; also copy updated fallbackbusy.html on host (webimage alone insufficient). Thenlivecurl/sitemap/browser andpush. Report docs/reports/2026-11-05-search-indexing-audit.md.

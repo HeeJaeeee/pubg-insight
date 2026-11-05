@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-05T14:51:58.861372+00:00",
-  "current_task_id": "site-fixes-20261105",
-  "current_step_id": "sf-ssr-timezone",
-  "summary": "Live-detected SSR timezone mismatch corrected; UI/build and midnight regression pass",
+  "created_at": "2026-11-05T14:55:21.086650+00:00",
+  "current_task_id": "light-mode",
+  "current_step_id": "lm-verify",
+  "summary": "Site and SEO fixes deployed and live verified; source pushed, prior blocked light-mode continuation restored",
   "evidence": [
     "docs/reports/2026-11-05-search-indexing-audit.md"
   ],
   "manifest": {
-    ".agent/task.yaml": "ad54cc3c50abe59912fe6862d1980fa9738a3e1f7652d8c5c5e5e2a84ea93b9f",
-    ".agent/workplan.json": "d4790a03c0fd01d50d2cabfae7bb31d8bbb870e30ea1446c33bb258d12ddd706",
+    ".agent/task.yaml": "539cd2432f5501775eb111cdd919abb122e3f751f7b8bea3918bd2b17cfd123d",
+    ".agent/workplan.json": "41fd8b392c4976616ce868d994f47a901bcd58c408558d153a1a823635fcb9f7",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11795,7 +11795,7 @@
     "docs/API_CONTRACT.md": "3ad561c7567c211ebc2200fc48234182e40481f358d8e84a1a8cf5fb5635bb18",
     "docs/ARCHITECTURE.md": "47ed5f8d8a91b08405b462ae752ed14dd73f18ac6e299436e97c081e2c3611fa",
     "docs/CHANGELOG.md": "875925967ab6d642f6e008b10adad4c4c98b03eb8670694710e7fa4971db3fc2",
-    "docs/CURRENT_STATUS.md": "5b72e3b69a54150075f778a8d742c6365d0399ba24108c5e90f61e6fc69c09cb",
+    "docs/CURRENT_STATUS.md": "fc6502c0816c9f4fe9337d02b8583047ccda1158cb52b2f8b20b79e19339a34f",
     "docs/DATA_DEFINITIONS.md": "045ec5a8b30a33546f3279af55476d3377e86b8ffdbb8cf4ee8b462d01ff3485",
     "docs/DEPENDENCY_BASELINE.md": "998d5cab6de2cc00c311488a9d61e132515a9896996b5b85f45c8a16f82c5bdf",
     "docs/DOCUMENTATION_INDEX.md": "e2916f1b3de4b960d9b52196c190c5b35e06759f646f4317d3d9fdcaff3db5d4",
@@ -11812,7 +11812,7 @@
     "docs/adr/0007-nanum-square-neo.md": "5190b4b6685616e1e61c68e30009d681692bac63b183fcb659aef2f88e12820e",
     "docs/design/ANTI_GENERIC_RULES.md": "277b8647837a3c48687489f70ebc943d6840a27bb99377ae7c22b98b6f54f45a",
     "docs/design/MOTION_SYSTEM.md": "67b904641717ff2d02e0564640e3a95f7608c38835426ebe7af55c66d717257d",
-    "docs/design/P18_PROGRESS.md": "12dc432ea2c8d71c2a7adb11311dc7efd6c7edef494f8cfde3b18d4f696195f3",
+    "docs/design/P18_PROGRESS.md": "f477330e4e26124c873b601a42fec4fe48a53c5d1ec55299b758b864461a88a2",
     "docs/design/P18_UI_UX_CONTRACT.md": "97b1938aca6ccf99ab84324c061e4feb160bacdd86b255b0ac91e1f59e95f619",
     "docs/design/RESPONSIVE_RULES.md": "5a1cbc7182e8484c0072124133eed652b86b803649af5206f7220b26d9456cde",
     "docs/design/STATE_MATRIX.md": "462434461f9b3ed87883a6a494a3d047d9458d3499e32292e26b6fccc335dd99",
@@ -11846,7 +11846,7 @@
     "docs/reports/2026-11-04-pubg-api-season-health-analysis.md": "f214d830aee1b3ad4a8338b25a96b7b312b13ca8a99686502977175f4e7b8385",
     "docs/reports/2026-11-05-font-anti-slop-research.md": "0b70da72a85d47c9d6e93482b0a2073d3f568337e5f47701ddee53b9b51a4191",
     "docs/reports/2026-11-05-repository-documentation-audit.md": "20bfbbffc10e7cfcf895d1076cefac111f21efaa68489e33af217a046655db00",
-    "docs/reports/2026-11-05-search-indexing-audit.md": "c64b1c2e26b0ed7fe84a6bce98ad3589443e618a953510584b8a23a8a9a3bad5",
+    "docs/reports/2026-11-05-search-indexing-audit.md": "7092e7bd0e15a46958126c47b7737578d263af4effa0c74fa00d740334926668",
     "docs/superpowers/plans/2026-09-09-persistent-agent-continuation.md": "326d2c7150c59b25b865c090f7b32f83db8c9b7367324274944bc7683e8b4db9",
     "docs/superpowers/plans/2026-09-09-phase1-architecture-data-api-freeze.md": "be16a61fac9ef67f71e1c59eb3565d68721a59d54c70641b6b7cd82f5e3f11e1",
     "docs/superpowers/plans/2026-09-10-phase2-ui-motion-foundation.md": "236a0eb46bc6e9e534406b21e999db22507e7c200ea4fb87d1eab8d93d406ffa",
@@ -11982,5 +11982,5 @@
     "tools/projectctl.py": "cbec5f4fe7d1b819f60d0d2a3b52b51c9ac629892dc91cd48e69a22218875297",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "a630e43dd13b4b5b21fbd9a240b7d7c719d180dee7ad819f29176b61a869a71f"
+  "manifest_digest": "6d79a9d1742bf01a587d9fdba3b48c061659223b2f8486b53337eaf256780ad7"
 }
