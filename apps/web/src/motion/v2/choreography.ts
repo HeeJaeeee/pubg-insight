@@ -157,6 +157,7 @@ export function useObjectSwap(target: RefObject<HTMLElement | null>, key: string
     const targetImg = el.querySelector<HTMLImageElement>("img");
     let tween: gsap.core.Tween | gsap.core.Timeline;
     let flyer: HTMLImageElement | null = null;
+    let removeFollow: (() => void) | null = null;
     if (source && targetImg && !isFirst) {
       const from = source.getBoundingClientRect();
       const to = el.getBoundingClientRect();
@@ -187,9 +188,22 @@ export function useObjectSwap(target: RefObject<HTMLElement | null>, key: string
       document.body.appendChild(flyer);
       gsap.set(el, { autoAlpha: 0 });
       const landed = flyer;
+      // The flyer is viewport-fixed: when the page scrolls mid-flight (e.g. a tour step scrolls away right after
+      // the click) it must keep following the real stage image, or it lands at the old viewport position.
+      const follow = () => {
+        const now = el.getBoundingClientRect();
+        landed.style.left = `${now.left}px`;
+        landed.style.top = `${now.top}px`;
+        landed.style.width = `${now.width}px`;
+        landed.style.height = `${now.height}px`;
+      };
+      window.addEventListener("scroll", follow, { passive: true });
+      removeFollow = () => window.removeEventListener("scroll", follow);
       tween = gsap
         .timeline({
+          onUpdate: follow,
           onComplete: () => {
+            removeFollow?.();
             gsap.set(el, { autoAlpha: 1 });
             landed.remove();
           },
@@ -208,6 +222,7 @@ export function useObjectSwap(target: RefObject<HTMLElement | null>, key: string
     }
     return () => {
       tween.kill();
+      removeFollow?.();
       flyer?.remove();
       gsap.set(el, { clearProps: "all" });
     };

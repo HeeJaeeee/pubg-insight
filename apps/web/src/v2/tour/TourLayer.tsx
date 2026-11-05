@@ -81,7 +81,9 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
     let frame = 0;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const measure = () => {
-      if (!el || !el.isConnected) return;
+      // the page may swap the target node while it loads (skeleton -> real panel): follow the live one
+      if (el && !el.isConnected) el = findTarget(step);
+      if (!el) return;
       const r = el.getBoundingClientRect();
       setBox((b) => (b && b.top === r.top && b.left === r.left && b.width === r.width && b.height === r.height ? b : { top: r.top, left: r.left, width: r.width, height: r.height }));
     };
@@ -91,22 +93,28 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
       frame = window.requestAnimationFrame(follow);
     };
     const id = window.setInterval(() => {
-      if (!el) {
-        el = findTarget(step);
-        if (el) {
-          const narrow = window.matchMedia("(max-width: 720px)").matches;
-          const behavior = calm ? "auto" : "smooth";
-          if (narrow) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 120), behavior });
-          else el.scrollIntoView({ block: "center", behavior });
-          follow();
-        } else if ((waited += 200) >= WAIT_MS) {
-          window.clearInterval(id);
-          update(skipStep(state));
-          return;
-        }
+      if (el) {
+        measure();
+        return;
+      }
+      el = findTarget(step);
+      if (el) {
+        const narrow = window.matchMedia("(max-width: 720px)").matches;
+        const behavior = calm ? "auto" : "smooth";
+        if (narrow) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 120), behavior });
+        else el.scrollIntoView({ block: "center", behavior });
+        follow();
+      } else if ((waited += 200) >= WAIT_MS) {
+        window.clearInterval(id);
+        update(skipStep(state));
       }
     }, 200);
+    // frames only run while the pane is visible and scrolling is smooth; scroll/resize/interval keep the hole exact otherwise
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
     return () => {
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
       window.clearInterval(id);
       window.cancelAnimationFrame(frame);
       setBox(null);

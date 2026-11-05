@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import en from "@/messages/en.json";
 import { NextIntlProvider } from "@/ui/providers/NextIntlProvider";
@@ -73,6 +73,30 @@ describe("TourLayer", () => {
     const panes = document.querySelectorAll('[class*="pane"]');
     expect(panes).toHaveLength(4);
     expect(document.querySelector('[class*="hole"]')).toBeTruthy();
+  });
+
+  it("keeps the hole on the live target when the page swaps the target node", async () => {
+    const rect = (top: number) => ({ top, left: 10, width: 100, height: 50, right: 110, bottom: top + 50, x: 10, y: top, toJSON() {} }) as DOMRect;
+    const spy = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return rect(Number(this.getAttribute("data-top") ?? 0));
+    });
+    const host = document.createElement("div");
+    const nav = document.createElement("nav");
+    nav.setAttribute("data-v2-tour", "view-toggle");
+    nav.setAttribute("data-top", "100");
+    host.append(nav);
+    document.body.append(host);
+    page(false);
+    await waitFor(() => expect(screen.getByText("Two modes")).toBeTruthy());
+    const hole = () => document.querySelector<HTMLElement>('[class*="hole"]')!;
+    await waitFor(() => expect(hole().style.top).toBe("96px"));
+    const next = document.createElement("nav");
+    next.setAttribute("data-v2-tour", "view-toggle");
+    next.setAttribute("data-top", "300");
+    nav.replaceWith(next);
+    await waitFor(() => expect(hole().style.top).toBe("296px"), { timeout: 2000 });
+    spy.mockRestore();
+    host.remove();
   });
 
   it("resetTour re-arms a tour that was finished", () => {

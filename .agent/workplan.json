@@ -1744,6 +1744,25 @@
           "evidence": "AccountScene.tsx, tour.ts resetTour"
         }
       ]
+    },
+    {
+      "id": "tour-fixes-2",
+      "title": "Tour hole stale after target node swap; weapon-swap flyer ignored scroll",
+      "status": "done",
+      "steps": [
+        {
+          "id": "tf-hole",
+          "title": "Re-resolve disconnected target, measure on scroll/resize/interval (not rAF only)",
+          "status": "done",
+          "evidence": "TourLayer.tsx, tests/v2/player-tour.test.tsx"
+        },
+        {
+          "id": "tf-flyer",
+          "title": "useObjectSwap flyer follows the stage image while the page scrolls",
+          "status": "done",
+          "evidence": "motion/v2/choreography.ts"
+        }
+      ]
     }
   ]
 }
