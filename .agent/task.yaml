@@ -1,15 +1,14 @@
-task_id: nanum-square-neo
+task_id: light-mode
 issued_by: user
 issued_at: 2026-11-05
-scope: User amendment 2026-11-05: apply NanumSquare Neo only to Korean, restoring existing Pretendard Latin UI and Barlow Condensed Latin display/numerals. Replace Korean queue notice with the exact requested sentence. OG image renderer remains separately scoped.
-authorization: User requests application. Implementation, verification and local commit are authorized. Carry forward existing web-only release preauthorization after perceptual checks; API release and git push are not authorized by this task.
+scope: Resume the previously blocked light-mode / lm-verify continuation after completing the user-requested typography and queue-notice release. Remaining account, admin and welcome checks require a signed-in session; physical-device checks remain unverified. Do not restart completed typography work.
+authorization: Preserve the existing light-mode verification scope. The typography task is complete and live at web 35db219b7c8b47bed052a31e0be5aa3461296850. No new implementation, API release or git push is authorized by this continuation record.
 required_docs:
   - AGENTS.md
   - docs/design/P18_UI_UX_CONTRACT.md
   - docs/DEPENDENCY_BASELINE.md
-  - docs/adr/0007-nanum-square-neo.md
 constraints:
-  - No npm or pip dependency changes. Official NanumSquare Neo font assets and license are allowed by the user font selection.
+  - No npm or pip dependency changes. Preserve the completed typography decision in ADR 0007.
   - Do not weaken tests, visual, accessibility or performance gates.
   - Preserve prior research changes and tools/week6_lab.db.
   - No backend, schema, API, metric, auth or motion changes.

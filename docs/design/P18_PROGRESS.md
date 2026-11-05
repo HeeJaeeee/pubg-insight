@@ -170,3 +170,7 @@ User-selected typography amendment (ADR 0007, P18 section 12d). Product-screen U
 ### 2026-11-05 user amendment verified
 
 Korean-only Neo; prior Latin UI Pretendard and display/numerals Barlow restored. Exact requested queue sentence applied, English translation retained. Final UI gate/build PASS; 24 product views and 4 KO/EN fixture views verified; CDP proves all three script/role font selections. Evidence `.agent/evidence/2026-11-05-nanum-square-neo.md`. Current: nanum-square-neo / nsn-release (web only).
+
+### 2026-11-05 typography released and live-verified
+
+DONE: web `35db219b7c8b47bed052a31e0be5aa3461296850`, rollback `725323e29abe913c72f43cced7d856dbc509d4ca`; API unchanged. Seven smoke URLs 200; fresh UI gate PASS; 36 unstubbed public views at canonical 1440/1024/390 in both themes confirm exact Korean/Latin role font selection, no page errors/document overflow, and search. Mobile theme click + English home + console checks PASS. Exact queue sentence confirmed in deployed catalog; prolonged live queue state not forced. CRLF smoke-list failure safely rolled back; normalized only the copied server input and reran the canonical release. Evidence `.agent/evidence/2026-11-05-nanum-square-neo.md`. Continuation pointer restored to existing blocked `light-mode / lm-verify` (sign-in-only account/admin/welcome and physical-device limits remain).

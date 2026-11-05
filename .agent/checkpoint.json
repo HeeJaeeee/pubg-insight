@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-05T04:53:56.402459+00:00",
-  "current_task_id": "nanum-square-neo",
-  "current_step_id": "nsn-release",
-  "summary": "Korean-only Neo and requested queue sentence verified; web release prepared",
+  "created_at": "2026-11-05T08:18:37.703038+00:00",
+  "current_task_id": "light-mode",
+  "current_step_id": "lm-verify",
+  "summary": "Typography and exact queue notice released at 35db219; 36 live views verified; prior blocked continuation restored",
   "evidence": [
     ".agent/evidence/2026-11-05-nanum-square-neo.md",
-    ".agent/evidence/2026-11-05-nanum-square-neo-local.json"
+    ".agent/evidence/2026-11-05-nanum-square-neo-live.json",
+    ".agent/evidence/2026-11-05-nanum-square-neo-release.log"
   ],
   "manifest": {
-    ".agent/task.yaml": "d9117ba0654306f48c3f191cd3e2ad95df690252cc0516aa302d1e9d6d8baf93",
-    ".agent/workplan.json": "495a48cba8bf9a1c3d1be180c8a42e1aba47ff4f8b581183859184ba04d76c24",
+    ".agent/task.yaml": "1bf9057d775225b69f90afe15e1437a188503d83a8e90c98d39a43adf764788c",
+    ".agent/workplan.json": "d555200282bcd021d5597b239b1cb9d5829a7fbe7e89621f8a7c03b7e7b10734",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11798,7 +11799,7 @@
     "docs/adr/0007-nanum-square-neo.md": "5190b4b6685616e1e61c68e30009d681692bac63b183fcb659aef2f88e12820e",
     "docs/design/ANTI_GENERIC_RULES.md": "277b8647837a3c48687489f70ebc943d6840a27bb99377ae7c22b98b6f54f45a",
     "docs/design/MOTION_SYSTEM.md": "41d523dc4e9770481031ae04174f6c24df3ba3651d68d8bf38304b0cc876cf0a",
-    "docs/design/P18_PROGRESS.md": "12dc50aa2644c4ff2f8e67ca9a7c33b724da2a5369708dd103faae35a7f155d1",
+    "docs/design/P18_PROGRESS.md": "a602a1cbbcc1eeeb38383301f0dee51113e3d0a022e5b18a89e74e44c32b3c72",
     "docs/design/P18_UI_UX_CONTRACT.md": "98628ec349f5b6d3b67bf8e1adfb8243ec253f2afc8a20f5463327e759115021",
     "docs/design/RESPONSIVE_RULES.md": "5a1cbc7182e8484c0072124133eed652b86b803649af5206f7220b26d9456cde",
     "docs/design/STATE_MATRIX.md": "462434461f9b3ed87883a6a494a3d047d9458d3499e32292e26b6fccc335dd99",
@@ -11850,7 +11851,7 @@
     "docs/superpowers/plans/2026-09-22-phase17-p16-production-promotion.md": "5dc0cc33ee840eb140c965cd9edaf801edff6a2a51f7dde45185a6a8466746f8",
     "docs/superpowers/plans/2026-09-22-serving-cache-performance.md": "4a54e182cd103d95556fc5dbc14ce9d2e5d4b3e26039cb5404d88c9f82df964d",
     "docs/superpowers/plans/2026-09-24-phase18-anti-slop-image-motion-rearchitecture.md": "b6b53697a0f890ea047d360a81f247f6125f2e3eec3955a7d2242057b560374d",
-    "docs/superpowers/plans/2026-11-05-nanum-square-neo.md": "17c235ac85ccabbfbeb5d005af1636678934cf9171a228de07d05e6fe9fcc6c3",
+    "docs/superpowers/plans/2026-11-05-nanum-square-neo.md": "cbe93fe45db2374c63a7e9b60029cca30ecce8123592d0939daf657a73d1ffc7",
     "docs/superpowers/specs/2026-09-09-persistent-agent-continuation-design.md": "0b936c9872e3c3b5fc615ff1bed6dbb9773070cbc4be684fef6cf0d1ffa10e00",
     "docs/superpowers/specs/2026-09-12-phase4-pubg-data-foundation-design.md": "64f246dfcb09435d0717db99fa2af59c98c5ebb0413c0e4249a7219e373daeb7",
     "docs/superpowers/specs/2026-09-12-phase5-first-production-vertical-slice-design.md": "5c2e4359d2e66325d7c56d86b763316fcdd89603ce0f54f906e8cbd75a9216a0",
@@ -11965,5 +11966,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "032181b75b25b9ff86ccbbb31930891c4889edb4b8a5f131dfa1437458d5c246"
+  "manifest_digest": "8212aecc1a68e83703258845cf1532f241b1332812ab3a0d95ce1ad36deeb34e"
 }

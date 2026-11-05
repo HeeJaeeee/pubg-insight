@@ -1,0 +1,38 @@
+#14 CACHED
+
+#15 [build 4/9] COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
+#15 CACHED
+
+#16 [runtime 4/6] COPY --from=build --chown=node:node /app/apps/web/.next/standalone ./
+#16 CACHED
+
+#17 [runtime 6/6] COPY --from=build --chown=node:node /app/apps/web/public ./apps/web/public
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 writing image sha256:f8220e10741ee4f515b12bd6a64b758121d6801a79bb5caa64c335863acd4cb3 done
+#18 naming to docker.io/library/pubg-insight-web:35db219b7c8b47bed052a31e0be5aa3461296850 done
+#18 DONE 0.0s
+===ACTIVATE===
+ Container pubg-insight-web-1  Recreate
+ Container pubg-insight-web-1  Recreated
+ Container pubg-insight-web-1  Starting
+ Container pubg-insight-web-1  Started
+===SMOKE===
+HOME=200
+LOGIN=200
+LEADERBOARDS=200
+PLAYER=200
+EN_HOME=200
+FAVICON=200
+READY=200
+===STATE_AFTER===
+pubg-insight-web-1|pubg-insight-web:35db219b7c8b47bed052a31e0be5aa3461296850|Up 13 seconds (healthy)
+pubg-insight-worker-2|pubg-insight-backend:41d493e2e8adfc93edcc5cb33561df665a395e34|Up 25 hours
+pubg-insight-worker-1|pubg-insight-backend:41d493e2e8adfc93edcc5cb33561df665a395e34|Up 25 hours
+pubg-insight-api-1|pubg-insight-backend:41d493e2e8adfc93edcc5cb33561df665a395e34|Up 25 hours (healthy)
+pubg-insight-worker-3|pubg-insight-backend:41d493e2e8adfc93edcc5cb33561df665a395e34|Up 25 hours
+pubg-insight-postgres-1|postgres:18.6-alpine|Up 5 weeks (healthy)
+pubg-insight-redis-1|redis:8.10.1-alpine|Up 5 weeks (healthy)
+===DONE===

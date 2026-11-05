@@ -12,6 +12,6 @@
 - [x] Vendor five original WOFF2 faces and NAVER copyright/OFL; update `fonts.ts`, `V2Root.tsx`, `tokens.css` and the foundation lab's font description.
 - [x] Extend the existing font-license gate to cover the selected fonts; run UI/type/build checks and preserve unrelated baseline findings.
 - [x] Render representative Korean/English routes at 1400/375px in dark/light; verify fonts loaded, no overflow, primary controls and theme toggle.
-- [ ] Checkpoint verified implementation; perform the already-authorized web-only release and live smoke; record exact release/rollback and restore the prior continuation pointer.
+- [x] Checkpoint verified implementation; perform the already-authorized web-only release and live smoke; record exact release/rollback and restore the prior continuation pointer.
 
 Constraints: no package/lock changes, backend/API/DB changes or motion redesign; preserve research and unrelated local data. Font sizes are adjusted only for observed wrapping/overflow.

@@ -1,0 +1,3017 @@
+{
+  "views": [
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "600"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 1104,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-dark-home.png"
+    },
+    {
+      "route": "/leaderboards",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 6102,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-dark-leaderboards.png"
+    },
+    {
+      "route": "/compare",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "title": "플레이어 비교 | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 563,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-dark-compare.png"
+    },
+    {
+      "route": "/patch-notes",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 680,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-dark-patch-notes.png"
+    },
+    {
+      "route": "/login",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 565,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-dark-login.png"
+    },
+    {
+      "route": "/players/steam/kwonyeoungeun",
+      "width": 1440,
+      "theme": "dark",
+      "status": 200,
+      "title": "kwonyeoungeun | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 296,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-dark-players.png"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "600"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 1103,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-light-home.png"
+    },
+    {
+      "route": "/leaderboards",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 6128,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-light-leaderboards.png"
+    },
+    {
+      "route": "/compare",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "title": "플레이어 비교 | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 563,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-light-compare.png"
+    },
+    {
+      "route": "/patch-notes",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 680,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-light-patch-notes.png"
+    },
+    {
+      "route": "/login",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 565,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-light-login.png"
+    },
+    {
+      "route": "/players/steam/kwonyeoungeun",
+      "width": 1440,
+      "theme": "light",
+      "status": 200,
+      "title": "kwonyeoungeun | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1425,
+      "viewport": 1440,
+      "textLength": 1852,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1440-light-players.png"
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "600"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 1103,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-dark-home.png"
+    },
+    {
+      "route": "/leaderboards",
+      "width": 1024,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 6128,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-dark-leaderboards.png"
+    },
+    {
+      "route": "/compare",
+      "width": 1024,
+      "theme": "dark",
+      "status": 200,
+      "title": "플레이어 비교 | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 563,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-dark-compare.png"
+    },
+    {
+      "route": "/patch-notes",
+      "width": 1024,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 680,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-dark-patch-notes.png"
+    },
+    {
+      "route": "/login",
+      "width": 1024,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 565,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-dark-login.png"
+    },
+    {
+      "route": "/players/steam/kwonyeoungeun",
+      "width": 1024,
+      "theme": "dark",
+      "status": 200,
+      "title": "kwonyeoungeun | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 1852,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-dark-players.png"
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "600"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 1103,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-light-home.png"
+    },
+    {
+      "route": "/leaderboards",
+      "width": 1024,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 6128,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-light-leaderboards.png"
+    },
+    {
+      "route": "/compare",
+      "width": 1024,
+      "theme": "light",
+      "status": 200,
+      "title": "플레이어 비교 | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 563,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-light-compare.png"
+    },
+    {
+      "route": "/patch-notes",
+      "width": 1024,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 680,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-light-patch-notes.png"
+    },
+    {
+      "route": "/login",
+      "width": 1024,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 565,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-light-login.png"
+    },
+    {
+      "route": "/players/steam/kwonyeoungeun",
+      "width": 1024,
+      "theme": "light",
+      "status": 200,
+      "title": "kwonyeoungeun | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 1009,
+      "viewport": 1024,
+      "textLength": 1852,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "1024-light-players.png"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "600"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 1048,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-dark-home.png"
+    },
+    {
+      "route": "/leaderboards",
+      "width": 390,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 6110,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "cls": "_nlMQG_submit",
+          "text": "검색",
+          "right": 424.296875
+        },
+        {
+          "tag": "TABLE",
+          "cls": "OdJ8aG_table noy8Cq_table",
+          "text": "순위↕플레이어↕RP↕경기↕승리↕승률↕평균 킬↕평균 딜량↕평균 순위↕1Sorkgownfrp마스터3,436571425%3.82659#5.72Douyin_LongDuo",
+          "right": 775.078125
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "text": "순위↕플레이어↕RP↕경기↕승리↕승률↕평균 킬↕평균 딜량↕평균 순위↕",
+          "right": 775.078125
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "text": "순위↕플레이어↕RP↕경기↕승리↕승률↕평균 킬↕평균 딜량↕평균 순위↕",
+          "right": 775.078125
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "경기↕",
+          "right": 391.609375
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "승리↕",
+          "right": 454.65625
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "OdJ8aG_sortButton",
+          "text": "승리↕",
+          "right": 440.65625
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "승률↕",
+          "right": 520.53125
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "OdJ8aG_sortButton",
+          "text": "승률↕",
+          "right": 506.53125
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "평균 킬↕",
+          "right": 597.796875
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "OdJ8aG_sortButton",
+          "text": "평균 킬↕",
+          "right": 583.796875
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "평균 딜량↕",
+          "right": 686.4375
+        }
+      ],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-dark-leaderboards.png"
+    },
+    {
+      "route": "/compare",
+      "width": 390,
+      "theme": "dark",
+      "status": 200,
+      "title": "플레이어 비교 | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 545,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "cls": "_nlMQG_submit",
+          "text": "검색",
+          "right": 424.296875
+        }
+      ],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-dark-compare.png"
+    },
+    {
+      "route": "/patch-notes",
+      "width": 390,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 662,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "cls": "_nlMQG_submit",
+          "text": "검색",
+          "right": 424.296875
+        }
+      ],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-dark-patch-notes.png"
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "theme": "dark",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 560,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-dark-login.png"
+    },
+    {
+      "route": "/players/steam/kwonyeoungeun",
+      "width": 390,
+      "theme": "dark",
+      "status": 200,
+      "title": "kwonyeoungeun | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 1778,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "cls": "_nlMQG_submit",
+          "text": "검색",
+          "right": 424.296875
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "ISrxna_mode",
+          "text": "일반듀오기록 없음",
+          "right": 486
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeSource",
+          "text": "일반",
+          "right": 406.859375
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeName",
+          "text": "듀오",
+          "right": 470
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeRounds",
+          "text": "기록 없음",
+          "right": 470
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "ISrxna_mode",
+          "text": "일반솔로 1인칭기록 없음",
+          "right": 604
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeSource",
+          "text": "일반",
+          "right": 524.859375
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeName",
+          "text": "솔로 1인칭",
+          "right": 588
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeRounds",
+          "text": "기록 없음",
+          "right": 588
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "ISrxna_mode",
+          "text": "일반솔로기록 없음",
+          "right": 722
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeSource",
+          "text": "일반",
+          "right": 642.859375
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeName",
+          "text": "솔로",
+          "right": 706
+        }
+      ],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-dark-players.png"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "600"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 1048,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-light-home.png"
+    },
+    {
+      "route": "/leaderboards",
+      "width": 390,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 6110,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "cls": "_nlMQG_submit",
+          "text": "검색",
+          "right": 424.296875
+        },
+        {
+          "tag": "TABLE",
+          "cls": "OdJ8aG_table noy8Cq_table",
+          "text": "순위↕플레이어↕RP↕경기↕승리↕승률↕평균 킬↕평균 딜량↕평균 순위↕1Sorkgownfrp마스터3,436571425%3.82659#5.72Douyin_LongDuo",
+          "right": 775.078125
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "text": "순위↕플레이어↕RP↕경기↕승리↕승률↕평균 킬↕평균 딜량↕평균 순위↕",
+          "right": 775.078125
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "text": "순위↕플레이어↕RP↕경기↕승리↕승률↕평균 킬↕평균 딜량↕평균 순위↕",
+          "right": 775.078125
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "경기↕",
+          "right": 391.609375
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "승리↕",
+          "right": 454.65625
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "OdJ8aG_sortButton",
+          "text": "승리↕",
+          "right": 440.65625
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "승률↕",
+          "right": 520.53125
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "OdJ8aG_sortButton",
+          "text": "승률↕",
+          "right": 506.53125
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "평균 킬↕",
+          "right": 597.796875
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "OdJ8aG_sortButton",
+          "text": "평균 킬↕",
+          "right": 583.796875
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "text": "평균 딜량↕",
+          "right": 686.4375
+        }
+      ],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-light-leaderboards.png"
+    },
+    {
+      "route": "/compare",
+      "width": 390,
+      "theme": "light",
+      "status": 200,
+      "title": "플레이어 비교 | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 545,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "cls": "_nlMQG_submit",
+          "text": "검색",
+          "right": 424.296875
+        }
+      ],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-light-compare.png"
+    },
+    {
+      "route": "/patch-notes",
+      "width": 390,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 662,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "cls": "_nlMQG_submit",
+          "text": "검색",
+          "right": 424.296875
+        }
+      ],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-light-patch-notes.png"
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "theme": "light",
+      "status": 200,
+      "title": "PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "500"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 560,
+      "overflow": [],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-light-login.png"
+    },
+    {
+      "route": "/players/steam/kwonyeoungeun",
+      "width": 390,
+      "theme": "light",
+      "status": 200,
+      "title": "kwonyeoungeun | PUBG Insight",
+      "family": "nanumSquareNeo, \"Pretendard Variable\", Pretendard, system-ui, \"Apple SD Gothic Neo\", \"Noto Sans KR\", sans-serif",
+      "loaded": [
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "Pretendard Variable",
+          "weight": "45 920"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "400"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "700"
+        },
+        {
+          "family": "nanumSquareNeo",
+          "weight": "800"
+        },
+        {
+          "family": "barlowCondensed",
+          "weight": "700"
+        }
+      ],
+      "scrollWidth": 375,
+      "viewport": 390,
+      "textLength": 1778,
+      "overflow": [
+        {
+          "tag": "BUTTON",
+          "cls": "_nlMQG_submit",
+          "text": "검색",
+          "right": 424.296875
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "ISrxna_mode",
+          "text": "일반듀오기록 없음",
+          "right": 486
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeSource",
+          "text": "일반",
+          "right": 406.859375
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeName",
+          "text": "듀오",
+          "right": 470
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeRounds",
+          "text": "기록 없음",
+          "right": 470
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "ISrxna_mode",
+          "text": "일반솔로 1인칭기록 없음",
+          "right": 604
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeSource",
+          "text": "일반",
+          "right": 524.859375
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeName",
+          "text": "솔로 1인칭",
+          "right": 588
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeRounds",
+          "text": "기록 없음",
+          "right": 588
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "ISrxna_mode",
+          "text": "일반솔로기록 없음",
+          "right": 722
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeSource",
+          "text": "일반",
+          "right": 642.859375
+        },
+        {
+          "tag": "SPAN",
+          "cls": "ISrxna_modeName",
+          "text": "솔로",
+          "right": 706
+        }
+      ],
+      "actualFonts": [
+        {
+          "familyName": "NanumSquare Neo TTF Bold",
+          "postScriptName": "NanumSquareNeoTTF-cBd",
+          "isCustomFont": true,
+          "glyphCount": 11
+        }
+      ],
+      "uiLatinFonts": [
+        {
+          "familyName": "Pretendard Variable",
+          "postScriptName": "PretendardVariable-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "displayLatinFonts": [
+        {
+          "familyName": "Barlow Condensed",
+          "postScriptName": "BarlowCondensed-Bold",
+          "isCustomFont": true,
+          "glyphCount": 23
+        }
+      ],
+      "errors": [],
+      "screenshot": "390-light-players.png"
+    }
+  ],
+  "interaction": {
+    "toggleTheme": "light",
+    "searchUrl": "https://pubginsight.com/players/steam/kwonyeoungeun",
+    "en": {
+      "url": "https://pubginsight.com/en",
+      "title": "PUBG Insight",
+      "lang": "en",
+      "text": "PUBG INSIGHT\nLeaderboard\nCompare\nWeapon Ranking\nPatch Notes\nNotices\nLog In\nSign Up\nAnnouncement\nPUBG INSIGNT 전적 집계 초기화 안내\nNovember 5, 2026\nPUBG\nINSIGHT\nPlatform\nSteam\nPUBG Nickname"
+    },
+    "errors": [],
+    "warnings": [],
+    "pageErrors": []
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "nanum-square-neo",
-  "current_step_id": "nsn-release",
+  "current_task_id": "light-mode",
+  "current_step_id": "lm-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1805,7 +1805,7 @@
     {
       "id": "nanum-square-neo",
       "title": "Apply NanumSquare Neo to Korean only, preserve existing English fonts, update queue notice",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "nsn-apply",
@@ -1828,9 +1828,12 @@
         {
           "id": "nsn-release",
           "title": "Web-only release under existing authorization and live typography smoke",
-          "status": "in_progress"
+          "status": "done",
+          "recovery": "2026-11-05 continuation: candidate ARM64 image exists; live remains old. Canonical release smoke rejected CRLF-suffixed URLs and safely rolled back. Normalize only copied smoke.txt to LF, verify identical seven URLs, rerun canonical release and live font QA. LF-only copied smoke input confirmed; canonical rerun PASS, healthy release and 36 live views verified.",
+          "evidence": ".agent/evidence/2026-11-05-nanum-square-neo.md; live web 35db219; 7 smoke URLs / 36 real public views PASS; API unchanged; no push"
         }
-      ]
+      ],
+      "evidence": ".agent/evidence/2026-11-05-nanum-square-neo.md; live web 35db219; 7 smoke URLs / 36 real public views PASS; API unchanged; no push"
     }
   ]
 }

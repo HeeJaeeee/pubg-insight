@@ -1,3 +1,13 @@
+# Typography + queue notice — 2026-11-05 COMPLETE
+
+DONE and deployed: web `35db219b7c8b47bed052a31e0be5aa3461296850`; previous/rollback `725323e29abe913c72f43cced7d856dbc509d4ca`; API/workers unchanged `41d493e2e8adfc93edcc5cb33561df665a395e34`. Korean=NanumSquare Neo, Latin UI=Pretendard, Latin display/numerals=Barlow Condensed. Queue sentence: 현재 대기열이 많아 분석이 평소보다 오래 걸리고 있습니다.
+
+Fresh continuation: UI gate PASS; canonical release 7x200 and healthy; 36 live public views (1440/1024/390, dark/light), actual CDP font selection, no page errors/document overflow; search and mobile theme click PASS; English home and clean console PASS. One CRLF smoke-input rejection safely rolled back; server-side copied input normalized to LF, canonical rerun passed. No gate/source changes in continuation. No git push. Evidence `.agent/evidence/2026-11-05-nanum-square-neo.md`, raw local/live JSON and release log. Fonts and requested copy task complete; do not restart.
+
+NEXT EXACT STEP: existing `light-mode / lm-verify`, BLOCKED as previously recorded: sign-in-only account/admin/welcome and physical-device checks need appropriate access. Do not invent credentials or claim those covered by the font/public-route QA. `tools/week6_lab.db` untouched.
+
+--- Historical handoffs ---
+
 # NanumSquare Neo final user amendment — 2026-11-05
 IMPLEMENTED + VERIFIED, release next. Korean-only Neo; Latin UI Pretendard, display/numerals Barlow. Queue: 현재 대기열이 많아 분석이 평소보다 오래 걸리고 있습니다. Evidence .agent/evidence/2026-11-05-nanum-square-neo.md (24 local product views, actual CDP font selection, 4 fixture views, UI gate/build PASS). NEXT EXACT STEP: nanum-square-neo / nsn-release: commit reviewed source, existing web-only release script with automatic rollback, then live font/copy smoke. User supplied working SSH key location; no key contents read. API/push not authorized.
 
