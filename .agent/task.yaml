@@ -1,13 +1,15 @@
-task_id: api-health-states
+task_id: nanum-square-neo
 issued_by: user
-issued_at: 2026-11-04
-scope: User 2026-11-04 asks for PUBG API outage / maintenance / season-reset states (ranking, rank insignia, busy, compare), cross-checked against docs/reports/2026-11-04-pubg-api-season-health-analysis.md with advisor review. Web states + 404/empty leaderboard short TTL implemented; release and is_offseason pending.
-authorization: User 2026-11-04 covers implementation, tests and commit. Web deploy pre-authorized by memory (after perceptual checks, P18 section 9); api deploy and push need a fresh approval.
+issued_at: 2026-11-05
+scope: User amendment 2026-11-05: apply NanumSquare Neo only to Korean, restoring existing Pretendard Latin UI and Barlow Condensed Latin display/numerals. Replace Korean queue notice with the exact requested sentence. OG image renderer remains separately scoped.
+authorization: User requests application. Implementation, verification and local commit are authorized. Carry forward existing web-only release preauthorization after perceptual checks; API release and git push are not authorized by this task.
 required_docs:
   - AGENTS.md
   - docs/design/P18_UI_UX_CONTRACT.md
   - docs/DEPENDENCY_BASELINE.md
+  - docs/adr/0007-nanum-square-neo.md
 constraints:
-  - No new npm/pip dependencies (next/og ships with next). A font asset derived from the already-shipped Pretendard (OFL) is allowed with its license.
-  - OG routes read only already-served data; they must never trigger ingestion or PUBG API calls. Validate and clamp all inputs.
-  - Do not weaken tests or gates. Do not stage tools/week6_lab.db.
+  - No npm or pip dependency changes. Official NanumSquare Neo font assets and license are allowed by the user font selection.
+  - Do not weaken tests, visual, accessibility or performance gates.
+  - Preserve prior research changes and tools/week6_lab.db.
+  - No backend, schema, API, metric, auth or motion changes.

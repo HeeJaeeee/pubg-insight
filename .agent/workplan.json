@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "light-mode",
-  "current_step_id": "lm-verify",
+  "current_task_id": "nanum-square-neo",
+  "current_step_id": "nsn-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1774,6 +1774,61 @@
           "title": "parts card answers 503 no-store on outage (no remembered card), only 404/empty gets the fallback",
           "status": "done",
           "evidence": "og/render.tsx transient, og/cards/parts.tsx, tests/v2/og-render.test.tsx"
+        }
+      ]
+    },
+    {
+      "id": "font-anti-slop-research",
+      "title": "Research Korean community anti-slop opinions and commercially free full-Hangul UI fonts (research only; user 2026-11-05)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "font-community",
+          "title": "Review Korean community posts, distinguish original opinions from translated/promotional repeats",
+          "status": "done",
+          "evidence": "docs/reports/2026-11-05-font-anti-slop-research.md"
+        },
+        {
+          "id": "font-coverage",
+          "title": "Verify official licenses, real weights and all modern Hangul glyph coverage from font files",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-05-font-coverage.json; .agent/evidence/2026-11-05-font-licenses.json"
+        },
+        {
+          "id": "font-report",
+          "title": "Deliver sourced Korean findings and PUBG Insight shortlist without changing application fonts",
+          "status": "done",
+          "evidence": "docs/reports/2026-11-05-font-anti-slop-research.md; 55-file evidence/report consistency PASS; no app mutation"
+        }
+      ]
+    },
+    {
+      "id": "nanum-square-neo",
+      "title": "Apply NanumSquare Neo to Korean only, preserve existing English fonts, update queue notice",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "nsn-apply",
+          "title": "Record typography amendment and vendor official static webfonts with license; update shared font tokens",
+          "status": "done",
+          "evidence": "ADR 0007; official SOURCE.json and LICENSE; five WOFF2 all 11,172 nonempty Hangul; UI/build PASS"
+        },
+        {
+          "id": "nsn-language-split",
+          "title": "User amendment: Korean-only Neo coverage, restore previous Latin stacks and replace queue notice",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-05-nanum-square-neo.md; local 24-view CDP probes PASS; UI/build PASS"
+        },
+        {
+          "id": "nsn-verify",
+          "title": "Fresh UI/type/build and desktop/mobile dark/light rendered verification",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-05-nanum-square-neo.md; local 24-view CDP probes PASS; UI/build PASS"
+        },
+        {
+          "id": "nsn-release",
+          "title": "Web-only release under existing authorization and live typography smoke",
+          "status": "in_progress"
         }
       ]
     }

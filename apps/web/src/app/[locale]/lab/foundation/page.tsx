@@ -48,7 +48,7 @@ export default function LabFoundation() {
             Beryl M762 · Mk14 · Kar98k
           </p>
           <p style={{ margin: 0, fontSize: 16, lineHeight: 1.7, color: "var(--v2-ink-2)", maxWidth: "62ch" }}>
-            본문은 Pretendard입니다. 숫자는 tabular 정렬을 씁니다: 1,234 · 5,678 · 9,012. 라벨은 작고 조용하게 둡니다.
+            한글은 나눔스퀘어 네오, 영문 본문은 Pretendard, 디스플레이 영문과 수치는 Barlow Condensed입니다: 1,234 · 5,678 · 9,012.
           </p>
         </section>
 

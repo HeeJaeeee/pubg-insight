@@ -1,11 +1,28 @@
 import localFont from "next/font/local";
 
 /**
- * Barlow Condensed (SIL OFL 1.1, see ../fonts/BarlowCondensed-LICENSE.txt).
- * Display numerals, weapon names, and uppercase labels (ART_DIRECTION §4).
- * Pretendard (OFL) is self-hosted as a unicode-range dynamic subset via
- * ./pretendard.css so only the Hangul chunks actually rendered are fetched.
+ * NanumSquare Neo, original NAVER static WOFF2 faces (ADR 0007).
+ * See ../fonts/nanum-square-neo/LICENSE.txt. Static faces preserve the familiar
+ * Regular=400 / Bold=700 mapping; 500/600 use standard nearest-face matching.
+ * Restrict to Korean so the existing Latin faces keep their original appearance.
  */
+export const nanumSquareNeo = localFont({
+  src: [
+    { path: "../fonts/nanum-square-neo/NanumSquareNeoTTF-aLt.woff2", weight: "300", style: "normal" },
+    { path: "../fonts/nanum-square-neo/NanumSquareNeoTTF-bRg.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/nanum-square-neo/NanumSquareNeoTTF-cBd.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/nanum-square-neo/NanumSquareNeoTTF-dEb.woff2", weight: "800", style: "normal" },
+    { path: "../fonts/nanum-square-neo/NanumSquareNeoTTF-eHv.woff2", weight: "900", style: "normal" },
+  ],
+  variable: "--v2-font-nanum",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  fallback: [],
+  declarations: [{ prop: "unicode-range", value: "U+1100-1112,U+1161-1175,U+11A8-11C2,U+3131-3163,U+AC00-D7A3" }],
+});
+
+/** Original Latin display face; Korean continues through the shared UI stack. */
 export const barlowCondensed = localFont({
   src: [
     { path: "../fonts/BarlowCondensed-500.woff2", weight: "500", style: "normal" },
@@ -14,7 +31,6 @@ export const barlowCondensed = localFont({
   ],
   variable: "--v2-font-barlow",
   display: "swap",
-  // Hangul must reach Pretendard before any system font (Barlow has no Hangul); Arial Narrow only
-  // stands in for the Latin glyphs while Barlow loads.
-  fallback: ["Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Arial Narrow", "sans-serif"],
+  adjustFontFallback: false,
+  fallback: [],
 });

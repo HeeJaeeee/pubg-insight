@@ -62,8 +62,8 @@ body:has(.v2-root) {
 
 .v2-root {
   /* type */
-  --v2-font-ui: "Pretendard Variable", Pretendard, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --v2-font-display: var(--v2-font-barlow), "Pretendard Variable", system-ui, sans-serif;
+  --v2-font-ui: var(--v2-font-nanum), "Pretendard Variable", Pretendard, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --v2-font-display: var(--v2-font-barlow), var(--v2-font-ui);
 
   /* space (4px grid) */
   --v2-s1: 4px;
@@ -104,7 +104,7 @@ body:has(.v2-root) {
   background: var(--v2-canvas);
   color: var(--v2-ink);
   font-family: var(--v2-font-ui);
-  font-feature-settings: "ss06" 1;
+  font-feature-settings: "ss06" 1; /* Preserve Pretendard Latin alternates; Neo has no ss06. */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* Korean wraps between words, not inside them (no orphaned last syllable such as "다."). */

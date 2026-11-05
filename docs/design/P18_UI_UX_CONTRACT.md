@@ -230,6 +230,10 @@ Evidence: `docs/reports/2026-11-04-pubg-api-season-health-analysis.md`, cross-ch
 - Pre-season decision (2026-11-04): no pre-season or maintenance-only screen and no `is_offseason` API field. Sources: patch note 44.1 (https://pubg.com/ko/news/11338) starts the season and resets the leaderboard with the live update and mentions no placement/pre-season; the PUBG API docs only list `isOffseason` as a season attribute (example false). During the 09:00-17:30 maintenance our own calls still got season 44 with empty boards, so users see "new season, no data yet", never an unreachable API. A real upstream failure already shows the UPSTREAM screen.
 - Deferred (needs backend/api deploy approval): `is_offseason` and an upstream-empty flag on the API, regenerated OpenAPI types.
 
+## 12d. Typography selection (2026-11-05, user decision, ADR 0007)
+
+User amendment: product-screen Korean uses self-hosted NanumSquare Neo with Korean-only unicode ranges. Latin UI/body remains Pretendard and Latin display labels/numerals remain Barlow Condensed. Use official static Light/Regular/Bold/ExtraBold/Heavy faces with complete modern Hangul; Regular=400 and Bold=700 remain explicit. Existing 500/600 Korean requests use standard nearest-face matching. Preserve the existing hierarchy, color and motion language; verify actual Latin/Korean font selection and desktop/mobile wrapping in both themes. The queue notice is exactly "현재 대기열이 많아 분석이 평소보다 오래 걸리고 있습니다.". The independent OG renderer is outside this screen-font change.
+
 ## 12. Scope boundary
 
 P18 is frontend/product-experience corrective work.

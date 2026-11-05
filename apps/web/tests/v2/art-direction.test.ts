@@ -107,6 +107,11 @@ describe("v2 brand, licensing, and lab boundaries", () => {
     expect(existsSync(join(V2, "fonts", "BarlowCondensed-LICENSE.txt"))).toBe(true);
     expect(existsSync(join(WEB, "public", "fonts", "pretendard", "LICENSE.txt"))).toBe(true);
     expect(readFileSync(join(V2, "fonts", "BarlowCondensed-LICENSE.txt"), "utf8")).toMatch(/SIL Open Font License/);
+    const nanum = join(V2, "fonts", "nanum-square-neo");
+    expect(readFileSync(join(nanum, "LICENSE.txt"), "utf8")).toMatch(/NAVER Corporation[\s\S]*SIL OPEN FONT LICENSE/);
+    for (const face of ["aLt", "bRg", "cBd", "dEb", "eHv"]) {
+      expect(existsSync(join(nanum, `NanumSquareNeoTTF-${face}.woff2`))).toBe(true);
+    }
   });
 
   it("never renders the official PUBG logo or team art (ART_DIRECTION §9)", () => {

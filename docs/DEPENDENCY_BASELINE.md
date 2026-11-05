@@ -136,3 +136,7 @@ Trivy 0.76.1 (`--ignore-unfixed`, HIGH/CRITICAL) on the live images flagged advi
 - sharp 0.35.4 → 0.35.5 (lock).
 - The runtime backend image no longer keeps the base image's own `pip`. Its vendored certifi, msgpack and urllib3 were the remaining findings, and the app runs only from `/app/.venv`.
 - Lock side effect: dev-only `rolldown` under `vite` re-resolved 1.2.7 → 1.2.16. It is test and Storybook tooling and is not in the runtime image.
+
+## Typography selection 2026-11-05 (ADR 0007)
+
+Active Korean product-screen font: official NAVER NanumSquare Neo static WOFF2 Light/Regular/Bold/ExtraBold/Heavy under `apps/web/src/v2/fonts/nanum-square-neo/`, with NAVER copyright and SIL OFL 1.1. No npm/pip dependency change. Pretendard remains active for Latin UI/body; Barlow Condensed remains active for Latin display/numerals. Neo is limited to Korean unicode ranges. Separate OG TTFs remain active.

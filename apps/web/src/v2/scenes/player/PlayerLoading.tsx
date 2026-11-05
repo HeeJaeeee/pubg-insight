@@ -96,7 +96,7 @@ export function PlayerLoading({
           ) : null}
           {showEta && (analysis!.etaSeconds ?? 0) >= 60 ? (
             <p className={styles.slow} role="status">
-              {t("대기열 때문에 분석이 평소보다 오래 걸립니다")}</p>
+              {t("현재 대기열이 많아 분석이 평소보다 오래 걸리고 있습니다")}</p>
           ) : null}
           <div className={styles.reveal} data-shown={(showEta && analysis!.total > 0) || undefined} aria-hidden={!(showEta && analysis!.total > 0)}>
             <div>

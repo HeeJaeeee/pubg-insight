@@ -158,3 +158,15 @@ Released (api 41d493e2, web 688afa0f). Light-theme system/auth/loading screens u
 ## Update rule
 
 This file must be updated at every durable P18 subtask boundary **before the checkpoint**. A step is not considered handoff-ready when this file, `.agent/workplan.json`, and `.agent/handoff.md` disagree.
+
+## 2026-11-05 font anti-slop research
+
+User-directed research only. Community findings recorded in `docs/reports/2026-11-05-font-anti-slop-research.md`; no UI contract decision or font implementation change. Coverage audit complete: 55 files across 8 families; outline counts and official-license evidence under `.agent/evidence/2026-11-05-font-*`. Research and sourced Korean report DONE; IBM Plex Sans KR / Gothic A1 / NanumSquare Neo are comparison candidates, not an approved typography change. Continuation pointer returned to the existing blocked light-mode / lm-verify. Application fonts, dependencies and deployment unchanged.
+
+## 2026-11-05 NanumSquare Neo application
+
+User-selected typography amendment (ADR 0007, P18 section 12d). Product-screen UI/display/numerals use the five original static NAVER WOFF2 faces; original Regular/Bold semantics preserved, no font preload or package changes. Each WOFF2 verified through Next bundled fontkit: 11,172 nonempty modern Hangul outlines. Baseline 690 UI tests passed after applying documented SWC cache environment; post-change UI gate and production build passed. Current: nanum-square-neo / nsn-verify, rendered acceptance before web-only release.
+
+### 2026-11-05 user amendment verified
+
+Korean-only Neo; prior Latin UI Pretendard and display/numerals Barlow restored. Exact requested queue sentence applied, English translation retained. Final UI gate/build PASS; 24 product views and 4 KO/EN fixture views verified; CDP proves all three script/role font selections. Evidence `.agent/evidence/2026-11-05-nanum-square-neo.md`. Current: nanum-square-neo / nsn-release (web only).

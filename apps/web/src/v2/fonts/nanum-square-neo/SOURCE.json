@@ -1,0 +1,36 @@
+{
+  "source": "https://campaign.naver.com/nanumsquare_neo/download/NaverNanumSquareNeo.zip",
+  "archive_sha256": "aba166203bf7637324f1d923bcf9501eb276cfca044c1ad714ba06b1e61a15cc",
+  "files": [
+    {
+      "file": "NanumSquareNeoTTF-aLt.woff2",
+      "archive_member": "NanumSquareNeo/ßäïßà░ßå╕ßäæßà⌐ßå½ßäÉßà│/woff2/NanumSquareNeoTTF-aLt.woff2",
+      "sha256": "f0da0f2329935d3f88f7e4162b68fcdc0be393f74398736ea0967594282ca4e2",
+      "bytes": 339380
+    },
+    {
+      "file": "NanumSquareNeoTTF-bRg.woff2",
+      "archive_member": "NanumSquareNeo/ßäïßà░ßå╕ßäæßà⌐ßå½ßäÉßà│/woff2/NanumSquareNeoTTF-bRg.woff2",
+      "sha256": "d13846b612acc829078aff4f91c272c637c08441b409d46bb1a4c802eb2967c3",
+      "bytes": 387104
+    },
+    {
+      "file": "NanumSquareNeoTTF-cBd.woff2",
+      "archive_member": "NanumSquareNeo/ßäïßà░ßå╕ßäæßà⌐ßå½ßäÉßà│/woff2/NanumSquareNeoTTF-cBd.woff2",
+      "sha256": "97dfe9720fbed813fc988fcedbcf741e97eef9353515b2043717484ec0b90aa1",
+      "bytes": 384992
+    },
+    {
+      "file": "NanumSquareNeoTTF-dEb.woff2",
+      "archive_member": "NanumSquareNeo/ßäïßà░ßå╕ßäæßà⌐ßå½ßäÉßà│/woff2/NanumSquareNeoTTF-dEb.woff2",
+      "sha256": "f27c0741248dba9a543520ff27eb32f9433de3ca50ac7ba4ccb5f5ede673c535",
+      "bytes": 388128
+    },
+    {
+      "file": "NanumSquareNeoTTF-eHv.woff2",
+      "archive_member": "NanumSquareNeo/ßäïßà░ßå╕ßäæßà⌐ßå½ßäÉßà│/woff2/NanumSquareNeoTTF-eHv.woff2",
+      "sha256": "090b017020c0b5a8fd517460c5dfdf33819b726e1c860313c75bf0624162242d",
+      "bytes": 361340
+    }
+  ]
+}

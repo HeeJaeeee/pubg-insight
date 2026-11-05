@@ -1,3 +1,14 @@
+# NanumSquare Neo final user amendment — 2026-11-05
+IMPLEMENTED + VERIFIED, release next. Korean-only Neo; Latin UI Pretendard, display/numerals Barlow. Queue: 현재 대기열이 많아 분석이 평소보다 오래 걸리고 있습니다. Evidence .agent/evidence/2026-11-05-nanum-square-neo.md (24 local product views, actual CDP font selection, 4 fixture views, UI gate/build PASS). NEXT EXACT STEP: nanum-square-neo / nsn-release: commit reviewed source, existing web-only release script with automatic rollback, then live font/copy smoke. User supplied working SSH key location; no key contents read. API/push not authorized.
+
+# NanumSquare Neo — 2026-11-05
+User selected previously researched Neo. Implementation complete (UI/body/display/numerals via original static WOFF2; no OG font change). ADR 0007 and P18 12d updated; all five webfonts have 11,172 real modern Hangul outlines. Baseline UI 690 pass with documented SWC cache env, post-change UI/build/typecheck pass. NEXT EXACT STEP: nanum-square-neo / nsn-verify: actual desktop/mobile dark/light rendered review, then existing web-only release. User supplied deployment SSH key location during this chat; authentication confirmed, key contents never read. API/push not in scope.
+
+# Font anti-slop research — 2026-11-05
+DONE (research only, user-directed). Deliverable: docs/reports/2026-11-05-font-anti-slop-research.md. Community findings separate direct Korean opinions from overseas translations/reposts. Official 55-file audit across 8 font families: 6 families have all 11,172 modern Hangul outlines plus English/digits/51 compatibility jamo; SUIT=2,668 and Paperlogy=2,780, excluded. Evidence: .agent/evidence/2026-11-05-font-coverage.{py,json}, .agent/evidence/2026-11-05-font-licenses.json. Fresh consistency check PASS for all 55 files. WOFF2, browser shaping, actual app typography and italic not certified. First comparison: IBM Plex Sans KR; Gothic A1 if full 100-900 weights required; NanumSquare Neo for different Hangul shapes. No approved font choice or application/font/dependency/deployment change.
+
+NEXT EXACT STEP: existing light-mode / lm-verify (blocked as previously recorded; sign-in-only routes/real-device checks need access). Do not restart DONE research or implement a font change without a user instruction. Existing tools/week6_lab.db untouched. Legacy .ai-bridge/current-plan.md and agent-status.md do not exist in this checkout; durable state uses .agent and P18_PROGRESS.
+
 # tour copy v2 - 2026-11-05
 Live web 3c7cfbbc (rollback 0fa41497). Tour copy w/ **bold** + line break (translation key carries markup), smooth step scroll (rAF-followed highlight, reduced-motion = instant), 4 click-swallowing panes around the hole, Account side menu Tutorial button (resetTour -> default/favorite/recent player). Verified live on prod player page (copy, mid-scroll frame, dark-area click blocked). Unchecked: Account button (sign-in), mobile.
 
