@@ -1,3 +1,6 @@
+# patch 44.1 admin link - 2026-11-05
+Live web 0fa41497 (rollback 6cdba67a), pushed. Prod DB: 44.1 (11338) status=review (prose-only LMG revert, 0 numeric changes, correct); owner must approve at /admin/patch-notes (new Account menu link). 42.3 also still review. Verified from fixtures: 42.3/43.1/43.2/44.1 golden tests.
+
 # player tour released - 2026-11-04
 Live web 6cdba67a (rollback 3167be87). First-visit tour (cookie pi_tour=v1), ADR 0006, contract 12c. Privacy policy has no cookie line: owner decision pending, text not changed. Hard-to-verify: mobile dock layout, light theme card.
 
