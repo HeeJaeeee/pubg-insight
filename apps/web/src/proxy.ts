@@ -1,12 +1,16 @@
-import type { NextRequest } from 'next/server';
+import { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
-import { seoHeaders } from './seo';
+import { canonicalSearchParams, seoHeaders } from './seo';
 
 const handleLocale = createMiddleware(routing);
 
 export default function proxy(request: NextRequest) {
-  const response = handleLocale(request);
+  const requestHeaders = new Headers(request.headers);
+  // Never trust client-provided metadata context; exclude auth tokens and unrelated query values.
+  requestHeaders.set('x-pi-pathname', request.nextUrl.pathname);
+  requestHeaders.set('x-pi-search', canonicalSearchParams(request.nextUrl.pathname, request.nextUrl.searchParams).toString());
+  const response = handleLocale(new NextRequest(request, { headers: requestHeaders }));
   const rewrite = response.headers.get('x-middleware-rewrite');
   if (rewrite) {
     const destination = new URL(rewrite, request.url);

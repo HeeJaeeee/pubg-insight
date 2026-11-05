@@ -13,15 +13,22 @@ import { resolvePersistedThemeMode } from "@/ui/server-theme";
 import { THEME_INIT_SCRIPT } from "@/ui/theme";
 import { THEME_INIT_SCRIPT_V2 } from "@/v2/foundation/theme";
 import { locales } from "@/i18n";
-import { SITE_ORIGIN } from "@/seo";
+import { fallbackPageMetadata, SITE_ORIGIN } from "@/seo";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_ORIGIN),
-  title: "PUBG Insight",
-  applicationName: "PUBG Insight",
-  description: "PUBG player, match, weapon, and attachment analytics",
-  openGraph: { siteName: "PUBG Insight", type: "website" },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const requestHeaders = await headers();
+  const pathname = requestHeaders.get("x-pi-pathname") ?? (locale === "en" ? "/en" : "/");
+  const search = new URLSearchParams(requestHeaders.get("x-pi-search") ?? "");
+  return {
+    metadataBase: new URL(SITE_ORIGIN),
+    title: "PUBG Insight",
+    applicationName: "PUBG Insight",
+    description: locale === "en" ? "PUBG player, match, weapon, and attachment analytics" : "배틀그라운드 플레이어 전적, 경기, 무기와 파츠 분석",
+    openGraph: { siteName: "PUBG Insight", type: "website" },
+    ...fallbackPageMetadata(pathname, search),
+  };
+}
 
 // theme-color is rewritten before paint by THEME_INIT_SCRIPT_V2 (light/dark/system); colorScheme stays unset so both are allowed
 export const viewport: Viewport = { themeColor: "#0b0e10" };

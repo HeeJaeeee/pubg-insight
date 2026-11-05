@@ -1,21 +1,7 @@
-"use client";
-import { useQuery } from "@tanstack/react-query";
+import { HydrationBoundary } from "@tanstack/react-query";
+import { publicSnapshot } from "@/seo/server-data";
+import WeaponsPage from "./WeaponsPage";
 
-import { weaponRankingQueryOptions } from "@/api/weapons";
-import { WeaponsScene } from "@/v2/scenes/weapons/WeaponsScene";
-import { AccountLinks } from "@/v2/shell/AccountLinks";
-import { SiteFooter, SiteHeader } from "@/v2/shell/SiteHeader";
-import { V2Search } from "@/v2/shell/V2Search";
-
-export default function V2WeaponsPage() {
-  const ranking = useQuery(weaponRankingQueryOptions());
-  return (
-    <>
-      <SiteHeader homeHref="/" center={<V2Search />} utility={<AccountLinks />} />
-      <main id="main-content">
-        <WeaponsScene ranking={ranking.isError ? null : ranking.data} />
-      </main>
-      <SiteFooter />
-    </>
-  );
+export default async function Page() {
+  return <HydrationBoundary state={await publicSnapshot("weapons")}><WeaponsPage /></HydrationBoundary>;
 }

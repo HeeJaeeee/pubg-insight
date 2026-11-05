@@ -60,7 +60,7 @@ describe("Phase 8 Keyboard & Semantic Accessibility Hardening Contract (P8-04-01
       }
       const homeShell = readFileSync(join(APP_DIR, "(armory)", "page.tsx"), "utf8");
       expect(homeShell).toMatch(/import HomePage from "@\/v2\/scenes\/home\/HomePage"/);
-      expect(homeShell).toMatch(/export default HomePage/);
+      expect(homeShell).toMatch(/<HomePage\s*\/>/);
     });
   });
 

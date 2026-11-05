@@ -1,0 +1,68 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { QueryClient, hydrate } from "@tanstack/react-query";
+import { productQueryKeys } from "@/api/queryKeys";
+import { lookupPlayer, lookupMatch, playerSnapshot, matchSnapshot, publicSnapshot } from "@/seo/server-data";
+
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-real-ip": "203.0.113.7" }) }));
+const player = { platform: "steam", player_name: "Tester", account_id: "account.test", state: "ready", discovered_match_count: 0, ready_match_count: 0, partial_match_count: 0 };
+const match = { platform: "steam", match_id: "match-one", state: "ready", map_name: "Baltic_Main", participants: [] };
+const fetcher = vi.fn();
+beforeEach(() => {
+  vi.stubEnv("API_INTERNAL_URL", "http://api.test");
+  vi.stubGlobal("fetch", fetcher);
+  fetcher.mockImplementation(async (request: Request) => {
+    const path = new URL(request.url).pathname;
+    const data = path === "/api/v1/players/steam/Tester" ? player : path.startsWith("/api/v1/matches/") ? match : path.endsWith("/weapons") ? { state: "ready", pending_match_count: 0, weapons: [] } : { state: "ready", items: [], matches: [], game_modes: [] };
+    return Response.json(data);
+  });
+});
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); fetcher.mockReset(); });
+
+describe("public server data", () => {
+  it("distinguishes definite missing identity from transient upstream failure", async () => {
+    fetcher.mockResolvedValueOnce(Response.json({ detail: { code: "PLAYER_NOT_FOUND" } }, { status: 404 }));
+    expect((await lookupPlayer("steam", "Missing")).missing).toBe(true);
+    fetcher.mockResolvedValueOnce(Response.json({ detail: { code: "UPSTREAM_UNAVAILABLE" } }, { status: 503 }));
+    const failed = await lookupPlayer("steam", "Tester");
+    expect(failed.missing).toBe(false);
+    expect(failed.status).toBe(503);
+    fetcher.mockRejectedValueOnce(new Error("network"));
+    expect((await lookupPlayer("steam", "Tester")).missing).toBe(false);
+  });
+  it("rejects an invalid platform before any network work", async () => {
+    expect((await lookupPlayer("invalid", "Tester")).missing).toBe(true);
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+  it("keeps a pending or empty successful entity valid and forwards trusted client IP", async () => {
+    fetcher.mockResolvedValueOnce(Response.json({ ...player, state: "pending" }));
+    const result = await lookupPlayer("steam", "Tester");
+    expect(result.missing).toBe(false);
+    expect(result.data?.state).toBe("pending");
+    const request = fetcher.mock.calls[0][0] as Request;
+    expect(request.headers.get("x-real-ip")).toBe("203.0.113.7");
+    expect(request.url).toBe("http://api.test/api/v1/players/steam/Tester");
+  });
+  it("hydrates existing public player queries so initial SSR can render real content", async () => {
+    const state = await playerSnapshot("steam", "Tester", null, false);
+    const client = new QueryClient();
+    hydrate(client, state);
+    expect(client.getQueryData(productQueryKeys.player("steam", "Tester"))).toEqual(player);
+    expect(client.getQueryData(productQueryKeys.weapons("steam", "Tester"))).toEqual({ state: "ready", pending_match_count: 0, weapons: [] });
+    expect(client.getQueryData(productQueryKeys.matches("steam", "Tester"))).toBeTruthy();
+    client.clear();
+  });
+  it("distinguishes missing matches and hydrates ready matches", async () => {
+    fetcher.mockResolvedValueOnce(Response.json({ detail: { code: "MATCH_NOT_FOUND" } }, { status: 404 }));
+    expect((await lookupMatch("steam", "absent")).missing).toBe(true);
+    const state = await matchSnapshot("steam", "Tester", "match-one");
+    const client = new QueryClient(); hydrate(client, state);
+    expect(client.getQueryData(productQueryKeys.matchDetail("steam", "match-one"))).toEqual(match);
+    client.clear();
+  });
+  it("does not turn successful empty public collections into absence", async () => {
+    const state = await publicSnapshot("notices");
+    const client = new QueryClient(); hydrate(client, state);
+    expect(client.getQueryData(["notices", "public"])).toEqual({ state: "ready", items: [], matches: [], game_modes: [] });
+    client.clear();
+  });
+});

@@ -206,3 +206,19 @@ Dotted-URL matcher, five public route metadata, English notice warning, default/
 ### Site fixes local acceptance complete
 
 FinalUIgate/build/typecheckPASS, read-only reviewer finding corrected. Edge8contexts (1440/1024/390/844landscape x dark/light) confirm separate rows, complete20history incl default/favorite, bounded scrolling, keyboard/Escape/20th-link and manual search. Browser-found sticky-header overlap fixed against failing geometry assertion;20route/metadata/asset checksPASS. Frontend account fixtures only; no real authenticated/device or Google index certification. Current site-fixes-20261105/sf-release: commit, canonicalwebrelease, live verification, push.
+
+### Site fixes deployed
+
+Web268b318live/healthy, canonicalARM64releasePASS with9URLs200;API/PGidentitiesunchanged. Rollbacka62b027. Current site-fixes-20261105/sf-live, livebrowseracceptance thenauthorizedpush pending. Evidence `.agent/evidence/2026-11-05-site-fixes.md`.
+
+### Site fixes live verified; user expanded SEO investigation
+
+Web268b318 live8fixturecontexts/20routechecksPASS plus8unstubbed public views with clean console/pageerrors. Original UI/404 changes verified. User supplied GSC exclusion counts and requires complete noindex/canonical/SSR/status audit with findings table before source changes. Current site-fixes-20261105/sf-seo-audit; original push remains pending until expanded corrections.
+
+### Expanded SEO audit complete, correction authorized
+
+All executable own-code noindex sites inventoried plus implicit NextnotFound/error directives.34GooglebotUArouteprobes/7APIreads/13statefixtures establish publicdetail/match exclusion, missingmapcanonical, readySSRloading shells and soft404. User received file:line/behavior/plan table BEFORE source edits. User permits content identity query removal only with complete harmlessness proof; preservep/detail/shard, remove tracking. Contract12f recorded. Current site-fixes-20261105/sf-seo-fix (policy +SSR).
+
+### Expanded SEO correction verified
+
+Publicnoindex/canonical/sitemap/typedSSR fixes complete; finalUIgate/buildPASS. Actualcurl12cases confirm3true404 and9valid200/canonical; sitemap34final200;8browsercontexts/20routechecksPASS. Current sf-seo-release. Full inventory/results/latency limits in docs/reports/2026-11-05-search-indexing-audit.md.

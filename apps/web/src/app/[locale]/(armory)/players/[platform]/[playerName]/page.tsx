@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { HydrationBoundary } from "@tanstack/react-query";
+import { lookupPlayer, playerSnapshot } from "@/seo/server-data";
 
 import { shareMetadata } from "@/og/metadata";
 import { ogImagePath } from "@/v2/data/paths";
@@ -14,10 +17,18 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { locale, platform, playerName } = await params;
   const weapon = (await searchParams).weapon;
   const name = decodeURIComponent(playerName);
+  if ((await lookupPlayer(platform, name)).missing) notFound();
   const image = ogImagePath("parts", { platform, name, weapon: typeof weapon === "string" ? weapon : null, locale });
-  return shareMetadata(locale, name, "무기·파츠 분석, 맵 착지/사망 분포, 2D 리플레이", image);
+  const detail = (await searchParams).view === "detail";
+  const title = detail ? `${name} - ${locale === "en" ? "Detailed Statistics" : "세부 통계"}` : name;
+  return shareMetadata(locale, title, "무기·파츠 분석, 맵 착지/사망 분포, 2D 리플레이", image);
 }
 
-export default function Page() {
-  return <PlayerPage />;
+export default async function Page({ params, searchParams }: Props) {
+  const { platform, playerName } = await params;
+  const name = decodeURIComponent(playerName);
+  if ((await lookupPlayer(platform, name)).missing) notFound();
+  const search = await searchParams;
+  const state = await playerSnapshot(platform, name, typeof search.weapon === "string" ? search.weapon : null, search.view === "detail");
+  return <HydrationBoundary state={state}><PlayerPage /></HydrationBoundary>;
 }

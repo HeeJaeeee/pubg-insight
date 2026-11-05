@@ -1,7 +1,7 @@
 task_id: site-fixes-20261105
 issued_by: user
 issued_at: 2026-11-05
-scope: Fix dotted-URI branded 404, diagnose and improve crawl/index settings, English notices warning, home default/favorite rows and latest-20 recent dropdown.
+scope: Original four fixes plus user-expanded exhaustive SEO noindex/robots inventory, canonical/redirect/sitemap route audit, SSR and true404 validation; report file-line behavior-plan table before further source changes.
 authorization: User explicitly authorizes SSH ubuntu@158.179.173.213 with existing D:/Dev key, scoped changes, commit, deployment and push.
 required_docs:
   - AGENTS.md

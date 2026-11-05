@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "site-fixes-20261105",
-  "current_step_id": "sf-release",
+  "current_step_id": "sf-seo-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1930,7 +1930,54 @@
         {
           "id": "sf-release",
           "title": "Commit, canonical web release, live verification and push",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-05-site-fixes.md"
+        },
+        {
+          "id": "sf-live",
+          "title": "Verify deployed public routes and frontend history fixtures on live origin",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-05-site-fixes-live.json"
+        },
+        {
+          "id": "sf-seo-audit",
+          "title": "User-expanded SEO audit: every noindex/robots site, all route canonicals/redirects and Googlebot SSR/status; report findings table BEFORE source changes",
+          "status": "done",
+          "evidence": "docs/reports/2026-11-05-search-indexing-audit.md"
+        },
+        {
+          "id": "sf-seo-fix",
+          "title": "Apply evidence-backed public noindex/canonical/SSR/HTTP status fixes with regression tests",
+          "status": "done",
+          "subtasks": [
+            {
+              "id": "policy",
+              "title": "All noindex sites, semantic canonical/query rules, root HTML metadata, maps sitemap and fallback",
+              "status": "done"
+            },
+            {
+              "id": "ssr",
+              "title": "Typed server fetch and request-scoped hydration for public data; confirmed404 before render; unique match titles",
+              "status": "done"
+            }
+          ],
+          "evidence": "docs/reports/2026-11-05-search-indexing-audit.md"
+        },
+        {
+          "id": "sf-seo-verify",
+          "title": "Exhaustive route/state curl and SSR/browser validation, gates/build",
+          "status": "done",
+          "evidence": "docs/reports/2026-11-05-search-indexing-audit.md"
+        },
+        {
+          "id": "sf-seo-release",
+          "title": "Commit and deploy expanded SEO corrections, verify live responses",
           "status": "in_progress"
+        },
+        {
+          "id": "sf-push",
+          "title": "Persist release evidence, push main and verify remote equality",
+          "status": "pending"
         }
       ]
     }

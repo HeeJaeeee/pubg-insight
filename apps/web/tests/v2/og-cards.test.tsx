@@ -8,6 +8,7 @@ import { generateMetadata as compareMeta } from "@/app/[locale]/(armory)/compare
 import { generateMetadata as mapMeta } from "@/app/[locale]/(armory)/maps/[map]/page";
 import { generateMetadata as matchMeta } from "@/app/[locale]/(armory)/players/[platform]/[playerName]/matches/[matchId]/page";
 import { generateMetadata as playerMeta } from "@/app/[locale]/(armory)/players/[platform]/[playerName]/page";
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-real-ip": "203.0.113.7" }) }));
 import { GET as ogRoute } from "@/app/api/og/[kind]/route";
 import { renderPng } from "../helpers/og";
 
@@ -58,6 +59,7 @@ const matchDetail = {
 };
 
 const API: Record<string, unknown> = {
+  "/api/v1/players/steam/Tester": { platform: "steam", account_id: "account.Tester", player_name: "Tester", state: "ready", discovered_match_count: 4, ready_match_count: 4, partial_match_count: 0 },
   "/api/v1/matches/steam/0f1e2d3c-4b5a-6978-8091-a2b3c4d5e6f7": matchDetail,
   "/api/v1/players/steam/Tester/matches": recent("Tester", [[1, 6, 812], [12, 2, 240], [4, 3, 455], [23, 0, 88]]),
   "/api/v1/players/steam/Rival_Two/matches": recent("Rival_Two", [[8, 1, 300], [3, 4, 610], [15, 1, 190]]),

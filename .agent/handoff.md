@@ -1,3 +1,19 @@
+# Expanded SEO ready for release PARTIAL
+
+Current sf-seo-release. FinalUIgate/buildPASS, actualcurl true404+public200SSR/canonical/noindex checksPASS, sitemap34URLs200, browser8contexts/20routechecksPASS. Commit then canonicalwebrelease; also copy updated fallbackbusy.html on host (webimage alone insufficient). Thenlivecurl/sitemap/browser andpush. Report docs/reports/2026-11-05-search-indexing-audit.md.
+
+# Expanded SEO implementation PARTIAL
+
+User findings table delivered before code. Current site-fixes-20261105/sf-seo-fix: policy/canonical and typedSSRhydration corrections. Contract12f records semanticqueryretention (user says remove only if harmlessness fully proven). Original268b318livehealthy; no expanded SEO code yet. Preserve blocked light-mode anduntrackedDB; auditreport docs/reports/2026-11-05-search-indexing-audit.md.
+
+# Expanded SEO audit PARTIAL
+
+Original web268b318live verificationPASS. User supplied GSC duplicates34/redirect30/noindex19/soft4047/crawled-notindexed11. Current site-fixes-20261105/sf-seo-audit: inventory ALL noindex/robots, routecanonical/redirect/sitemap and GooglebotSSR/status; MUST report file:line/currentbehavior/fixplan table BEFORE source changes. Commit/deploy/push authorization persists. No further SEO product changes yet.
+
+# Site fixes deployed; live verification PARTIAL
+
+Web268b318healthy and9smokeURLs200;API/PGidentitiesunchanged;rollbacka62b027. Current site-fixes-20261105/sf-live: finish livebrowserchecks then sf-push. Source already committed; push user-authorized. SearchConsole actual exclusion reason unknown, never claim indexed.
+
 # Site fixes ready for release PARTIAL
 
 Current site-fixes-20261105/sf-release. FinalUIgate/build/typecheckPASS;8frontendfixturecontexts and20routechecksPASS; sticky-header overlap fixed, review accessibility finding corrected. Commit scoped source, run canonicalwebrelease to158.179.173.213, verify live thenpush (user-authorized). Evidence `.agent/evidence/2026-11-05-site-fixes.md`. Priorweb/rollbacka62b027;API41d493e2 untouched. SearchConsole exclusion reason unavailable; no indexing certification.

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { HydrationBoundary } from "@tanstack/react-query";
+import { mapSnapshot } from "@/seo/server-data";
 
 import { shareMetadata } from "@/og/metadata";
 import { tr } from "@/og/shared";
@@ -13,11 +16,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, map } = await params;
   const slug = decodeURIComponent(map);
   const key = mapKeyFromSlug(slug);
-  if (!key) return {};
+  if (!key) notFound();
   const name = tr(locale === "en" ? "en" : "ko", resolveMap(key).nameKo);
   return shareMetadata(locale, name, "착지/사망 및 무기 통계", ogImagePath("map", { map: slug, layer: "landings", locale }));
 }
 
-export default function Page() {
-  return <MapPage />;
+export default async function Page({ params }: Props) {
+  const key = mapKeyFromSlug(decodeURIComponent((await params).map));
+  if (!key) notFound();
+  return <HydrationBoundary state={await mapSnapshot(key)}><MapPage /></HydrationBoundary>;
 }

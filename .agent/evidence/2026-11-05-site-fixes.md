@@ -36,3 +36,7 @@ Keep existing React/Next, typography, token colors, surfaces and motion. Home sh
 
 ## Release pending
 User-authorized source commit, canonical web-only ARM64 release, live checks and push next. Prior live/rollback web a62b0271b85e4f8b736dea4c892fb6ae2f542704; backend41d493e2 unchanged.
+
+## Deployment verified
+Source commit268b318bf2580119dcfd47ef0df01957dd8e9921. Source tar187566080bytes, local/remoteSHA256c360e04a3eacbf8fb2c9b82c60c69cf4b58f4424f6886f50b82531f104ceea0b matched. Canonical infra/release/web-release.sh on host, same-source ARM64 revision verified and healthy,9smoke URLs200. Web image sha256:f17001e03a482f401e865d8e884ef6c8ea9dc17b27595a939fb1f21fd18f3475. Rollbacka62b0271b85e4f8b736dea4c892fb6ae2f542704. API andPG identities asserted unchanged; worker/Redis uptime preserved. Release log kept outside repo at task visualization/site-fixes/release.log and on host/tmp/site-fixes-20261105-268b318/release.log.
+First attempt rejected SHA input with CR before build or activation (Python Windows newline translation). Normalized only copied sha/smoke inputs toLF and reran canonical script; no gate or source changed. Second runPASS. Live browser verification and push pending.

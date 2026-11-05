@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { HydrationBoundary } from "@tanstack/react-query";
+import { compareSnapshot } from "@/seo/server-data";
 
 import { shareMetadata } from "@/og/metadata";
 import { tr } from "@/og/shared";
@@ -21,6 +23,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   return shareMetadata(locale, title, "플레이어 비교", ogImagePath("compare", { p: targets.map((t) => `${t.platform}:${t.playerName}`), locale }));
 }
 
-export default function Page() {
-  return <ComparePage />;
+export default async function Page({ searchParams }: Props) {
+  const p = (await searchParams).p;
+  const targets = parseCompareTokens(typeof p === "string" ? [p] : (p ?? []));
+  return <HydrationBoundary state={await compareSnapshot(targets)}><ComparePage /></HydrationBoundary>;
 }
