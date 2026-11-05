@@ -115,3 +115,36 @@ export function saveState(state: TourState): void {
     /* ignore */
   }
 }
+
+export interface Rect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
+const clamp = (n: number, max: number) => Math.min(Math.max(n, 0), max);
+
+/**
+ * The highlighted element's ring (unclamped, the fixed layer clips it) and the four dim panes around it, each edge
+ * clamped to the viewport on its own so a target scrolled partly off-screen never grows its hole.
+ */
+export function holeGeometry(box: Rect, vw: number, vh: number, pad = 4) {
+  const top = box.top - pad;
+  const left = box.left - pad;
+  const bottom = box.top + box.height + pad;
+  const right = box.left + box.width + pad;
+  const t = clamp(top, vh);
+  const b = clamp(bottom, vh);
+  const l = clamp(left, vw);
+  const r = clamp(right, vw);
+  return {
+    ring: { top, left, width: right - left, height: bottom - top },
+    panes: {
+      above: { top: 0, height: t },
+      left: { top: t, height: b - t, width: l },
+      right: { top: t, height: b - t, left: r },
+      below: { top: b },
+    },
+  };
+}

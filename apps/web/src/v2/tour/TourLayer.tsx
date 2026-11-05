@@ -7,6 +7,7 @@ import {
   TOUR_STEPS,
   advance,
   findTarget,
+  holeGeometry,
   loadState,
   markTourSeen,
   progress,
@@ -170,7 +171,7 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
   const { index, total } = progress(state);
   const below = box.top + box.height + 200 < window.innerHeight;
   const cardTop = below ? box.top + box.height + 14 : Math.max(12, box.top - 14 - 168);
-  const hole = { top: Math.max(0, box.top - 4), left: Math.max(0, box.left - 4), width: box.width + 8, height: box.height + 8 };
+  const { ring, panes } = holeGeometry(box, window.innerWidth, window.innerHeight);
   const cardLeft = Math.min(Math.max(12, box.left), Math.max(12, window.innerWidth - 332));
 
   // portal to the v2 root (not an inner scene): it carries the theme tokens, and no scene transform can reach it
@@ -178,11 +179,11 @@ export function TourLayer({ page, player, enabled = true }: { page: TourPage; pl
     <>
       <div className={styles.dim} aria-hidden="true">
         {/* four panes around the highlighted element swallow clicks on the dark area; the element itself stays live */}
-        <div className={styles.pane} style={{ top: 0, left: 0, right: 0, height: hole.top }} />
-        <div className={styles.pane} style={{ top: hole.top, left: 0, width: hole.left, height: hole.height }} />
-        <div className={styles.pane} style={{ top: hole.top, left: hole.left + hole.width, right: 0, height: hole.height }} />
-        <div className={styles.pane} style={{ top: hole.top + hole.height, left: 0, right: 0, bottom: 0 }} />
-        <div className={styles.hole} style={hole} />
+        <div className={styles.pane} style={{ top: 0, left: 0, right: 0, height: panes.above.height }} />
+        <div className={styles.pane} style={{ top: panes.left.top, left: 0, width: panes.left.width, height: panes.left.height }} />
+        <div className={styles.pane} style={{ top: panes.right.top, left: panes.right.left, right: 0, height: panes.right.height }} />
+        <div className={styles.pane} style={{ top: panes.below.top, left: 0, right: 0, bottom: 0 }} />
+        <div className={styles.hole} style={ring} />
       </div>
       <div
         className={styles.card}

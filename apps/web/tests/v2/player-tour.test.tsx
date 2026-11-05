@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import en from "@/messages/en.json";
 import { NextIntlProvider } from "@/ui/providers/NextIntlProvider";
 import { TourLayer } from "@/v2/tour/TourLayer";
-import { TOUR_COOKIE, TOUR_STEPS, markTourSeen, progress, reconcile, resetTour, skipStep, startState, tourSeen } from "@/v2/tour/tour";
+import { TOUR_COOKIE, TOUR_STEPS, markTourSeen, progress, holeGeometry, reconcile, resetTour, skipStep, startState, tourSeen } from "@/v2/tour/tour";
 
 beforeEach(() => {
   Element.prototype.scrollIntoView = () => {};
@@ -35,6 +35,28 @@ describe("tour step logic", () => {
     expect(total).toBe(TOUR_STEPS.length - 2);
     expect(index).toBe(ids.indexOf("weapon") - 2 + 1);
     expect(skipStep({ ...s, step: TOUR_STEPS.length - 1 })).toBeNull();
+  });
+});
+
+describe("hole geometry", () => {
+  it("a target scrolled partly above the viewport keeps its real bottom edge", () => {
+    // panel 1000 tall, 600px of it scrolled off the top: its bottom edge sits at y=400
+    const g = holeGeometry({ top: -600, left: 60, width: 1860, height: 1000 }, 2000, 1100);
+    expect(g.panes.above.height).toBe(0);
+    expect(g.panes.left.top + g.panes.left.height).toBe(404);
+    expect(g.panes.below.top).toBe(404);
+  });
+
+  it("a target taller than the viewport leaves no bottom pane and nothing past the screen", () => {
+    const g = holeGeometry({ top: 300, left: 60, width: 1860, height: 2000 }, 2000, 1100);
+    expect(g.panes.below.top).toBe(1100);
+    expect(g.panes.left.top + g.panes.left.height).toBe(1100);
+  });
+
+  it("a target below the fold dims the whole screen", () => {
+    const g = holeGeometry({ top: 1500, left: 60, width: 500, height: 200 }, 2000, 1100);
+    expect(g.panes.above.height).toBe(1100);
+    expect(g.panes.left.height).toBe(0);
   });
 });
 

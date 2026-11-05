@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-05T02:18:37.453504+00:00",
+  "created_at": "2026-11-05T02:25:30.968273+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "tour layer in v2 root, event-level click blocker",
+  "summary": "tour hole per-edge clamp",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "aba3132662dc9b6dde83decb1ea703d7d5e8d1fc208d6be544996377ca946614",
@@ -11397,9 +11397,9 @@
     "apps/web/src/v2/shell/shell.module.css": "f4d36ee71597b9e50aea98bbf29ff847b2225ab8516f880ac1a75131bd644b95",
     "apps/web/src/v2/shell/useAnchorLanding.ts": "374a6aeef48e337cd437e2f0717a018ef968228211d1a767321fbefc93c1c60a",
     "apps/web/src/v2/shell/useLoginGate.ts": "72e00daefdada25c1825f1695b27bc2c3e5e4e09e45f2dbe581ef0addece9dfc",
-    "apps/web/src/v2/tour/TourLayer.tsx": "ac8aaa4e141a3315ca8cb2926c76c5b08f14cec39ecfa93a02c87e25f7636142",
+    "apps/web/src/v2/tour/TourLayer.tsx": "5c3cf3af362661af06e9989aeb86025e0a55d8d0ec12cabf668a4aa08d14d1c7",
     "apps/web/src/v2/tour/tour.module.css": "7d40234fd11ae915d488e053497136646ba5c0368224b132a165b6b42e7d5b6e",
-    "apps/web/src/v2/tour/tour.ts": "42dfc2aa29ff2c440601030669e5d587a3a88d219c532490909ae54dd1a821fa",
+    "apps/web/src/v2/tour/tour.ts": "3a7dc0ca0cd957b94970be92c8811396d10856f67d656f0f3f8b71e4d236154d",
     "apps/web/stories/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "apps/web/stories/AuthStates.stories.tsx": "4aeeb808f12bdf4ef965dfd501bbd0aa4cf622d01f81cd5e2b117142b4681610",
     "apps/web/stories/Foundation.stories.tsx": "eb102667704b011d28162ecdfa3f948c826da8b18380dfe46a1872fd6ac25a5f",
@@ -11587,7 +11587,7 @@
     "apps/web/tests/v2/patch-by-weapon.test.ts": "afd1e7e7c9fb890b1e941fb9b85812346be8a0a5690d618b3cb68a776839b8e9",
     "apps/web/tests/v2/patch-text.test.ts": "2ab9c275759dd2e826b1aaaed5c560b603a5065b216a946d1a041ee75bdc8204",
     "apps/web/tests/v2/platform-select.test.tsx": "22dba77c84ffe420eabe043edf9d4c21da7447faaaac452abaebecf932c1ee9b",
-    "apps/web/tests/v2/player-tour.test.tsx": "b134a41137ff5d0f5d0bb4043c4901fb61ea7d70b1fec02768e5976dac981df2",
+    "apps/web/tests/v2/player-tour.test.tsx": "86acaa59c885813037f4a9dc794bff6bae5b93d56edef78805d8102652505cce",
     "apps/web/tests/v2/polish.test.ts": "93c2ac5234d97f3b676f59c02ad6e0f4ed7976f6d305b79336232b2719975d8f",
     "apps/web/tests/v2/pubg-usage.test.ts": "5b7f82730f7107b677fa20d69316f049a09f2c1f8c50b9f0c571a2171e128bdc",
     "apps/web/tests/v2/registry.test.ts": "1be357cbc7db5bbeb9d0b07c0a2f23a0ec3e3d50954281c75c7531eab19f286d",
@@ -11952,5 +11952,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "1dfea6cef0ada25d79201e166d73fc4912e9b2a1300670521dbf72114238f61b"
+  "manifest_digest": "4df6caab7c44a37f07cac3ae43e62cfa9cfcdef64574e1abab6e3ba6150d71f2"
 }
