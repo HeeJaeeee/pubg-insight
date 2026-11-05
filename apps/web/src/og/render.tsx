@@ -200,6 +200,8 @@ export interface OgOptions {
   complete: boolean;
   /** Card identity (see `ogKey`): a complete card is remembered, and an incomplete one is replaced by it. */
   key?: string;
+  /** The data could not be read (API error, not "no data"): with no remembered card answer 503, never a branded stand-in. */
+  transient?: boolean;
 }
 
 /** Same subject, same card: the URL without the download flag. */
@@ -219,7 +221,7 @@ function remember(key: string, png: ArrayBuffer) {
   if (lastGood.size > LAST_GOOD_MAX) lastGood.delete(lastGood.keys().next().value as string);
 }
 
-export async function ogResponse(element: ReactNode, { download, complete, key }: OgOptions): Promise<Response> {
+export async function ogResponse(element: ReactNode, { download, complete, key, transient }: OgOptions): Promise<Response> {
   const headers: Record<string, string> = {
     "Cache-Control": complete ? "public, max-age=600, stale-while-revalidate=3600" : "public, max-age=60",
     "X-Content-Type-Options": "nosniff",
@@ -227,6 +229,8 @@ export async function ogResponse(element: ReactNode, { download, complete, key }
   if (download) headers["Content-Disposition"] = `attachment; filename="${download.replace(/[^A-Za-z0-9_.-]/g, "_")}.png"`;
   const kept = !complete && key ? lastGood.get(key) : undefined;
   if (kept) return new Response(kept, { headers: { "Content-Type": "image/png", ...headers } });
+  // an unfurl bot keeps whatever 200 image it gets: an outage must not leave the branded stand-in on a real player's link
+  if (transient) return new Response("temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "30" } });
   const fontData = await loadFonts();
   // Render to bytes inside the queue so the resvg/satori peak happens one card at a time.
   const png = await renderQueue(() => new ImageResponse(element as React.ReactElement, { ...OG_SIZE, fonts: fontData }).arrayBuffer());

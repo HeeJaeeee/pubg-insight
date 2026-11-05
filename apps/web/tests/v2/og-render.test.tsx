@@ -6,6 +6,13 @@ import { renderPng } from "../helpers/og";
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 
 describe("og renderer", () => {
+  it("an outage with no remembered card answers 503 uncached, never a branded stand-in", async () => {
+    const response = await ogResponse(fallbackCard("ko", "p"), { complete: false, key: "/outage-never-seen", transient: true });
+    expect(response.status).toBe(503);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("content-type")).not.toBe("image/png");
+  });
+
   it("renders the branded fallback card as a cacheable 1200x630 PNG in both locales", async () => {
     for (const locale of ["ko", "en"] as const) {
       const response = await ogResponse(fallbackCard(locale), { complete: false });

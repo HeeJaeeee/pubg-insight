@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-05T02:25:30.968273+00:00",
+  "created_at": "2026-11-05T02:43:54.461790+00:00",
   "current_task_id": "light-mode",
   "current_step_id": "lm-verify",
-  "summary": "tour hole per-edge clamp",
+  "summary": "og parts card 503 on outage",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "aba3132662dc9b6dde83decb1ea703d7d5e8d1fc208d6be544996377ca946614",
-    ".agent/workplan.json": "cfe27cbb083a1b702c889c7e03bba355881b0a4ba0ad02373a9e2deedba8a617",
+    ".agent/workplan.json": "ce10138b37ea6efe2e327f0857da3c5073742de6e603c3b78a4d88b6a7707a5e",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "fe07a0186c452da69443b9555ac17653b62fb2b80b902f7d14266dbb27432eeb",
@@ -11174,9 +11174,9 @@
     "apps/web/src/og/cards/compare.tsx": "e879e52b8e336a5ae76ffe826d71a15a55db4d336ec501929777963293720842",
     "apps/web/src/og/cards/map.tsx": "9b688d9f189790cffd5a55ebeaa15def2eb1353cd5d68c3197372493746b6b73",
     "apps/web/src/og/cards/match.tsx": "d279133a2011b663772e9bc420a410a1cfc7a60f25e00e5d2c9e808b0f5787b9",
-    "apps/web/src/og/cards/parts.tsx": "80ba83420c9e3b15adaaaa51223b1e74ceefdd7633e2dfa1cf4d1b2788fa4103",
+    "apps/web/src/og/cards/parts.tsx": "7699e5c179912fef97550a85e0fd8b32fd2c5ef420c9771ce999b6a3263031b2",
     "apps/web/src/og/metadata.ts": "991713ce4347fe45999efbc0e152b8fc6e32cad70a0f9899a4ac83f432185bd4",
-    "apps/web/src/og/render.tsx": "96cbf8702e91633021b296550268a4be145b231e8886084fd6d94d0981f3c94b",
+    "apps/web/src/og/render.tsx": "e417f733549f81c09573b4fe4c137419fc770339037b209e23170369470a4826",
     "apps/web/src/og/shared.ts": "d80c6137edd3e9aec4f8a3a548a453316104d04da769768b37987eb24fd15eb5",
     "apps/web/src/proxy.ts": "ad3c16ad69d7b0e41540c992664db5d157f6cfb4c838d1b9fb7f6211e84daaa0",
     "apps/web/src/seo.ts": "0a1a9e90df08732fbe76a979b02a84cef9be5d7b42a23153eb64f1ef7dfbc4fa",
@@ -11582,7 +11582,7 @@
     "apps/web/tests/v2/model.test.ts": "9001285de736e2048dae71d14f5e5c75e4689bc6d9ed28f21197c69688387706",
     "apps/web/tests/v2/notices.test.tsx": "71b259a52a41eb677d0bba3c993101ce124a7c8b1c0aa14452311faa22551b29",
     "apps/web/tests/v2/og-cards.test.tsx": "bb89b416dbc210bcfae356fd0c57f76637f24cd6b5acd25549e60940ef820005",
-    "apps/web/tests/v2/og-render.test.tsx": "5684041c8d2fffc3ccebe332dd8e6745baf153428137bc12af962137b7dd1bfa",
+    "apps/web/tests/v2/og-render.test.tsx": "8b6258ac942fd4fa5786463ac732dc731edf678cf7a2ff6acecce9430a3d7af7",
     "apps/web/tests/v2/patch-badge.test.ts": "698273c2555a3dff9352db374377f3ef1343eed6d21060cd9570e771a10f4e18",
     "apps/web/tests/v2/patch-by-weapon.test.ts": "afd1e7e7c9fb890b1e941fb9b85812346be8a0a5690d618b3cb68a776839b8e9",
     "apps/web/tests/v2/patch-text.test.ts": "2ab9c275759dd2e826b1aaaed5c560b603a5065b216a946d1a041ee75bdc8204",
@@ -11952,5 +11952,5 @@
     "tools/projectctl.py": "903aa634dbdbba2821a7ce0cac0c29d7dd4ff98d04b5df3b6f769dc8f320917c",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "4df6caab7c44a37f07cac3ae43e62cfa9cfcdef64574e1abab6e3ba6150d71f2"
+  "manifest_digest": "19b6f0e60d821aed8d3598716ca02361465714e9188af739156f0ccfcea5a4e3"
 }

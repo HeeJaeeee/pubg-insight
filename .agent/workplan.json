@@ -1763,6 +1763,19 @@
           "evidence": "motion/v2/choreography.ts"
         }
       ]
+    },
+    {
+      "id": "og-outage-503",
+      "title": "Player link preview: API outage must not leave the branded stand-in on Discord",
+      "status": "done",
+      "steps": [
+        {
+          "id": "og-503",
+          "title": "parts card answers 503 no-store on outage (no remembered card), only 404/empty gets the fallback",
+          "status": "done",
+          "evidence": "og/render.tsx transient, og/cards/parts.tsx, tests/v2/og-render.test.tsx"
+        }
+      ]
     }
   ]
 }
