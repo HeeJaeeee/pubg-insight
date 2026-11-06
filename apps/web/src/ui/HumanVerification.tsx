@@ -15,6 +15,9 @@ export function HumanVerification() {
   const checks = useRef(new Set<HumanCheck>());
   const [queue, setQueue] = useState<HumanCheck[]>([]);
   const [error, setError] = useState(false);
+  // `open`: the dialog hosts a running widget; `loud`: the person can see it (checkbox needed, failure or a slow solve).
+  const [open, setOpen] = useState(false);
+  const [loud, setLoud] = useState(false);
   const [reset, setReset] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const active = queue[0];
@@ -44,9 +47,11 @@ export function HumanVerification() {
     return () => window.removeEventListener("pubg-human-check", receive);
   }, []);
   useEffect(() => {
-    const arm = (event: Event) => { if ((event.target as Element | null)?.closest?.("form[data-pubg-search]")) setWarm(true); };
-    document.addEventListener("focusin", arm);
-    return () => document.removeEventListener("focusin", arm);
+    // Typing a nickname or pointing at a player link means a player page is likely next.
+    const arm = (event: Event) => { if ((event.target as Element | null)?.closest?.("form[data-pubg-search], a[href*='/players/']")) setWarm(true); };
+    const events = ["focusin", "pointerover", "touchstart"];
+    for (const name of events) document.addEventListener(name, arm, { passive: true });
+    return () => { for (const name of events) document.removeEventListener(name, arm); };
   }, []);
   useEffect(() => () => {
     for (const check of checks.current) check.complete(null);
@@ -64,7 +69,8 @@ export function HumanVerification() {
     } catch {
       if (active.signal.aborted) return;
       busy.current = false;
-      if (fromWarm) dialog.current?.showModal(); else setError(true);
+      setLoud(true);
+      if (fromWarm) setOpen(true); else setError(true);
     }
   }, [active, finish]);
   /** Spend the pre-solved token, if any, on the active check and ask the hidden widget for the next one. */
@@ -79,23 +85,35 @@ export function HumanVerification() {
   useEffect(() => {
     busy.current = false;
     setError(false);
-    if (active && !dialog.current?.open && !spendWarm()) dialog.current?.showModal();
-    if (!active) dialog.current?.close();
+    setLoud(false);
+    setOpen(Boolean(active) && !spendWarm());
   }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (open && !dialog.current?.open) dialog.current?.show(); // not modal: a quiet solve must not block the page
+    if (!open) dialog.current?.close();
+    if (!open || loud) return;
+    const timer = setTimeout(() => setLoud(true), 10_000); // a solve this slow deserves a visible state
+    return () => clearTimeout(timer);
+  }, [open, loud]);
   const onWarmToken = useCallback((token: string | undefined) => {
     warmToken.current = token ? { token, at: Date.now() } : null;
     if (token && active && !busy.current) spendWarm();
   }, [active, spendWarm]);
-  const onToken = useCallback((token: string | undefined) => { if (token) void submit(token, false); }, [submit]);
+  const onInteractive = useCallback((needed: boolean) => { if (needed) setLoud(true); }, []);
+  const onToken = useCallback((token: string | undefined) => {
+    if (token) void submit(token, false);
+    else { setLoud(true); setError(true); }
+  }, [submit]);
   return <>
     {warm && <div aria-hidden style={{ position: "fixed", left: -1000, top: 0 }}>
       <TurnstileWidget required resetKey={warmReset} onToken={onWarmToken} action="pubg-acquire" siteKey={process.env.NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY ?? ""} />
     </div>}
-    <dialog ref={dialog} className={`${styles.dialog} v2-root`} aria-labelledby="pubg-human-title" onCancel={(event) => { event.preventDefault(); finish(null); }}>
+    <dialog ref={dialog} className={`${styles.dialog} v2-root`} data-quiet={loud ? undefined : ""} aria-labelledby="pubg-human-title"
+      onKeyDown={(event) => { if (event.key === "Escape") finish(null); }}>
       <div className={styles.body}>
         <h2 id="pubg-human-title" className={styles.title}>{en ? "Security check" : "보안 확인"}</h2>
         <div className={styles.widget}>
-          {active && <TurnstileWidget required resetKey={reset} onToken={onToken} action="pubg-acquire" siteKey={process.env.NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY ?? ""} />}
+          {open && <TurnstileWidget required resetKey={reset} onToken={onToken} onInteractive={onInteractive} action="pubg-acquire" siteKey={process.env.NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY ?? ""} />}
         </div>
         {error && <p role="alert" className={styles.error}>{en ? "Verification failed. Please try again." : "인증하지 못했습니다. 다시 시도해 주세요."}</p>}
         <div className={styles.actions}>

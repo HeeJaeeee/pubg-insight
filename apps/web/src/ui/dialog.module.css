@@ -13,8 +13,25 @@
   font-family: var(--v2-font-ui);
   box-shadow: 0 0 0 1px var(--v2-edge-strong), 0 24px 48px -12px var(--v2-shadow-deep);
 }
+/* .v2-root is the page root (relative, 100dvh tall, canvas background): the compound selector beats it so the dialog stays a small fixed card */
+.dialog:global(.v2-root) {
+  position: fixed;
+  min-height: 0;
+  height: fit-content;
+  background: var(--v2-steel-2);
+  isolation: auto;
+}
 .dialog:global(.v2-root)::after {
   display: none; /* no film grain on the modal itself */
+}
+/* a check that needs nothing from the person runs unseen: still rendered (so the widget solves), but invisible and inert */
+.dialog[data-quiet] {
+  opacity: 0;
+  pointer-events: none;
+}
+/* non-modal dialogs have no ::backdrop: dim the page with a spread shadow instead */
+.dialog:not([data-quiet]) {
+  box-shadow: 0 0 0 1px var(--v2-edge-strong), 0 0 0 100vmax rgb(6 8 9 / 72%);
 }
 .dialog::backdrop {
   background: rgb(6 8 9 / 72%);

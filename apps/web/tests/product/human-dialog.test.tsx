@@ -11,7 +11,7 @@ import { fetchWithHumanVerification } from "@/api/humanVerification";
 
 beforeEach(() => {
   vi.useFakeTimers();
-  HTMLDialogElement.prototype.showModal = function () { this.setAttribute("open", ""); };
+  HTMLDialogElement.prototype.showModal = HTMLDialogElement.prototype.show = function () { this.setAttribute("open", ""); };
   HTMLDialogElement.prototype.close = function () { this.removeAttribute("open"); };
 });
 afterEach(async () => { await act(async () => vi.advanceTimersByTimeAsync(100_000)); cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -65,4 +65,24 @@ it("spends a token solved while searching without waiting for a new challenge", 
   expect(verify).toHaveBeenCalledTimes(1);
   expect((await result).status).toBe(200);
   expect(document.querySelector("dialog")?.open).toBe(false);
+});
+
+it("solves unseen and only shows the dialog when it fails or takes too long", async () => {
+  render(<HumanVerification />);
+  await act(async () => { void fetchWithHumanVerification(input("Quiet"), denied); });
+  const dialog = document.querySelector("dialog")!;
+  expect(dialog.open).toBe(true);
+  expect(dialog.hasAttribute("data-quiet")).toBe(true);
+  await act(async () => vi.advanceTimersByTimeAsync(10_000));
+  expect(dialog.hasAttribute("data-quiet")).toBe(false);
+});
+
+it("is also armed by pointing at a player link", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ grant: "c".repeat(64), expires: Date.now() / 1000 + 600 })));
+  render(<><a href="/players/steam/x">x</a><HumanVerification /></>);
+  fireEvent.pointerOver(screen.getByText("x"));
+  fireEvent.click(screen.getByText("Verify"));
+  await act(async () => { void fetchWithHumanVerification(input("Hover"), denied); });
+  expect(document.querySelector("dialog")?.hasAttribute("data-quiet")).toBe(true);
+  expect(fetch).toHaveBeenCalledTimes(1);
 });

@@ -29,3 +29,7 @@ Full Parity on the shared OCI host must use a separate COMPOSE_PROJECT_NAME, net
 ## Amendment 2026-11-06 — pre-solved token
 
 Live measurement (Chrome, new nicknames): Turnstile solve 2.3-4.9s, `/api/pubg/verify` ~70ms, grant retry 0.3-0.7s, origin 428 ~0.5s. Cloudflare proxy and Apache `RemoteIPHeader CF-Connecting-IP` were checked and are not causes. To hide the solve time, focusing a `form[data-pubg-search]` field mounts a hidden widget (same site key, action `pubg-acquire`). Its token is held in memory (max 240s, single use) and posted to `/api/pubg/verify` with the scope of the first 428 check; the server still binds scope and IP, so grants are unchanged. A rejected pre-solved token falls back to the visible dialog.
+
+## Amendment 2026-11-07 — quiet-first dialog
+
+The first release showed the check dialog for the whole solve and stretched it to the viewport (the page-root `.v2-root` rule `min-height: 100dvh; position: relative` overrode the dialog). Now the dialog is a small fixed card and the check is quiet-first: a non-modal, invisible dialog hosts the widget; it becomes visible only when Turnstile asks for interaction (`before-interactive-callback`), reports an error/expiry, verify is rejected, or the solve exceeds 10s. Pointing at a player link, like focusing the search field, also arms the pre-solved token.

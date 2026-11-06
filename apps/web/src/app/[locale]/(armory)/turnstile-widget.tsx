@@ -14,6 +14,8 @@ interface TurnstileApi {
       callback: (token: string) => void;
       "expired-callback": () => void;
       "error-callback": () => void;
+      "before-interactive-callback"?: () => void;
+      "after-interactive-callback"?: () => void;
     },
   ): string;
   remove(widgetId: string): void;
@@ -41,6 +43,8 @@ interface TurnstileWidgetProps {
   onToken: (token: string | undefined) => void;
   action?: string;
   siteKey?: string;
+  /** Fired when the challenge needs (true) or no longer needs (false) the person to interact with it. */
+  onInteractive?: (needed: boolean) => void;
 }
 
 export function TurnstileWidget({
@@ -49,6 +53,7 @@ export function TurnstileWidget({
   onToken,
   action,
   siteKey: suppliedSiteKey,
+  onInteractive,
 }: TurnstileWidgetProps) {
     const t = useTranslations();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -74,6 +79,8 @@ export function TurnstileWidget({
         callback: (token) => onToken(token),
         "expired-callback": () => onToken(undefined),
         "error-callback": () => onToken(undefined),
+        "before-interactive-callback": () => onInteractive?.(true),
+        "after-interactive-callback": () => onInteractive?.(false),
       });
     };
 
@@ -99,7 +106,7 @@ export function TurnstileWidget({
         window.turnstile.remove(widgetId);
       }
     };
-  }, [required, resetKey, onToken, action, suppliedSiteKey]);
+  }, [required, resetKey, onToken, action, suppliedSiteKey, onInteractive]);
 
   if (!required) return null;
 

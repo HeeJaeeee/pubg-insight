@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-live-verify",
+  "current_step_id": "tp-hotfix-dialog",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2226,6 +2226,11 @@
           "id": "tp-release",
           "title": "Web released from OCI host build (2840bb4); local swc build blocked, all adapter smoke 200",
           "status": "done"
+        },
+        {
+          "id": "tp-hotfix-dialog",
+          "title": "User report 2026-11-07: dialog full-height (v2-root min-height), always visible during solve; fix to quiet-first card, arm on player-link hover",
+          "status": "in_progress"
         },
         {
           "id": "tp-live-verify",
