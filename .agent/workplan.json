@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-profile-fix",
+  "current_step_id": "tp-live-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2240,8 +2240,8 @@
         },
         {
           "id": "tp-profile-fix",
-          "title": "User-approved 2026-11-07: profile first-analysis CPU, remove telemetry re-serialization, add stage timers, backend release",
-          "status": "in_progress",
+          "title": "User-approved 2026-11-07: profile first-analysis CPU, remove telemetry re-serialization, add stage timers, backend release (released fc36fb2 after freeing disk: root fs was 100%, builder cache pruned by user; live stages: match 0.3-0.6, telemetry 1.1-1.9, normalize 0.8-1.1, persist 2.6-4.2 s)",
+          "status": "done",
           "evidence": "backend/tests/test_telemetry_fast_path.py"
         },
         {

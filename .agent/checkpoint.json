@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-06T16:45:13.204252+00:00",
+  "created_at": "2026-11-06T17:29:01.280680+00:00",
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-profile-fix",
-  "summary": "Telemetry re-serialization fix and stage timers committed; backend release awaiting explicit approval",
+  "current_step_id": "tp-live-verify",
+  "summary": "Backend fc36fb2 released; live stage timings recorded",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "1e7813dda9a362fe9ddaca93e434e0dfd87bae51d994daef13849873d02cc399",
-    ".agent/workplan.json": "f82931aa015dd2a60a912f61ef4793118f82039b1144dfaffafcc36db46156b8",
+    ".agent/workplan.json": "6be801be02610077c98923764e78e148fbf09ea8cb59e3677e23bedc77949345",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "2690c1f4bfb003150d408f9fb2b4531ede884326f82c8d3cc38128e71fd25075",
@@ -11852,7 +11852,7 @@
     "docs/quality/HANDOFF_PROTOCOL.md": "db55472429ffe676b36dce315d36b0c36bb53f9a01f61699bf1b1f08d679246e",
     "docs/quality/PRODUCT_COMPLETENESS_MATRIX.md": "8a560156f759ff1b628e5253033aabca8bc3cc3ca3c2a20121d9103263a04c5e",
     "docs/quality/QUALITY_GATES.md": "9c37daf95d2cd7bac7aa0c76cf51b6b0c818e1010c8326ae8004c0e93da32aae",
-    "docs/quality/RELEASE_RUNBOOK.md": "6fa56d46361bf92dd798c3f60942778f266e1dc414be2c4c42db57136099e95f",
+    "docs/quality/RELEASE_RUNBOOK.md": "e1c9cb26b414f93c7d3c815c35de3f69dedadca9821d90f1cc889c3c022b4bcf",
     "docs/quality/SECURITY_QA.md": "a51fcd2aef68ebcca2c2b96ac571cd8040113a8398272942544e98474a7898c7",
     "docs/quality/UPSTREAM_COMPATIBILITY.md": "0cbe82bed6162dc3b4e4ccbeff5735d0d40dd3d54b46601916d157169703323f",
     "docs/quality/V2_I18N_RECOVERY.md": "8f68c8d9fdb9263beec593de268719fef9927b53fcf728afc834ea94995c3d13",
@@ -12007,5 +12007,5 @@
     "tools/projectctl.py": "5dc96b387c50c783025b3c3db9816545802b52d5422b0cdabd896137a64d6b96",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "69275a1c693d4c2ebc2d4d728068ef75403ed8ec9b57ccab7005ea5831263598"
+  "manifest_digest": "c6804e6bbaa77c8edf0fe92ebcd20b4d52617597dc10ad7e70408e026adb3689"
 }
