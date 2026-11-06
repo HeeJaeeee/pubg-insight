@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "crawler-budget-errors-20261106",
-  "current_step_id": "cbe-verify",
+  "current_task_id": "turnstile-prewarm-20261106",
+  "current_step_id": "tp-release",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2010,7 +2010,7 @@
     {
       "id": "rate-limit-cpu-fix-20261106",
       "title": "Implement approved rate-limit CPU, transaction, SQL and worker-topology fixes",
-      "status": "blocked",
+      "status": "done",
       "steps": [
         {
           "id": "rlf-queue",
@@ -2039,7 +2039,7 @@
         {
           "id": "rlf-verify",
           "title": "Full applicable checks, independent review, source-state checkpoint and results summary",
-          "status": "in_progress",
+          "status": "done",
           "subtasks": [
             {
               "id": "rlf-admission",
@@ -2064,15 +2064,14 @@
               "evidence": "Bash activation regressionRED->GREEN"
             }
           ],
-          "evidence": "docs/reports/2026-11-06-rate-limit-recovery-implementation.md; offline regression226PASS, verify-data6PASS, contract3PASS, independentImportant2fixedRED->GREEN. Runtime gates PARTIAL."
+          "evidence": "Deployed exact ARM64 1c61afa3a047fcd2cc1ad135802a6e5a2dd10073 Web/API/two workers; fresh OCI backup, migration0011 valid; fullbackend430,ops233,Parity23,quiet capacity,ordinaryRQ and exactsplitrollbackPASS; live boundary/keypair/browserPASS. Long-term edge/OOM recurrence not certified."
         }
-      ],
-      "blocker": "Follow-up crawler task obtained isolated PostgreSQL18/Redis8: migration0011, DB integration and canonical ingestion4PASS; fullbackend428PASS2existingFAIL. FullLocalParity/LinuxforkedRQ timing/two-worker activation and release acceptance remain unverified. No application production activation."
+      ]
     },
     {
       "id": "crawler-budget-errors-20261106",
       "title": "Protect PUBG API budget from automated page reads and diagnose origin errors",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "cbe-audit",
@@ -2133,13 +2132,13 @@
         {
           "id": "cbe-verify",
           "title": "Run applicable gates, document runtime limits and checkpoint",
-          "status": "in_progress",
-          "evidence": "Dedicated non-interactive widget and isolated production keys configured; user-operated preview browser1440/390PASS; ops/projectctl220PASS. Isolated fullParity and canonical release pending.",
+          "status": "done",
+          "evidence": "Deployed exact ARM64 1c61afa3a047fcd2cc1ad135802a6e5a2dd10073 Web/API/two workers; fresh OCI backup, migration0011 valid; fullbackend430,ops233,Parity23,quiet capacity,ordinaryRQ and exactsplitrollbackPASS; live boundary/keypair/browserPASS. Long-term edge/OOM recurrence not certified.",
           "subtasks": [
             {
               "id": "cbe-auto-release",
               "title": "User authorized Turnstile automatic verification and deployment; inspect non-interactive widget configuration, then complete browser/Parity acceptance and canonical combined release",
-              "status": "in_progress",
+              "status": "done",
               "evidence": "User authorized settings and deployment; widget created and key pair configured preserving login key. Actual fixture browser accepted; release checks ongoing."
             },
             {
@@ -2157,9 +2156,58 @@
             {
               "id": "cbe-release-gates",
               "title": "Resolve verified baseline contract/isolation drift and validate candidate in isolated namespace without touching production data",
-              "status": "in_progress"
+              "status": "done",
+              "evidence": "FullParity23PASS; fullbackend430PASS; ops+inventory231PASS; Trivy0; exact old split-image rollback/return with unchanged manifests+PG/Redis identitiesPASS. Quiet capacityPASS authp9575.8ms,total403.4MiB; earlier123.99ms contention failure retained."
+            },
+            {
+              "id": "cbe-capacity-topology",
+              "title": "Include metered consumer in existing frozen capacity accounting without changing budgets",
+              "status": "done",
+              "evidence": "RED omittedmetered -> GREEN221ops; combined worker RSS retains256MiB limit and total768MiB limit. QA tool only; app artifact remains1c61afa."
+            },
+            {
+              "id": "cbe-inventory428",
+              "title": "Update endpoint inventory for approved human-required response, asserting exact code and no-store only on acquisition routes",
+              "status": "done",
+              "evidence": "Full Linux430PASS. Real428/code/no-store scoped checks; substitute actual map key; assert precise404 absent player/match and503 refresh codes. Initial realRedis global test config correctly503 invalid TestClientIP; normal mocked-unit config restored, Parity limiter separately enforced."
+            },
+            {
+              "id": "cbe-timer-service",
+              "title": "Preserve scheduled tasks when Compose assigns worker container ordinal2; resolve by service name",
+              "status": "done",
+              "evidence": "Live backend release passed but match consumer is worker-2; patch-note timer hardcoded worker-1 would fail."
+            },
+            {
+              "id": "cbe-retire-containment",
+              "title": "Retire temporary UA-only deny after live application grant boundary acceptance; preserve crawler-readable stored data",
+              "status": "done",
+              "evidence": "Live cold/forged428,no-store andzero newplayerrows; HTML200. ADR0009 requires retirement after accepted deployment."
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "turnstile-prewarm-20261106",
+      "title": "Hide Turnstile solve latency by pre-solving on search focus (user-approved 2026-11-06)",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "tp-measure",
+          "title": "Measure new-player search latency",
+          "status": "done",
+          "evidence": "docs/adr/0009-human-verified-acquisition.md"
+        },
+        {
+          "id": "tp-impl",
+          "title": "HumanVerification warm token + test",
+          "status": "done",
+          "evidence": "apps/web/tests/product/human-dialog.test.tsx"
+        },
+        {
+          "id": "tp-release",
+          "title": "Web release after in-flight crawler-budget release settles",
+          "status": "pending"
         }
       ]
     }

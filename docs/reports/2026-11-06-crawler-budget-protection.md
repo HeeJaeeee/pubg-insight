@@ -1,3 +1,16 @@
+# Crawler budget / rate-limit release COMPLETE — 2026-11-06 KST
+
+Web/API/both worker services run 1c61afa3a047fcd2cc1ad135802a6e5a2dd10073. Canonical backend+web release exited0 with new successful OCI daily backup, additive0011 valid/ready index, health/smokes/admin401 and unchanged production PG/Redis identities. Web rollback2a9b89c; backend rollback41d493e; retain both consumers on rollback. Dedicated noninteractive acquisition widget/keypair live; login key preserved. Production image tag persisted in root-only env.
+
+Live anonymous/forged acquisition428/no-store, coldHTML200, zero cold-player rows, foreignOrigin403, malformed400; ordinary/GPTBot/l9scan origin probes allHTML200/API428 after temporary UA deny retired(configtest/reloadPASS). Keypair matches running Web; public acquisition key built. Four services healthy/restarts0 at acceptance. Actual live home desktop1440/mobile390 has no pageerrors/overflow; screenshots inspected. Actual successful production Turnstile token exchange was not exercised by this worker; fixture browser flow and real configured pair verified. Long-term520/521/OOM eradication is not claimed.
+
+Fresh fullbackend430PASS; ops/inventory233PASS; fullParity23PASS; Trivy0HIGH/CRITICAL+secret; ordinaryRQsingle0.123s,batch0.685s,failures0;65s budget actual61s wait CPU0.000058s. Quiet capacityPASS(total403.4MiB,authp9575.8ms). First capacity auth123.99ms failure during concurrent scan/tests retained. Exact old split-image rollback/return in isolatedQA preserved manifests+dependencyIDs.
+
+Compose assigned match consumer worker-2, so both archive/patch-note systemd units now resolve Compose service names; RED2/GREEN233, systemd verify/import probesPASS, no sync triggered. API/Web candidate image IDs remained exact pre-scanned images. Temporary secret staging removed. OwnedQA namespace containers/network stopped after label verification; volumes retained. User-operated preview3100 untouched.
+
+
+--- Historical implementation evidence ---
+
 # 봇의 PUBG API 예산 소모와 원본 서버 오류 — 2026-11-06
 
 ## 현재 결과
@@ -57,3 +70,13 @@ The user manually started the preview after automatic launch was rejected. Actua
 Fresh ops/projectctl220PASS. Corrected obsolete384m test expectation to the approved1024m baseline; both384m and1536m negative controls still fail. Account-route principal overrides now restore between tests (combined41PASS).
 
 Full Parity on the shared OCI host must use a separate COMPOSE_PROJECT_NAME, network and both named volumes; no production volumes/environment are mounted. Compose namespace overrides retain production defaults. verify-parity --network checks exact expected network membership; wrong-network negative control fails. Remaining: isolated fullParity/ordinaryRQ and release gates, then authorized canonical deployment.
+
+
+## Fresh Linux acceptance
+
+Exact1c61afa ARM64 images built, SHA256 archive matched. FullParity23PASS on isolated project/network/volumes; BetterAuth CLI owns QA auth migration and Alembic0011PASS. Fullbackend430PASS after repairing endpoint inventory assumptions (precise428/no-store, valid map key, absent data404 and refresh-unavailable503). Both images Trivy ignore-unfixed HIGH/CRITICAL+secret zero. Ordinary forkedRQ fixture single0.123s/batch0.685s,zero failures and live calls. Ordinary child budget wait61.000s CPU0.000058s against65s budget. First capacity run overlapped scans/tests, authp95123.99ms exceeded100ms; allothermetrics passed, no threshold relaxed. Quiet rerun pending. Application release still not activated.
+
+
+## Release acceptance and activation started
+
+Quiet capacityPASS: webp9532.2ms,API37.0ms,auth75.8ms,PG0.292ms,Redis0.171ms,total403.4MiB,combined workers101.2MiB; allHTTP errors0. Exact existing production split Web2a9b89c/backend41d493e rollback and return to candidate passed in QA; database manifests and PG/Redis identities remained equal. Parity23PASS after return. Production Compose worker definitions synchronized preserving Web pin and other settings; dedicated secret env added, archive unit updated. First config precheck found absent inherited image-tag env and restored its own file change before any activation; explicit candidate tag config passed. Canonical backend release now running, taking required fresh backup before migration/activation.

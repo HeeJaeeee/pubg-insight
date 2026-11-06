@@ -165,3 +165,17 @@ def test_capacity_measurement_record_is_json_serializable_without_mutating_thres
     assert payload["web_p95_ms"] == 100.0
     assert payload["rq_batch_seconds"] == 30.0
     assert "budget" not in " ".join(payload).lower()
+
+
+def test_capacity_accounts_for_both_worker_lanes(monkeypatch) -> None:
+    capacity = _capacity()
+    assert "worker-metered" in capacity.PARITY_SERVICES
+    seen = []
+    def rss(service):
+        seen.append(service)
+        return 10.0
+    monkeypatch.setattr(capacity, "_service_rss_mib", rss)
+    total, web, api, workers = capacity._measure_rss()
+    assert "worker-metered" in seen
+    assert total == 70.0
+    assert (web, api, workers) == (10.0, 10.0, 20.0)

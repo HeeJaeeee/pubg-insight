@@ -34,7 +34,7 @@ Files: app/api/pubg/verify/route.ts, api/humanVerification.ts, api/client.ts, Tu
 - [x] RED: same-origin validation, action/hostname/expiry, issuance bounds, one challenge for parallel same-player requests, bounded retry/cancel.
 - [x] Verify Turnstile, issue scoped Redis grants, display existing widget in accessible dialog; no grants forwarded by SSR/OG.
 - [x] GREEN: UI DOM challenge/cached/expired/cancel/navigation tests, typecheck/build.
-- [ ] Actual browser QA blocked: automatic review rejected localhost Next server even after user explicitly authorized it.
+- [x] Actual browser QA: user manually started preview after automatic launch rejection; desktop1440/mobile390 automatic fixture flow and screenshots passed.
 
 ## Task3 — Analytics memory
 Files: repositories/ingestion.py, backend/tests/test_analytics_sample_scope.py.
@@ -45,7 +45,7 @@ Files: repositories/ingestion.py, backend/tests/test_analytics_sample_scope.py.
 ## Task4 — Verification and handoff
 - [x] Applicable executable gates, independent review and material RED/GREEN fixes; runtime constraints recorded.
 - [x] Origin/edge error distinctions and outstanding acceptance documented in report.
-Final source checkpoint and verify-state are the handoff gate; actual browser/fullParity/release acceptance remain blocked.
+Final source checkpoint and verify-state are the handoff gate. Actual browser, fullParity23, fullbackend430, ordinary forkedRQ, image security and quiet capacity passed; authorized production release is in progress.
 
 ## Evidence-backed verification amendment
 

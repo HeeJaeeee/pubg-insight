@@ -7,4 +7,5 @@ After=docker.service
 Type=oneshot
 User=root
 Group=root
-ExecStart=/usr/bin/docker exec pubg-insight-worker-1 /app/.venv/bin/python -m pubg_insight.patchnotes.sync
+WorkingDirectory=/opt/pubg-insight
+ExecStart=/usr/bin/docker compose --env-file /etc/pubg-insight/production.env -f infra/compose.yaml -f infra/compose.production.yaml exec -T worker /app/.venv/bin/python -m pubg_insight.patchnotes.sync

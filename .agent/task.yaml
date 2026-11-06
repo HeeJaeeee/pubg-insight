@@ -1,19 +1,16 @@
-task_id: crawler-budget-errors-20261106
+task_id: turnstile-prewarm-20261106
 issued_by: user
 issued_at: 2026-11-06
-scope: Protect PUBG Developer API budget from crawler traffic and resolve evidence-backed origin errors.
-authorization: User explicitly authorized automatic Turnstile verification and production deployment on 2026-11-06; existing release gates remain required. Investigation and fixes requested; guest plus human verification approved. Preserve earlier uncommitted rate-limit work; temporary Apache containment applied; no application image/schema activation performed.
+scope: Continue separately approved pre-solved Turnstile latency follow-up after completed crawler-budget release.
+authorization: Follow-up approval is recorded by its owning worker in workplan; original crawler and rate-limit release completed at 1c61afa. Preserve concurrent uncommitted prewarm changes and verify them before a Web-only release.
 required_docs:
   - AGENTS.md
   - docs/ARCHITECTURE.md
   - docs/quality/QUALITY_GATES.md
   - docs/quality/RELEASE_RUNBOOK.md
-  - docs/adr/0008-metered-worker-recovery.md
   - docs/adr/0009-human-verified-acquisition.md
   - docs/reports/2026-11-06-crawler-budget-protection.md
-  - docs/superpowers/plans/2026-11-06-crawler-budget-protection.md
 constraints:
-  - Preserve prior rate-limit source changes, blocked runtime acceptance and tools/week6_lab.db.
-  - Do not treat User-Agent detection alone as proof of human requests.
-  - Distinguish Cloudflare edge errors from origin failures; no invented error resolution.
-  - Preserve public indexing and guest access with approved human verification for acquisition.
+  - Preserve tools/week6_lab.db and all concurrent changes.
+  - No backend migration or redeployment is needed for Web-only prewarm follow-up.
+  - Do not claim concurrent prewarm changes are deployed in 1c61afa.

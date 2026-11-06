@@ -1,3 +1,16 @@
+# Crawler budget / rate-limit release COMPLETE — 2026-11-06 KST
+
+Web/API/both worker services run 1c61afa3a047fcd2cc1ad135802a6e5a2dd10073. Canonical backend+web release exited0 with new successful OCI daily backup, additive0011 valid/ready index, health/smokes/admin401 and unchanged production PG/Redis identities. Web rollback2a9b89c; backend rollback41d493e; retain both consumers on rollback. Dedicated noninteractive acquisition widget/keypair live; login key preserved. Production image tag persisted in root-only env.
+
+Live anonymous/forged acquisition428/no-store, coldHTML200, zero cold-player rows, foreignOrigin403, malformed400; ordinary/GPTBot/l9scan origin probes allHTML200/API428 after temporary UA deny retired(configtest/reloadPASS). Keypair matches running Web; public acquisition key built. Four services healthy/restarts0 at acceptance. Actual live home desktop1440/mobile390 has no pageerrors/overflow; screenshots inspected. Actual successful production Turnstile token exchange was not exercised by this worker; fixture browser flow and real configured pair verified. Long-term520/521/OOM eradication is not claimed.
+
+Fresh fullbackend430PASS; ops/inventory233PASS; fullParity23PASS; Trivy0HIGH/CRITICAL+secret; ordinaryRQsingle0.123s,batch0.685s,failures0;65s budget actual61s wait CPU0.000058s. Quiet capacityPASS(total403.4MiB,authp9575.8ms). First capacity auth123.99ms failure during concurrent scan/tests retained. Exact old split-image rollback/return in isolatedQA preserved manifests+dependencyIDs.
+
+Compose assigned match consumer worker-2, so both archive/patch-note systemd units now resolve Compose service names; RED2/GREEN233, systemd verify/import probesPASS, no sync triggered. API/Web candidate image IDs remained exact pre-scanned images. Temporary secret staging removed. OwnedQA namespace containers/network stopped after label verification; volumes retained. User-operated preview3100 untouched.
+
+
+--- Historical implementation evidence ---
+
 # Rate-limit CPU recovery — implementation and verification
 
 기준일: 2026-11-06 KST. 사용자 승인에 따라 실제 소스·테스트·인프라 설정을 수정했다. 운영 배포, 마이그레이션 적용, Git commit/push는 수행하지 않았다. 저장소 원장 기준 구현 단계는 완료했으며 PostgreSQL/Redis/Linux RQ 통합 검증은 환경 제약으로 PARTIAL이다.

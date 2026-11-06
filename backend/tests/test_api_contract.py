@@ -88,10 +88,23 @@ class TestEndpointInventory:
                 .replace("{weapon_item_id}", "Item_Weapon_M416_C")
                 .replace("{shard}", "pc-as")
                 .replace("{game_mode}", "squad-fpp")
+                .replace("{map_name}", "Baltic_Main")
             )
-            assert response.status_code in {200, 401, 503}, route
-            if response.status_code == 503:
-                assert response.json()["detail"]["code"] == "VERTICAL_SLICE_NOT_READY"
+            if response.status_code == 428:
+                assert route.startswith(("/api/v1/players/", "/api/v1/matches/", "/api/v1/leaderboards/")), route
+                assert response.json()["detail"]["code"] == "HUMAN_VERIFICATION_REQUIRED"
+                assert "no-store" in response.headers["cache-control"]
+            elif response.status_code == 404:
+                assert route.startswith(("/api/v1/matches/", "/api/v1/players/")), route
+                expected_code = "MATCH_NOT_FOUND" if route.startswith("/api/v1/matches/") else "PLAYER_NOT_FOUND"
+                assert response.json()["detail"]["code"] == expected_code
+            elif response.status_code == 503:
+                expected_codes = {"VERTICAL_SLICE_NOT_READY"}
+                if route.endswith("/refresh"):
+                    expected_codes.add("REFRESH_UNAVAILABLE")
+                assert response.json()["detail"]["code"] in expected_codes
+            else:
+                assert response.status_code in {200, 401}, route
 
     def test_health_routes_remain_outside_api_v1(self) -> None:
         assert client.get("/health/live").status_code == 200

@@ -1,22 +1,22 @@
 # 현재 구현·운영 상태
 
-기준일: **2026-11-05 KST**. 소스·이력 검토 기준은 `975f151`이며, 이후 문서 동기화 작업은 제품 코드를 바꾸지 않는다. 아래 운영 정보는 같은 날 SSH의 읽기 전용 이미지·상태·DB 버전·타이머 조회로 확인했다. [전체 변경 이력](CHANGELOG.md)과 [문서 분류](DOCUMENTATION_INDEX.md)를 함께 참조한다.
+기준일: **2026-11-06 KST**. 최신 배포는 `1c61afa`이며 아래 표를 실제 운영 검사로 갱신했다. 이전 문서 감사의  소스·이력 검토 기준은 `975f151`이며, 이후 문서 동기화 작업은 제품 코드를 바꾸지 않는다. 아래 운영 정보는 같은 날 SSH의 읽기 전용 이미지·상태·DB 버전·타이머 조회로 확인했다. [전체 변경 이력](CHANGELOG.md)과 [문서 분류](DOCUMENTATION_INDEX.md)를 함께 참조한다.
 
 ## 현재 확인한 운영 상태
 
 | 구분 | 확인 결과 |
 |---|---|
 | 사이트 | https://pubginsight.com · 한국어 기본 `/`, 영어 `/en` |
-| 웹 | `2a9b89c3f9536be2d79833ed4e464fa99f1c555a` · healthy |
-| API와 워커 3개 | `41d493e2e8adfc93edcc5cb33561df665a395e34` · API healthy, 워커 실행 중 |
-| 웹 롤백 이미지 | `cfb345b39024ac3bab815457e4d0ebaa2f8c9c71` · 11월 5일 최종 릴리스 기준 |
-| DB | PostgreSQL `18.6`, `app.alembic_version=20261101_0010` |
+| 웹 | `1c61afa3a047fcd2cc1ad135802a6e5a2dd10073` · healthy |
+| API와 워커 2개 | `1c61afa3a047fcd2cc1ad135802a6e5a2dd10073` · API/두 워커 healthy, metered와 match/backfill 분리 |
+| 웹 롤백 이미지 | `2a9b89c3f9536be2d79833ed4e464fa99f1c555a` · 백엔드 롤백 `41d493e2e8adfc93edcc5cb33561df665a395e34` |
+| DB | PostgreSQL `18.6`, `app.alembic_version=20261106_0011` |
 | Redis | 이미지 `8.10.1-alpine` · healthy |
 | 메모리 제한 | 웹 1536 MiB, API 1024 MiB; 워커는 Compose에서 각 2048 MiB |
 | 정기 작업 | 패치노트 수집, 회원 경기 보관, 일간·주간 백업 타이머 등록·활성 상태 확인 |
 | 준비 상태 | `/health/ready` HTTP 200. DB·Redis 연결 확인이며 PUBG 원천 데이터 정상성의 증명은 아님 |
 
-**Git push와 배포는 별개다.** 문서 변경을 푸시해도 위 운영 이미지가 새 문서 커밋으로 교체되는 것은 아니다. 이 작업은 운영 배포·마이그레이션·서비스 설정을 변경하지 않는다. 저장소 Compose의 공용 이미지 변수와 운영 호스트의 웹 단독 고정 태그도 구분한다([환경 문서](ENVIRONMENT.md), [릴리스 절차](quality/RELEASE_RUNBOOK.md)).
+**Git push와 배포는 별개다.** 문서 변경을 푸시해도 위 운영 이미지가 새 문서 커밋으로 교체되는 것은 아니다. 11월 6일에는 새 백업 후 Web/API/두 워커, additive index 및 예약 작업 설정을 배포했다. 전적의 신규 수집은 비회원에게도 자동 Turnstile 검증 후 허용하며 HTML/공유 미리보기는 저장 데이터만 읽는다. 저장소 Compose의 공용 이미지 변수와 운영 호스트의 웹 단독 고정 태그도 구분한다([환경 문서](ENVIRONMENT.md), [릴리스 절차](quality/RELEASE_RUNBOOK.md)).
 
 ## 구현된 기능과 경로
 

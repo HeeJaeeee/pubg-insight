@@ -90,3 +90,12 @@ wait_healthy() { printf 'health %s\\n' "$1" >> "$CALLS"; return 0; }
     if not missing:
         assert log.count("api worker worker-metered") == 2
         assert "health match-id" in log and "health metered-id" in log
+
+
+@pytest.mark.parametrize("unit,service,module", [("archive", "worker-metered", "pubg_insight.archive.sweep"), ("patchnotes", "worker", "pubg_insight.patchnotes.sync")])
+def test_timers_resolve_worker_service_instead_of_container_ordinal(unit, service, module):
+    text = (ROOT / f"infra/systemd/pubg-insight-{unit}.service").read_text(encoding="utf-8")
+    assert "WorkingDirectory=/opt/pubg-insight" in text
+    assert "compose --env-file /etc/pubg-insight/production.env" in text
+    assert f"exec -T {service} /app/.venv/bin/python -m {module}" in text
+    assert "-worker-1" not in text and "-worker-metered-1" not in text

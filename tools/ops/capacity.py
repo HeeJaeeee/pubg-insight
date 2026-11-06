@@ -27,7 +27,7 @@ FROZEN_CAPACITY_BUDGETS: Mapping[str, float | int] = MappingProxyType(
     }
 )
 
-PARITY_SERVICES = frozenset({"postgres", "redis", "mailpit", "web", "api", "worker", "apache"})
+PARITY_SERVICES = frozenset({"postgres", "redis", "mailpit", "web", "api", "worker", "worker-metered", "apache"})
 
 
 class CapacityBlocked(RuntimeError):
@@ -486,9 +486,9 @@ def _service_rss_mib(service: str) -> float:
 def _measure_rss() -> tuple[float, float, float, float]:
     rss = {
         service: _service_rss_mib(service)
-        for service in ("web", "api", "worker", "postgres", "redis", "apache")
+        for service in ("web", "api", "worker", "worker-metered", "postgres", "redis", "apache")
     }
-    return sum(rss.values()), rss["web"], rss["api"], rss["worker"]
+    return sum(rss.values()), rss["web"], rss["api"], rss["worker"] + rss["worker-metered"]
 
 
 def _measure_worker_fixture() -> tuple[float, float, int, int]:
