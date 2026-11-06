@@ -10,6 +10,7 @@ import { PlatformSelect } from "@/v2/shell/PlatformSelect";
 import { HomePreview } from "@/v2/scenes/home/HomePreview";
 import { HomeHub, type HomeHubProps } from "@/v2/scenes/home/HomeHub";
 import styles from "@/v2/scenes/home/home.module.css";
+import { useFlipReveal } from "@/v2/scenes/home/useFlipReveal";
 import type { Notice } from "@/api/notices";
 import { NoticeStrip } from "@/v2/scenes/notices/NoticesScene";
 import type { PatchNote } from "@/api/patchNotes";
@@ -106,6 +107,7 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
 
   // Blocks that arrive after sign-in / data (shortcuts, notice and patch strips) enter when they mount; the
   // pre-entrance CSS keeps `[data-v2-enter]` invisible until the hook has run for them.
+  useFlipReveal(scope);
   useSceneEntrance(scope, shortcuts.length > 0, Boolean(notice?.item), Boolean(patchNote?.item));
 
   function submit(event: FormEvent) {
@@ -134,7 +136,7 @@ export function HomeScene({ searchHref, shortcuts = [], leaderboard, compareHref
           <div ref={searchRoot} className={styles.searchRoot} onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHistoryOpen(false);
           }}>
-          <form className={styles.search} onSubmit={submit} role="search" aria-label={t('플레이어 검색')} data-v2-enter>
+          <form className={styles.search} onSubmit={submit} role="search" data-pubg-search aria-label={t('플레이어 검색')} data-v2-enter>
             <span className="v2-sr-only" id="v2-home-platform-label">
               {t('플랫폼')}</span>
             <PlatformSelect

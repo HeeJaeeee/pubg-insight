@@ -2205,8 +2205,26 @@
           "evidence": "apps/web/tests/product/human-dialog.test.tsx"
         },
         {
+          "id": "tp-modal-style",
+          "title": "Security-check dialog restyled to v2 tokens (shared ui/dialog.module.css)",
+          "status": "done",
+          "evidence": "apps/web/src/ui/HumanVerification.tsx"
+        },
+        {
+          "id": "tp-login-prompt",
+          "title": "Guest login prompt dialog before redirect for every requireLogin action",
+          "status": "done",
+          "evidence": "apps/web/tests/v2/login-gate.test.tsx"
+        },
+        {
+          "id": "tp-flip-reveal",
+          "title": "Late-opening home slots slide siblings by compositor transform (useFlipReveal)",
+          "status": "done",
+          "evidence": "apps/web/src/v2/scenes/home/useFlipReveal.ts"
+        },
+        {
           "id": "tp-release",
-          "title": "Web release after in-flight crawler-budget release settles",
+          "title": "Build/visual gate + web release (blocked locally: swc native cache DACL error ERR_SWC_NATIVE_CACHE breaks next build/vitest swc tests)",
           "status": "pending"
         }
       ]

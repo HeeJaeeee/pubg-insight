@@ -105,7 +105,7 @@ export function HeaderSearch({ searchHref, entries = [], defaultPlatform = "stea
         if (!root.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
       }}
     >
-      <form className={styles.form} onSubmit={submit} role="search" aria-label={t('플레이어 검색')} data-invalid={error || undefined}>
+      <form className={styles.form} onSubmit={submit} role="search" data-pubg-search aria-label={t('플레이어 검색')} data-invalid={error || undefined}>
         <span className="v2-sr-only" id={`${id}-platform-label`}>
           {t('플랫폼')}</span>
         <PlatformSelect id={`${id}-platform`} labelId={`${id}-platform-label`} value={platform} onChange={setPlatform} className={styles.platform} />

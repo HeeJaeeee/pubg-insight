@@ -25,3 +25,7 @@ The user manually started the preview after automatic launch was rejected. Actua
 Fresh ops/projectctl220PASS. Corrected obsolete384m test expectation to the approved1024m baseline; both384m and1536m negative controls still fail. Account-route principal overrides now restore between tests (combined41PASS).
 
 Full Parity on the shared OCI host must use a separate COMPOSE_PROJECT_NAME, network and both named volumes; no production volumes/environment are mounted. Compose namespace overrides retain production defaults. verify-parity --network checks exact expected network membership; wrong-network negative control fails. Remaining: isolated fullParity/ordinaryRQ and release gates, then authorized canonical deployment.
+
+## Amendment 2026-11-06 — pre-solved token
+
+Live measurement (Chrome, new nicknames): Turnstile solve 2.3-4.9s, `/api/pubg/verify` ~70ms, grant retry 0.3-0.7s, origin 428 ~0.5s. Cloudflare proxy and Apache `RemoteIPHeader CF-Connecting-IP` were checked and are not causes. To hide the solve time, focusing a `form[data-pubg-search]` field mounts a hidden widget (same site key, action `pubg-acquire`). Its token is held in memory (max 240s, single use) and posted to `/api/pubg/verify` with the scope of the first 428 check; the server still binds scope and IP, so grants are unchanged. A rejected pre-solved token falls back to the visible dialog.

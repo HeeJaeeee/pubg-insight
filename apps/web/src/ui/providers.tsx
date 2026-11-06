@@ -8,6 +8,7 @@ import { useState, type ReactNode } from "react";
 import { useAuthSession } from "@/api/authQuery";
 import { preferencesQueryOptions } from "@/api/account";
 import { HumanVerification } from "@/ui/HumanVerification";
+import { LoginPrompt } from "@/v2/shell/LoginPrompt";
 
 export interface UIProviderProps {
   children: ReactNode;
@@ -63,6 +64,7 @@ export function UIProvider({ children, mode, initialMode }: UIProviderProps) {
       <PersistedThemeContainer forcedMode={mode} initialMode={initialMode}>
         {children}
         <HumanVerification />
+        <LoginPrompt />
       </PersistedThemeContainer>
     </QueryClientProvider>
   );

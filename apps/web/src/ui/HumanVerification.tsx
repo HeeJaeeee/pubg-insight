@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
 import { TurnstileWidget } from "@/app/[locale]/(armory)/turnstile-widget";
+import styles from "@/ui/dialog.module.css";
 import type { HumanCheck, HumanGrant } from "@/api/humanVerification";
 
 /** One dialog serves parallel product requests; each grant is restricted to its requested resource. */
@@ -18,6 +19,10 @@ export function HumanVerification() {
   const dialog = useRef<HTMLDialogElement>(null);
   const active = queue[0];
   const busy = useRef(false);
+  // A Turnstile token solved while the user is still typing; it is scope-free until /api/pubg/verify binds it.
+  const [warm, setWarm] = useState(false);
+  const [warmReset, setWarmReset] = useState(0);
+  const warmToken = useRef<{ token: string; at: number } | null>(null);
   const finish = useCallback((grant: HumanGrant | null) => {
     active?.complete(grant);
     setError(false);
@@ -38,17 +43,16 @@ export function HumanVerification() {
     window.addEventListener("pubg-human-check", receive);
     return () => window.removeEventListener("pubg-human-check", receive);
   }, []);
+  useEffect(() => {
+    const arm = (event: Event) => { if ((event.target as Element | null)?.closest?.("form[data-pubg-search]")) setWarm(true); };
+    document.addEventListener("focusin", arm);
+    return () => document.removeEventListener("focusin", arm);
+  }, []);
   useEffect(() => () => {
     for (const check of checks.current) check.complete(null);
   }, [pathname]);
-  useEffect(() => {
-    busy.current = false;
-    setError(false);
-    if (active && !dialog.current?.open) dialog.current?.showModal();
-    if (!active) dialog.current?.close();
-  }, [active]);
-  const onToken = useCallback(async (token: string | undefined) => {
-    if (!token || !active || active.signal.aborted || busy.current) return;
+  const submit = useCallback(async (token: string, fromWarm: boolean) => {
+    if (!active || active.signal.aborted || busy.current) return;
     busy.current = true;
     try {
       const response = await fetch("/api/pubg/verify", { method: "POST", credentials: "same-origin",
@@ -57,14 +61,47 @@ export function HumanVerification() {
       if (active.signal.aborted) return;
       if (!response.ok) throw new Error("verification failed");
       finish(await response.json() as HumanGrant);
-    } catch { if (!active.signal.aborted) { busy.current = false; setError(true); } }
+    } catch {
+      if (active.signal.aborted) return;
+      busy.current = false;
+      if (fromWarm) dialog.current?.showModal(); else setError(true);
+    }
   }, [active, finish]);
-  return <dialog ref={dialog} aria-labelledby="pubg-human-title" onCancel={(event) => { event.preventDefault(); finish(null); }}
-    style={{ color: "var(--color-text)", background: "var(--color-surface)", border: "1px solid var(--color-text-muted)", padding: 24, borderRadius: 8, maxWidth: "calc(100vw - 24px)" }}>
-    <h2 id="pubg-human-title">{en ? "Security check" : "보안 인증"}</h2>
-    {active && <TurnstileWidget required resetKey={reset} onToken={onToken} action="pubg-acquire" siteKey={process.env.NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY ?? ""} />}
-    {error && <p role="alert">{en ? "Verification failed. Please try again." : "인증하지 못했습니다. 다시 시도해 주세요."}</p>}
-    {error && <button type="button" onClick={() => { setError(false); setReset((value) => value + 1); }}>{en ? "Try again" : "다시 시도"}</button>}
-    <button type="button" onClick={() => finish(null)}>{en ? "Cancel" : "취소"}</button>
-  </dialog>;
+  /** Spend the pre-solved token, if any, on the active check and ask the hidden widget for the next one. */
+  const spendWarm = useCallback(() => {
+    const held = warmToken.current;
+    warmToken.current = null;
+    if (!held || Date.now() - held.at > 240_000) return false;
+    setWarmReset((value) => value + 1);
+    void submit(held.token, true);
+    return true;
+  }, [submit]);
+  useEffect(() => {
+    busy.current = false;
+    setError(false);
+    if (active && !dialog.current?.open && !spendWarm()) dialog.current?.showModal();
+    if (!active) dialog.current?.close();
+  }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
+  const onWarmToken = useCallback((token: string | undefined) => {
+    warmToken.current = token ? { token, at: Date.now() } : null;
+    if (token && active && !busy.current) spendWarm();
+  }, [active, spendWarm]);
+  const onToken = useCallback((token: string | undefined) => { if (token) void submit(token, false); }, [submit]);
+  return <>
+    {warm && <div aria-hidden style={{ position: "fixed", left: -1000, top: 0 }}>
+      <TurnstileWidget required resetKey={warmReset} onToken={onWarmToken} action="pubg-acquire" siteKey={process.env.NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY ?? ""} />
+    </div>}
+    <dialog ref={dialog} className={`${styles.dialog} v2-root`} aria-labelledby="pubg-human-title" onCancel={(event) => { event.preventDefault(); finish(null); }}>
+      <div className={styles.body}>
+        <h2 id="pubg-human-title" className={styles.title}>{en ? "Security check" : "보안 확인"}</h2>
+        <div className={styles.widget}>
+          {active && <TurnstileWidget required resetKey={reset} onToken={onToken} action="pubg-acquire" siteKey={process.env.NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY ?? ""} />}
+        </div>
+        {error && <p role="alert" className={styles.error}>{en ? "Verification failed. Please try again." : "인증하지 못했습니다. 다시 시도해 주세요."}</p>}
+        <div className={styles.actions}>
+          {error && <button type="button" className={styles.primary} onClick={() => { setError(false); setReset((value) => value + 1); }}>{en ? "Try again" : "다시 시도"}</button>}
+          <button type="button" className={styles.ghost} onClick={() => finish(null)}>{en ? "Cancel" : "취소"}</button>
+        </div>
+      </div>
+    </dialog></>;
 }

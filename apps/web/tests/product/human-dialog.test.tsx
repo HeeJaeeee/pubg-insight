@@ -52,3 +52,17 @@ it("cancels obsolete checks when navigating to another page", async () => {
   expect(document.querySelector("dialog")?.open).toBe(false);
   expect((await result).status).toBe(428);
 });
+
+it("spends a token solved while searching without waiting for a new challenge", async () => {
+  const verify = vi.fn(async () => Response.json({ grant: "b".repeat(64), expires: Date.now() / 1000 + 600 }));
+  vi.stubGlobal("fetch", verify);
+  render(<><form data-pubg-search><input aria-label="name" /></form><HumanVerification /></>);
+  fireEvent.focusIn(screen.getByLabelText("name"));
+  fireEvent.click(screen.getByText("Verify")); // hidden widget solved ahead of time
+  let result!: Promise<Response>;
+  await act(async () => { result = fetchWithHumanVerification(input("Warm"), async (r) => r.headers.get("x-pubg-grant") ? new Response("{}") : new Response("{}", { status: 428 })); });
+  await act(async () => vi.advanceTimersByTimeAsync(0));
+  expect(verify).toHaveBeenCalledTimes(1);
+  expect((await result).status).toBe(200);
+  expect(document.querySelector("dialog")?.open).toBe(false);
+});

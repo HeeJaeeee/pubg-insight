@@ -221,6 +221,10 @@ html[data-v2-theme="light"] body:has(.v2-root) {
   grid-template-rows: 1fr;
   opacity: 1;
 }
+/* a slot that late-opens through useFlipReveal: final height at once, the content below slides by transform */
+.v2-root .v2-reveal[data-flip] {
+  transition: none;
+}
 .v2-root .v2-reveal > * {
   min-height: 0;
   overflow: hidden;
