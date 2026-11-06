@@ -96,11 +96,13 @@ class IngestionService:
         been stored gets a header-only job (match document, no telemetry) so per-mode lists
         can be filled. Anything already stored is never requested upstream again.
         """
+        self._repository.release_for_upstream()
         player_doc = self._client.get_player(platform, player_name)
         snapshot = normalize_player_document(player_doc, platform=platform, max_matches=DISCOVERY_MAX_MATCHES)
 
         self._repository.upsert_player(snapshot)
         merged = self._repository.merge_player_match_refs(platform, snapshot.account_id, snapshot.match_ids)
+        self._repository.commit()
 
         enqueue_full = self._enqueue_match_job
         if enqueue_full is not None:
@@ -123,13 +125,16 @@ class IngestionService:
         state = self._repository.match_ingestion_state(match_id)
         if state is not None:
             status, stats_version = state
-            if status in ("complete", "pending"):
+            if status == "complete" or (status == "pending" and self._repository.match_pending_is_fresh(match_id)):
                 return False
             if status == HEADER_ONLY_STATUS and stats_version is not None and stats_version >= MATCH_STATS_VERSION:
                 return False
+        self._repository.release_for_upstream()
         match_doc = self._client.get_match(platform, match_id)
         snapshot = normalize_match_document(match_doc, platform=platform)
-        return self._repository.persist_match_header(snapshot)
+        written = self._repository.persist_match_header(snapshot)
+        self._repository.commit()
+        return written
 
     def ingest_match(
         self,
@@ -152,19 +157,31 @@ class IngestionService:
             telemetry_current = telemetry_version is not None and telemetry_version >= TELEMETRY_VERSION
             if stats_current and telemetry_current:
                 return None
+            self._repository.release_for_upstream()
             match_doc = self._client.get_match(platform, match_id)
             snapshot = normalize_match_document(match_doc, platform=platform)
-            if not stats_current:
-                self._repository.apply_match_stats(snapshot)
+            combat = None
             if not telemetry_current and snapshot.telemetry_url:
                 # Spatial backfill: the frozen weapon/attachment evidence is left untouched;
                 # only combat_events / player_tracks are (re)written from this telemetry.
-                telemetry_events = self._client.get_telemetry(snapshot.telemetry_url)
-                self._repository.apply_combat_telemetry(match_id, parse_combat_telemetry(telemetry_events))
+                backfill_events = self._client.get_telemetry(snapshot.telemetry_url)
+                combat = parse_combat_telemetry(backfill_events)
+            try:
+                if not stats_current:
+                    self._repository.apply_match_stats(snapshot)
+                if combat is not None:
+                    self._repository.apply_combat_telemetry(match_id, combat)
+                self._repository.commit()
+            except Exception:
+                self._repository.rollback()
+                raise
             return None
 
         now = datetime.now(UTC).isoformat()
-        self._repository.mark_match_pending(platform, match_id, created_at=now)
+        pending_since = self._repository.mark_match_pending(platform, match_id, created_at=now)
+        if pending_since is None:
+            return None  # another worker completed after the initial read
+        self._repository.release_for_upstream()
 
         try:
             match_doc = self._client.get_match(platform, match_id)
@@ -176,8 +193,12 @@ class IngestionService:
 
             bundle = normalize_match_bundle(match_doc, telemetry_events, platform=platform)
             self._repository.persist_normalized_match(bundle)
+            self._repository.commit()
             return bundle
         except Exception as exc:
+            self._repository.rollback()
             err_code = _error_code_for(exc)
-            self._repository.mark_match_failed(platform, match_id, error_code=err_code)
+            if self._repository.match_status(match_id) in (None, "pending"):
+                self._repository.mark_match_failed(platform, match_id, error_code=err_code, pending_since=pending_since)
+                self._repository.commit()
             raise

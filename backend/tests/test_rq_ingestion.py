@@ -64,6 +64,7 @@ def test_enqueue_player_ingestion_attributes() -> None:
 
     mock_queue = MagicMock()
     mock_queue.fetch_job.return_value = None
+    mock_queue.connection.ttl.return_value = -2
     mock_job = MagicMock()
     mock_queue.enqueue.return_value = mock_job
 
@@ -72,7 +73,7 @@ def test_enqueue_player_ingestion_attributes() -> None:
     mock_queue.enqueue.assert_called_once()
     _, kwargs = mock_queue.enqueue.call_args
     assert kwargs["job_id"] == get_player_job_id("steam", "WiskyNINJA")
-    assert kwargs["job_timeout"] == 120
+    assert kwargs["job_timeout"] == 180
     assert kwargs["retry"].max == 3
 
 
@@ -98,6 +99,7 @@ def test_enqueue_summary_refresh_attributes() -> None:
 
     mock_queue = MagicMock()
     mock_queue.fetch_job.return_value = None
+    mock_queue.connection.ttl.return_value = -2
     mock_job = MagicMock()
     mock_queue.enqueue.return_value = mock_job
 
@@ -116,7 +118,7 @@ def test_enqueue_summary_refresh_attributes() -> None:
     assert kwargs["job_id"] == get_summary_refresh_job_id(
         "season", "steam", "WiskyNINJA", "division.example"
     )
-    assert kwargs["job_timeout"] == 120
+    assert kwargs["job_timeout"] == 600
     assert kwargs["retry"].max == 3
 
 

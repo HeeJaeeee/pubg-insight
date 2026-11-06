@@ -81,6 +81,16 @@ def test_client() -> TestClient:
     return TestClient(app)
 
 
+@pytest.fixture(autouse=True)
+def isolate_principal_override():
+    previous = app.dependency_overrides.get(get_current_principal)
+    yield
+    if previous is None:
+        app.dependency_overrides.pop(get_current_principal, None)
+    else:
+        app.dependency_overrides[get_current_principal] = previous
+
+
 class TestAccountRoutesAuth401:
     """Every /api/v1/me/* route requires a valid Bearer JWT and rejects missing/invalid tokens with 401."""
 

@@ -5,6 +5,7 @@ from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from pubg_insight.acquisition import HumanVerificationRequired
 from pubg_insight.analytics.metrics import (
     METRIC_DEFINITION_VERSION,
     PARSER_VERSION,
@@ -169,6 +170,7 @@ class ProductService:
         player_refresh_enqueuer: Callable[[str, str], Any] | None = None,
         response_cache: ResponseCache | None = None,
         single_flight: SingleFlight | None = None,
+        allow_acquisition: bool = True,
     ) -> None:
         self._response_cache = response_cache
         self._single_flight: SingleFlight | None = single_flight
@@ -178,6 +180,7 @@ class ProductService:
         self._summary_refresh_enqueuer = summary_refresh_enqueuer
         self._player_refresh_enqueuer = player_refresh_enqueuer
         self._settings = load_settings()
+        self._allow_acquisition = allow_acquisition
 
     def resolve_player(
         self,
@@ -270,6 +273,8 @@ class ProductService:
             ) from exc
 
     def _flight(self) -> SingleFlight:
+        # Followers may sleep too; release reads before acquiring/waiting on the flight.
+        self._release_for_upstream()
         if self._single_flight is None:
             self._single_flight = get_single_flight()
         return self._single_flight
@@ -279,10 +284,14 @@ class ProductService:
         if callable(commit):
             commit()
 
+    def _release_for_upstream(self) -> None:
+        release = getattr(self._repository, "release_for_upstream", None)
+        if callable(release):
+            release()
+
     def _lookup_player(self, platform: str, player_name: str) -> PlayerSnapshot:
         """One rate-limited PUBG player lookup, stored and committed before other waiters read it."""
-        client = self._pubg_client
-        assert client is not None
+        client = self._require_pubg_client()
         player_doc = client.get_player(platform, player_name)
         snapshot = normalize_player_document(player_doc, platform=platform, max_matches=DISCOVERY_MAX_MATCHES)
         self._repository.upsert_player(snapshot)
@@ -308,8 +317,11 @@ class ProductService:
         )
 
     def _require_pubg_client(self) -> PubgClient:
+        if not self._allow_acquisition:
+            raise HumanVerificationRequired()
         if self._pubg_client is None:
             raise PubgTransientError("PUBG upstream client is unavailable")
+        self._release_for_upstream()
         return self._pubg_client
 
     @staticmethod
@@ -375,6 +387,8 @@ class ProductService:
         return age >= timedelta(seconds=self._settings.pubg_player_refresh_seconds)
 
     def _enqueue_player_refresh(self, platform: str, player_name: str) -> None:
+        if not self._allow_acquisition:
+            return
         if self._player_refresh_enqueuer is not None:
             self._player_refresh_enqueuer(platform, player_name)
             return
@@ -419,6 +433,8 @@ class ProductService:
         snapshots through bounded RQ jobs. One accepted refresh per player per cooldown, shared
         by every user; the request itself never calls the PUBG API (layer 3 stays async).
         """
+        if not self._allow_acquisition:
+            raise HumanVerificationRequired()
         platform = validate_platform(platform)
         player_name = validate_player_name(player_name)
         player = self._repository.load_player_by_name(platform, player_name)
@@ -473,6 +489,8 @@ class ProductService:
         player_name: str,
         season_id: str | None,
     ) -> None:
+        if not self._allow_acquisition:
+            return
         if self._summary_refresh_enqueuer is not None:
             self._summary_refresh_enqueuer(kind, platform, player_name, season_id)
             return
@@ -737,11 +755,17 @@ class ProductService:
         return result
 
     def _requeue_orphans(self, player: PlayerSnapshot, missing: list[str]) -> None:
+        if not self._allow_acquisition:
+            return
         """Recent matches with no stored row and no active job would keep the page waiting
         forever (a killed worker leaves no trace): queue them again, throttled per match."""
-        if not missing or self._ingestion_service is not None or not player.account_id:
+        if self._ingestion_service is not None or not player.account_id:
             return
         if not load_settings().redis_url:
+            return
+        stale = self._repository.stale_pending_match_ids(player.match_ids[:RECENT_MATCH_WINDOW])
+        missing = list(dict.fromkeys([*missing, *stale]))
+        if not missing:
             return
         try:
             from redis.exceptions import RedisError
@@ -764,6 +788,8 @@ class ProductService:
             )
 
     def _enqueue_match(self, platform: str, match_id: str, account_id: str) -> None:
+        if not self._allow_acquisition:
+            return
         if self._ingestion_service is not None:
             if hasattr(self._ingestion_service, "enqueue_match_job"):
                 try:
@@ -793,6 +819,8 @@ class ProductService:
                 )
 
     def _enqueue_match_header(self, platform: str, match_id: str) -> None:
+        if not self._allow_acquisition:
+            return
         """Header-only job (match document, no telemetry) for older history."""
         if self._ingestion_service is not None:
             enqueue = getattr(self._ingestion_service, "enqueue_match_header_job", None)

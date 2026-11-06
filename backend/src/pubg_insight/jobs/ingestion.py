@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+from contextlib import closing
 from time import perf_counter
 
 from rq.job import Job, get_current_job
 
 from pubg_insight.jobs.queue import (
+    apply_rate_limit_backoff,
     enqueue_match_header_ingestion,
     enqueue_match_ingestion,
     is_retryable_error,
@@ -21,10 +23,10 @@ from pubg_insight.settings import load_settings
 
 def _background_client(config: PubgClientConfig) -> PubgClient:
     """Worker PUBG client: background priority on the shared budget (never takes the reserved
-    visitor slots); waits a little for a slot, then the job is retried by the RQ scheduler."""
-    from pubg_insight.pubg.budget import get_request_budget
+    visitor slots); sleeps through one upstream window before bounded scheduled retry."""
+    from pubg_insight.pubg.budget import BACKGROUND_WAIT_SECONDS, get_request_budget
 
-    return PubgClient(config, budget=get_request_budget(), priority="background", budget_wait_seconds=8.0)
+    return PubgClient(config, budget=get_request_budget(), priority="background", budget_wait_seconds=BACKGROUND_WAIT_SECONDS)
 
 
 def _job_context() -> tuple[Job | None, str | None, int | None]:
@@ -53,7 +55,7 @@ def ingest_player_job(platform: str, player_name: str) -> dict[str, object]:
         retry_count=retry_count,
     )
 
-    with session_scope() as session:
+    with closing(client), session_scope() as session:
         repo = IngestionRepository(session)
 
         def enqueue_match(plat: str, match_id: str, account_id: str) -> str | None:
@@ -90,6 +92,7 @@ def ingest_player_job(platform: str, player_name: str) -> dict[str, object]:
             )
             return result
         except Exception as exc:
+            apply_rate_limit_backoff(cur_job, exc)
             if not is_retryable_error(exc) and cur_job is not None:
                 cur_job.retries_left = 0
             emit_event(
@@ -130,7 +133,7 @@ def refresh_summary_job(
 
     from pubg_insight.services.product import ProductService
 
-    with session_scope() as session:
+    with closing(client), session_scope() as session:
         repo = IngestionRepository(session)
         service = ProductService(repository=repo, pubg_client=client)
 
@@ -180,6 +183,7 @@ def refresh_summary_job(
                 "status": "refreshed",
             }
         except Exception as exc:
+            apply_rate_limit_backoff(cur_job, exc)
             if not is_retryable_error(exc) and cur_job is not None:
                 cur_job.retries_left = 0
             emit_event(
@@ -194,8 +198,6 @@ def refresh_summary_job(
                 error_code=type(exc).__name__,
             )
             raise
-        finally:
-            client.close()
 
 
 def _is_final_attempt(exc: BaseException, cur_job: Job | None) -> bool:
@@ -251,7 +253,7 @@ def ingest_match_job(
         match_id=match_id,
     )
 
-    with session_scope() as session:
+    with closing(client), session_scope() as session:
         repo = IngestionRepository(session)
         service = IngestionService(client=client, repository=repo)
 
@@ -284,6 +286,7 @@ def ingest_match_job(
             )
             return result
         except Exception as exc:
+            apply_rate_limit_backoff(cur_job, exc)
             if not is_retryable_error(exc) and cur_job is not None:
                 cur_job.retries_left = 0
             emit_event(
@@ -310,7 +313,7 @@ def ingest_match_header_job(platform: str, match_id: str) -> dict[str, object]:
     client = _background_client(PubgClientConfig.from_settings(settings))
     cur_job, job_id, retry_count = _job_context()
     started = perf_counter()
-    with session_scope() as session:
+    with closing(client), session_scope() as session:
         service = IngestionService(client=client, repository=IngestionRepository(session))
         try:
             written = service.ingest_match_header(platform, match_id)
@@ -329,6 +332,7 @@ def ingest_match_header_job(platform: str, match_id: str) -> dict[str, object]:
             )
             return {"platform": platform, "match_id": match_id, "status": "header" if written else "cached"}
         except Exception as exc:
+            apply_rate_limit_backoff(cur_job, exc)
             if not is_retryable_error(exc) and cur_job is not None:
                 cur_job.retries_left = 0
             emit_event(
@@ -347,5 +351,3 @@ def ingest_match_header_job(platform: str, match_id: str) -> dict[str, object]:
                 session.rollback()
                 _persist_final_failure(platform, match_id, exc, settings.environment)
             raise
-        finally:
-            client.close()

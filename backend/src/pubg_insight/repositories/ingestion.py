@@ -3,11 +3,12 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import delete, select
+from sqlalchemy import and_, delete, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.orm import Session
 
 from pubg_insight.domain.ingestion import (
@@ -22,6 +23,7 @@ from pubg_insight.domain.ingestion import (
 from pubg_insight.domain.match import MatchSample, SelectedMatch
 from pubg_insight.repositories.models import (
     AttachmentTransitionModel,
+    Base,
     CombatEventModel,
     DamageEvidenceModel,
     IngestionIssueModel,
@@ -43,6 +45,14 @@ from pubg_insight.telemetry.events import (
     NormalizedEvents,
     WeaponUseEvidence,
 )
+
+PENDING_STALE_SECONDS = 600
+
+
+def _pending_is_fresh(updated_at: datetime) -> bool:
+    if updated_at.tzinfo is None:
+        updated_at = updated_at.replace(tzinfo=UTC)
+    return updated_at > datetime.now(UTC) - timedelta(seconds=PENDING_STALE_SECONDS)
 
 
 @dataclass(frozen=True)
@@ -126,6 +136,37 @@ class IngestionRepository:
     def commit(self) -> None:
         """Make rows visible to other processes now (single-flight followers read them)."""
         self._session.commit()
+
+    def release_for_upstream(self) -> None:
+        """Finish this short unit of work and release DB resources before HTTP/parse.
+
+        Closing resets the lightweight SQLAlchemy handle; subsequent writes start a
+        new transaction without keeping a connection checked out while waiting.
+        """
+        self._session.commit()
+        self._session.close()
+
+    def rollback(self) -> None:
+        self._session.rollback()
+
+    def stale_pending_match_ids(self, match_ids: Sequence[str]) -> list[str]:
+        if not match_ids:
+            return []
+        return list(self._session.execute(
+            select(MatchModel.match_id).where(
+                MatchModel.match_id.in_(match_ids),
+                MatchModel.ingestion_status == "pending",
+                MatchModel.updated_at <= datetime.now(UTC) - timedelta(seconds=PENDING_STALE_SECONDS),
+            )
+        ).scalars())
+
+    def match_pending_is_fresh(self, match_id: str) -> bool:
+        updated = self._session.execute(
+            select(MatchModel.updated_at).where(
+                MatchModel.match_id == match_id, MatchModel.ingestion_status == "pending"
+            )
+        ).scalar_one_or_none()
+        return updated is not None and _pending_is_fresh(updated)
 
     def upsert_serving_cache_snapshot(
         self,
@@ -340,33 +381,29 @@ class IngestionRepository:
         Never downgrades: a match already complete (or mid full ingest) is left alone.
         Returns True when the header row was written.
         """
-        match_model = self._session.execute(
-            select(MatchModel).where(MatchModel.match_id == snapshot.match_id)
-        ).scalar_one_or_none()
         now = datetime.now(UTC)
-        if match_model is not None and match_model.ingestion_status in ("complete", "pending"):
+        values = {
+            "match_id": snapshot.match_id, "platform": snapshot.platform,
+            "created_at": snapshot.created_at, "ended_at": snapshot.ended_at,
+            "parser_version": "1.0.0", "ingestion_status": HEADER_ONLY_STATUS,
+            "map_name": snapshot.map_name, "game_mode": snapshot.game_mode,
+            "duration_seconds": snapshot.duration_seconds, "stats_version": snapshot.stats_version,
+            "match_type": snapshot.match_type, "updated_at": now,
+        }
+        insert = sqlite_insert if self._session.get_bind().dialect.name == "sqlite" else pg_insert
+        stmt = insert(MatchModel).values(**values)
+        written = self._session.execute(stmt.on_conflict_do_update(
+            index_elements=[MatchModel.match_id],
+            set_={k: v for k, v in values.items() if k not in ("match_id", "parser_version")},
+            where=or_(
+                MatchModel.ingestion_status.not_in(("complete", "pending")),
+                and_(MatchModel.ingestion_status == "pending",
+                     MatchModel.updated_at <= now - timedelta(seconds=PENDING_STALE_SECONDS)),
+            ),
+        ).returning(MatchModel.match_id)).scalar_one_or_none()
+        if written is None:
             return False
-        if match_model is None:
-            match_model = MatchModel(
-                match_id=snapshot.match_id,
-                platform=snapshot.platform,
-                created_at=snapshot.created_at,
-                parser_version="1.0.0",
-                ingestion_status=HEADER_ONLY_STATUS,
-                updated_at=now,
-            )
-            self._session.add(match_model)
-        match_model.platform = snapshot.platform
-        match_model.created_at = snapshot.created_at
-        match_model.ended_at = snapshot.ended_at
-        match_model.ingestion_status = HEADER_ONLY_STATUS
-        match_model.map_name = snapshot.map_name
-        match_model.game_mode = snapshot.game_mode
-        match_model.duration_seconds = snapshot.duration_seconds
-        match_model.stats_version = snapshot.stats_version
-        match_model.match_type = snapshot.match_type
-        match_model.updated_at = now
-        self._session.flush()
+        self._session.expire_all()
         self._upsert_participants(snapshot.match_id, snapshot.participants)
         self._session.flush()
         return True
@@ -498,27 +535,21 @@ class IngestionRepository:
         results = self._session.execute(stmt).scalars().all()
         return tuple(results)
 
-    def mark_match_pending(self, platform: str, match_id: str, created_at: str) -> None:
-        """Record a match with pending ingestion status."""
-        stmt = select(MatchModel).where(MatchModel.match_id == match_id)
-        existing = self._session.execute(stmt).scalar_one_or_none()
+    def mark_match_pending(self, platform: str, match_id: str, created_at: str) -> datetime | None:
+        """Return this attempt's timestamp; never downgrade a concurrent complete result."""
         now = datetime.now(UTC)
-        if existing is not None:
-            existing.ingestion_status = "pending"
-            existing.updated_at = now
-        else:
-            self._session.add(
-                MatchModel(
-                    match_id=match_id,
-                    platform=platform,
-                    created_at=created_at,
-                    ended_at=None,
-                    ingestion_status="pending",
-                    parser_version="1.0.0",
-                    updated_at=now,
-                )
-            )
-        self._session.flush()
+        insert = sqlite_insert if self._session.get_bind().dialect.name == "sqlite" else pg_insert
+        stmt = insert(MatchModel).values(
+            match_id=match_id, platform=platform, created_at=created_at,
+            ended_at=None, ingestion_status="pending", parser_version="1.0.0", updated_at=now,
+        )
+        token = self._session.execute(stmt.on_conflict_do_update(
+            index_elements=[MatchModel.match_id],
+            set_={"ingestion_status": "pending", "updated_at": now},
+            where=MatchModel.ingestion_status != "complete",
+        ).returning(MatchModel.updated_at)).scalar_one_or_none()
+        self._session.expire_all()
+        return token
 
     def persist_normalized_match(self, bundle: NormalizedMatchBundle) -> None:
         """Persist normalized match, participants, evidence, and issues idempotently in one transaction."""
@@ -562,111 +593,102 @@ class IngestionRepository:
         # 2. Upsert participants
         self._upsert_participants(match_snap.match_id, match_snap.participants)
 
-        # 3. Upsert weapon use evidence
-        for w in bundle.events.weapon_uses:
-            raw_fp = f"wu-{w.attack_id}-{w.player_account_id}-{w.weapon_item_id}-{w.occurred_at}"
-            fp = hashlib.sha256(raw_fp.encode("utf-8")).hexdigest()
-            w_stmt = select(WeaponUseEvidenceModel).where(
-                WeaponUseEvidenceModel.match_id == match_snap.match_id,
-                WeaponUseEvidenceModel.event_fingerprint == fp,
-            )
-            if self._session.execute(w_stmt).scalar_one_or_none() is None:
-                self._session.add(
-                    WeaponUseEvidenceModel(
-                        match_id=match_snap.match_id,
-                        event_fingerprint=fp,
-                        attack_id=w.attack_id,
-                        player_account_id=w.player_account_id,
-                        weapon_item_id=w.weapon_item_id,
-                        occurred_at=w.occurred_at,
-                    )
-                )
-
-        # 4. Upsert damage evidence
-        for d in bundle.events.damage:
-            raw_fp = f"dmg-{d.attack_id}-{d.attacker_account_id}-{d.victim_account_id}-{d.occurred_at}"
-            fp = hashlib.sha256(raw_fp.encode("utf-8")).hexdigest()
-            d_stmt = select(DamageEvidenceModel).where(
-                DamageEvidenceModel.match_id == match_snap.match_id,
-                DamageEvidenceModel.event_fingerprint == fp,
-            )
-            if self._session.execute(d_stmt).scalar_one_or_none() is None:
-                self._session.add(
-                    DamageEvidenceModel(
-                        match_id=match_snap.match_id,
-                        event_fingerprint=fp,
-                        attack_id=d.attack_id,
-                        attacker_account_id=d.attacker_account_id,
-                        victim_account_id=d.victim_account_id,
-                        damage=d.damage,
-                        damage_type_category=d.damage_type_category,
-                        occurred_at=d.occurred_at,
-                    )
-                )
-
-        # 5. Upsert kill evidence
-        for k in bundle.events.kills:
-            raw_fp = f"kill-{k.attack_id}-{k.killer_account_id}-{k.victim_account_id}"
-            fp = hashlib.sha256(raw_fp.encode("utf-8")).hexdigest()
-            k_stmt = select(KillEvidenceModel).where(
-                KillEvidenceModel.match_id == match_snap.match_id,
-                KillEvidenceModel.event_fingerprint == fp,
-            )
-            if self._session.execute(k_stmt).scalar_one_or_none() is None:
-                self._session.add(
-                    KillEvidenceModel(
-                        match_id=match_snap.match_id,
-                        event_fingerprint=fp,
-                        attack_id=k.attack_id,
-                        killer_account_id=k.killer_account_id,
-                        victim_account_id=k.victim_account_id,
-                        is_suicide=k.is_suicide,
-                    )
-                )
-
-        # 6. Upsert attachment transitions
-        for a in bundle.events.attachment_transitions:
-            raw_fp = f"att-{a.player_account_id}-{a.weapon_item_id}-{a.attachment_item_id}-{a.attached}-{a.occurred_at}"
-            fp = hashlib.sha256(raw_fp.encode("utf-8")).hexdigest()
-            a_stmt = select(AttachmentTransitionModel).where(
-                AttachmentTransitionModel.match_id == match_snap.match_id,
-                AttachmentTransitionModel.event_fingerprint == fp,
-            )
-            if self._session.execute(a_stmt).scalar_one_or_none() is None:
-                self._session.add(
-                    AttachmentTransitionModel(
-                        match_id=match_snap.match_id,
-                        event_fingerprint=fp,
-                        player_account_id=a.player_account_id,
-                        weapon_item_id=a.weapon_item_id,
-                        attachment_item_id=a.attachment_item_id,
-                        attached=a.attached,
-                        occurred_at=a.occurred_at,
-                    )
-                )
-
-        # 7. Upsert ingestion issues
-        for issue in bundle.issues:
-            i_stmt = select(IngestionIssueModel).where(
-                IngestionIssueModel.match_id == match_snap.match_id,
-                IngestionIssueModel.issue_fingerprint == issue.issue_fingerprint,
-            )
-            if self._session.execute(i_stmt).scalar_one_or_none() is None:
-                self._session.add(
-                    IngestionIssueModel(
-                        match_id=match_snap.match_id,
-                        issue_fingerprint=issue.issue_fingerprint,
-                        issue_code=issue.issue_code,
-                        detail=issue.detail,
-                        created_at=now,
-                    )
-                )
+        # Evidence fingerprints remain frozen; one INSERT per bounded chunk, no existence SELECT.
+        match_id = match_snap.match_id
+        self._insert_evidence(
+            WeaponUseEvidenceModel,
+            [
+                {
+                    "match_id": match_id,
+                    "event_fingerprint": hashlib.sha256(
+                        f"wu-{w.attack_id}-{w.player_account_id}-{w.weapon_item_id}-{w.occurred_at}".encode()
+                    ).hexdigest(),
+                    "attack_id": w.attack_id,
+                    "player_account_id": w.player_account_id,
+                    "weapon_item_id": w.weapon_item_id,
+                    "occurred_at": w.occurred_at,
+                }
+                for w in bundle.events.weapon_uses
+            ],
+        )
+        self._insert_evidence(
+            DamageEvidenceModel,
+            [
+                {
+                    "match_id": match_id,
+                    "event_fingerprint": hashlib.sha256(
+                        f"dmg-{d.attack_id}-{d.attacker_account_id}-{d.victim_account_id}-{d.occurred_at}".encode()
+                    ).hexdigest(),
+                    "attack_id": d.attack_id,
+                    "attacker_account_id": d.attacker_account_id,
+                    "victim_account_id": d.victim_account_id,
+                    "damage": d.damage,
+                    "damage_type_category": d.damage_type_category,
+                    "occurred_at": d.occurred_at,
+                }
+                for d in bundle.events.damage
+            ],
+        )
+        self._insert_evidence(
+            KillEvidenceModel,
+            [
+                {
+                    "match_id": match_id,
+                    "event_fingerprint": hashlib.sha256(
+                        f"kill-{k.attack_id}-{k.killer_account_id}-{k.victim_account_id}".encode()
+                    ).hexdigest(),
+                    "attack_id": k.attack_id,
+                    "killer_account_id": k.killer_account_id,
+                    "victim_account_id": k.victim_account_id,
+                    "is_suicide": k.is_suicide,
+                }
+                for k in bundle.events.kills
+            ],
+        )
+        self._insert_evidence(
+            AttachmentTransitionModel,
+            [
+                {
+                    "match_id": match_id,
+                    "event_fingerprint": hashlib.sha256(
+                        f"att-{a.player_account_id}-{a.weapon_item_id}-{a.attachment_item_id}-{a.attached}-{a.occurred_at}".encode()
+                    ).hexdigest(),
+                    "player_account_id": a.player_account_id,
+                    "weapon_item_id": a.weapon_item_id,
+                    "attachment_item_id": a.attachment_item_id,
+                    "attached": a.attached,
+                    "occurred_at": a.occurred_at,
+                }
+                for a in bundle.events.attachment_transitions
+            ],
+        )
+        self._insert_evidence(
+            IngestionIssueModel,
+            [
+                {
+                    "match_id": match_id,
+                    "issue_fingerprint": issue.issue_fingerprint,
+                    "issue_code": issue.issue_code,
+                    "detail": issue.detail,
+                    "created_at": now,
+                }
+                for issue in bundle.issues
+            ],
+        )
 
         self._session.flush()
 
         # 8. Spatial combat telemetry (replaces any earlier parse of this match)
         if bundle.combat is not None:
             self.apply_combat_telemetry(match_snap.match_id, bundle.combat)
+
+    def _insert_evidence(self, model: type[Base], rows: list[dict[str, Any]]) -> None:
+        insert = sqlite_insert if self._session.get_bind().dialect.name == "sqlite" else pg_insert
+        for offset in range(0, len(rows), 500):
+            stmt = insert(model).values(rows[offset : offset + 500])
+            self._session.execute(
+                stmt.on_conflict_do_nothing(index_elements=list(model.__table__.primary_key))
+            )
 
     def _upsert_participants(self, match_id: str, participants: Sequence[ParticipantSnapshot]) -> None:
         existing = {
@@ -759,29 +781,35 @@ class IngestionRepository:
             select(MatchModel.ingestion_status).where(MatchModel.match_id == match_id)
         ).scalar_one_or_none()
 
-    def mark_match_failed(self, platform: str, match_id: str, error_code: str | None = None) -> None:
-        """Mark match ingestion as failed with optional error code."""
-        stmt = select(MatchModel).where(MatchModel.match_id == match_id)
-        existing = self._session.execute(stmt).scalar_one_or_none()
-        now = datetime.now(UTC)
-        if existing is not None:
-            existing.ingestion_status = "failed"
-            existing.updated_at = now
-        else:
-            self._session.add(
-                MatchModel(
-                    match_id=match_id,
-                    platform=platform,
-                    created_at=now.isoformat(),
-                    ended_at=None,
-                    ingestion_status="failed",
-                    parser_version="1.0.0",
-                    updated_at=now,
-                )
-            )
-        self._session.flush()
+    def mark_match_failed(
+        self, platform: str, match_id: str, error_code: str | None = None,
+        *, pending_since: datetime | None = None,
+    ) -> None:
+        """Resolve only the owned pending attempt, or an abandoned stale row.
 
-    def load_persisted_match(self, match_id: str) -> PersistedMatch | None:
+        Conditional upsert prevents a late failure from overwriting a completed/header
+        result or another worker's renewed pending marker.
+        """
+        now = datetime.now(UTC)
+        allowed = and_(MatchModel.ingestion_status == "pending", MatchModel.updated_at == pending_since)
+        if pending_since is None:
+            allowed = or_(
+                MatchModel.ingestion_status == "failed",
+                and_(MatchModel.ingestion_status == "pending",
+                     MatchModel.updated_at <= now - timedelta(seconds=PENDING_STALE_SECONDS)),
+            )
+        insert = sqlite_insert if self._session.get_bind().dialect.name == "sqlite" else pg_insert
+        stmt = insert(MatchModel).values(
+            match_id=match_id, platform=platform, created_at=now.isoformat(),
+            ended_at=None, ingestion_status="failed", parser_version="1.0.0", updated_at=now,
+        )
+        self._session.execute(stmt.on_conflict_do_update(
+            index_elements=[MatchModel.match_id],
+            set_={"ingestion_status": "failed", "updated_at": now}, where=allowed,
+        ))
+        self._session.expire_all()
+
+    def load_persisted_match(self, match_id: str, *, evidence_account_id: str | None = None) -> PersistedMatch | None:
         """Load complete persisted match details, participants, events, and issues."""
         m_stmt = select(MatchModel).where(MatchModel.match_id == match_id)
         match_model = self._session.execute(m_stmt).scalar_one_or_none()
@@ -789,9 +817,13 @@ class IngestionRepository:
             return None
 
         p_stmt = select(MatchParticipantModel).where(MatchParticipantModel.match_id == match_id)
+        if evidence_account_id is not None:
+            p_stmt = p_stmt.where(MatchParticipantModel.account_id == evidence_account_id)
         participants = [_participant_from_model(p) for p in self._session.execute(p_stmt).scalars().all()]
 
         w_stmt = select(WeaponUseEvidenceModel).where(WeaponUseEvidenceModel.match_id == match_id)
+        if evidence_account_id is not None:
+            w_stmt = w_stmt.where(WeaponUseEvidenceModel.player_account_id == evidence_account_id)
         weapon_uses = tuple(
             WeaponUseEvidence(
                 attack_id=w.attack_id,
@@ -803,6 +835,8 @@ class IngestionRepository:
         )
 
         d_stmt = select(DamageEvidenceModel).where(DamageEvidenceModel.match_id == match_id)
+        if evidence_account_id is not None:
+            d_stmt = d_stmt.where(DamageEvidenceModel.attacker_account_id == evidence_account_id)
         damage = tuple(
             DamageEvidence(
                 attack_id=d.attack_id,
@@ -816,6 +850,8 @@ class IngestionRepository:
         )
 
         k_stmt = select(KillEvidenceModel).where(KillEvidenceModel.match_id == match_id)
+        if evidence_account_id is not None:
+            k_stmt = k_stmt.where(KillEvidenceModel.killer_account_id == evidence_account_id)
         kills = tuple(
             KillEvidence(
                 attack_id=k.attack_id,
@@ -827,6 +863,8 @@ class IngestionRepository:
         )
 
         a_stmt = select(AttachmentTransitionModel).where(AttachmentTransitionModel.match_id == match_id)
+        if evidence_account_id is not None:
+            a_stmt = a_stmt.where(AttachmentTransitionModel.player_account_id == evidence_account_id)
         attachments = tuple(
             AttachmentTransition(
                 player_account_id=a.player_account_id,
@@ -888,7 +926,7 @@ class IngestionRepository:
         selected_matches: list[SelectedMatch] = []
 
         for match_id in refs[:limit]:
-            persisted = self.load_persisted_match(match_id)
+            persisted = self.load_persisted_match(match_id, evidence_account_id=account_id)
             if persisted is None:
                 continue
 

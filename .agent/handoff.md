@@ -1,3 +1,72 @@
+# Current continuation 2026-11-06
+
+## Continuation update — dedicated automatic verification and isolated acceptance
+
+Created a dedicated Non-interactive Turnstile widget for pubginsight.com, without pre-clearance. Acquisition uses NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY and PUBG_ACQUISITION_TURNSTILE_SECRET_KEY; existing login keys remain independent. Secret stored root-only and production.env backed up before merge. Images have not yet been activated.
+
+The user manually started the preview after automatic launch was rejected. Actual Edge browser1440/390 automatic fixture flow passed: SSR200, one grant,6 proof retries each, zero runtime errors/overflow. This is not a live Turnstile token acceptance claim. Dedicated-key regressions, canonical UI and optimized build passed.
+
+Fresh ops/projectctl220PASS. Corrected obsolete384m test expectation to the approved1024m baseline; both384m and1536m negative controls still fail. Account-route principal overrides now restore between tests (combined41PASS).
+
+Full Parity on the shared OCI host must use a separate COMPOSE_PROJECT_NAME, network and both named volumes; no production volumes/environment are mounted. Compose namespace overrides retain production defaults. verify-parity --network checks exact expected network membership; wrong-network negative control fails. Remaining: isolated fullParity/ordinaryRQ and release gates, then authorized canonical deployment.
+
+NEXT EXACT STEP: isolated fullParity using separate project/network/volumes; then canonical backend/web release. User preview3100 remains running; do not stop it.
+
+--- Historical snapshots below ---
+PREDEPLOY SETTINGS AUDIT 2026-11-06: Cloudflare account UI lists only2Managed widgets for other sites; no PUBG Insight widget. Unsaved Add Widget form prepared: name PUBG Insight acquisition,hostname pubginsight.com,Non-interactive,no pre-clearance. Widget NOT created,keys NOT issued/configured. Production web reports secret nonempty/not officialtestsecret/testModefalse/internalAPIconfigured; validity/pairing unknown. Required next: dedicated widget and secure key pairing, then outstanding actual browser/Parity acceptance and authorized release. No deployment performed.
+
+USER UPDATE 2026-11-06: Explicit authorization to deploy using automatic Turnstile verification. Do not ask deployment permission again. Official docs support non-interactive widgets (no clicks), unlike managed; inspect active widget configuration and select non-interactive for acquisition while preserving auth configuration. Actual browser/fullParity release gates remain unresolved; do not bypass prior automatic-review rejection. No deployment performed in this continuation.
+
+# Crawler budget protection IMPLEMENTED / acceptance PARTIAL — 2026-11-06 KST
+
+Current crawler-budget-errors-20261106/cbe-verify, BLOCKED on actual browser + fullParity/release acceptance. Branch codex/crawler-budget-protection; previous uncommitted rate-limit changes and tools/week6_lab.db preserved. User selected guest+human verification. ADR0009/plan/report are authoritative. Do not restart completed implementation.
+
+LIVE: Apache temporary GPTBot/l9scan restriction on player/compare/product/OG API routes, configtest+reload+7probesPASS. Actual recent5min GPTBot player requests198all403; ordinary browser player200. Host backup /etc/apache2/sites-available/pubginsight.conf.before-crawler-20261106. NO Web/API image, production schema, commit or push activation. Do not remove containment until application boundary is accepted/deployed.
+
+SOURCE: real HTTP ProductService read-only absent IP/resource-bound600s randomRedis grant; Next verifies Origin/Turnstile action+host and issues grant; browser-only challenge on428 or pending/stale stored response; bounded retry, parallel grant reuse, expiry/cancel/navigation lifecycle. SSR/OG no grants, coldmatch does not falsely404 before human-gated identity discovery. SQL-scoped player evidence preserves metrics; fullmatch unchanged.
+
+EVIDENCE: new6backend+14web regressionsPASS, independent4material findings addressed RED/GREEN; UI/data6/contract3/security7(auth47)/ingestion4/build+TS PASS; changedbackendRuff and3filemypyPASS. IsolatedPG18.6/Redis8.10.1 migration0011 and realHTTP grant/no-write/no-queue validationPASS. Fullbackend428PASS2existingFAIL(admin403 in whole run; alonePASS; WindowsLocalParityDocker unavailable). Exact isolated Linux capacity probe initially8None.matchFAIL: existingHEAD idempotent contract isNone; testharness now requires complete persisted result without relaxing thresholds. GREENsingle0.082s,batch0.305s,failed0/duplicate1/queue0/liveNetwork0; ops22PASS. Not fullParity/ordinary forkedRQ acceptance. Production count diagnostic timed out3s read-only, no measured memory reduction claim.
+
+BLOCKER: localhost Next preview server127.0.0.1:3100 was rejected by automatic approval review ('blocked by policy'), including AFTER user explicitly authorized it. Do not re-ask permission or bypass that rejection. Actual browser focus/mobile and productionTurnstile success remain unverified. DOM/server integration tests are not a browser acceptance claim.
+
+NEXT EXACT STEP: use an allowed/user-operated preview execution path, recreate isolated QA dependencies if cleaned up, then validate actual challenge/cached/cancel/expiry/navigation/coldmatch screens and screenshot desktop/mobile. Obtain full LocalParity/ordinary forkedRQ/two-worker release evidence for the overlapping earlier rate-limit candidate; only then prepare canonical combined Web/API release with backup/rollback. Preserve outstanding failures honestly. QA containers/network/tunnel/localhostAPI cleaned up. Final fullPGsuite428PASS2sameFAIL. Final durable checkpoint written; fresh python tools/projectctl.py verify-state returned CHECKPOINT_MATCH. Summary .agent/evidence/2026-11-06-crawler-summary.json.
+
+--- Earlier handoff snapshots (historical evidence) ---
+
+# Crawler budget protection PARTIAL — 2026-11-06
+
+Current crawler-budget-errors-20261106/cbe-fix, branch codex/crawler-budget-protection. User selected guest+human verification. ADR0009/plan binding. Server read-only acquisition boundary + scoped Redis grant validation tests44PASS; player evidence SQL filtering metrics equivalence suite52PASS. Web endpoint/Turnstile action+host/browser challenge tests8PASS; typecheck/build/browser pending. No production activation. Prior rate-limit recovery remains blocked on runtime acceptance; all existing uncommitted edits preserved. NEXT EXACT STEP: finish UI validation, challenge lifecycle regressions, full gates and independent review.
+
+# Rate-limit recovery IMPLEMENTED / verification PARTIAL — 2026-11-06
+
+Current rate-limit-cpu-fix-20261106 / rlf-verify (BLOCKED on runtime prerequisites; implementation complete). User approved changes; source/report docs/reports/2026-11-06-rate-limit-recovery-implementation.md, ADR0008 and plan. Ordinary RQ workers: metered1+match/backfill1,65s wait, bounded reset-aware retry+jitter and job cooldown with atomic admission. SQLAlchemy commit/close before HTTP/parse, atomic backfill writes; conditional pending/header/failure upserts with timestamp ownership and600s stale recovery. Bulk500 conflict-ignore evidence inserts; nonunique concurrent lower-name index20261106_0011. Production/parity/release/rollback/health/archive definitions synchronized. Host Compose sync preserving its Web pin is a release prerequisite; old image rollback retains both consumers. No deployment/migration execution/commit/push; original audit/user files and tools/week6_lab.db preserved.
+
+Fresh evidence: focused226PASS; verify-data6/6PASS, contract3/3PASS, actual Compose render/Bash syntax+controlled activation/rollbackPASS; new tests+changed production RuffPASS. Independent review Important2 fixed with5RED->GREEN races; separate release env-tag regressionRED->GREEN. Fullbackend376PASS/2FAIL/31missingPGERROR/15existingSKIP (logs/XML .agent/evidence/2026-11-06-recovery-backend-final.*); failures capacityDocker missing and APIinventory403 in whole run (alonePASS). rootops218PASS/1FAIL: pre-existingHEAD api1024m vs securityexpect384m (baseline proof saved, unchanged). Existing7typing errors in jobs/product verified also in HEAD; core3 modules mypyPASS. Canonical verify-ingestion2PASS2FAIL due absentPG. Structural verify15PASS5knownhost/protocolFAIL, checkpoint freshnessPASS. No gates weakened and no newskip.
+
+NEXT EXACT STEP: provision/access an isolated PostgreSQL18 + Redis8/Linux RQ/Parity test runtime, then apply additive migration and run DB concurrency/bulk/idempotence,65s/reset/cooldown timing,two-consumer health/drain, canonical ingestion/parity/capacity. Resolve/report existing suite expectation/type drift separately. Do not call this production CPU improvement or deployment acceptance. Prior blocked light-mode remains intact; do not restart DONE audit/implementation. Checkpoint and verify-state follow this record.
+
+--- Historical handoffs ---
+
+# Rate-limit recovery PARTIAL — infrastructure verified
+
+Current rlf-verify. Actual production/parity Compose rendered with2workers. Release and rollback run both consumers, explicitscale1 and image/health checks; missingconsumer rejected; paritygate114testsPASS. ADR0008/runbook updated; operator must synchronize host worker definitions preserving Web pin before release. No deployment. First full backend369PASS15skip,31missingPGerrors,capacityDockerFAIL,2legacy doubles missing new repository methods(now corrected),APIinventory failed in whole run but passes alone (ordering/integration evidence pending). Ruff changedproductionPASS. Final full suite, baseline typing comparison and independent final review next.
+
+# Rate-limit recovery PARTIAL — bulk SQL verified
+
+Current rlf-infra. 53 targeted testsPASS; no per-event existence SELECT, chunk500 conflict-ignore inserts and nonunique lower(name) concurrent migration20261106_0011. Pending600s + upstream release and client cleanup verified. Source not deployed. Plan and ledger authoritative.
+
+# Rate-limit recovery PARTIAL — 2026-11-06
+
+User authorized implementation. Queue/wait/backoff/cooldown step verified; current rlf-db. 65s job wait; finite retries and terminal cooldown. No custom Worker/dequeue. Tests and remaining exact plan: docs/superpowers/plans/2026-11-06-rate-limit-recovery.md. Preserve old audit and tools/week6_lab.db. No production release/push.
+
+# Rate-limit CPU audit — 2026-11-06 COMPLETE (report only)
+
+User requested findings and proposed diff BEFORE code changes. Report: docs/reports/2026-11-06-rate-limit-cpu-audit.md. Product source/infra/DB/deployment untouched; tools/week6_lab.db preserved. _Waiter sleeps returned wait; >8s wait fails immediately, no demonstrated busy-spin. Existing RQ max3 retries at10/30/60 with scheduler; retry_after ignored, mixed queue may churn, terminal jobs can be newly enqueued. SQLite probe: discovery upstream transaction=false; match/telemetry/lifetime=true. lower(name) expression index absent from source migrations; evidence per-event SELECT exists despite indexed PK; global ranking aggregate separate API thread candidate, production62%SQL unidentified. Proposed metered1+match1, parent pre-fork cooldown, reset-aware backoff, transaction split, targeted index/bulk writes. Plans only, no bug-fix or production improvement claim.
+
+Fresh verification: projectctl verify-data6PASS0FAIL. Targeted budget/RQ/service/capacity22PASS1FAIL (Docker engine absent). Diagnostic .agent/evidence/2026-11-06-rate-limit-cpu-probe.py assertionsPASS. verify-ingestion integration wait stopped after missing local PostgreSQL confirmed; BLOCKED, not passed. Existing hardcoded old migration head noted, gates unchanged. NEXT EXACT STEP: prior blocked light-mode/lm-verify with required real sign-in/device access. Incident implementation is a future user-directed task; do not apply the draft as an executable patch or silently deploy. Checkpoint and verify-state follow this record.
+
+--- Historical handoffs ---
+
 # Site fixes and expanded SEO COMPLETE
 
 Web2a9b89c healthy;9smokeURLs200;API/PGidentitiesunchanged. Final58routevariants/34sitemapURLs and8browsercontexts/20checksPASS, UI/buildPASS. Original404/Englishnotice/history20 plus publicnoindex/canonical/SSR/true404 fixed. Apachefallbackupdated; timezonehydrationregression corrected. Codepushed2a9b89c; closeoutmetadata commit/push follows. Evidence docs/reports/2026-11-05-search-indexing-audit.md. NEXT EXACT STEP: previous blockedlight-mode/lm-verify requires real signed-in/physicaldevice access. GSCrecrawl remains external, no inventedindex acceptance. tools/week6_lab.db preserved.

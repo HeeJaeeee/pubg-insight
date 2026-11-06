@@ -30,14 +30,24 @@ wait_healthy() {
 }
 smoke() { local c; c="$(curl -L -sS -o /dev/null -w '%{http_code}' --max-time 30 "$2")"; printf '%s=%s\n' "$1" "$c"; test "$c" = 200; }
 activate() {
-  PUBG_INSIGHT_IMAGE_TAG="$1" sudo -E "${COMPOSE[@]}" up -d --no-build --no-deps --force-recreate api worker
-  wait_healthy pubg-insight-api-1
-  for w in $(sudo docker ps --filter name=pubg-insight-worker- --format '{{.Names}}'); do
-    test "$(sudo docker inspect "$w" --format '{{.State.Running}}')" = true
+  # Both consumers remain present on rollback too: old images know these job functions.
+  PUBG_INSIGHT_IMAGE_TAG="$1" sudo -E "${COMPOSE[@]}" up -d --no-build --no-deps --force-recreate --scale worker=1 --scale worker-metered=1 api worker worker-metered || return 1
+  wait_healthy pubg-insight-api-1 || return 1
+  local service id
+  for service in worker worker-metered; do
+    id="$(PUBG_INSIGHT_IMAGE_TAG="$1" sudo -E "${COMPOSE[@]}" ps -q "$service")" || return 1
+    # Exactly one container per queue lane; an empty docker-ps loop must never pass.
+    test -n "$id" && [[ "$id" != *$'\n'* ]] || return 1
+    test "$(sudo docker inspect "$id" --format '{{.Config.Image}}')" = "pubg-insight-backend:$1" || return 1
+    wait_healthy "$id" || return 1
   done
 }
 
 echo '===PRECHECK==='
+# The host Compose must be synchronized before release; reject an old topology before mutation.
+for service in worker worker-metered; do
+  PUBG_INSIGHT_IMAGE_TAG="$NEW" sudo -E "${COMPOSE[@]}" config --services | grep -Fx "$service" > /dev/null
+done
 PG_ID="$(sudo docker inspect pubg-insight-postgres-1 --format '{{.Id}}|{{range .Mounts}}{{.Name}};{{end}}')"
 REDIS_ID="$(sudo docker inspect pubg-insight-redis-1 --format '{{.Id}}|{{range .Mounts}}{{.Name}};{{end}}')"
 WEB_ID="$(sudo docker inspect pubg-insight-web-1 --format '{{.Id}}')"

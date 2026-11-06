@@ -1,7 +1,11 @@
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Callable
 from contextlib import suppress
+from datetime import timedelta
+from random import randint
+from typing import Any
 
 import httpx
 from redis import Redis
@@ -22,17 +26,50 @@ from pubg_insight.pubg.errors import (
 from pubg_insight.settings import load_settings
 
 DEFAULT_QUEUE_NAME = "pubg-insight"
+METERED_QUEUE_NAME = "pubg-insight-metered"
 # Older-history backfill (header-only match documents, up to ~1000 per player) waits in its own
 # queue. Workers drain DEFAULT_QUEUE_NAME first, so a visitor's recent matches are never stuck
 # behind someone else's backfill.
 BACKFILL_QUEUE_NAME = "pubg-insight-backfill"
-PLAYER_JOB_TIMEOUT = 120
+PLAYER_JOB_TIMEOUT = 180
 MATCH_JOB_TIMEOUT = 180
 MATCH_HEADER_JOB_TIMEOUT = 60
-SUMMARY_REFRESH_JOB_TIMEOUT = 120
+# Cold summaries can perform player lookup, season discovery and the summary request.
+SUMMARY_REFRESH_JOB_TIMEOUT = 600
 SUMMARY_REFRESH_KINDS = frozenset({"season", "ranked", "lifetime", "mastery", "leaderboard"})
 RETRY_ATTEMPTS = 3
 RETRY_INTERVALS = [10, 30, 60]
+
+
+def apply_rate_limit_backoff(job: Job | None, exc: Exception) -> None:
+    """Keep RQ's bounded retries, but never retry earlier than the upstream reset.
+
+    A final failure also leaves a cooldown so a stale-page producer cannot immediately
+    create a fresh three-retry budget for the same ID.
+    """
+    if job is None or not isinstance(exc, PubgRateLimited):
+        return
+    attempt = max(0, RETRY_ATTEMPTS - int(job.retries_left or 0))
+    delay = max(exc.retry_after or 60, 60 * (2 ** attempt)) + randint(0, 5)
+    if job.retries_left:
+        job.retry_intervals = [delay] * RETRY_ATTEMPTS
+    with suppress(RedisError):  # preserve the original rate-limit failure if Redis is down
+        job.connection.set(f"cache:rq-rate-cooldown:{job.id}", "1", ex=delay)
+
+
+def _enqueue_metered(q: Queue, func: Callable[..., Any], *args: Any, **kwargs: Any) -> Job:
+    job_id = kwargs["job_id"]
+    # Status, cooldown and admission share one bounded cross-process critical section.
+    # Redis/lock failure is fail-closed; callers keep serving their stored snapshot.
+    with q.connection.lock(f"cache:rq-admit:{job_id}", timeout=60, blocking_timeout=2):
+        with suppress(NoSuchJobError):
+            existing = q.fetch_job(job_id)
+            if existing is not None and existing.get_status() in ("queued", "started", "deferred", "scheduled"):
+                return existing
+        cooldown = max(0, int(q.connection.ttl(f"cache:rq-rate-cooldown:{job_id}")))
+        if cooldown:
+            return q.enqueue_in(timedelta(seconds=cooldown), func, *args, **kwargs)
+        return q.enqueue(func, *args, **kwargs)
 
 
 def get_player_job_id(platform: str, player_name: str) -> str:
@@ -104,7 +141,7 @@ def get_redis_client() -> Redis:
     """Initialize Redis client using application settings."""
     settings = load_settings()
     url = settings.redis_url or "redis://:change-me-local-only@127.0.0.1:56379/0"
-    return Redis.from_url(url)
+    return Redis.from_url(url, socket_timeout=3, socket_connect_timeout=3)
 
 
 def get_queue(redis_client: Redis | None = None, name: str = DEFAULT_QUEUE_NAME) -> Queue:
@@ -119,17 +156,13 @@ def enqueue_player_ingestion(
     queue: Queue | None = None,
 ) -> Job:
     """Enqueue player discovery job with deterministic ID, timeout, and retry policy."""
-    q = queue or get_queue()
+    q = queue or get_queue(name=METERED_QUEUE_NAME)
     job_id = get_player_job_id(platform, player_name)
-
-    with suppress(NoSuchJobError, RedisError):
-        existing = q.fetch_job(job_id)
-        if existing is not None and existing.get_status() in ("queued", "started", "deferred", "scheduled"):
-            return existing
 
     from pubg_insight.jobs.ingestion import ingest_player_job
 
-    return q.enqueue(
+    return _enqueue_metered(
+        q,
         ingest_player_job,
         platform,
         player_name,
@@ -148,22 +181,13 @@ def enqueue_summary_refresh(
 ) -> Job:
     """Enqueue one deduplicated normalized summary refresh."""
 
-    q = queue or get_queue()
+    q = queue or get_queue(name=METERED_QUEUE_NAME)
     job_id = get_summary_refresh_job_id(kind, platform, player_name, season_id)
-
-    with suppress(NoSuchJobError, RedisError):
-        existing = q.fetch_job(job_id)
-        if existing is not None and existing.get_status() in (
-            "queued",
-            "started",
-            "deferred",
-            "scheduled",
-        ):
-            return existing
 
     from pubg_insight.jobs.ingestion import refresh_summary_job
 
-    return q.enqueue(
+    return _enqueue_metered(
+        q,
         refresh_summary_job,
         kind,
         platform,

@@ -10,6 +10,7 @@ interface TurnstileApi {
     element: HTMLElement,
     options: {
       sitekey: string;
+      action?: string;
       callback: (token: string) => void;
       "expired-callback": () => void;
       "error-callback": () => void;
@@ -38,12 +39,16 @@ interface TurnstileWidgetProps {
   required: boolean;
   resetKey: number;
   onToken: (token: string | undefined) => void;
+  action?: string;
+  siteKey?: string;
 }
 
 export function TurnstileWidget({
   required,
   resetKey,
   onToken,
+  action,
+  siteKey: suppliedSiteKey,
 }: TurnstileWidgetProps) {
     const t = useTranslations();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -51,7 +56,7 @@ export function TurnstileWidget({
   useEffect(() => {
     if (!required) return;
 
-    const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
+    const siteKey = (suppliedSiteKey ?? process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY)?.trim();
     if (!siteKey) {
       onToken(undefined);
       return;
@@ -65,6 +70,7 @@ export function TurnstileWidget({
       if (cancelled || !containerRef.current || !window.turnstile) return;
       widgetId = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
+        action,
         callback: (token) => onToken(token),
         "expired-callback": () => onToken(undefined),
         "error-callback": () => onToken(undefined),
@@ -93,7 +99,7 @@ export function TurnstileWidget({
         window.turnstile.remove(widgetId);
       }
     };
-  }, [required, resetKey, onToken]);
+  }, [required, resetKey, onToken, action, suppliedSiteKey]);
 
   if (!required) return null;
 

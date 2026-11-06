@@ -91,7 +91,7 @@ def test_web_and_backend_runtime_images_are_bound_to_git_revision() -> None:
 def test_parity_and_production_app_services_drop_privileges() -> None:
     for path in ("infra/compose.parity.yaml", "infra/compose.production.yaml"):
         text = _read(path)
-        for service in ("web", "api", "worker"):
+        for service in ("web", "api", "worker", "worker-metered"):
             block = _service_block(text, service)
             assert "no-new-privileges:true" in block
             assert re.search(r"(?ms)cap_drop:\s*\n\s*-\s*ALL\s*$", block)
@@ -113,7 +113,7 @@ def test_production_services_use_frozen_loopback_ports_and_private_dependencies(
     api = _service_block(text, "api")
     assert '"127.0.0.1:${WEB_PORT:-15000}:3000"' in web
     assert '"127.0.0.1:${API_PORT:-15001}:8000"' in api
-    for service in ("postgres", "redis", "worker"):
+    for service in ("postgres", "redis", "worker", "worker-metered"):
         assert "ports:" not in _service_block(text, service)
 
 
@@ -137,9 +137,11 @@ def test_production_services_enforce_frozen_memory_budgets() -> None:
         "redis": "256m",
         # raised from 384m (2026-11-02): link-preview rendering (Satori/resvg wasm) needs ~330 MB on top of the server
         "web": "1536m",
-        "api": "384m",
+        # Approved production baseline since 3d0d7bb (2026-11-03), docs/ENVIRONMENT.md.
+        "api": "1024m",
         # raised from 512m (2026-09-29): production OOM kills while parsing large telemetry
         "worker": "2048m",
+        "worker-metered": "2048m",
     }
     for service, memory in expected.items():
         block = _service_block(text, service)

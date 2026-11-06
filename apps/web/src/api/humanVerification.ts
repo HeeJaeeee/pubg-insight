@@ -1,0 +1,67 @@
+export interface HumanGrant { grant: string; expires: number }
+export interface HumanCheck { scope: string; signal: AbortSignal; complete: (grant: HumanGrant | null) => void }
+const grants = new Map<string, HumanGrant>();
+const pending = new Map<string, Promise<HumanGrant | null>>();
+
+function scopeFor(input: Request): string | null {
+  try {
+    const path = decodeURIComponent(new URL(input.url).pathname);
+    return path.match(/^\/api\/v1\/(?:players|matches|leaderboards)\/[^/]+\/[^/]+/)?.[0] ?? null;
+  } catch { return null; }
+}
+
+function humanGrant(scope: string): Promise<HumanGrant | null> {
+  const existing = pending.get(scope);
+  if (existing) return existing;
+  const promise = new Promise<HumanGrant | null>((resolve) => {
+    const controller = new AbortController();
+    let settled = false;
+    const timer = setTimeout(() => complete(null), 90_000);
+    const complete = (value: HumanGrant | null) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(value);
+      controller.abort();
+    };
+    window.dispatchEvent(new CustomEvent<HumanCheck>("pubg-human-check", { detail: { scope, signal: controller.signal, complete } }));
+  }).then((grant) => {
+    pending.delete(scope);
+    if (grant && /^[0-9a-f]{64}$/.test(grant.grant) && grant.expires > Date.now() / 1000) {
+      grants.set(scope, grant);
+      return grant;
+    }
+    return null;
+  });
+  pending.set(scope, promise);
+  return promise;
+}
+
+/** Stable stored data stays public; only the browser can ask for permission to advance acquisition. */
+export async function fetchWithHumanVerification(input: Request, transport: (input: Request) => Promise<Response>): Promise<Response> {
+  if (typeof window === "undefined") return transport(input);
+  const scope = scopeFor(input);
+  if (!scope) return transport(input);
+  const send = (grant?: HumanGrant) => {
+    const headers = new Headers(input.headers);
+    headers.delete("x-pubg-grant");
+    if (grant) headers.set("x-pubg-grant", grant.grant);
+    return transport(new Request(input.clone(), { headers }));
+  };
+  const valid = (grant?: HumanGrant) => grant && grant.expires > Date.now() / 1000 ? grant : undefined;
+  const remembered = valid(grants.get(scope));
+  const response = await send(remembered);
+  let needsAcquisition = response.status === 428;
+  if (response.ok && !remembered) {
+    const data = await response.clone().json().catch(() => null);
+    needsAcquisition = data?.state === "pending" || data?.state === "stale" || data?.pending_match_count > 0;
+  }
+  if (!needsAcquisition || input.signal.aborted) return response;
+  // A parallel request may already have completed a check while this response was in flight.
+  const newer = valid(grants.get(scope));
+  if (newer && newer !== remembered) return send(newer);
+  if (remembered) grants.delete(scope);
+  const grant = await humanGrant(scope);
+  if (!grant || input.signal.aborted) return response;
+  return send(grant); // Exactly one retry, including when the server rejects a freshly issued grant.
+}

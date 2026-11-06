@@ -158,6 +158,11 @@ try:
                     "account.0000000000000001",
                 )
                 session.commit()
+                # A current, complete match is an intentional no-op on replay.
+                if bundle is None:
+                    bundle = repository.load_persisted_match(match_id)
+                    if bundle is None or bundle.status != "complete":
+                        raise AssertionError("idempotent ingestion has no complete persisted result")
                 return {
                     "match_id": bundle.match.match_id,
                     "kills": len(bundle.events.kills),

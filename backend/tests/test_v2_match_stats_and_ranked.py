@@ -121,6 +121,15 @@ class _StateRepo:
     def mark_match_pending(self, *a: Any, **k: Any) -> None:
         self.pending += 1
 
+    def release_for_upstream(self) -> None:
+        pass  # In-memory repository double owns no transaction or connection.
+
+    def commit(self) -> None:
+        pass
+
+    def rollback(self) -> None:
+        pass
+
 
 class _Client:
     def __init__(self) -> None:

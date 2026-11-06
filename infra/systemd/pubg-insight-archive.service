@@ -7,4 +7,4 @@ After=docker.service
 Type=oneshot
 User=root
 Group=root
-ExecStart=/usr/bin/docker exec pubg-insight-worker-1 /app/.venv/bin/python -m pubg_insight.archive.sweep
+ExecStart=/usr/bin/docker exec pubg-insight-worker-metered-1 /app/.venv/bin/python -m pubg_insight.archive.sweep

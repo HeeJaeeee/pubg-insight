@@ -12,6 +12,7 @@ from redis.exceptions import RedisError
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
+from pubg_insight.acquisition import HumanVerificationRequired
 from pubg_insight.api.account_routes import router as account_router
 from pubg_insight.api.comparison_routes import router as comparison_router
 from pubg_insight.api.contract import AnalysisProvenance, AttachmentAnalytics, WeaponAnalytics
@@ -24,7 +25,6 @@ from pubg_insight.api.pubg_usage_routes import admin_usage_router
 from pubg_insight.api.routes import router as product_router
 from pubg_insight.api.weapon_routes import router as weapon_router
 from pubg_insight.observability import emit_event, new_request_id
-from pubg_insight.services.product import PlayerPrivacyProtectedError
 from pubg_insight.security import (
     AbuseControlUnavailable,
     ApiAdmissionLimiter,
@@ -32,6 +32,7 @@ from pubg_insight.security import (
     classify_api_request,
     resolve_api_client_ip,
 )
+from pubg_insight.services.product import PlayerPrivacyProtectedError
 from pubg_insight.settings import Settings, load_settings
 
 app = FastAPI(
@@ -39,6 +40,13 @@ app = FastAPI(
     version="0.0.0",
     description="PUBG detailed record, weapon, attachment, and match analytics API.",
 )
+
+
+@app.exception_handler(HumanVerificationRequired)
+async def human_verification_required(request: Request, exc: HumanVerificationRequired) -> JSONResponse:
+    return JSONResponse(status_code=428, headers={"Cache-Control": "private, no-store"},
+                        content={"detail": {"code": "HUMAN_VERIFICATION_REQUIRED",
+                                            "message": "Human verification is required to collect new data"}})
 
 
 def _admission_limiter_for_request(

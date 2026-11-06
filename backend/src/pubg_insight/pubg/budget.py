@@ -37,6 +37,8 @@ Priority = Literal["interactive", "background"]
 WINDOW_SECONDS = 60.0
 # PUBG's minute is counted on its side; a little slack keeps our window from drifting ahead of it.
 WINDOW_SLACK_SECONDS = 1.0
+# A background job can sleep through a whole upstream window without rapid failures.
+BACKGROUND_WAIT_SECONDS = 65.0
 
 _ACQUIRE_LUA = """
 local key = KEYS[1]

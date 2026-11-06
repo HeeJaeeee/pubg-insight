@@ -37,10 +37,10 @@ services:
 
 networks:
   app:
-    name: pubg-insight-app
+    name: ${PUBG_INSIGHT_NETWORK_NAME:-pubg-insight-app}
 
 volumes:
   postgres-data:
-    name: pubg-insight-postgres-data
+    name: ${PUBG_INSIGHT_POSTGRES_VOLUME:-pubg-insight-postgres-data}
   redis-data:
-    name: pubg-insight-redis-data
+    name: ${PUBG_INSIGHT_REDIS_VOLUME:-pubg-insight-redis-data}

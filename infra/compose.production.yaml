@@ -43,6 +43,7 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:?RESEND_API_KEY is required}
       RESEND_FROM: ${RESEND_FROM:?RESEND_FROM is required}
       TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?TURNSTILE_SECRET_KEY is required}
+      PUBG_ACQUISITION_TURNSTILE_SECRET_KEY: ${PUBG_ACQUISITION_TURNSTILE_SECRET_KEY:?PUBG_ACQUISITION_TURNSTILE_SECRET_KEY is required}
       DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
       REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
       # link-preview images read served product data over the compose network
@@ -83,6 +84,8 @@ services:
       # PUBG API guidance: cache each player for at least 20-30 min (one match length)
       PUBG_PLAYER_REFRESH_SECONDS: ${PUBG_PLAYER_REFRESH_SECONDS:-1800}
       PUBG_PLAYER_MANUAL_REFRESH_SECONDS: ${PUBG_PLAYER_MANUAL_REFRESH_SECONDS:-1200}
+      PUBG_RATE_LIMIT_PER_MINUTE: ${PUBG_RATE_LIMIT_PER_MINUTE:-10}
+      PUBG_RATE_LIMIT_INTERACTIVE_RESERVE: ${PUBG_RATE_LIMIT_INTERACTIVE_RESERVE:-3}
     depends_on:
       postgres:
         condition: service_healthy
@@ -106,9 +109,8 @@ services:
     # A large match's telemetry (up to 128 MB of JSON) needs well over 512 MB while it is parsed;
     # at 512 MB the kernel killed the job and the match was never analysed.
     mem_limit: 2048m
-    # Match analysis (telemetry download + parse, ~1.5 s CPU each) runs 3 in parallel on the
-    # 4-OCPU host; the shared PUBG request budget keeps the metered calls within the key limit.
-    scale: 3
+    # Keep match parsing separate from metered requests sleeping on the shared API budget.
+    scale: 1
     command: ["rq", "worker", "--with-scheduler", "--url", "${REDIS_URL}", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
     environment:
       APP_ENV: production
@@ -119,6 +121,8 @@ services:
       PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
       PUBG_PLAYER_REFRESH_SECONDS: ${PUBG_PLAYER_REFRESH_SECONDS:-1800}
       PUBG_PLAYER_MANUAL_REFRESH_SECONDS: ${PUBG_PLAYER_MANUAL_REFRESH_SECONDS:-1200}
+      PUBG_RATE_LIMIT_PER_MINUTE: ${PUBG_RATE_LIMIT_PER_MINUTE:-10}
+      PUBG_RATE_LIMIT_INTERACTIVE_RESERVE: ${PUBG_RATE_LIMIT_INTERACTIVE_RESERVE:-3}
     depends_on:
       postgres:
         condition: service_healthy
@@ -130,6 +134,52 @@ services:
     cap_drop:
       - ALL
     logging: *app-logging
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,socket; from redis import Redis; from rq import Worker; from rq.serializers import JSONSerializer; r=Redis.from_url(os.environ['REDIS_URL'],socket_timeout=3); assert any(w.hostname==socket.gethostname() and w.get_state() in ('idle','busy') and {'pubg-insight','pubg-insight-backfill'} <= set(w.queue_names()) for w in Worker.all(connection=r,serializer=JSONSerializer))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  worker-metered:
+    image: pubg-insight-backend:${PUBG_INSIGHT_IMAGE_TAG:?PUBG_INSIGHT_IMAGE_TAG is required}
+    restart: unless-stopped
+    # A large match's telemetry (up to 128 MB of JSON) needs well over 512 MB while it is parsed;
+    # at 512 MB the kernel killed the job and the match was never analysed.
+    mem_limit: 2048m
+    # Keep match parsing separate from metered requests sleeping on the shared API budget.
+    scale: 1
+    command: ["rq", "worker", "--with-scheduler", "--url", "${REDIS_URL}", "--serializer", "json", "pubg-insight-metered"]
+    environment:
+      APP_ENV: production
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
+      PUBG_API_KEY: ${PUBG_API_KEY:-}
+      PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
+      PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
+      PUBG_PLAYER_REFRESH_SECONDS: ${PUBG_PLAYER_REFRESH_SECONDS:-1800}
+      PUBG_PLAYER_MANUAL_REFRESH_SECONDS: ${PUBG_PLAYER_MANUAL_REFRESH_SECONDS:-1200}
+      PUBG_RATE_LIMIT_PER_MINUTE: ${PUBG_RATE_LIMIT_PER_MINUTE:-10}
+      PUBG_RATE_LIMIT_INTERACTIVE_RESERVE: ${PUBG_RATE_LIMIT_INTERACTIVE_RESERVE:-3}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [app]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging: *app-logging
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,socket; from redis import Redis; from rq import Worker; from rq.serializers import JSONSerializer; r=Redis.from_url(os.environ['REDIS_URL'],socket_timeout=3); assert any(w.hostname==socket.gethostname() and w.get_state() in ('idle','busy') and w.queue_names()==['pubg-insight-metered'] for w in Worker.all(connection=r,serializer=JSONSerializer))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
 
   mailpit:
     profiles: ["never-production"]

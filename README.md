@@ -89,7 +89,7 @@
 | Web | **Next.js 16** (App Router, Turbopack), **React 19**, TypeScript 5.9, TanStack Query 5, next-intl 4, CSS Modules + 디자인 토큰, Motion / GSAP (모션은 경계 모듈로만 import), Astryx Design System |
 | 인증 | **Better Auth 1.7**: Next.js에서 실행합니다. JWT 플러그인으로 JWKS를 발행하고, Redis 세컨더리 스토리지를 씁니다. Cloudflare Turnstile(위험 기반), Resend 메일을 사용합니다. |
 | API | **FastAPI** (Python 3.13), **Pydantic 2**, SQLAlchemy 2, Alembic, httpx, PyJWT |
-| 비동기 | **RQ** (Redis Queue) 워커 3개: 텔레메트리 수집, 백필, 스케줄러 |
+| 비동기 | **RQ** (Redis Queue) 소스 구성: metered 1개 + 경기/백필 1개. 운영 관측 시점은 상태 문서 참조 |
 | 데이터 | **PostgreSQL 18** (`auth` / `app` 스키마 분리), **Redis 8** (캐시·큐·레이트리밋·세션 네임스페이스 분리) |
 | 계약 | Pydantic → OpenAPI → `openapi-typescript` 생성 클라이언트(`openapi-fetch`). 프론트엔드에서 타입을 손으로 작성하지 않습니다. |
 | 테스트 | Vitest + Testing Library, Playwright (E2E, 시각, 지오메트리, 모션), pytest, mypy `strict`, ruff, ESLint, Stylelint, Storybook |
@@ -111,7 +111,7 @@ flowchart LR
   W --> R[(Redis 8)]
   F -->|app schema| PG
   F -->|cache / budget / enqueue| R
-  R --> Q[RQ workers x3]
+  R --> Q[RQ workers: metered + match/backfill]
   Q -->|app schema| PG
   F -->|rate-limited| P[PUBG API]
   Q -->|matches + telemetry CDN| P
@@ -299,7 +299,7 @@ python tools/projectctl.py doctor
 
 호스트 API·워커를 실행하기 전에 `.env`의 변수를 해당 프로세스 환경에 전달합니다. 웹은 실행 디렉터리인 `apps/web`에서 Next가 읽는 로컬 환경 파일을 별도로 준비합니다. PostgreSQL `app` 스키마는 `backend/alembic`, `auth` 스키마는 Better Auth의 계획·적용 경계가 각각 소유합니다. `alembic upgrade head`만으로 인증 스키마까지 준비되지는 않습니다.
 
-환경 변수를 불러온 뒤 저장소 루트의 별도 터미널에서 API는 `uv --directory backend run uvicorn pubg_insight.api.app:app --reload --port 8000`, 워커는 `uv --directory backend run rq worker --with-scheduler --url "$REDIS_URL" --serializer json pubg-insight pubg-insight-backfill`, 웹은 `corepack pnpm --dir apps/web dev`로 실행합니다. 워커 예시의 `$REDIS_URL`은 POSIX 셸 표기이며 PowerShell에서는 `$env:REDIS_URL`을 사용합니다. 로컬 주소·리다이렉트·메일/Turnstile 설정은 아래 환경 문서를 따릅니다. 위 설치 예시는 이 문서 작업에서 새 로컬 DB를 만들거나 실행해 검증한 절차가 아닙니다.
+환경 변수를 불러온 뒤 저장소 루트의 별도 터미널에서 API는 `uv --directory backend run uvicorn pubg_insight.api.app:app --reload --port 8000`, 워커는 `uv --directory backend run rq worker --with-scheduler --url "$REDIS_URL" --serializer json pubg-insight pubg-insight-backfill`, 웹은 `corepack pnpm --dir apps/web dev`로 실행합니다. 별도 터미널에서 metered 워커도 `uv --directory backend run rq worker --with-scheduler --url "$REDIS_URL" --serializer json pubg-insight-metered`로 실행합니다. 워커 예시의 `$REDIS_URL`은 POSIX 셸 표기이며 PowerShell에서는 `$env:REDIS_URL`을 사용합니다. 로컬 주소·리다이렉트·메일/Turnstile 설정은 아래 환경 문서를 따릅니다. 위 설치 예시는 이 문서 작업에서 새 로컬 DB를 만들거나 실행해 검증한 절차가 아닙니다.
 
 환경 변수 전체 목록과 모드별 차이는 [`docs/ENVIRONMENT.md`](docs/ENVIRONMENT.md)와 [`.env.example`](.env.example)에 있습니다.
 

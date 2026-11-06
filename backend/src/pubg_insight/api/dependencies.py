@@ -4,7 +4,7 @@ import os
 from collections.abc import Generator
 from typing import Annotated, cast
 
-from fastapi import Depends, Header, HTTPException
+from fastapi import Depends, Header, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from pubg_insight.authz.dependencies import require_principal
@@ -16,10 +16,10 @@ from pubg_insight.repositories.ingestion import IngestionRepository
 from pubg_insight.services.account import AccountService
 from pubg_insight.services.comparison import ComparisonService
 from pubg_insight.services.map_overview import MapOverviewService
-from pubg_insight.services.weapon_ranking import WeaponRankingService
 from pubg_insight.services.notices import NoticeService
 from pubg_insight.services.patch_notes import PatchNoteService
 from pubg_insight.services.product import ProductService
+from pubg_insight.services.weapon_ranking import WeaponRankingService
 from pubg_insight.serving.response_cache import get_response_cache
 from pubg_insight.settings import load_settings
 
@@ -93,16 +93,34 @@ def get_pubg_client() -> PubgClient:
 
 
 def get_product_service(
+    request: Request,
     session: Annotated[Session, Depends(get_db_session)],
     pubg_client: Annotated[PubgClient, Depends(get_pubg_client)],
 ) -> ProductService:
     repository = IngestionRepository(session)
+    from redis import Redis
+
+    from pubg_insight.acquisition import has_acquisition_grant
+    from pubg_insight.security import AbuseControlUnavailable, resolve_api_client_ip
     from pubg_insight.serving.response_cache import get_response_cache
+
+    allowed = False
+    token = request.headers.get("x-pubg-grant", "")
+    settings = load_settings()
+    if token and settings.redis_url:
+        try:
+            client_ip = resolve_api_client_ip(request.headers, environment=settings.environment,
+                                             client_host=request.client.host if request.client else None)
+            with Redis.from_url(settings.redis_url, socket_timeout=2, socket_connect_timeout=2) as store:
+                allowed = has_acquisition_grant(store, token, client_ip, request.url.path)
+        except AbuseControlUnavailable as exc:
+            raise HTTPException(status_code=503, detail={"code": "ABUSE_CONTROL_UNAVAILABLE"}) from exc
 
     return ProductService(
         repository=repository,
         pubg_client=pubg_client,
         response_cache=get_response_cache(),
+        allow_acquisition=allowed,
     )
 
 

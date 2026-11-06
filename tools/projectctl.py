@@ -949,20 +949,21 @@ def cmd_verify(_: argparse.Namespace) -> int:
     return 0 if print_checks(checks) else 1
 
 
-PARITY_SERVICES = ("postgres", "redis", "mailpit", "web", "api", "worker", "apache")
+PARITY_SERVICES = ("postgres", "redis", "mailpit", "web", "api", "worker", "worker-metered", "apache")
 
 
 def parity_container_checks(
     containers: dict[str, Any],
     port: int,
     expected_image_tag: str | None = None,
+    expected_network: str = "pubg-insight-app",
 ) -> list[Check]:
     checks: list[Check] = []
     for service in PARITY_SERVICES:
         container = containers.get(service, {})
         state = container.get("State", {})
         running = state.get("Status") == "running"
-        if service not in {"worker", "apache"}:
+        if service != "apache":
             running = running and state.get("Health", {}).get("Status") == "healthy"
         checks.append(Check(f"parity {service} runtime", running, "running/healthy" if running else "missing, stopped, or unhealthy"))
     exposed = [
@@ -974,17 +975,19 @@ def parity_container_checks(
     expected = {"80/tcp": [{"HostIp": "127.0.0.1", "HostPort": str(port)}]}
     checks.append(Check("parity proxy binding", bindings == expected, f"required 127.0.0.1:{port}->80"))
     api_image = containers.get("api", {}).get("Image")
-    checks.append(Check("parity shared backend image", bool(api_image) and api_image == containers.get("worker", {}).get("Image"), "API/worker image identity"))
+    checks.append(Check("parity shared backend image", bool(api_image) and all(api_image == containers.get(s, {}).get("Image") for s in ("worker", "worker-metered")), "API/both worker image identity"))
     if expected_image_tag:
         expected_web = f"pubg-insight-web:{expected_image_tag}"
         expected_backend = f"pubg-insight-backend:{expected_image_tag}"
         actual_web = containers.get("web", {}).get("Config", {}).get("Image")
         actual_api = containers.get("api", {}).get("Config", {}).get("Image")
         actual_worker = containers.get("worker", {}).get("Config", {}).get("Image")
+        actual_metered = containers.get("worker-metered", {}).get("Config", {}).get("Image")
         expected_images_ok = (
             actual_web == expected_web
             and actual_api == expected_backend
             and actual_worker == expected_backend
+            and actual_metered == expected_backend
         )
         checks.append(
             Check(
@@ -993,15 +996,18 @@ def parity_container_checks(
                 (
                     f"expected web={expected_web}, backend={expected_backend}"
                     if expected_images_ok
-                    else f"running web={actual_web!r}, api={actual_api!r}, worker={actual_worker!r}"
+                    else f"running web={actual_web!r}, api={actual_api!r}, worker={actual_worker!r}, metered={actual_metered!r}"
                 ),
             )
         )
     command = containers.get("worker", {}).get("Config", {}).get("Cmd", [])
     json_command = any(command[index:index + 2] == ["--serializer", "json"] for index in range(len(command)))
-    checks.append(Check("parity worker JSON command", json_command and "pubg-insight" in command, "explicit JSON serializer and project queue"))
-    network_ok = all("pubg-insight-app" in containers.get(service, {}).get("NetworkSettings", {}).get("Networks", {}) for service in PARITY_SERVICES)
-    checks.append(Check("parity project network", network_ok, "pubg-insight-app membership"))
+    checks.append(Check("parity worker JSON command", json_command and {"pubg-insight", "pubg-insight-backfill"}.issubset(command) and "pubg-insight-metered" not in command, "explicit JSON serializer and match/backfill queues"))
+    command = containers.get("worker-metered", {}).get("Config", {}).get("Cmd", [])
+    json_command = any(command[index:index + 2] == ["--serializer", "json"] for index in range(len(command)))
+    checks.append(Check("parity metered worker JSON command", json_command and "pubg-insight-metered" in command and not {"pubg-insight", "pubg-insight-backfill"}.intersection(command), "explicit JSON serializer and metered-only queue"))
+    network_ok = all(expected_network in containers.get(service, {}).get("NetworkSettings", {}).get("Networks", {}) for service in PARITY_SERVICES)
+    checks.append(Check("parity project network", network_ok, f"{expected_network} membership"))
     return checks
 
 
@@ -1033,7 +1039,7 @@ def parity_checks(args: argparse.Namespace) -> list[Check]:
                     containers[service] = payload[0]
             except json.JSONDecodeError:
                 pass
-    checks.extend(parity_container_checks(containers, args.port, expected_image_tag))
+    checks.extend(parity_container_checks(containers, args.port, expected_image_tag, getattr(args, "network", "pubg-insight-app")))
     if not all(check.ok for check in checks):
         return checks
 
@@ -1050,12 +1056,13 @@ engine = create_engine(os.environ['DATABASE_URL'])
 with engine.connect() as c:
     assert c.execute(text('SHOW server_version')).scalar_one().split()[0] == '18.6'
     assert c.execute(text('SHOW data_directory')).scalar_one().startswith('/var/lib/postgresql/18/')
-    assert c.execute(text('SELECT version_num FROM app.alembic_version')).scalar_one() == '20260922_0004'
+    assert c.execute(text('SELECT version_num FROM app.alembic_version')).scalar_one() == '20261106_0011'
 engine.dispose()
 with Redis.from_url(os.environ['REDIS_URL'], socket_timeout=3) as r:
     assert r.ping() and r.info('server')['redis_version'] == '8.10.1'
     workers = Worker.all(connection=r, serializer=JSONSerializer)
-    assert any('pubg-insight' in w.queue_names() and w.get_state() in ('idle', 'busy') for w in workers)
+    assert any({'pubg-insight','pubg-insight-backfill'} <= set(w.queue_names()) and w.get_state() in ('idle', 'busy') for w in workers)
+    assert any(w.queue_names() == ['pubg-insight-metered'] and w.get_state() in ('idle', 'busy') for w in workers)
 with Redis(host='redis', socket_timeout=3) as r:
     try:
         r.ping()
@@ -1705,7 +1712,7 @@ def ingestion_checks() -> list[Check]:
         f"e = create_engine({db_url!r}, connect_args={{'connect_timeout': 3}}); "
         f"c = e.connect(); "
         f"v = c.execute(text('SELECT version_num FROM app.alembic_version')).scalar(); "
-        f"assert v == '20260922_0004', f'unexpected head: {{v}}'; "
+        f"assert v == '20261106_0011', f'unexpected head: {{v}}'; "
         f"e.dispose()"
     )
     migration_res = run("uv", "run", "--project", "backend", "python", "-c", migration_probe)
@@ -2895,6 +2902,7 @@ def build_parser() -> argparse.ArgumentParser:
     parity.add_argument("--env-file", default=".env.local")
     parity.add_argument("--port", type=int, default=18080)
     parity.add_argument("--expected-image-tag")
+    parity.add_argument("--network", default="pubg-insight-app")
     parity.set_defaults(handler=cmd_verify_parity)
 
     generate = subparsers.add_parser("generate-contract")

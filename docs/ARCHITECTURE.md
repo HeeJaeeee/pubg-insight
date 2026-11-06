@@ -94,6 +94,8 @@ Raw upstream payloads do not cross directly into React components or aggregation
 - API and RQ worker use the same Python package/image with different commands.
 - RQ uses JSONSerializer, idempotent jobs, bounded retry, explicit timeouts, duplicate-ingestion protection, and failed registry handling.
 - Redis namespaces remain separated (`auth:`, `cache:`, `rq:`, `abuse:`).
+- The 2026-11-06 source change isolates player/summary jobs on `pubg-insight-metered` (one worker) from match/backfill (one worker), using ordinary RQ heartbeat/dequeue behavior and a bounded 65-second request-budget wait. See [ADR 0008](adr/0008-metered-worker-recovery.md) for transaction release, cooldown and rollback compatibility. This describes the candidate configuration, not a new production observation.
+- The 2026-11-06 crawler-protection candidate makes HTTP ProductService instances read-only unless a server-verified, IP/resource-bound guest acquisition grant exists (ADR0009). Next.js owns `/api/pubg/verify`, verifies Turnstile and issues ten-minute opaque Redis grants; these confer no account identity. SSR/OG never forward grants. Trusted jobs retain the shared PUBG budget. This application change is not yet deployed; the Apache GPTBot/l9scan containment is live.
 
 ## Environment parity
 

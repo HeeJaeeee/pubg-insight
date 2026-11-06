@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "current_task_id": "light-mode",
-  "current_step_id": "lm-verify",
+  "current_task_id": "crawler-budget-errors-20261106",
+  "current_step_id": "cbe-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -1986,6 +1986,182 @@
         }
       ],
       "evidence": "docs/reports/2026-11-05-search-indexing-audit.md"
+    },
+    {
+      "id": "rate-limit-cpu-audit-20261106",
+      "title": "Read-only rate-limit CPU / RQ / transaction / Compose investigation and proposed diff (user 2026-11-06)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "rl-audit",
+          "title": "Trace budget, RQ retries/producer, transactions and query indexes; run fresh baseline and deterministic probes",
+          "status": "done",
+          "evidence": "docs/reports/2026-11-06-rate-limit-cpu-audit.md; .agent/evidence/2026-11-06-rate-limit-cpu-probe.py"
+        },
+        {
+          "id": "rl-report",
+          "title": "Deliver evidence-backed findings, proposed diff and acceptance plan before any product-code edits",
+          "status": "done",
+          "evidence": "docs/reports/2026-11-06-rate-limit-cpu-audit.md; .agent/evidence/2026-11-06-rate-limit-cpu-probe.py"
+        }
+      ],
+      "evidence": "Read-only report and partial diff delivered before product edits; verify-data6/6PASS, targeted22PASS/1DockerFAIL; offline diagnosticPASS; verify-ingestion blocked, no PG. No production CPU/fork/query-plan certification."
+    },
+    {
+      "id": "rate-limit-cpu-fix-20261106",
+      "title": "Implement approved rate-limit CPU, transaction, SQL and worker-topology fixes",
+      "status": "blocked",
+      "steps": [
+        {
+          "id": "rlf-queue",
+          "title": "65s metered wait, queue split, reset-aware bounded retry and job cooldown (RED/GREEN)",
+          "status": "done",
+          "evidence": "Initial RED10; queue/backoff/wait11 tests GREEN; focused baseline regression suite GREEN (see evidence)."
+        },
+        {
+          "id": "rlf-db",
+          "title": "Release DB resources before upstream; atomic writes, stale pending recovery and failure rollback (RED/GREEN)",
+          "status": "done",
+          "evidence": "DB boundaries9RED->GREEN, client cleanup4RED->GREEN; related78testsPASS. Session.commit/close before upstream, atomic backfill, 600s pending recovery."
+        },
+        {
+          "id": "rlf-sql",
+          "title": "Chunked conflict-ignore evidence inserts and lower-name index migration (RED/GREEN)",
+          "status": "done",
+          "evidence": "Bulk/index3RED->GREEN; 1002weapon entries replayed with zero existence SELECT and6chunk INSERT; related53testsPASS. Concurrent migration SQL/metadata verified offline."
+        },
+        {
+          "id": "rlf-infra",
+          "title": "Two-worker production/parity, release rollback and health checks (RED/GREEN)",
+          "status": "done",
+          "evidence": "Topology+release5RED->GREEN; actual Docker Compose renders, Bash controlled activation/rollback/missing-consumer probe and gate suite114PASS; ADR0008 and runbook synchronized. No live activation."
+        },
+        {
+          "id": "rlf-verify",
+          "title": "Full applicable checks, independent review, source-state checkpoint and results summary",
+          "status": "in_progress",
+          "subtasks": [
+            {
+              "id": "rlf-admission",
+              "title": "Independent review: atomically admit concurrent immediate/cooldown producers without duplicate/reset retry budget",
+              "status": "done"
+            },
+            {
+              "id": "rlf-security-scanner",
+              "title": "Keep explicit worker service definitions compatible with existing security gates; test both lanes",
+              "status": "done"
+            },
+            {
+              "id": "rlf-race-states",
+              "title": "Independent review: atomic pending/header/failure transitions preserving concurrent complete/fresh attempt",
+              "status": "done",
+              "evidence": "3interleaved regressionsRED->GREEN; pending timestamp/CAS"
+            },
+            {
+              "id": "rlf-release-tag",
+              "title": "Final release self-review: supply target image tag for compose ps on activation/rollback",
+              "status": "done",
+              "evidence": "Bash activation regressionRED->GREEN"
+            }
+          ],
+          "evidence": "docs/reports/2026-11-06-rate-limit-recovery-implementation.md; offline regression226PASS, verify-data6PASS, contract3PASS, independentImportant2fixedRED->GREEN. Runtime gates PARTIAL."
+        }
+      ],
+      "blocker": "Follow-up crawler task obtained isolated PostgreSQL18/Redis8: migration0011, DB integration and canonical ingestion4PASS; fullbackend428PASS2existingFAIL. FullLocalParity/LinuxforkedRQ timing/two-worker activation and release acceptance remain unverified. No application production activation."
+    },
+    {
+      "id": "crawler-budget-errors-20261106",
+      "title": "Protect PUBG API budget from automated page reads and diagnose origin errors",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "cbe-audit",
+          "title": "Trace crawler-triggered upstream calls, preserve live error/OOM evidence and baseline",
+          "status": "done",
+          "evidence": "Live Apache/GPTBot aggregates, kernel OOM at11:08:20/11:46:49; baseline verify-data6PASS; source SSR fan-out and full-match memory load traced."
+        },
+        {
+          "id": "cbe-policy",
+          "title": "Resolve guest acquisition policy and document bounded server-read/protected-acquisition design",
+          "status": "done",
+          "evidence": "User selected guest access plus human verification; docs/adr/0009-human-verified-acquisition.md and implementation plan."
+        },
+        {
+          "id": "cbe-fix",
+          "title": "Implement approved budget protection and evidence-backed origin error fixes with regressions",
+          "status": "done",
+          "subtasks": [
+            {
+              "id": "cbe-server",
+              "title": "No upstream or enqueue without scoped human grant",
+              "status": "done",
+              "evidence": "5new regressions plus related44PASS"
+            },
+            {
+              "id": "cbe-memory",
+              "title": "SQL-filter player evidence without changing metrics",
+              "status": "done",
+              "evidence": "Loaded unrelated100events RED->GREEN; repository/product/metrics52PASS"
+            },
+            {
+              "id": "cbe-browser",
+              "title": "Guest verification endpoint and browser challenge/retry",
+              "status": "done",
+              "evidence": "14newweb regressionsPASS; canonicalUI/build/typecheckPASS. Actual browser acceptance is explicitly blocked in cbe-verify."
+            },
+            {
+              "id": "cbe-containment",
+              "title": "Temporarily deny identified GPTBot/l9scan expensive routes at Apache while application release is gated",
+              "status": "done",
+              "evidence": "Apache configtest/reload and7probesPASS; actual recent5min GPTBot player requests198all403; ordinary browser player200. No app image/schema activation."
+            },
+            {
+              "id": "cbe-runtime",
+              "title": "Use isolated OCI PostgreSQL18/Redis8 containers through loopback-only SSH tunnels for integration verification",
+              "status": "done",
+              "evidence": "IsolatedPG18.6/Redis8.10.1 actual migration0011PASS; realHTTP+Redis/PG grant probePASS; fullbackend428PASS2existingFAIL; verify-ingestion4PASS."
+            },
+            {
+              "id": "cbe-capacity-contract",
+              "title": "Repair fixture capacity harness to verify persisted complete results on documented idempotent None return; retain all capacity/failure thresholds",
+              "status": "done",
+              "evidence": "Exact Linuxprobe RED8None.match -> GREEN0fail; complete persisted result required, thresholds unchanged; single0.082s batch0.305s, queue0/network0/duplicate1; ops22PASS."
+            }
+          ],
+          "evidence": "docs/reports/2026-11-06-crawler-budget-protection.md; 20new regressions, realPG/Redis grant boundary and metric equivalence verified; independentreview addressed."
+        },
+        {
+          "id": "cbe-verify",
+          "title": "Run applicable gates, document runtime limits and checkpoint",
+          "status": "in_progress",
+          "evidence": "Dedicated non-interactive widget and isolated production keys configured; user-operated preview browser1440/390PASS; ops/projectctl220PASS. Isolated fullParity and canonical release pending.",
+          "subtasks": [
+            {
+              "id": "cbe-auto-release",
+              "title": "User authorized Turnstile automatic verification and deployment; inspect non-interactive widget configuration, then complete browser/Parity acceptance and canonical combined release",
+              "status": "in_progress",
+              "evidence": "User authorized settings and deployment; widget created and key pair configured preserving login key. Actual fixture browser accepted; release checks ongoing."
+            },
+            {
+              "id": "cbe-dedicated-keys",
+              "title": "Dedicated non-interactive widget, isolated acquisition keys, production env backup and login-key preservation",
+              "status": "done",
+              "evidence": "Cloudflare widget created; root-only pair and production env configured without printing secrets; two RED->GREEN secret-isolation tests; UI/buildPASS."
+            },
+            {
+              "id": "cbe-browser-real",
+              "title": "Actual desktop/mobile browser automatic verification with fixture responses",
+              "status": "done",
+              "evidence": "User-operated localhost server; 1440/390 viewports, SSR200, one check and6proof retries each, zero pageerrors/overflow; screenshots saved outsiderepo."
+            },
+            {
+              "id": "cbe-release-gates",
+              "title": "Resolve verified baseline contract/isolation drift and validate candidate in isolated namespace without touching production data",
+              "status": "in_progress"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -17,6 +17,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    func,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -27,12 +28,16 @@ class Base(DeclarativeBase):
 
 class PlayerModel(Base):
     __tablename__ = "players"
-    __table_args__ = ({"schema": "app"},)
 
     platform: Mapped[str] = mapped_column(String(32), primary_key=True)
     account_id: Mapped[str] = mapped_column(String(64), primary_key=True)
     player_name: Mapped[str] = mapped_column(String(64), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+    __table_args__ = (
+        Index("ix_players_platform_lower_name", platform, func.lower(player_name)),
+        {"schema": "app"},
+    )
 
 
 class PlayerMatchRefModel(Base):

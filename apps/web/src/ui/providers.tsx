@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-quer
 import { useState, type ReactNode } from "react";
 import { useAuthSession } from "@/api/authQuery";
 import { preferencesQueryOptions } from "@/api/account";
+import { HumanVerification } from "@/ui/HumanVerification";
 
 export interface UIProviderProps {
   children: ReactNode;
@@ -61,6 +62,7 @@ export function UIProvider({ children, mode, initialMode }: UIProviderProps) {
     <QueryClientProvider client={queryClient}>
       <PersistedThemeContainer forcedMode={mode} initialMode={initialMode}>
         {children}
+        <HumanVerification />
       </PersistedThemeContainer>
     </QueryClientProvider>
   );

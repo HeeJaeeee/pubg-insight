@@ -6,6 +6,8 @@ export interface TurnstileVerificationInput {
   secretKey?: string;
   mode?: "test" | "live";
   environment?: "local" | "parity" | "production";
+  expectedAction?: string;
+  expectedHostname?: string;
 }
 
 export interface TurnstileVerificationResult {
@@ -96,6 +98,7 @@ export async function verifyTurnstileToken(
 
     const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
+      signal: AbortSignal.timeout(8_000),
       body: formData,
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -109,8 +112,9 @@ export async function verifyTurnstileToken(
       };
     }
 
-    const data = (await response.json()) as { success?: boolean; "error-codes"?: string[] };
-    if (data.success) {
+    const data = (await response.json()) as { success?: boolean; action?: string; hostname?: string; "error-codes"?: string[] };
+    if (data.success && (!input.expectedAction || data.action === input.expectedAction)
+      && (!input.expectedHostname || data.hostname === input.expectedHostname)) {
       return { success: true };
     }
 

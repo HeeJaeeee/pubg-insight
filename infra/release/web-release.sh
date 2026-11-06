@@ -8,6 +8,7 @@ set -euo pipefail
 REL=${REL:-/tmp/web-release}
 NEW=$(cat "$REL/sha")
 SRC=$REL/src
+test -s "$REL/turnstile-acquisition"
 ENVF=/etc/pubg-insight/production.env
 cd /opt/pubg-insight
 COMPOSE=(docker compose --env-file "$ENVF" -f infra/compose.yaml -f infra/compose.production.yaml)
@@ -25,10 +26,12 @@ smoke() { local c; c="$(curl -L -sS -o /dev/null -w '%{http_code}' --max-time 30
 
 API_ID="$(sudo docker inspect pubg-insight-api-1 --format '{{.Id}}')"
 PG_ID="$(sudo docker inspect pubg-insight-postgres-1 --format '{{.Id}}')"
+WORKER_IDS="$(sudo docker ps --filter name=pubg-insight-worker --format '{{.ID}}' | sort)"
 
 echo '===BUILD==='
 (cd "$SRC" && sudo docker buildx build --platform linux/arm64 --load --build-arg VCS_REF="$NEW" \
   --build-arg NEXT_PUBLIC_TURNSTILE_SITE_KEY="$(cat "$REL/turnstile")" --build-arg NEXT_PUBLIC_KAKAO_ENABLED=true \
+  --build-arg NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY="$(cat "$REL/turnstile-acquisition")" \
   -f apps/web/Dockerfile -t "pubg-insight-web:$NEW" .)
 test "$(sudo docker image inspect "pubg-insight-web:$NEW" --format '{{.Architecture}}|{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "arm64|$NEW"
 
@@ -57,5 +60,6 @@ fi
 echo '===STATE_AFTER==='
 test "$(sudo docker inspect pubg-insight-api-1 --format '{{.Id}}')" = "$API_ID"
 test "$(sudo docker inspect pubg-insight-postgres-1 --format '{{.Id}}')" = "$PG_ID"
+test "$(sudo docker ps --filter name=pubg-insight-worker --format '{{.ID}}' | sort)" = "$WORKER_IDS"
 sudo docker ps --filter name=pubg-insight- --format '{{.Names}}|{{.Image}}|{{.Status}}'
 echo '===DONE==='

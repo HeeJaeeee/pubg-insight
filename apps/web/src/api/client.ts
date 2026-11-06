@@ -8,6 +8,7 @@
  */
 import createClient from "openapi-fetch";
 import type { paths } from "../../../../contracts/generated/api.d.ts";
+import { fetchWithHumanVerification } from "@/api/humanVerification";
 
 const getBaseUrl = (): string => {
   if (typeof window !== "undefined") {
@@ -42,7 +43,7 @@ export async function fetchWithTimeout(input: Request, timeoutMs = REQUEST_TIMEO
 
 export const apiClient = createClient<paths>({
   baseUrl: getBaseUrl(),
-  fetch: (input) => fetchWithTimeout(input),
+  fetch: (input) => fetchWithHumanVerification(input, fetchWithTimeout),
   // The API marks public product GETs `max-age=60`, including pending/partial serving states.
   // The browser must not answer the 1.5–3 s ingestion polling from its HTTP cache, so every
   // request revalidates with the server; react-query is the client-side cache layer.

@@ -4,6 +4,8 @@ services:
     build:
       context: ..
       dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
     environment:
       APP_ENV: parity
       BETTER_AUTH_URL: http://localhost:${PARITY_HTTP_PORT:-18080}
@@ -13,6 +15,7 @@ services:
       BETTER_AUTH_JWT_AUDIENCE: pubg-insight-api
       DATABASE_URL: postgresql://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      PUBG_ACQUISITION_TURNSTILE_SECRET_KEY: ${PUBG_ACQUISITION_TURNSTILE_SECRET_KEY:-}
       SMTP_HOST: mailpit
       SMTP_PORT: 1025
       SMTP_FROM: no-reply@local.pubg-insight.test
@@ -46,6 +49,8 @@ services:
       PUBG_API_KEY: ${PUBG_API_KEY:-}
       PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
       PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
+      PUBG_RATE_LIMIT_PER_MINUTE: ${PUBG_RATE_LIMIT_PER_MINUTE:-10}
+      PUBG_RATE_LIMIT_INTERACTIVE_RESERVE: ${PUBG_RATE_LIMIT_INTERACTIVE_RESERVE:-3}
     depends_on:
       postgres:
         condition: service_healthy
@@ -67,7 +72,8 @@ services:
     build:
       context: ..
       dockerfile: backend/Dockerfile
-    command: ["rq", "worker", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight"]
+    scale: 1
+    command: ["rq", "worker", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
     environment:
       APP_ENV: parity
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}
@@ -75,6 +81,8 @@ services:
       PUBG_API_KEY: ${PUBG_API_KEY:-}
       PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
       PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
+      PUBG_RATE_LIMIT_PER_MINUTE: ${PUBG_RATE_LIMIT_PER_MINUTE:-10}
+      PUBG_RATE_LIMIT_INTERACTIVE_RESERVE: ${PUBG_RATE_LIMIT_INTERACTIVE_RESERVE:-3}
     depends_on:
       postgres:
         condition: service_healthy
@@ -85,6 +93,47 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,socket; from redis import Redis; from rq import Worker; from rq.serializers import JSONSerializer; r=Redis.from_url(os.environ['REDIS_URL'],socket_timeout=3); assert any(w.hostname==socket.gethostname() and w.get_state() in ('idle','busy') and {'pubg-insight','pubg-insight-backfill'} <= set(w.queue_names()) for w in Worker.all(connection=r,serializer=JSONSerializer))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+
+  worker-metered:
+    image: pubg-insight-backend:${PUBG_INSIGHT_IMAGE_TAG:-dev}
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    scale: 1
+    command: ["rq", "worker", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight-metered"]
+    environment:
+      APP_ENV: parity
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      PUBG_API_KEY: ${PUBG_API_KEY:-}
+      PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
+      PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
+      PUBG_RATE_LIMIT_PER_MINUTE: ${PUBG_RATE_LIMIT_PER_MINUTE:-10}
+      PUBG_RATE_LIMIT_INTERACTIVE_RESERVE: ${PUBG_RATE_LIMIT_INTERACTIVE_RESERVE:-3}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [app]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,socket; from redis import Redis; from rq import Worker; from rq.serializers import JSONSerializer; r=Redis.from_url(os.environ['REDIS_URL'],socket_timeout=3); assert any(w.hostname==socket.gethostname() and w.get_state() in ('idle','busy') and w.queue_names()==['pubg-insight-metered'] for w in Worker.all(connection=r,serializer=JSONSerializer))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
 
   apache:
     image: httpd:2.4.68-alpine

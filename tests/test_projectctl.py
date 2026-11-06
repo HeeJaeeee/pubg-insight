@@ -84,11 +84,11 @@ def _sample_workplan() -> dict[str, object]:
 
 def _parity_containers() -> dict[str, dict[str, object]]:
     containers: dict[str, dict[str, object]] = {}
-    for service in ("postgres", "redis", "mailpit", "web", "api", "worker", "apache"):
+    for service in ("postgres", "redis", "mailpit", "web", "api", "worker", "worker-metered", "apache"):
         containers[service] = {
             "State": {"Status": "running", "Health": {"Status": "healthy"}},
-            "Image": "backend-image" if service in {"api", "worker"} else service,
-            "Config": {"Cmd": ["rq", "worker", "--serializer", "json", "pubg-insight"]},
+            "Image": "backend-image" if service in {"api", "worker", "worker-metered"} else service,
+            "Config": {"Cmd": ["rq", "worker", "--serializer", "json", *(["pubg-insight-metered"] if service == "worker-metered" else ["pubg-insight", "pubg-insight-backfill"])]},
             "HostConfig": {
                 "PortBindings": {
                     "80/tcp": [{"HostIp": "127.0.0.1", "HostPort": "18080"}]
@@ -523,6 +523,16 @@ def test_parity_container_gate_rejects_unhealthy_private_port_and_image_drift() 
     assert not next(check for check in checks if check.name == "parity worker JSON command").ok
 
 
+def test_parity_custom_network_still_requires_exact_membership() -> None:
+    containers = _parity_containers()
+    for container in containers.values():
+        container["NetworkSettings"] = {"Networks": {"isolated-crawler-qa": {}}}
+    assert all(check.ok for check in projectctl.parity_container_checks(containers, 18080, expected_network="isolated-crawler-qa"))
+    containers["api"]["NetworkSettings"] = {"Networks": {"wrong-network": {}}}
+    checks = projectctl.parity_container_checks(containers, 18080, expected_network="isolated-crawler-qa")
+    assert not next(check for check in checks if check.name == "parity project network").ok
+
+
 def test_parity_container_gate_requires_all_services_and_loopback_proxy() -> None:
     containers = _parity_containers()
     del containers["redis"]
@@ -537,6 +547,7 @@ def test_parity_container_gate_binds_expected_validation_tag() -> None:
     containers["web"]["Config"]["Image"] = "pubg-insight-web:p12-local-amd64"
     containers["api"]["Config"]["Image"] = "pubg-insight-backend:p12-local-amd64"
     containers["worker"]["Config"]["Image"] = "pubg-insight-backend:p12-local-amd64"
+    containers["worker-metered"]["Config"]["Image"] = "pubg-insight-backend:p12-local-amd64"
 
     checks = projectctl.parity_container_checks(containers, 18080, "p12-local-amd64")
     assert next(check for check in checks if check.name == "parity expected candidate images").ok
@@ -692,7 +703,7 @@ def test_parity_container_checks_worker_and_private_topology() -> None:
 def test_parity_runtime_probe_verifies_app_schema_migration_head() -> None:
     source = inspect.getsource(projectctl.parity_checks)
     assert "app.alembic_version" in source
-    assert "20260922_0004" in source
+    assert "20261106_0011" in source
     assert "20260913_0003" not in source
     assert "20260913_0002" not in source
 
@@ -797,7 +808,7 @@ def test_ingestion_checks_require_current_app_schema_head(monkeypatch) -> None:
     monkeypatch.setattr(projectctl, "run", fake_run)
     projectctl.ingestion_checks()
     probe = next(call[-1] for call in calls if "app.alembic_version" in str(call[-1]))
-    assert "20260922_0004" in str(probe)
+    assert "20261106_0011" in str(probe)
     assert "20260913_0003" not in str(probe)
     assert "20260913_0002" not in str(probe)
 
