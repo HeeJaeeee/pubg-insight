@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-live-verify",
+  "current_step_id": "tp-profile-fix",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2237,6 +2237,12 @@
           "title": "User-approved 2026-11-07: match consumer 1->2 on production; per-match CPU profile still open",
           "status": "done",
           "evidence": "docs/quality/RELEASE_RUNBOOK.md"
+        },
+        {
+          "id": "tp-profile-fix",
+          "title": "User-approved 2026-11-07: profile first-analysis CPU, remove telemetry re-serialization, add stage timers, backend release",
+          "status": "in_progress",
+          "evidence": "backend/tests/test_telemetry_fast_path.py"
         },
         {
           "id": "tp-live-verify",

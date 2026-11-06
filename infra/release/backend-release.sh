@@ -31,15 +31,19 @@ wait_healthy() {
 smoke() { local c; c="$(curl -L -sS -o /dev/null -w '%{http_code}' --max-time 30 "$2")"; printf '%s=%s\n' "$1" "$c"; test "$c" = 200; }
 activate() {
   # Both consumers remain present on rollback too: old images know these job functions.
-  PUBG_INSIGHT_IMAGE_TAG="$1" sudo -E "${COMPOSE[@]}" up -d --no-build --no-deps --force-recreate --scale worker=1 --scale worker-metered=1 api worker worker-metered || return 1
+  PUBG_INSIGHT_IMAGE_TAG="$1" sudo -E "${COMPOSE[@]}" up -d --no-build --no-deps --force-recreate --scale worker=2 --scale worker-metered=1 api worker worker-metered || return 1
   wait_healthy pubg-insight-api-1 || return 1
-  local service id
+  local service id ids want
   for service in worker worker-metered; do
-    id="$(PUBG_INSIGHT_IMAGE_TAG="$1" sudo -E "${COMPOSE[@]}" ps -q "$service")" || return 1
-    # Exactly one container per queue lane; an empty docker-ps loop must never pass.
-    test -n "$id" && [[ "$id" != *$'\n'* ]] || return 1
-    test "$(sudo docker inspect "$id" --format '{{.Config.Image}}')" = "pubg-insight-backend:$1" || return 1
-    wait_healthy "$id" || return 1
+    want=1; [ "$service" = worker ] && want=2 # match consumers (CPU-bound parsing); the metered lane stays single
+    ids="$(PUBG_INSIGHT_IMAGE_TAG="$1" sudo -E "${COMPOSE[@]}" ps -q "$service")" || return 1
+    # Exactly the expected consumers per queue lane; an empty docker-ps loop must never pass.
+    test "$(printf '%s
+' "$ids" | grep -c .)" = "$want" || return 1
+    for id in $ids; do
+      test "$(sudo docker inspect "$id" --format '{{.Config.Image}}')" = "pubg-insight-backend:$1" || return 1
+      wait_healthy "$id" || return 1
+    done
   done
 }
 

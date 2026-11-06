@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
+from time import perf_counter
 from typing import Any
 
 from pubg_insight.domain.ingestion import (
@@ -88,6 +89,8 @@ class IngestionService:
         self._repository = repository
         self._enqueue_match_job = enqueue_match_job
         self._enqueue_header_job = enqueue_header_job
+        # wall seconds per stage of the last full ingest_match (match / telemetry / normalize / persist)
+        self.stage_seconds: dict[str, float] = {}
 
     def discover_player(self, platform: str, player_name: str) -> PlayerSnapshot:
         """Fetch the player document, merge its match ids into stored history, schedule ingestion.
@@ -184,16 +187,26 @@ class IngestionService:
         self._repository.release_for_upstream()
 
         try:
+            t0 = perf_counter()
             match_doc = self._client.get_match(platform, match_id)
             match_snapshot = normalize_match_document(match_doc, platform=platform)
+            t1 = perf_counter()
 
             telemetry_events: list[dict[str, Any]] | list[str] = []
             if match_snapshot.telemetry_url:
                 telemetry_events = self._client.get_telemetry(match_snapshot.telemetry_url)
+            t2 = perf_counter()
 
             bundle = normalize_match_bundle(match_doc, telemetry_events, platform=platform)
+            t3 = perf_counter()
             self._repository.persist_normalized_match(bundle)
             self._repository.commit()
+            t4 = perf_counter()
+            self.stage_seconds = {
+                "match": round(t1 - t0, 2), "telemetry": round(t2 - t1, 2),
+                "normalize": round(t3 - t2, 2), "persist": round(t4 - t3, 2),
+                "events": float(len(telemetry_events)),
+            }
             return bundle
         except Exception as exc:
             self._repository.rollback()

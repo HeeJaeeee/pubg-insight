@@ -227,16 +227,21 @@ def normalize_match_bundle(
     match_snapshot = normalize_match_document(match_doc, platform=platform)
 
     raw_event_strings: list[str] = []
+    parsed_events: list[dict[str, Any] | None] = []  # already-parsed twin of each string (None for raw string input)
+    combat_input: list[dict[str, Any] | str] = []
     seen_events: set[str] = set()
     duplicate_count = 0
 
     for item in telemetry_events:
         if isinstance(item, dict):
             event_str = json.dumps(item, sort_keys=True)
+            parsed_events.append(item)
         elif isinstance(item, str):
             event_str = item
+            parsed_events.append(None)
         else:
             continue
+        combat_input.append(item)
 
         if event_str in seen_events:
             duplicate_count += 1
@@ -244,7 +249,7 @@ def normalize_match_bundle(
             seen_events.add(event_str)
         raw_event_strings.append(event_str)
 
-    events = parse_telemetry_events(raw_event_strings)
+    events = parse_telemetry_events(raw_event_strings, parsed_events)
 
     if events.ended_at and match_snapshot.ended_at is None:
         match_snapshot = replace(match_snapshot, ended_at=events.ended_at)
@@ -267,5 +272,5 @@ def normalize_match_bundle(
         events=events,
         issues=tuple(issues),
         parser_version="1.0.0",
-        combat=parse_combat_telemetry(raw_event_strings) if raw_event_strings else None,
+        combat=parse_combat_telemetry(combat_input) if combat_input else None,
     )

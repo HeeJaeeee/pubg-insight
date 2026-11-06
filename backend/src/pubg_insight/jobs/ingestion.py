@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from contextlib import closing
 from time import perf_counter
 
@@ -274,6 +275,9 @@ def ingest_match_job(
                 }
             invalidate_match_responses(platform, match_id)
             record_job_seconds(perf_counter() - started, full_match=bundle is not None)
+            if bundle is not None:
+                # where a full match job spends its wall time (also visible in `docker logs`)
+                logging.getLogger("rq.worker").info("match stages %s %s", match_id, service.stage_seconds)
             emit_event(
                 service="worker",
                 level="INFO",

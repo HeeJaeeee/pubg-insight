@@ -57,6 +57,9 @@ class Deduplicated[T]:
     duplicate_count: int
 
 
+_EVIDENCE_TYPES = frozenset({"LogPlayerAttack", "LogPlayerTakeDamage", "LogPlayerKillV2", "LogPlayerKill", "LogItemAttach", "LogItemDetach"})
+
+
 def deduplicate[T](kind: str, values: list[tuple[str, T]]) -> Deduplicated[T]:
     seen: set[tuple[str, str]] = set()
     unique: list[T] = []
@@ -94,21 +97,32 @@ def _int_field(payload: dict[str, object], key: str) -> int:
     return value if isinstance(value, int) else -1
 
 
-def parse_telemetry_events(raw_events: list[str]) -> NormalizedEvents:
+def parse_telemetry_events(raw_events: list[str], payloads: list[dict[str, object] | None] | None = None) -> NormalizedEvents:
+    """Extract weapon, damage, kill and attachment evidence.
+
+    `payloads[i]`, when given, is the already-parsed form of `raw_events[i]` and `raw_events[i]` is its canonical
+    `json.dumps(..., sort_keys=True)` string, so the event is neither re-parsed nor re-serialized; the canonical
+    string is the dedupe/evidence content. Events that carry no evidence are never serialized again.
+    """
     weapon_uses: list[tuple[str, WeaponUseEvidence]] = []
     damage: list[tuple[str, DamageEvidence]] = []
     kills: list[tuple[str, KillEvidence]] = []
     attachments: list[tuple[str, AttachmentTransition]] = []
     ended_at: str | None = None
 
-    for raw in raw_events:
-        payload = json.loads(raw)
+    for index, raw in enumerate(raw_events):
+        known = payloads[index] if payloads is not None else None
+        payload = known if known is not None else json.loads(raw)
         if not isinstance(payload, dict):
             continue
         event_type = payload.get("_T")
         raw_occurred_at = payload.get("_D")
         occurred_at = raw_occurred_at if isinstance(raw_occurred_at, str) else ""
-        content = json.dumps(payload, sort_keys=True)
+        if event_type not in _EVIDENCE_TYPES:
+            if event_type == "LogMatchEnd" and isinstance(payload.get("_D"), str):
+                ended_at = payload["_D"]
+            continue
+        content = raw if known is not None else json.dumps(payload, sort_keys=True)
 
         if event_type == "LogPlayerAttack":
             weapon_uses.append(
