@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-06T15:56:43.322452+00:00",
+  "created_at": "2026-11-06T16:24:43.337687+00:00",
   "current_task_id": "turnstile-prewarm-20261106",
   "current_step_id": "tp-live-verify",
-  "summary": "Web 2840bb4 released; live visual/latency check pending",
+  "summary": "Dialog hotfix 2bb19a3 released; geometry verified live; warm latency and worker throughput open",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "1e7813dda9a362fe9ddaca93e434e0dfd87bae51d994daef13849873d02cc399",
-    ".agent/workplan.json": "2671dd20d20e719bbe0605b42857dedd53e0788c46d82992dd5f54c2e0e16302",
+    ".agent/workplan.json": "29812fd43aa4a5651b633fd16b98ac64094ae5ffb534738cb674c4f4f2ac8955",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "2690c1f4bfb003150d408f9fb2b4531ede884326f82c8d3cc38128e71fd25075",
@@ -11107,7 +11107,7 @@
     "apps/web/src/app/[locale]/(armory)/reset-password/page.tsx": "d85828ab42391417ef8768b17c9bddb048036c8af3886a5cb29742b7b76c551d",
     "apps/web/src/app/[locale]/(armory)/signup/page.tsx": "11d8753fa0329d0966382fd58925608fdb7e08d3803c5fdfb10e3a673c85ee39",
     "apps/web/src/app/[locale]/(armory)/terms/page.tsx": "ed2f9ddf66f4b3af524693e4ed6644af6d84eb3a6935bbd80cb99cca8fbca686",
-    "apps/web/src/app/[locale]/(armory)/turnstile-widget.tsx": "27a3cb04189233565ea34d6ad049ff83464ae2a1ea1aa8a17eec82846b22efe2",
+    "apps/web/src/app/[locale]/(armory)/turnstile-widget.tsx": "9e1f6560025a5ea697014f732416dba3f7ec55e93c6533c2e66b7f7987f0d940",
     "apps/web/src/app/[locale]/(armory)/verified/page.tsx": "b0990efce83246f4c381990694b36f970ac368a340b732299a133dfa7a99c037",
     "apps/web/src/app/[locale]/(armory)/weapons/WeaponsPage.tsx": "bf8734fd1e961122febad89aea7de42b68193f9bc4b9214037ba03c7301f2d80",
     "apps/web/src/app/[locale]/(armory)/weapons/layout.tsx": "1d666906a4c28e62e3eed6b7040412a72300617418e8b9e446ebfc47895a4579",
@@ -11196,7 +11196,7 @@
     "apps/web/src/stories/Phase7DetailedStatistics.stories.tsx": "08f40991e3cfe4fd3d57438b1abdab7f9825ab37db54080d44edd5537448db47",
     "apps/web/src/types/pg.d.ts": "65d3ddbf61437b8723ce33bd67cba638791a04a9b810b2aceef3fe6b6568a199",
     "apps/web/src/types/typescript-5.9-web-platform.d.ts": "03a30aef52f6fc5f7d9b5501a32b12228235c72cea0f3a09e8da7f4824b55ff9",
-    "apps/web/src/ui/HumanVerification.tsx": "7881433b48a50f673de76116e06eb56f1b97911473d379ae4fed9146d54fe781",
+    "apps/web/src/ui/HumanVerification.tsx": "6f91f9e73c9eeb075a6e8e819e5585b34b69ec5cd862d42ac66cdc61d36d147a",
     "apps/web/src/ui/account/FavoritePlayers.tsx": "b3dd2abaa1f3dd04e06de811676808da0e936e522da3d4b7bf6afbd0bdd1e7a6",
     "apps/web/src/ui/account/PersistedPlayerSettings.tsx": "096bc7c277d792e8ba31a50b483cd80ba40516f280ebf0cc1d8f1c357b3c1675",
     "apps/web/src/ui/account/RecentPlayerHistory.tsx": "8a898314ded35589497538fb09fdd5a74d826fb45ad67849d7724937889c629f",
@@ -11219,7 +11219,7 @@
     "apps/web/src/ui/compositions/WeaponVisualStage.tsx": "1845ed8aacffaf4fb8d7cee50b019075d1d922b6650711f74b73005d4fd057e4",
     "apps/web/src/ui/compositions/compositions.module.css": "e0964c6aca4deca56abcb352d79ee0138496650628ef748cdfaf496d105b41ca",
     "apps/web/src/ui/compositions/weaponRegistry.ts": "e007040431c5d9f1c7e545f5a2bce1de681ace8be532e6533596cb1eda41a434",
-    "apps/web/src/ui/dialog.module.css": "84094f555be7533f62dbca003edbf55489625b47bd0a2a35fc4c2ee4cee9a8b2",
+    "apps/web/src/ui/dialog.module.css": "77f92790291a96cba3ecb0743404dca0d5965a2c110cc942809c0fb5ead1273f",
     "apps/web/src/ui/global.css": "0d20f059dff18a921970029c5e80906b354b98e1567527692b2abfce920b724e",
     "apps/web/src/ui/index.ts": "0bde89d85a5428284c16e989c6d6f89c9c8c877c934f373f4f7154bd6c03e4d3",
     "apps/web/src/ui/navigation/AppShell.tsx": "65ac38ec3ea011776b4a672d53fb4214ba64ee8d5fc28e8a4a1b003307a9129b",
@@ -11536,7 +11536,7 @@
     "apps/web/tests/product/detailed-statistics-states.test.tsx": "d92697480cec6b653b7b4c1836b7637944cd4693b38b879945cd349d27579a6a",
     "apps/web/tests/product/detailed-statistics-ui.test.tsx": "7e4f1cf4d3a221d3b4ffcad5cf02808dff5c2bd2a08247636737efb3b988a804",
     "apps/web/tests/product/error-state-matrix.test.tsx": "d074c9f214ff20f9ccfc54684a858014d398f582ba199ec26ff58d38cfbe46aa",
-    "apps/web/tests/product/human-dialog.test.tsx": "9ed0ef504f41824e0eb04e3bcf79bd0971b0f907997cc0da16e2efe3342acea8",
+    "apps/web/tests/product/human-dialog.test.tsx": "4cb10dd18e94831deed4d7887cd025a217ff147080a8ce542b92f2d6af2a373e",
     "apps/web/tests/product/human-fetch.test.ts": "c872855017b8d18253f72541cdca8c51c70ad02623ab4c8d2a68126af7bb509e",
     "apps/web/tests/product/human-verification.test.ts": "fb6a2787552e103200eea9cd277689e7dea8d9c24e8026fa37008ad501d15a04",
     "apps/web/tests/product/motion-hardening.test.tsx": "ec8c310223ca7f1f4f19a34c577046399883f69c5f8df2d5646eacd64b20de70",
@@ -11827,7 +11827,7 @@
     "docs/adr/0006-first-visit-player-tour.md": "fe678ef71f5a02d8dc3686d2da85ab4f513c54c6686331e5031e12cc4b90470c",
     "docs/adr/0007-nanum-square-neo.md": "5190b4b6685616e1e61c68e30009d681692bac63b183fcb659aef2f88e12820e",
     "docs/adr/0008-metered-worker-recovery.md": "19e2a9aa39d1979f787f0ef9452c36b0e2201040488eba178126cea23bbaed00",
-    "docs/adr/0009-human-verified-acquisition.md": "3accdd7fe8d4eead786df23c497200dfb9e416836b175dd388476ac82958fed3",
+    "docs/adr/0009-human-verified-acquisition.md": "0ca48d34c291ef0fd68180ecb6906367812de8f46b30a3dc607b1113bb253c8e",
     "docs/design/ANTI_GENERIC_RULES.md": "277b8647837a3c48687489f70ebc943d6840a27bb99377ae7c22b98b6f54f45a",
     "docs/design/MOTION_SYSTEM.md": "67b904641717ff2d02e0564640e3a95f7608c38835426ebe7af55c66d717257d",
     "docs/design/P18_PROGRESS.md": "f477330e4e26124c873b601a42fec4fe48a53c5d1ec55299b758b864461a88a2",
@@ -12006,5 +12006,5 @@
     "tools/projectctl.py": "5dc96b387c50c783025b3c3db9816545802b52d5422b0cdabd896137a64d6b96",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "bd1864f5618abdc5f29dcf4a913ac93aecc7dbb452227ace4a40791a1df81610"
+  "manifest_digest": "7a98c69c8efc79d1d85dd71c3253b18385c1349193ba2b9c6329ba9c9fdbd7d4"
 }
