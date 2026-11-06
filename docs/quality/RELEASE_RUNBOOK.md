@@ -447,3 +447,7 @@ Production runs `dc87060d12fd028a4e4c8d4f495ff95b9e48a5b9` (backend and web).
 - First run by hand and check: `sudo docker exec pubg-insight-worker-1 /app/.venv/bin/python -m pubg_insight.archive.sweep` must print `errors: 0` and `snapshots` > 0 when members track a player; then `SELECT count(*), max(snapshot_date) FROM app.rank_snapshots;` and `systemctl list-timers pubg-insight-archive.timer`.
 - Rollback: `sudo systemctl disable --now pubg-insight-archive.timer`; `app.rank_snapshots` can stay (older images ignore it).
 - Limits: members are capped at the default player + 10 newest favourites; discovery is by nickname (a renamed player stops archiving until the name is updated).
+
+### 2026-11-07 match consumer scale 1 -> 2 (user-approved)
+
+First-analysis backlog: a new player's 32 recent matches each cost 9-14 s of CPU on one consumer (~6 min per player) and `/matches` plus telemetry are not rate limited by PUBG, so the shared budget was not the bottleneck. Production `worker` now runs `scale: 2` (host file edited with a `.before-scale2-*` backup; `up -d --no-build --no-deps worker` added `pubg-insight-worker-3`, `worker-2` untouched, both healthy, both completing jobs at 7-10 s). `worker-metered` stays at 1; parity stays at 1. The ETA module divides queue work by `Worker.count`, so estimates follow. Per-stage CPU cost (download vs JSON parse vs normalize vs persist) is not yet profiled.

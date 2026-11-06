@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-06T16:24:43.337687+00:00",
+  "created_at": "2026-11-06T16:37:21.040195+00:00",
   "current_task_id": "turnstile-prewarm-20261106",
   "current_step_id": "tp-live-verify",
-  "summary": "Dialog hotfix 2bb19a3 released; geometry verified live; warm latency and worker throughput open",
+  "summary": "Production match worker scaled to 2",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "1e7813dda9a362fe9ddaca93e434e0dfd87bae51d994daef13849873d02cc399",
-    ".agent/workplan.json": "29812fd43aa4a5651b633fd16b98ac64094ae5ffb534738cb674c4f4f2ac8955",
+    ".agent/workplan.json": "eacf0159f1152670372be8ef79252a5b1dfb9a9e7ccc96c8b8cbb0be66bb247a",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "2690c1f4bfb003150d408f9fb2b4531ede884326f82c8d3cc38128e71fd25075",
@@ -11851,7 +11851,7 @@
     "docs/quality/HANDOFF_PROTOCOL.md": "db55472429ffe676b36dce315d36b0c36bb53f9a01f61699bf1b1f08d679246e",
     "docs/quality/PRODUCT_COMPLETENESS_MATRIX.md": "8a560156f759ff1b628e5253033aabca8bc3cc3ca3c2a20121d9103263a04c5e",
     "docs/quality/QUALITY_GATES.md": "9c37daf95d2cd7bac7aa0c76cf51b6b0c818e1010c8326ae8004c0e93da32aae",
-    "docs/quality/RELEASE_RUNBOOK.md": "dae6ba3c6db8303f2d61576940ea6c7958a4e9d82bd3bb9e618881cbb61408ba",
+    "docs/quality/RELEASE_RUNBOOK.md": "b14980693f9c323a688fbcfbc14998d23079101b77d5c45f1bea6c6a980e680f",
     "docs/quality/SECURITY_QA.md": "a51fcd2aef68ebcca2c2b96ac571cd8040113a8398272942544e98474a7898c7",
     "docs/quality/UPSTREAM_COMPATIBILITY.md": "0cbe82bed6162dc3b4e4ccbeff5735d0d40dd3d54b46601916d157169703323f",
     "docs/quality/V2_I18N_RECOVERY.md": "8f68c8d9fdb9263beec593de268719fef9927b53fcf728afc834ea94995c3d13",
@@ -11942,7 +11942,7 @@
     "infra/backup/README.md": "3985979607a5ceeb990972fbd4ff5e11da23cdc997ff875f45311897a9664f08",
     "infra/compose.local.yaml": "c761f9e7c5de39b1b746db09f0c8abcb97af9e60aa5a2cc83930df334ab71e00",
     "infra/compose.parity.yaml": "510135cc3a11d95ac5367a985c78e668b2494891776a5a49f898a770a52613db",
-    "infra/compose.production.yaml": "6682819f9254d9bf2d15e8f5b32f41504939b6019f5d1a1602b6e37c433b7480",
+    "infra/compose.production.yaml": "5692f9a8cd7b5621c6c239b496e4e739cc290444835f1990d9f03aae813025eb",
     "infra/compose.yaml": "973dad771fb98a76b5bcc10269ebd893a867e5c79f4e7165a0c5953530e6f2cd",
     "infra/release/backend-release.sh": "cbf0cdd70ec13217e0d81218bd6900ebf200cd4ca1e67cb68a69d908f8676fcd",
     "infra/release/smoke.txt": "31e75d0d9fc77f70a2865fa090d961f531bb83deccad57e40c5e77db76bfe900",
@@ -11981,7 +11981,7 @@
     "tests/ops/test_rollback.py": "46f665ed272143ceaf0aa8073dac115b1423a9a917b3d6aea170bf57bf9ebf4c",
     "tests/ops/test_security_contract.py": "861e8d68f53865dc1d62de7698466644b6f522901941af6a7e21e37fbbe40d88",
     "tests/ops/test_security_scan.py": "ddb8c73748b5c5a5f9fc4b0cbe16e21bfbeee1e8fd227eacd06eb79f73e2eba1",
-    "tests/ops/test_worker_topology.py": "da82456dfd3f51d479d8f5dcc58f7c1c23426c93ce526babad9fd8f54253d482",
+    "tests/ops/test_worker_topology.py": "56a504326c65d3a8c4817e4876b6ab07c31bf8b0651b80b2dd46f7ed224cb5a9",
     "tests/test_projectctl.py": "a6b8dc54cccbea4c691b68ef1d1a880b1033154e348eaf8af0e377567d173100",
     "tools/build_map_tiles.mjs": "8877277c822c2cd3b553061a6fe17ba50a884276349b63c47346060ee5188c18",
     "tools/build_og_assets.py": "d65511fc05c6c479c18a38a7b182752f101c67cc891ad9df36925ac29749ace4",
@@ -12006,5 +12006,5 @@
     "tools/projectctl.py": "5dc96b387c50c783025b3c3db9816545802b52d5422b0cdabd896137a64d6b96",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "7a98c69c8efc79d1d85dd71c3253b18385c1349193ba2b9c6329ba9c9fdbd7d4"
+  "manifest_digest": "7b0f828f0f4143108c8f5efdea6e9924943efdfef1786cdbfa1af6683d61a95f"
 }

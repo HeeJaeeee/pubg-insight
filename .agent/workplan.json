@@ -2233,6 +2233,12 @@
           "status": "done"
         },
         {
+          "id": "tp-worker-scale",
+          "title": "User-approved 2026-11-07: match consumer 1->2 on production; per-match CPU profile still open",
+          "status": "done",
+          "evidence": "docs/quality/RELEASE_RUNBOOK.md"
+        },
+        {
           "id": "tp-live-verify",
           "title": "Live browser check: new-nickname latency with pre-solve, security dialog and login prompt visuals, late-notice slide (Claude in Chrome was unavailable)",
           "status": "in_progress"

@@ -32,7 +32,7 @@ def test_rendered_workers_separate_metered_and_match_queues(overlay):
     assert "worker-metered" in services
     for name, queues in (("worker", {"pubg-insight", "pubg-insight-backfill"}), ("worker-metered", {"pubg-insight-metered"})):
         worker = services[name]
-        assert worker.get("scale", 1) == 1
+        assert worker.get("scale", 1) == (2 if name == "worker" and overlay.endswith("production.yaml") else 1)
         assert worker["image"] == services["api"]["image"]
         command = worker["command"]
         assert set(command) & {"pubg-insight", "pubg-insight-backfill", "pubg-insight-metered"} == queues

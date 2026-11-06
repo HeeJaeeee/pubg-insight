@@ -109,8 +109,9 @@ services:
     # A large match's telemetry (up to 128 MB of JSON) needs well over 512 MB while it is parsed;
     # at 512 MB the kernel killed the job and the match was never analysed.
     mem_limit: 2048m
-    # Keep match parsing separate from metered requests sleeping on the shared API budget.
-    scale: 1
+    # Match parsing is CPU-bound (~11-14 s per match on one core) and unmetered (/matches and telemetry are not rate limited),
+    # so a second consumer doubles first-analysis throughput on this 4-core host. Metered requests stay in their own lane.
+    scale: 2
     command: ["rq", "worker", "--with-scheduler", "--url", "${REDIS_URL}", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
     environment:
       APP_ENV: production
