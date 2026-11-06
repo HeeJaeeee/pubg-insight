@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-release",
+  "current_step_id": "tp-live-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2190,7 +2190,7 @@
     {
       "id": "turnstile-prewarm-20261106",
       "title": "Hide Turnstile solve latency by pre-solving on search focus (user-approved 2026-11-06)",
-      "status": "done",
+      "status": "in_progress",
       "steps": [
         {
           "id": "tp-measure",
@@ -2226,6 +2226,11 @@
           "id": "tp-release",
           "title": "Web released from OCI host build (2840bb4); local swc build blocked, all adapter smoke 200",
           "status": "done"
+        },
+        {
+          "id": "tp-live-verify",
+          "title": "Live browser check: new-nickname latency with pre-solve, security dialog and login prompt visuals, late-notice slide (Claude in Chrome was unavailable)",
+          "status": "in_progress"
         }
       ]
     }

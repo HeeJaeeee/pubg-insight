@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-06T09:11:34.339260+00:00",
+  "created_at": "2026-11-06T15:56:43.322452+00:00",
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-release",
-  "summary": "Prewarm token, restyled security dialog, login prompt, flip reveal implemented; unit tests green; build blocked by swc cache ACL",
+  "current_step_id": "tp-live-verify",
+  "summary": "Web 2840bb4 released; live visual/latency check pending",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "1e7813dda9a362fe9ddaca93e434e0dfd87bae51d994daef13849873d02cc399",
-    ".agent/workplan.json": "531c979072510e78808836c774619e65095a2b61030d88c8cb96dbdf82c40952",
+    ".agent/workplan.json": "2671dd20d20e719bbe0605b42857dedd53e0788c46d82992dd5f54c2e0e16302",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "2690c1f4bfb003150d408f9fb2b4531ede884326f82c8d3cc38128e71fd25075",
@@ -12006,5 +12006,5 @@
     "tools/projectctl.py": "5dc96b387c50c783025b3c3db9816545802b52d5422b0cdabd896137a64d6b96",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "f24190e4e3f30cdbc27b3d25e6c98a3d3b41a4e80c2e10231f86436d7424d2f0"
+  "manifest_digest": "bd1864f5618abdc5f29dcf4a913ac93aecc7dbb452227ace4a40791a1df81610"
 }
