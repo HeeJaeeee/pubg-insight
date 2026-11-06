@@ -2190,7 +2190,7 @@
     {
       "id": "turnstile-prewarm-20261106",
       "title": "Hide Turnstile solve latency by pre-solving on search focus (user-approved 2026-11-06)",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "tp-measure",
@@ -2224,8 +2224,8 @@
         },
         {
           "id": "tp-release",
-          "title": "Build/visual gate + web release (blocked locally: swc native cache DACL error ERR_SWC_NATIVE_CACHE breaks next build/vitest swc tests)",
-          "status": "pending"
+          "title": "Web released from OCI host build (2840bb4); local swc build blocked, all adapter smoke 200",
+          "status": "done"
         }
       ]
     }
