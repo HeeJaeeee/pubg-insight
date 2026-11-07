@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-queue-root",
+  "current_step_id": "tp-live-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2256,8 +2256,8 @@
         },
         {
           "id": "tp-queue-root",
-          "title": "Queue root: backend 592cbd9 released (preload ineffective on short jobs, persist linear 0.27 ms/row); ADR 0010 env-damage compaction + setup timers committed, release pending approval",
-          "status": "in_progress"
+          "title": "Queue root: ADR 0010 released 3192206 (damage rows -70%, persist 2.5-2.9 s, job ~7 s); short-job 1.5 s overhead and back-fill remain open",
+          "status": "done"
         },
         {
           "id": "tp-copy-notice",

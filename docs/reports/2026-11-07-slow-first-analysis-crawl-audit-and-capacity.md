@@ -170,3 +170,13 @@ Measured on the new workers (30 full jobs):
 * Because persist is per-row, ADR 0010 (attacker-less damage compacted per victim and category: 74% of damage rows) shrinks both storage and the largest persist step: about 1.7 s of a typical 3.8 s persist, estimated, not yet measured.
 
 State: ADR 0010 and the setup timers are committed but not released.
+
+## 10. ADR 0010 released (`3192206`, 2026-11-07 16:15)
+
+New backup, no migration, smoke 200, admin 401, all containers healthy, 38 GB free. Eight live full jobs after release (both consumers), new player loaded through the real flow:
+
+* `damage_evidence` rows per match 1,442-2,118 (before: 2,896-9,758); its persist step 0.37-0.59 s (before 0.73-2.71 s).
+* Persist total 2.5-2.9 s (before 2.6-4.4 s); full job about 6.5-7 s (before 8-9 s) with two consumers busy.
+* `weapon_use_evidence` is now the largest step (5.2-6.9 k rows, 1.3-1.6 s). Its rows cannot be compacted the same way: the ranking and linked damage use per-attack rows.
+* The sampled `job setup` lines had not appeared yet (they come from header and no-op jobs only); read them when the next header backfill runs.
+* Database growth after release is to be re-measured from the table sizes after a day; stored rows (about 16 GB of attacker-less damage) are not back-filled yet.
