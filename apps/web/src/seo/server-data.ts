@@ -79,7 +79,7 @@ function rememberLeaderboard(shard: string, board: { entries?: { player_name?: s
  * never done for an unfamiliar name: the API's single-flight does not share a failed lookup, so six
  * parallel reads for a name that does not exist would each go to PUBG.
  */
-export async function playerSnapshot(platform: string, name: string, requestedWeapon: string | null, detail: boolean) {
+export async function playerSnapshot(platform: string, name: string, requestedWeapon: string | null) {
   const client = new QueryClient();
   const product = await api();
   const path = { platform, player_name: name };
@@ -96,10 +96,8 @@ export async function playerSnapshot(platform: string, name: string, requestedWe
       seed(client, keys.season(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}", { params: { path: { ...path, season_id: "current" } } })),
       seed(client, keys.ranked(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}/ranked", { params: { path: { ...path, season_id: "current" } } })),
       seed(client, keys.lifetime(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/lifetime", { params: { path } })),
-      ...(detail ? [
-        seed(client, keys.combat(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/combat", { params: { path } })),
-        seed(client, keys.mastery(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/mastery", { params: { path } })),
-      ] : []),
+      seed(client, keys.combat(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/combat", { params: { path } })),
+      seed(client, keys.mastery(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/mastery", { params: { path } })),
     ]);
   };
   let identity;
@@ -131,7 +129,7 @@ export async function mapSnapshot(mapName: string) {
 }
 
 export async function compareSnapshot(targets: readonly { platform: string; playerName: string }[]) {
-  const states = await Promise.all(targets.map((target) => playerSnapshot(target.platform, target.playerName, null, true)));
+  const states = await Promise.all(targets.map((target) => playerSnapshot(target.platform, target.playerName, null)));
   return { mutations: [], queries: states.flatMap((state) => state.queries) };
 }
 

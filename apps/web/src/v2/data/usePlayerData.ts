@@ -15,6 +15,7 @@ import { useAuthSession } from "@/api/authQuery";
 import {
   attachmentAnalyticsQueryOptions,
   lifetimeSummaryQueryOptions,
+  matchCombatQueryOptions,
   playerCombatQueryOptions,
   playerMasteryQueryOptions,
   playerQueryOptions,
@@ -27,11 +28,12 @@ import { accountQueryKeys } from "@/api/queryKeys";
 import { buildLoadout } from "@/v2/model/player";
 
 /** All product + account data for one player page, from the generated OpenAPI boundary. */
-export function usePlayerData(platform: string, playerName: string, requestedWeaponId: string | null, withCombat = false) {
+export function usePlayerData(platform: string, playerName: string, requestedWeaponId: string | null) {
   const enabled = Boolean(playerName);
-  // Combat analytics may schedule telemetry re-parses server-side: only requested in detail mode.
-  const combat = useQuery({ ...playerCombatQueryOptions(platform, playerName), enabled: enabled && withCombat });
-  const mastery = useQuery({ ...playerMasteryQueryOptions(platform, playerName), enabled: enabled && withCombat });
+  // The detail view's data is fetched in the background as soon as the page opens (it never holds the
+  // loading screen), so opening 세부 통계 later shows it at once.
+  const combat = useQuery({ ...playerCombatQueryOptions(platform, playerName, true), enabled });
+  const mastery = useQuery({ ...playerMasteryQueryOptions(platform, playerName, true), enabled });
   const player = useQuery({ ...playerQueryOptions(platform, playerName), enabled });
   const matches = useQuery({ ...recentMatchesQueryOptions(platform, playerName), enabled });
   const weapons = useQuery({ ...weaponAnalyticsQueryOptions(platform, playerName), enabled });
@@ -39,6 +41,12 @@ export function usePlayerData(platform: string, playerName: string, requestedWea
   const ranked = useQuery({ ...rankedSummaryQueryOptions(platform, playerName, "current"), enabled });
   const lifetime = useQuery({ ...lifetimeSummaryQueryOptions(platform, playerName), enabled });
 
+  // the detail view opens on the newest match's combat analysis (same query the page uses for its selection)
+  const firstMatchId = matches.data?.matches?.[0]?.match_id ?? null;
+  const firstMatchCombat = useQuery({
+    ...matchCombatQueryOptions(platform, firstMatchId ?? "", player.data?.account_id ?? null, true),
+    enabled: Boolean(firstMatchId && player.data?.account_id),
+  });
   const leadWeaponId = useMemo(() => buildLoadout(weapons.data).combat[0]?.identity.id ?? null, [weapons.data]);
   const knownIds = new Set((weapons.data?.weapons ?? []).map((w) => w.weapon_item_id));
   // The default weapon is pinned once chosen (while it stays in the list): a weapons poll that
