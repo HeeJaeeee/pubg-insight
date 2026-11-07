@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-07T15:24:06.325294+00:00",
+  "created_at": "2026-11-07T15:49:17.313270+00:00",
   "current_task_id": "turnstile-prewarm-20261106",
   "current_step_id": "tp-live-verify",
-  "summary": "Leaderboard players warm known hint, released 9b521c8",
+  "summary": "Pointer-intent grant + player prefetch released 43e6bb6",
   "evidence": [
     ".agent/evidence/2026-11-07-ux-fixes.md"
   ],
@@ -11078,7 +11078,7 @@
     "apps/web/src/api/authQuery.ts": "a50a6deffa8aaa0e38591df6a2afa7a8eab1148118ff26361355478cbf9c241a",
     "apps/web/src/api/client.ts": "69ba641871ada8990b5fdb0ba4f0b92b247039d3cd665efdf4bbe87fc8802547",
     "apps/web/src/api/comparison.ts": "24ada80daf0d5352555c5d6a385b40076fdffcebd98107d2c51bb55f31cf9689",
-    "apps/web/src/api/humanVerification.ts": "18d2c9942ef15fdabb95f6206d1f44bbc014276443415267e401ee39923de5ab",
+    "apps/web/src/api/humanVerification.ts": "f994c1b5d2f9ef7b423e16f05cba5f980c770127d00e38896c38669160ebb7fb",
     "apps/web/src/api/maintenance.ts": "4a100814b07a6eedda692d1af804d1b2107c446bda8dcf78614848335cda909c",
     "apps/web/src/api/maps.ts": "c2799c44553499799017f413b08eb9ba40e263fca1740f9c12d32baed01b98e1",
     "apps/web/src/api/notices.ts": "d933205a76eee893a91904fef588f206b1166a34829a8d0a6bd3db39a1cf9857",
@@ -11218,7 +11218,7 @@
     "apps/web/src/stories/Phase7DetailedStatistics.stories.tsx": "08f40991e3cfe4fd3d57438b1abdab7f9825ab37db54080d44edd5537448db47",
     "apps/web/src/types/pg.d.ts": "65d3ddbf61437b8723ce33bd67cba638791a04a9b810b2aceef3fe6b6568a199",
     "apps/web/src/types/typescript-5.9-web-platform.d.ts": "03a30aef52f6fc5f7d9b5501a32b12228235c72cea0f3a09e8da7f4824b55ff9",
-    "apps/web/src/ui/HumanVerification.tsx": "1e16e76ee73f305a0a3544fcaa914730f4407894225e8587dfcf60be9de8fed7",
+    "apps/web/src/ui/HumanVerification.tsx": "b3e2f07c10b44a636d1e9777420de1ef22080cb78765149990b02a221a45f22f",
     "apps/web/src/ui/account/FavoritePlayers.tsx": "b3dd2abaa1f3dd04e06de811676808da0e936e522da3d4b7bf6afbd0bdd1e7a6",
     "apps/web/src/ui/account/PersistedPlayerSettings.tsx": "096bc7c277d792e8ba31a50b483cd80ba40516f280ebf0cc1d8f1c357b3c1675",
     "apps/web/src/ui/account/RecentPlayerHistory.tsx": "8a898314ded35589497538fb09fdd5a74d826fb45ad67849d7724937889c629f",
@@ -11566,8 +11566,8 @@
     "apps/web/tests/product/detailed-statistics-states.test.tsx": "d92697480cec6b653b7b4c1836b7637944cd4693b38b879945cd349d27579a6a",
     "apps/web/tests/product/detailed-statistics-ui.test.tsx": "7e4f1cf4d3a221d3b4ffcad5cf02808dff5c2bd2a08247636737efb3b988a804",
     "apps/web/tests/product/error-state-matrix.test.tsx": "d074c9f214ff20f9ccfc54684a858014d398f582ba199ec26ff58d38cfbe46aa",
-    "apps/web/tests/product/human-dialog.test.tsx": "4cb10dd18e94831deed4d7887cd025a217ff147080a8ce542b92f2d6af2a373e",
-    "apps/web/tests/product/human-fetch.test.ts": "c872855017b8d18253f72541cdca8c51c70ad02623ab4c8d2a68126af7bb509e",
+    "apps/web/tests/product/human-dialog.test.tsx": "32c3d73f5cf77bf83b272aa061743cbed47bdf845100e6f21d578bf6d3460086",
+    "apps/web/tests/product/human-fetch.test.ts": "80bf1be43faf2a5790c2a9e88ccd3ff7e83d9540205ef5b804cea46cdf354267",
     "apps/web/tests/product/human-verification.test.ts": "fb6a2787552e103200eea9cd277689e7dea8d9c24e8026fa37008ad501d15a04",
     "apps/web/tests/product/motion-hardening.test.tsx": "ec8c310223ca7f1f4f19a34c577046399883f69c5f8df2d5646eacd64b20de70",
     "apps/web/tests/product/p16-information-architecture.test.tsx": "c337f1d241d334b7fd80a43ff1d0b304da0066b3df5d9b56e2b217b193759743",
@@ -12051,5 +12051,5 @@
     "tools/projectctl.py": "5dc96b387c50c783025b3c3db9816545802b52d5422b0cdabd896137a64d6b96",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "a0cb2854693a5b2a062d931d86e553300aaca6c3a26ab20cbd97256c961e29e4"
+  "manifest_digest": "a633fb976611615234d6d96a6ceb185a24b96f3198f565d444de96a73e58f2e3"
 }
