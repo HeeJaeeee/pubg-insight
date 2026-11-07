@@ -20,7 +20,7 @@ Verified facts, assumptions and open items are separated in each section. Anythi
 
 * Live stage timings of a full match job after the telemetry fix (37-45 k events per match): match document 0.3-0.6 s, telemetry download plus parse 1.1-1.9 s, normalize 0.8-1.1 s, persist 2.6-4.2 s, job 8-9 s with both consumers busy.
 * In the 3.6 h after the last backend release the workers completed 15,585 `ingest_match_header_job` (median 1.85 s, 28,733 s in total, almost all worker capacity) and 168 `ingest_match_job`, of which 166 finished in under 3 s (already complete, no real work, median 1.56 s).
-* A header job needs one HTTP call and a no-op match job needs no HTTP call, yet both cost about 1.5 s. Importing the job modules takes 1.56-1.8 s on a desktop (`python -X importtime`), so the best explanation is that RQ forks a work horse per job and the horse imports the job modules every time. The import cost is **measured locally; the attribution to the production horses is inferred** from matching durations and is to be confirmed by the stage logs after release.
+* A header job needs one HTTP call and a no-op match job needs no HTTP call, yet both cost about 1.5 s. Importing the job modules takes 1.56-1.8 s on a desktop (`python -X importtime`), so the first explanation tried was that RQ forks a work horse per job and the horse imports the job modules every time. **This was not confirmed** (see section 9): after the preload release the no-op jobs still took a median of 1.6 s.
 * PostgreSQL: 48 GB; `damage_evidence` 22 GB (54.9 M rows), `weapon_use_evidence` 16 GB (37.2 M), `attachment_transitions` 6.7 GB (14.8 M). Only primary keys `(match_id, event_fingerprint)` exist on them. 9,316 matches are `complete`, 38,898 `header`. Per full match: about 5,900 damage, 4,000 weapon-use and 1,600 attachment rows, 11.5 k rows in total.
 * Settings: `shared_buffers` 160 MB (container `mem_limit` 1 GB), `work_mem` 4 MB, lifetime temp spill 43 GB over 307 files, cache hit 88.6% (the 12 GB OS page cache absorbs many "reads").
 * Indicative only: a rolled-back insert of 15 k rows into a populated `damage_evidence` match range took 2.8 s, 8 k rows into `weapon_use_evidence` 5.0 s; into an empty temporary table with the same primary key 15 k rows took 0.42 s. This was not the real insert path (it used an existing match prefix) and must not be quoted as a persist number. No more write experiments are to be run on production.
@@ -158,3 +158,15 @@ To confirm after the next backend release: no-op match jobs should drop from abo
 * Re-measure database growth per hour once the backlog is drained.
 * Read the per-step persist timers and decide on tuning.
 * Live browser checks still pending from earlier work (warm-token latency, login prompt visuals, late-notice slide).
+
+## 9. After the 2026-11-07 15:30 backend release (`592cbd9`)
+
+Released: module preload (`rq worker -c pubg_insight.jobs.preload`), per-step persist timers, two match consumers. Backup done, no migration, smoke 200, admin 401, all containers healthy, 38 GB free after the owner-approved removal of two unused directories (`앙야생` 17 GB, `야생` 3.1 GB; checked for open files, links and service references first; nothing else was deleted).
+
+Measured on the new workers (30 full jobs):
+
+* **Persist cost is linear in rows, about 0.25-0.3 ms per row, in every table.** Example: `weapon_use_evidence` 5,038 rows 1.2 s, `damage_evidence` 9,758 rows 2.7 s, `attachment_transitions` 1,837 rows 0.42 s; `damage_evidence` is the largest share (2.9-9.8 k rows per match, 0.7-2.7 s). Telemetry download plus parse 0.9-2.2 s, normalize 0.7-1.4 s, match document 0.02-0.03 s.
+* **The preload did not shorten short jobs.** Median of `ingest_match_job` stayed 1.6 s (mostly already-complete matches), and a fresh process needs 2.65-2.77 s to import the same modules on the host, so per-job import is not the whole 1.5 s. Candidates still open: per-job settings, PubgClient/httpx and SSL context (0.11 s), a new SQLAlchemy engine and connection per job (`get_engine()` builds a new engine on every call; 0.19 s to create), Redis round trips. Not measured further because an in-container probe was refused by the permission classifier. Sampled `job setup <kind> <match_id> setup=..s work=..s` log lines added in the next backend build will show the split.
+* Because persist is per-row, ADR 0010 (attacker-less damage compacted per victim and category: 74% of damage rows) shrinks both storage and the largest persist step: about 1.7 s of a typical 3.8 s persist, estimated, not yet measured.
+
+State: ADR 0010 and the setup timers are committed but not released.

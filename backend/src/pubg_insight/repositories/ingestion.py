@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from time import perf_counter
@@ -126,6 +126,33 @@ class ServingCacheSnapshot:
     payload: dict[str, Any]
     fetched_at: datetime
     expires_at: datetime
+
+
+def compact_environment_damage(damage: Iterable[DamageEvidence]) -> list[DamageEvidence]:
+    """One row per victim and damage category for damage that has no attacker (blue zone, fall, bleeding).
+
+    Such events were 74% of `damage_evidence` rows (one per tick per player) and are only ever read as a per-victim
+    sum (`damage_taken`): every dealt-damage and weapon-ranking read requires a non-empty attacker. Attacked damage
+    keeps one row per event. Order of the remaining rows is unchanged.
+    """
+    kept: list[DamageEvidence] = []
+    totals: dict[tuple[str, str], list[object]] = {}
+    for event in damage:
+        if event.attacker_account_id != "":
+            kept.append(event)
+            continue
+        key = (event.victim_account_id, event.damage_type_category)
+        slot = totals.get(key)
+        if slot is None:
+            totals[key] = [event.damage, event.occurred_at]
+        else:
+            slot[0] = float(slot[0]) + event.damage  # type: ignore[arg-type]
+            slot[1] = min(str(slot[1]), event.occurred_at)
+    kept.extend(
+        DamageEvidence(attack_id=-1, attacker_account_id="", victim_account_id=victim, damage=float(total), damage_type_category=category, occurred_at=str(first))
+        for (victim, category), (total, first) in totals.items()
+    )
+    return kept
 
 
 class IngestionRepository:
@@ -625,13 +652,23 @@ class IngestionRepository:
                 for w in bundle.events.weapon_uses
             ],
         )
+        # Replace semantics for attacker-less damage: a re-persist never doubles the per-victim sums.
+        self._session.execute(
+            delete(DamageEvidenceModel).where(
+                DamageEvidenceModel.match_id == match_id, DamageEvidenceModel.attacker_account_id == ""
+            )
+        )
         self._insert_evidence(
             DamageEvidenceModel,
             [
                 {
                     "match_id": match_id,
                     "event_fingerprint": hashlib.sha256(
-                        f"dmg-{d.attack_id}-{d.attacker_account_id}-{d.victim_account_id}-{d.occurred_at}".encode()
+                        (
+                            f"dmgenv-{d.victim_account_id}-{d.damage_type_category}"
+                            if d.attacker_account_id == ""
+                            else f"dmg-{d.attack_id}-{d.attacker_account_id}-{d.victim_account_id}-{d.occurred_at}"
+                        ).encode()
                     ).hexdigest(),
                     "attack_id": d.attack_id,
                     "attacker_account_id": d.attacker_account_id,
@@ -640,7 +677,7 @@ class IngestionRepository:
                     "damage_type_category": d.damage_type_category,
                     "occurred_at": d.occurred_at,
                 }
-                for d in bundle.events.damage
+                for d in compact_environment_damage(bundle.events.damage)
             ],
         )
         self._insert_evidence(

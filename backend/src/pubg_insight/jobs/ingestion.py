@@ -30,6 +30,17 @@ def _background_client(config: PubgClientConfig) -> PubgClient:
     return PubgClient(config, budget=get_request_budget(), priority="background", budget_wait_seconds=BACKGROUND_WAIT_SECONDS)
 
 
+def _log_setup(kind: str, match_id: str, entered: float, opened: float, finished: float) -> None:
+    """Where a short job's wall time goes: setup (settings, client, DB session) vs the work itself.
+
+    Sampled (1 in 16 by match id) so thousands of header jobs stay cheap to log.
+    """
+    if sum(match_id.encode()) % 16 == 0:
+        logging.getLogger("rq.worker").info(
+            "job setup %s %s setup=%.2fs work=%.2fs", kind, match_id, opened - entered, finished - opened
+        )
+
+
 def _job_context() -> tuple[Job | None, str | None, int | None]:
     cur_job = get_current_job()
     if cur_job is None:
@@ -239,6 +250,7 @@ def ingest_match_job(
     player_account_id: str,
 ) -> dict[str, object]:
     """Top-level RQ job fetching, normalizing, and persisting one match."""
+    entered = perf_counter()
     settings = load_settings()
     client_config = PubgClientConfig.from_settings(settings)
     client = _background_client(client_config)
@@ -255,11 +267,14 @@ def ingest_match_job(
     )
 
     with closing(client), session_scope() as session:
+        opened = perf_counter()
         repo = IngestionRepository(session)
         service = IngestionService(client=client, repository=repo)
 
         try:
             bundle = service.ingest_match(platform, match_id, player_account_id)
+            if bundle is None:
+                _log_setup("match-noop", match_id, entered, opened, perf_counter())
             if bundle is None:
                 # already complete (skipped) or header-only stats backfill
                 result: dict[str, object] = {"platform": platform, "match_id": match_id, "status": "cached"}
@@ -313,16 +328,19 @@ def ingest_match_job(
 
 def ingest_match_header_job(platform: str, match_id: str) -> dict[str, object]:
     """Top-level RQ job storing one match from its match document only (no telemetry)."""
+    entered = perf_counter()
     settings = load_settings()
     client = _background_client(PubgClientConfig.from_settings(settings))
     cur_job, job_id, retry_count = _job_context()
     started = perf_counter()
     with closing(client), session_scope() as session:
+        opened = perf_counter()
         service = IngestionService(client=client, repository=IngestionRepository(session))
         try:
             written = service.ingest_match_header(platform, match_id)
             if written:
                 invalidate_match_responses(platform, match_id)
+            _log_setup("header", match_id, entered, opened, perf_counter())
             record_job_seconds(perf_counter() - started, full_match=False)
             emit_event(
                 service="worker",

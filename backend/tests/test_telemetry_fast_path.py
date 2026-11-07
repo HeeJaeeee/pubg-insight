@@ -58,3 +58,30 @@ def test_non_dict_payload_is_skipped_on_both_paths():
 def test_combat_parse_accepts_parsed_events_with_identical_result():
     events = _events(3, 500)
     assert parse_combat_telemetry(events) == parse_combat_telemetry(_canonical(events))
+
+
+def test_environment_damage_is_compacted_without_changing_any_read():
+    from pubg_insight.repositories.ingestion import compact_environment_damage
+    from pubg_insight.telemetry.events import DamageEvidence
+
+    def hit(attack, attacker, victim, damage, category="Damage_Gun", at="2026-11-06T10:00:00Z"):
+        return DamageEvidence(attack, attacker, victim, damage, category, at)
+
+    events = [hit(1, "account.a", "account.b", 30.0), hit(-1, "", "account.b", 0.4, "Damage_BlueZone", "2026-11-06T10:00:03Z"),
+              hit(-1, "", "account.b", 0.4, "Damage_BlueZone", "2026-11-06T10:00:01Z"), hit(-1, "", "account.b", 7.5, "Damage_Groggy"),
+              hit(-1, "", "account.c", 0.4, "Damage_BlueZone"), hit(2, "account.b", "account.a", 12.5)]
+    compact = compact_environment_damage(events)
+
+    def taken(rows, who):
+        return round(sum(d.damage for d in rows if d.victim_account_id == who), 1)
+
+    def dealt(rows, who):
+        return sum(d.damage for d in rows if d.attacker_account_id == who and d.victim_account_id != who)
+
+    assert [d for d in compact if d.attacker_account_id != ""] == [e for e in events if e.attacker_account_id != ""]
+    assert len([d for d in compact if d.attacker_account_id == ""]) == 3  # (b, bluezone), (b, groggy), (c, bluezone)
+    for who in ("account.a", "account.b", "account.c"):
+        assert taken(compact, who) == taken(events, who)
+        assert dealt(compact, who) == dealt(events, who)
+    zone = next(d for d in compact if d.victim_account_id == "account.b" and d.damage_type_category == "Damage_BlueZone")
+    assert zone.damage == 0.8 and zone.occurred_at == "2026-11-06T10:00:01Z" and zone.attack_id == -1

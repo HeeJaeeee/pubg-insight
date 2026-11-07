@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.schema import CreateIndex
 
 from pubg_insight.pubg.normalizer import normalize_match_bundle
-from pubg_insight.repositories.ingestion import IngestionRepository
+from pubg_insight.repositories.ingestion import IngestionRepository, compact_environment_damage
 from pubg_insight.repositories.models import Base, PlayerModel, WeaponUseEvidenceModel
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -54,7 +54,8 @@ def test_many_evidence_rows_are_bulk_inserted_and_idempotent():
         assert checks == [], "Per-event existence SELECT must not grow with evidence volume"
         assert len(writes) <= 6, "Each replay must need only bounded multi-row chunks"
         assert session.scalar(select(func.count()).select_from(WeaponUseEvidenceModel)) == 1001
-        assert set(repo.load_persisted_match(match["data"]["id"]).events.damage) == set(bundle.events.damage)
+        # attacker-less damage is stored compacted per victim and category (same per-victim sums)
+        assert set(repo.load_persisted_match(match["data"]["id"]).events.damage) == set(compact_environment_damage(bundle.events.damage))
     engine.dispose()
 
 

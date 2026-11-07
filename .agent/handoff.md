@@ -1,10 +1,10 @@
 # Current state 2026-11-07 (supersedes the 1c61afa statements below)
 
-Production runs web `2bb19a3` and backend `fc36fb2` (api, 2 match `worker`, 1 `worker-metered`; scale and release script updated). Full record, measurements, open decisions and cleanup candidates: `docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md`.
+Production runs web `592cbd9` and backend `592cbd9` (api, 2 match `worker`, 1 `worker-metered`; scale and release script updated). Full record, measurements, open decisions and cleanup candidates: `docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md`.
 
-Committed, NOT yet released: worker module preload (`jobs/preload.py`, `rq worker -c`), per-step persist timers, notice copy shortening, Node heap stopgap in `apps/web/Dockerfile`. Web release is pre-authorized; the backend release needs explicit approval and >= 15 GB free root disk (root was 100% at 02:10; 22 GB free now).
+Released 2026-11-07: preload, persist step timers, notice copy, Node heap stopgap. Committed, NOT released: ADR 0010 (attacker-less damage compaction, about one third less growth) and sampled job-setup timers; the next backend release needs explicit approval (disk 38 GB free).
 
-NEXT EXACT STEP: web release of the committed web changes, then ask for backend release approval; after it, read the `match stages` log lines (persist steps) and decide on PostgreSQL tuning. Crawl audit finished: no leak or write; web OOM at 07:17 (heap growth undiagnosed).
+NEXT EXACT STEP: ask approval for the ADR 0010 backend release; then read `job setup` lines to find the 1.5 s short-job overhead; back-fill of stored damage rows (about 16 GB) is a separate approval. Crawl audit finished: no leak or write; web OOM at 07:17 (heap growth undiagnosed).
 
 ---
 

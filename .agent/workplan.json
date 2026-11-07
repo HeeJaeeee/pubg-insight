@@ -2256,7 +2256,7 @@
         },
         {
           "id": "tp-queue-root",
-          "title": "Root fix for first-analysis queue build-up with few users (worker module preload committed; evidence scope/window are owner decisions)",
+          "title": "Queue root: backend 592cbd9 released (preload ineffective on short jobs, persist linear 0.27 ms/row); ADR 0010 env-damage compaction + setup timers committed, release pending approval",
           "status": "in_progress"
         },
         {
@@ -2269,6 +2269,11 @@
           "title": "OCI disk cleanup candidates by last-access (read-only list), docs and repository record",
           "status": "done",
           "evidence": "docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md"
+        },
+        {
+          "id": "tp-disk-cleanup-approved",
+          "title": "Owner-approved removal of /home/ubuntu/앙야생 and /home/ubuntu/야생 (20 GB freed, 38 GB free)",
+          "status": "done"
         },
         {
           "id": "tp-live-verify",
