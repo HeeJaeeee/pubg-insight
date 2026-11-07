@@ -13,7 +13,6 @@ const base: GateInput = {
   lifetime: ok,
   matches: ok,
   weapons: { ...ok, hasData: true },
-  detail: true,
   attachments: "loaded",
   analysis: { ready: 32, total: 32, inFlight: false },
   analysisWaitedOut: false,
@@ -27,11 +26,6 @@ describe("evaluateLoadGate", () => {
     // still analysing on the server: statistics would be half-counted
     expect(evaluateLoadGate({ ...base, analysis: { ready: 10, total: 32, inFlight: true } }).status).toBe("loading");
     expect(evaluateLoadGate({ ...base, analysis: null }).status).toBe("loading");
-  });
-
-  it("waits for the 세부 통계 data so the detail view opens at once", () => {
-    expect(evaluateLoadGate({ ...base, detail: false }).status).toBe("loading");
-    expect(evaluateLoadGate({ ...base, detail: false }).steps.find((s) => s.key === "detail")?.done).toBe(false);
   });
 
   it("opens with live progress only after the analysis wait runs out", () => {

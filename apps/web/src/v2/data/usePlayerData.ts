@@ -30,8 +30,8 @@ import { buildLoadout } from "@/v2/model/player";
 /** All product + account data for one player page, from the generated OpenAPI boundary. */
 export function usePlayerData(platform: string, playerName: string, requestedWeaponId: string | null) {
   const enabled = Boolean(playerName);
-  // The detail view's data is loaded with the first-load screen (and its human check, if one is needed),
-  // so opening 세부 통계 later shows it at once.
+  // The detail view's data is fetched in the background as soon as the page opens (it never holds the
+  // loading screen), so opening 세부 통계 later shows it at once.
   const combat = useQuery({ ...playerCombatQueryOptions(platform, playerName), enabled });
   const mastery = useQuery({ ...playerMasteryQueryOptions(platform, playerName), enabled });
   const player = useQuery({ ...playerQueryOptions(platform, playerName), enabled });
@@ -47,13 +47,6 @@ export function usePlayerData(platform: string, playerName: string, requestedWea
     ...matchCombatQueryOptions(platform, firstMatchId ?? "", player.data?.account_id ?? null),
     enabled: Boolean(firstMatchId && player.data?.account_id),
   });
-  // settled (answered or failed) once the matches are known; a failure here never blocks the page
-  const detailSettled =
-    (combat.isFetched || combat.isError) &&
-    (mastery.isFetched || mastery.isError) &&
-    Boolean(matches.data) &&
-    (!firstMatchId || !player.data?.account_id || firstMatchCombat.isFetched || firstMatchCombat.isError);
-
   const leadWeaponId = useMemo(() => buildLoadout(weapons.data).combat[0]?.identity.id ?? null, [weapons.data]);
   const knownIds = new Set((weapons.data?.weapons ?? []).map((w) => w.weapon_item_id));
   // The default weapon is pinned once chosen (while it stays in the list): a weapons poll that
@@ -78,7 +71,6 @@ export function usePlayerData(platform: string, playerName: string, requestedWea
     ranked,
     lifetime,
     weaponId,
-    detailSettled,
     attachments,
     /** Selected weapon's parts for the load gate. */
     attachmentsStatus: (!weaponsSettled ? "loading" : !weaponId ? "none" : attachments.data ? "loaded" : attachments.isError ? "failed" : "loading") as
