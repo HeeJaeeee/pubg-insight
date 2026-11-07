@@ -50,20 +50,31 @@ describe("readMaintenance", () => {
 
 describe("maintenance screen", () => {
   const state = { message: "DB <maintenance> & \"work\"", until: "2026-11-08T02:30:00Z" };
-  it("is one escaped Korean document with the end time in KST", () => {
+  it("is the site's look as one document: static styles, insignia wordmark, escaped message, end plate in KST", () => {
     const html = renderMaintenanceHtml("ko", state);
     expect(html).toContain('lang="ko"');
+    expect(html).toContain("/fonts/maintenance/maintenance.css");
+    expect(html).toContain("/fonts/maintenance/pretendard.css");
+    expect(html).toContain("PUBG</span> INSIGHT");
     expect(html).toContain("점검 중입니다");
     expect(html).toContain("DB &lt;maintenance&gt; &amp; &quot;work&quot;");
-    expect(html).toContain("예상 종료 11:30 KST");
+    expect(html).toContain('data-until="2026-11-08T02:30:00Z"');
+    expect(html).toContain("11:30 KST 종료 예정");
+    expect(html).toContain("예상 종료까지");
     expect(html).toContain("noindex");
-    expect(html).not.toContain("<script");
   });
-  it("has an English form and a default sentence, and no end time when none is set", () => {
+  it("counts down and reloads by itself when the API says the service is back", () => {
+    const html = renderMaintenanceHtml("ko", state);
+    expect(html).toContain("/api/v1/maintenance");
+    expect(html).toContain("location.reload()");
+    expect(html).toContain("setInterval(tick,1000)");
+  });
+  it("has an English form and a default sentence, and no end plate when none is set", () => {
     const html = renderMaintenanceHtml("en", { message: "", until: null });
     expect(html).toContain("Under maintenance");
     expect(html).toContain("maintenance to keep the service stable");
-    expect(html).not.toContain("<time>");
+    expect(html).not.toContain("<time");
+    expect(html).not.toContain('id="eta"');
   });
   it("chooses the language from the path, then Accept-Language", () => {
     expect(localeFor("/en/players/steam/x", null)).toBe("en");

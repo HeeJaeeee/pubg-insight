@@ -23,3 +23,8 @@ Left open on purpose, documented: `/health/*` (container health and smoke tests)
 * Release smoke tests that fetch pages or `/api/v1` fail while the mode is on; releases are not run in maintenance.
 * The mode does not pause background workers; operators stop them for jobs that lock tables.
 * The flag format is parsed in Python and TypeScript from one shared fixture (`tests/fixtures/maintenance_flag.json`).
+
+## Amendment 2026-11-07 — screen and control redesign
+
+* The maintenance screen uses the site's Armory look: the lobby map behind a veil, the insignia wordmark, Barlow Condensed numerals and NanumSquare Neo, and the load screen's estimate plate (yellow edge) with a live countdown when an end time is set. It stays one document without app bundles: a static stylesheet and fonts under `/fonts/maintenance/` (outside the page proxy matcher), a few inline lines that count down and reload when `GET /api/v1/maintenance` reports the service is back. No looping decorative animation.
+* The control page `/admin/maintenance` ("점검 관리", linked from the account page's admin list and the user admin page) shows state, countdown, start time, end time and the dead-man expiry; end-time presets (15 min, 1 h, 2 h, custom, unset), extension (+15 min, +30 min, +1 h, capped at 24 h ahead) and save of the notice text while on.

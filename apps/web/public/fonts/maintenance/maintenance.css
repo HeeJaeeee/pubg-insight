@@ -1,0 +1,150 @@
+/* Maintenance screen (ADR 0011): the site's Armory look as one static stylesheet, so it renders without any app bundle. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("/fonts/maintenance/BarlowCondensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("/fonts/maintenance/BarlowCondensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Nanum Square Neo"; font-weight: 400; font-display: swap; src: url("/fonts/maintenance/NanumSquareNeoTTF-bRg.woff2") format("woff2"); unicode-range: U+1100-1112, U+1161-1175, U+11A8-11C2, U+3131-3163, U+AC00-D7A3; }
+@font-face { font-family: "Nanum Square Neo"; font-weight: 700; font-display: swap; src: url("/fonts/maintenance/NanumSquareNeoTTF-cBd.woff2") format("woff2"); unicode-range: U+1100-1112, U+1161-1175, U+11A8-11C2, U+3131-3163, U+AC00-D7A3; }
+
+:root {
+  --canvas: #0b0e10;
+  --steel: #191e23;
+  --ink: #eceae4;
+  --ink-2: #a7a9a4;
+  --ink-3: #878b86;
+  --signal: #f2c230;
+  --edge: rgb(255 255 255 / 9%);
+  --display: "Barlow Condensed", "Nanum Square Neo", "Pretendard Variable", system-ui, sans-serif;
+  --ui: "Nanum Square Neo", "Pretendard Variable", Pretendard, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--ui);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* the lobby map behind a dark veil, like the load screen */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--canvas) url("/assets/v2/map-theme/Erangel.webp") center / cover no-repeat;
+  filter: saturate(0.7) brightness(0.62);
+  transform: scale(1.04);
+}
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(6 8 9 / 94%) 0%, rgb(6 8 9 / 70%) 48%, rgb(6 8 9 / 38%) 100%),
+    linear-gradient(0deg, rgb(11 14 16 / 92%) 0%, rgb(11 14 16 / 0%) 38%);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  padding: 18px clamp(20px, 5vw, 64px);
+  min-height: 72px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+.brand svg { height: 30px; width: auto; fill: var(--signal); }
+.brand .cut { fill: #14110a; }
+.brand .thin { font-weight: 600; color: var(--ink-2); }
+
+main {
+  display: grid;
+  align-content: end;
+  gap: 18px;
+  width: 100%;
+  margin: 0;
+  padding: clamp(32px, 8vh, 96px) clamp(20px, 5vw, 64px) clamp(40px, 9vh, 120px);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--signal);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(44px, 9vw, 112px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+html[lang="en"] h1 { font-family: var(--display); font-weight: 700; text-transform: uppercase; max-width: 12ch; }
+
+.message {
+  max-width: 34em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: clamp(16px, 2.4vw, 19px);
+  line-height: 1.75;
+}
+
+/* the load screen's estimate block: dark plate, yellow edge, big numerals */
+.eta {
+  display: grid;
+  gap: 4px;
+  width: min(100%, 560px);
+  margin-top: 14px;
+  padding: 20px 26px 22px;
+  border-left: 4px solid var(--signal);
+  background: rgb(14 18 22 / 88%);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.eta[hidden] { display: none; }
+.eta small { color: var(--ink-2); font-size: 15px; }
+.eta strong {
+  color: var(--signal);
+  font-family: var(--display);
+  font-size: clamp(44px, 9vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.eta strong span { margin-left: 8px; color: var(--ink-2); font-family: var(--ui); font-size: 16px; font-weight: 400; }
+.eta time { margin-top: 6px; color: var(--ink-3); font-size: 14px; }
+
+footer {
+  padding: 0 clamp(20px, 5vw, 64px) 22px;
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+@media (max-width: 560px) {
+  .veil { background: linear-gradient(0deg, rgb(6 8 9 / 94%) 0%, rgb(6 8 9 / 70%) 60%, rgb(6 8 9 / 55%) 100%); }
+  .eta { padding: 16px 18px 18px; }
+}

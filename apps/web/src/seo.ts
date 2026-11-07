@@ -95,6 +95,7 @@ const UTILITY_COPY = {
   "/admin/users": { ko: ["회원 관리", "PUBG Insight 관리자 회원 관리 페이지입니다."], en: ["User Administration", "PUBG Insight administrator user management."] },
   "/admin/notices": { ko: ["공지사항 관리", "PUBG Insight 관리자 공지사항 관리 페이지입니다."], en: ["Notice Administration", "PUBG Insight administrator notice management."] },
   "/admin/patch-notes": { ko: ["패치노트 관리", "PUBG Insight 관리자 패치노트 검토 페이지입니다."], en: ["Patch Note Administration", "PUBG Insight administrator patch note review."] },
+  "/admin/maintenance": { ko: ["점검 관리", "PUBG Insight 관리자 점검 관리 페이지입니다."], en: ["Maintenance Administration", "PUBG Insight administrator maintenance control."] },
   "/terms": { ko: ["이용약관", "PUBG Insight 서비스 이용약관을 확인하세요."], en: ["Terms of Service", "Read the terms of service for PUBG Insight."] },
   "/privacy": { ko: ["개인정보 처리방침", "PUBG Insight의 개인정보 수집과 이용, 보호 방침을 확인하세요."], en: ["Privacy Policy", "Read how PUBG Insight collects, uses and protects personal information."] },
   "/compare": { ko: ["플레이어 비교", "배틀그라운드 플레이어의 시즌 전적과 최근 경기, 무기 성과를 비교하세요."], en: ["Player Comparison", "Compare PUBG player season stats, recent matches and weapon performance."] },

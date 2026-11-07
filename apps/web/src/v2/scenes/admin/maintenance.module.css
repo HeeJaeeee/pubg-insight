@@ -1,0 +1,162 @@
+/* Maintenance control (ADR 0011): plates in the Armory look, one state plate and one control plate. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--v2-s6);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.state {
+  position: relative;
+  display: grid;
+  gap: var(--v2-s3);
+  padding: var(--v2-s6);
+  background: var(--v2-steel-2);
+  box-shadow: inset 0 0 0 1px var(--v2-edge);
+}
+.state[data-on]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--v2-signal);
+}
+.state[data-loading] { opacity: 0.6; }
+
+.stateName {
+  display: flex;
+  align-items: center;
+  gap: var(--v2-s3);
+  margin: 0;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--v2-ink-3);
+  box-shadow: 0 0 0 4px var(--v2-edge);
+}
+.state[data-on] .dot {
+  background: var(--v2-signal);
+  box-shadow: 0 0 0 4px rgb(242 194 48 / 22%);
+}
+
+.remaining {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-size: clamp(44px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--v2-signal-text);
+}
+.remaining small {
+  margin-left: var(--v2-s2);
+  font-family: var(--v2-font-ui);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--v2-ink-2);
+}
+.facts {
+  display: grid;
+  gap: var(--v2-s2);
+  margin: 0;
+}
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--v2-s4);
+  padding-top: var(--v2-s2);
+  box-shadow: inset 0 1px 0 var(--v2-edge);
+  font-size: 14px;
+}
+.facts dt { color: var(--v2-ink-3); }
+.facts dd { margin: 0; color: var(--v2-ink); text-align: right; }
+.shown {
+  margin: 0;
+  padding-top: var(--v2-s3);
+  box-shadow: inset 0 1px 0 var(--v2-edge);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--v2-ink-2);
+}
+
+.controls {
+  display: grid;
+  gap: var(--v2-s5);
+  padding: var(--v2-s6);
+  background: var(--v2-steel-1);
+  box-shadow: inset 0 0 0 1px var(--v2-edge);
+}
+.field {
+  display: grid;
+  gap: var(--v2-s2);
+  min-width: 0;
+}
+.field > span, .field legend {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--v2-ink-2);
+}
+fieldset.field { margin: 0; padding: 0; border: 0; }
+.field textarea, .field input[type="datetime-local"] {
+  width: 100%;
+  padding: var(--v2-s3) var(--v2-s4);
+  border: 0;
+  background: var(--v2-void);
+  color: var(--v2-ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  box-shadow: inset 0 0 0 1px var(--v2-edge-strong);
+}
+.field textarea { min-height: 88px; resize: vertical; }
+.field textarea:focus-visible, .field input:focus-visible { outline: 2px solid var(--v2-signal); outline-offset: 0; box-shadow: none; }
+.count { justify-self: end; margin-top: calc(var(--v2-s1) * -1); font-size: 12px; color: var(--v2-ink-3); }
+
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  background: var(--v2-edge-strong);
+  box-shadow: 0 0 0 1px var(--v2-edge-strong);
+}
+.segments label { position: relative; flex: 1 1 auto; }
+.segments input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.segments span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 var(--v2-s4);
+  background: var(--v2-steel-2);
+  color: var(--v2-ink-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.segments input:checked + span { background: var(--v2-signal); color: var(--v2-signal-ink); font-weight: 700; }
+.segments input:focus-visible + span { outline: 2px solid var(--v2-signal); outline-offset: -2px; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v2-s3);
+  padding-top: var(--v2-s4);
+  box-shadow: inset 0 1px 0 var(--v2-edge);
+}
+.extend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--v2-s2);
+}
+.extend > span { margin-right: var(--v2-s2); font-size: 13px; font-weight: 700; color: var(--v2-ink-2); }
+.note { margin: 0; font-size: 14px; color: var(--v2-ink-2); }
+.note[data-tone="error"] { color: var(--v2-danger); }
+.note[data-tone="ok"] { color: var(--v2-live); }

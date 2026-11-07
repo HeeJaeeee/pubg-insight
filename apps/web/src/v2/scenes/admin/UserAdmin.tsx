@@ -190,7 +190,7 @@ export function UserAdmin() {
         <h1 id="v2-user-admin-title" className={styles.title}>
           {t("회원 관리")}</h1>
         <p className={styles.sub}>
-          {t("관리자 권한을 받은 회원은 2단계 인증을 켜야 관리 기능을 쓸 수 있습니다.")}{" "}<Link href={V2_ROUTES.adminNotices}>{t('공지사항 관리')}</Link>{" "}<Link href={V2_ROUTES.adminMaintenance}>{t("점검 모드")}</Link>
+          {t("관리자 권한을 받은 회원은 2단계 인증을 켜야 관리 기능을 쓸 수 있습니다.")}{" "}<Link href={V2_ROUTES.adminNotices}>{t('공지사항 관리')}</Link>{" "}<Link href={V2_ROUTES.adminMaintenance}>{t("점검 관리")}</Link>
         </p>
       </header>
 

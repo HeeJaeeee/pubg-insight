@@ -1,17 +1,30 @@
 "use client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { useAuthSession } from "@/api/authQuery";
-import { endMaintenance, fetchMaintenance, kstInputToIso, maintenanceQueryKey, startMaintenance } from "@/api/maintenance";
+import { endMaintenance, fetchMaintenance, kstInputToIso, maintenanceQueryKey, startMaintenance, type MaintenanceRequest } from "@/api/maintenance";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "@/i18n/useTranslations";
 import { V2_ROUTES } from "@/v2/data/paths";
 import { Button } from "@/v2/foundation/primitives";
-import admin from "@/v2/scenes/admin/admin.module.css";
 import styles from "@/v2/scenes/notices/notices.module.css";
+import maint from "@/v2/scenes/admin/maintenance.module.css";
 
-/** Turn the service maintenance mode on or off (ADR 0011). Only administrators with two-factor reach this. */
+const PRESETS = ["15", "30", "60", "120", "custom", "none"] as const;
+type Preset = (typeof PRESETS)[number] | "keep";
+const EXTENSIONS = [15, 30, 60] as const;
+const MAX_AHEAD_MS = 24 * 3_600_000;
+
+/** "HH:MM" in Korea time. */
+function kstClock(iso: string | null | undefined): string | null {
+  const at = iso ? new Date(iso) : null;
+  if (!at || Number.isNaN(at.getTime())) return null;
+  const kst = new Date(at.getTime() + 9 * 3_600_000);
+  return `${String(kst.getUTCHours()).padStart(2, "0")}:${String(kst.getUTCMinutes()).padStart(2, "0")}`;
+}
+
+/** Turn the service maintenance mode on, extend it or end it (ADR 0011). Only administrators with two-factor reach this. */
 export function MaintenanceAdmin() {
   const t = useTranslations();
   const session = useAuthSession();
@@ -19,18 +32,37 @@ export function MaintenanceAdmin() {
   const me = session.data?.user as { role?: string; twoFactorEnabled?: boolean } | undefined;
   const isAdmin = me?.role === "admin" && me.twoFactorEnabled === true;
   const state = useQuery({ queryKey: maintenanceQueryKey, queryFn: fetchMaintenance, enabled: isAdmin, refetchInterval: 15_000, retry: false });
-  const [message, setMessage] = useState("");
-  const [until, setUntil] = useState("");
-  const [confirming, setConfirming] = useState(false);
-  const [note, setNote] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const on = state.data?.enabled === true;
 
-  const start = useMutation({
-    mutationFn: () => startMaintenance({ message: message.trim(), until: kstInputToIso(until) }),
-    onSuccess: (data) => {
+  const [message, setMessage] = useState("");
+  const [preset, setPreset] = useState<Preset>("30");
+  const [custom, setCustom] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const [note, setNote] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const seeded = useRef(false);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 15_000);
+    return () => clearInterval(timer);
+  }, []);
+  // while it is on, the form starts from what visitors currently see
+  useEffect(() => {
+    if (!state.data || seeded.current) return;
+    seeded.current = true;
+    if (state.data.enabled) {
+      setMessage(state.data.message ?? "");
+      setPreset("keep");
+    }
+  }, [state.data]);
+
+  const apply = useMutation({
+    mutationFn: (body: MaintenanceRequest) => startMaintenance(body),
+    onSuccess: (data, body) => {
       queryClient.setQueryData(maintenanceQueryKey, data);
       setConfirming(false);
-      setNote({ tone: "ok", text: t("점검을 시작했습니다") });
+      setNote({ tone: "ok", text: t(on ? "변경을 저장했습니다" : "점검을 시작했습니다") });
+      if (body.until !== undefined) setPreset("keep");
     },
     onError: () => setNote({ tone: "error", text: t("저장하지 못했습니다 잠시 후 다시 시도하세요") }),
   });
@@ -38,6 +70,7 @@ export function MaintenanceAdmin() {
     mutationFn: endMaintenance,
     onSuccess: (data) => {
       queryClient.setQueryData(maintenanceQueryKey, data);
+      setPreset("30");
       setNote({ tone: "ok", text: t("점검을 종료했습니다") });
     },
     onError: () => setNote({ tone: "error", text: t("저장하지 못했습니다 잠시 후 다시 시도하세요") }),
@@ -64,11 +97,38 @@ export function MaintenanceAdmin() {
     );
   }
 
+  const data = state.data;
+  const untilMs = data?.until ? new Date(data.until).getTime() : null;
+  const span = (seconds: number) => {
+    const s = Math.max(0, Math.round(seconds));
+    if (s >= 3600) return t("{v0}시간 {v1}분", { v0: Math.floor(s / 3600), v1: Math.floor((s % 3600) / 60) });
+    if (s >= 60) return t("{v0}분", { v0: Math.ceil(s / 60) });
+    return t("{v0}초", { v0: s });
+  };
+  const sinceFetch = state.dataUpdatedAt ? (now - state.dataUpdatedAt) / 1000 : 0;
+  const expiresIn = data?.expires_in_seconds != null ? data.expires_in_seconds - sinceFetch : null;
+  const remaining = untilMs != null ? (untilMs - now) / 1000 : expiresIn;
+  const busy = apply.isPending || stop.isPending;
+
+  const resolveUntil = (): { until: string | null | undefined; error?: string } => {
+    if (preset === "keep") return { until: undefined };
+    if (preset === "none") return { until: null };
+    if (preset === "custom") {
+      const iso = kstInputToIso(custom);
+      if (!iso) return { until: null, error: t("종료 시각을 입력하세요") };
+      const at = new Date(iso).getTime();
+      if (at <= Date.now()) return { until: null, error: t("종료 시각은 지금 이후여야 합니다") };
+      if (at - Date.now() > MAX_AHEAD_MS) return { until: null, error: t("종료 시각은 24시간 안이어야 합니다") };
+      return { until: iso };
+    }
+    return { until: new Date(Date.now() + Number(preset) * 60_000).toISOString() };
+  };
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const end = kstInputToIso(until);
-    if (until && (!end || new Date(end).getTime() <= Date.now())) {
-      setNote({ tone: "error", text: t("종료 시각은 지금 이후여야 합니다") });
+    const { until, error } = resolveUntil();
+    if (error) {
+      setNote({ tone: "error", text: error });
       return;
     }
     setNote(null);
@@ -76,57 +136,117 @@ export function MaintenanceAdmin() {
       setConfirming(true);
       return;
     }
-    start.mutate();
+    // "keep" sends the current end time again so the dead-man expiry follows it
+    apply.mutate({ message: message.trim(), until: until === undefined ? (data?.until ?? null) : until });
   };
-  const minutes = state.data?.expires_in_seconds != null ? Math.max(1, Math.round(state.data.expires_in_seconds / 60)) : null;
-  const busy = start.isPending || stop.isPending;
-  const status = state.isError
-    ? t("상태를 불러오지 못했습니다")
-    : state.isPending
-      ? t("불러오는 중…")
-      : on
-        ? t("점검 중 - 관리자만 접속할 수 있습니다")
-        : t("점검 중이 아닙니다");
+  const extend = (minutes: number) => {
+    const base = Math.max(untilMs ?? 0, Date.now());
+    const next = base + minutes * 60_000;
+    if (next - Date.now() > MAX_AHEAD_MS) {
+      setNote({ tone: "error", text: t("종료 시각은 24시간 안이어야 합니다") });
+      return;
+    }
+    setNote(null);
+    apply.mutate({ message: (data?.message ?? message).trim(), until: new Date(next).toISOString() });
+  };
+
+  const stateLabel = state.isError ? t("상태를 불러오지 못했습니다") : state.isPending ? t("불러오는 중…") : on ? t("점검 중") : t("정상 운영");
+  const startClock = kstClock(data?.set_at);
+  const endClock = kstClock(data?.until);
 
   return (
     <section className={styles.page} aria-labelledby="v2-maintenance-title">
-      <h1 id="v2-maintenance-title">{t("점검 모드")}</h1>
-      <div className={admin.usage}>
-        <p className={admin.muted} role="status">
-          {status}
-          {on && minutes != null ? ` ${t("{v0}분 뒤 자동 종료", { v0: minutes })}` : ""}
-        </p>
-        <form className={admin.inlineForm} onSubmit={submit} noValidate>
-          <label className={admin.inline}>
-            {t("점검 안내 문구")}
-            <textarea
-              value={message}
-              maxLength={300}
-              rows={2}
-              placeholder={on ? (state.data?.message ?? "") : ""}
-              onChange={(e) => { setMessage(e.target.value); setConfirming(false); }}
-            />
-          </label>
-          <label className={admin.inline}>
-            {t("예상 종료 시각 (KST)")}
-            <input type="datetime-local" value={until} onChange={(e) => { setUntil(e.target.value); setConfirming(false); }} />
-          </label>
+      <header className={styles.head}>
+        <h1 id="v2-maintenance-title" className={styles.title}>{t("점검 관리")}</h1>
+      </header>
+      <div className={maint.layout}>
+        <div className={maint.state} data-on={on || undefined} data-loading={state.isPending || undefined}>
+          <p className={maint.stateName} role="status">
+            <span className={maint.dot} aria-hidden="true" />
+            {stateLabel}
+          </p>
+          {on && remaining != null ? (
+            <p className={maint.remaining} aria-label={untilMs != null ? t("종료 예정까지") : t("자동 종료까지")}>
+              {span(remaining)}
+              <small>{untilMs != null ? t("종료 예정까지") : t("자동 종료까지")}</small>
+            </p>
+          ) : null}
           {on ? (
             <>
-              <Button type="submit" variant="quiet" disabled={busy}>{t("변경 저장")}</Button>
-              <Button type="button" variant="primary" disabled={busy} onClick={() => stop.mutate()}>{t("점검 종료")}</Button>
+              <dl className={maint.facts}>
+                <div>
+                  <dt>{t("시작")}</dt>
+                  <dd className="v2-num">{startClock ? `${startClock} KST` : "—"}</dd>
+                </div>
+                <div>
+                  <dt>{t("종료 예정")}</dt>
+                  <dd className="v2-num">{endClock ? `${endClock} KST` : t("미정")}</dd>
+                </div>
+                {expiresIn != null ? (
+                  <div>
+                    <dt>{t("자동 종료 안전장치")}</dt>
+                    <dd className="v2-num">{span(expiresIn)}</dd>
+                  </div>
+                ) : null}
+              </dl>
+              <p className={maint.shown}>{data?.message?.trim() || t("기본 안내 문구가 표시됩니다")}</p>
             </>
-          ) : (
-            <Button type="submit" variant="primary" disabled={busy || state.isPending}>
-              {confirming ? t("정말 시작합니다") : t("점검 시작")}
-            </Button>
-          )}
+          ) : null}
+        </div>
+
+        <form className={maint.controls} onSubmit={submit} noValidate>
+          <label className={maint.field}>
+            <span>{t("점검 안내 문구")}</span>
+            <textarea value={message} maxLength={300} onChange={(e) => { setMessage(e.target.value); setConfirming(false); }} />
+            <small className={maint.count}>{message.length} / 300</small>
+          </label>
+          <fieldset className={maint.field}>
+            <legend>{t("종료 예정")}</legend>
+            <div className={maint.segments}>
+              {([...(on ? (["keep"] as const) : []), ...PRESETS] as Preset[]).map((value) => (
+                <label key={value}>
+                  <input type="radio" name="maintenance-end" value={value} checked={preset === value} onChange={() => { setPreset(value); setConfirming(false); }} />
+                  <span>
+                    {value === "keep" ? t("현재 유지") : value === "custom" ? t("직접 입력") : value === "none" ? t("미정") : value === "60" ? t("1시간") : value === "120" ? t("2시간") : t("{v0}분", { v0: value })}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          {preset === "custom" ? (
+            <label className={maint.field}>
+              <span>{t("예상 종료 시각 (KST)")}</span>
+              <input type="datetime-local" value={custom} onChange={(e) => { setCustom(e.target.value); setConfirming(false); }} />
+            </label>
+          ) : null}
+          {on ? (
+            <div className={maint.extend}>
+              <span>{t("연장")}</span>
+              {EXTENSIONS.map((minutes) => (
+                <Button key={minutes} type="button" variant="quiet" disabled={busy} onClick={() => extend(minutes)}>
+                  {minutes === 60 ? t("+1시간") : t("+{v0}분", { v0: minutes })}
+                </Button>
+              ))}
+            </div>
+          ) : null}
+          <div className={maint.actions}>
+            {on ? (
+              <>
+                <Button type="submit" variant="primary" disabled={busy}>{t("변경 저장")}</Button>
+                <Button type="button" variant="quiet" disabled={busy} onClick={() => stop.mutate()}>{t("점검 종료")}</Button>
+              </>
+            ) : (
+              <Button type="submit" variant="primary" disabled={busy || state.isPending}>
+                {confirming ? t("정말 시작합니다") : t("점검 시작")}
+              </Button>
+            )}
+          </div>
+          {note ? (
+            <p className={maint.note} data-tone={note.tone} role={note.tone === "error" ? "alert" : "status"}>
+              {note.text}
+            </p>
+          ) : null}
         </form>
-        {note ? (
-          <p className={admin.muted} data-tone={note.tone} role={note.tone === "error" ? "alert" : "status"}>
-            {note.text}
-          </p>
-        ) : null}
       </div>
     </section>
   );
