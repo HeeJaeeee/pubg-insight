@@ -1,13 +1,15 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-07T14:34:56.547038+00:00",
+  "created_at": "2026-11-07T15:13:24.527227+00:00",
   "current_task_id": "turnstile-prewarm-20261106",
   "current_step_id": "tp-live-verify",
-  "summary": "UX fixes: font preload, compare recent dropdown, favorite unpick, English wrap-up copy",
-  "evidence": [],
+  "summary": "Player route loading shell released 98cbdd5",
+  "evidence": [
+    ".agent/evidence/2026-11-07-ux-fixes.md"
+  ],
   "manifest": {
     ".agent/task.yaml": "1e7813dda9a362fe9ddaca93e434e0dfd87bae51d994daef13849873d02cc399",
-    ".agent/workplan.json": "3375509a015a63b22be591bed55ec9aceac3775fc1caca89276e15f725a07308",
+    ".agent/workplan.json": "3419bfa5f12200a2b09d4ee80b144156a83907ed113fec385a2365fe33ef1ed4",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "2690c1f4bfb003150d408f9fb2b4531ede884326f82c8d3cc38128e71fd25075",
@@ -11112,6 +11114,7 @@
     "apps/web/src/app/[locale]/(armory)/patch-notes/layout.tsx": "2279145dd65d3631c10827ca3c1b608ca856d0be4c128c13efca40c8b57ec987",
     "apps/web/src/app/[locale]/(armory)/patch-notes/page.tsx": "c00707a5a326d7b429991493bb113dd2b9ea59fa0fc554e9a0e5bf52b43fe4a9",
     "apps/web/src/app/[locale]/(armory)/players/[platform]/[playerName]/PlayerPage.tsx": "c7d94988eb1394fadcdd9b614be867c806dca81089a409281f6cd07f4d56b8a4",
+    "apps/web/src/app/[locale]/(armory)/players/[platform]/[playerName]/loading.tsx": "2250a28c2379ff8b684bbb3d2c20b521a3bce51c91e0ef55c44bde15e459355d",
     "apps/web/src/app/[locale]/(armory)/players/[platform]/[playerName]/matches/[matchId]/MatchPage.tsx": "def62d20afc9411df20d3bf5f2d4914f0c1a9a3c5dd69ef85edf64767a6a372a",
     "apps/web/src/app/[locale]/(armory)/players/[platform]/[playerName]/matches/[matchId]/page.tsx": "01b6a330a33b027b1647a39c9baf3b22380282e04fde931708053336040a4f71",
     "apps/web/src/app/[locale]/(armory)/players/[platform]/[playerName]/page.tsx": "9a54a6f1aec7642984b29df65cfd50d51f4f96d350770f87cdb915f51928222f",
@@ -11186,8 +11189,8 @@
     "apps/web/src/maintenance/guard.ts": "b3e05ff1d456a4bb21c1196e0018523cbe1a521fcfead5bea2ba3c1d6de94e25",
     "apps/web/src/maintenance/loginKey.ts": "27b9783ebedbe1d95d1a1bd6f1eceab979a637c0c56a4f7b6f6bfaca62572741",
     "apps/web/src/maintenance/render.ts": "bbca22beb3c36bb7a623a3467731c5b5fe0bc3970591a07bb163d766eac7fbdf",
-    "apps/web/src/messages/en.json": "a925d66ab5c705b06c882eacc696fc11d8be9e12d7b2c797a900ad05b4cd5eb5",
-    "apps/web/src/messages/ko.json": "f99166078d3a511797f9a02cd08a1ae881a181ecec8a85f6dc4594e837bcd498",
+    "apps/web/src/messages/en.json": "19d701a76f14d0d7bbd4ea0567e6c1ce4c4099ca37701a845e8465f546e15ed8",
+    "apps/web/src/messages/ko.json": "5a64a614fdcc719114f80fa219acb0a0a3cb6fd4605897ba5a40248e8378b13a",
     "apps/web/src/motion/config.tsx": "af47156deed7de4363fb6e5e90c1e5fc66d57b7c9b8a335d4ab544993d43bbad",
     "apps/web/src/motion/expansion.tsx": "21446ff124db0b6313308f8a2fc3bcf6897c5f09c07374b3f411dbfb0d758ec7",
     "apps/web/src/motion/imageContinuity.tsx": "8071f8064f8ff413132545546fabf67f93a170e9cda5b888dac2c0c57e9725de",
@@ -11305,10 +11308,10 @@
     "apps/web/src/v2/assets/data/survivalTitles.json": "698167af10c775ac20e52ecfe511ca683fb147eb11b5af9c19342d91cb24b898",
     "apps/web/src/v2/assets/map-theme.generated.json": "516ecc14b7041e3d40be3551b8630bd672d9d6f6ea4c236da2c8a26b8110d8e4",
     "apps/web/src/v2/assets/map-tiles.generated.json": "c3a9988ce6ad5e38218d9cfc9f21c6ae021ba1085053801de4a28297c4076a98",
-    "apps/web/src/v2/assets/names.ko.ts": "8f7e25d03f2f74eb6c71099f36d297ab9b4619fc86568a41b632c7d7bd03afc7",
+    "apps/web/src/v2/assets/names.ko.ts": "f3738d8f3c55b02b05800f247f4d9d7d40072a23601ecf59e613da48fb9a3d63",
     "apps/web/src/v2/assets/news-art.generated.json": "d5ebb264b93143ad819c17b01f3c6e3272777c41c8606c8099bbc7d0cd430cec",
     "apps/web/src/v2/assets/platform-icons.generated.json": "b3d6376e08f5c3c534721f500630a79c69934d2c18a129615f47fd34b7e8c9ec",
-    "apps/web/src/v2/assets/registry.ts": "20a3ba9124bd7fc139449e6ed0e90bfa68173167d310e982ee973ee875a65a49",
+    "apps/web/src/v2/assets/registry.ts": "c5d94c7c66cc1c64833db5c9a8f3f999679e5c9d30a3ef5686ef372420c8a81c",
     "apps/web/src/v2/assets/slotAnchors.ts": "534de171870a404f72e82c111a706ae77c31302145e627e2754055cfcbffb9bd",
     "apps/web/src/v2/data/loadGate.ts": "bc2db9da956b18e60702493b794ce3e68d25190aee3cb7d412f5855e64015340",
     "apps/web/src/v2/data/paths.ts": "6bc09a07164dcdcf8f0fb72b3b717e922924d880dd65efa7a7469132014e6c1c",
@@ -11326,7 +11329,7 @@
     "apps/web/src/v2/fonts/nanum-square-neo/NanumSquareNeoTTF-eHv.woff2": "090b017020c0b5a8fd517460c5dfdf33819b726e1c860313c75bf0624162242d",
     "apps/web/src/v2/fonts/nanum-square-neo/SOURCE.json": "3d5e345d9219ac87090a862b3f3529ec4e331726649b0b819f108f44e023954f",
     "apps/web/src/v2/foundation/V2Root.tsx": "23d8f604fb0e3eda53fc7ef0b1948970d3dc052fab03ed1439ee9e7cdfd058b6",
-    "apps/web/src/v2/foundation/fonts.ts": "627f7bb9e084ce01de197ba10336150d6e3c5316fa4a93129bc34f29edde3734",
+    "apps/web/src/v2/foundation/fonts.ts": "6c3ce74d4a8980c1cb94bc9805395ba8ccfe64c940a628acb7296fcbd4d58240",
     "apps/web/src/v2/foundation/pretendard.css": "9ebadea84644a13919dcf95f43865e2f0bf345f5305c563847ce6c3c1f971186",
     "apps/web/src/v2/foundation/primitives.module.css": "9bc3451c82d38ee5d741dc0c8d05eacb081e418dbdf1e04537696b6a8d68d034",
     "apps/web/src/v2/foundation/primitives.tsx": "55b3e52838e1650dfca473bc93fc8d0f9fe660521a90f8ebb282b140596b4c89",
@@ -12048,5 +12051,5 @@
     "tools/projectctl.py": "5dc96b387c50c783025b3c3db9816545802b52d5422b0cdabd896137a64d6b96",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "839f8b1472f716d74b0b099df89d392b9fc6933d658591104798981d9deebd0a"
+  "manifest_digest": "e7b47ad62e7ab229e45bb44ca78496161201de95498e9eccb255497e188890b8"
 }
