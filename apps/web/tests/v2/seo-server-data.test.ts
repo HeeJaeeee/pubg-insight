@@ -51,6 +51,24 @@ describe("public server data", () => {
     expect(client.getQueryData(productQueryKeys.matches("steam", "Tester"))).toBeTruthy();
     client.clear();
   });
+  it("sends one API call for an unfamiliar missing name, never the parallel reads", async () => {
+    fetcher.mockImplementation(async () => Response.json({ detail: { code: "PLAYER_NOT_FOUND" } }, { status: 404 }));
+    await playerSnapshot("steam", "NobodyKnowsMe", null, false);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+  it("starts the reads together with the identity check for a recently resolved player", async () => {
+    await playerSnapshot("steam", "Tester", null, false);
+    fetcher.mockClear();
+    const first = new Promise<void>((resolve) => fetcher.mockImplementation(async (request: Request) => {
+      if (new URL(request.url).pathname === "/api/v1/players/steam/Tester") { await new Promise((r) => setTimeout(r, 20)); resolve(); return Response.json(player); }
+      return Response.json({ state: "ready", items: [], matches: [], weapons: [], pending_match_count: 0 });
+    }));
+    // a second request for the same player is not cached by React cache() outside a request: count calls issued before identity resolves
+    const run = playerSnapshot("steam", "Tester", null, false);
+    await first;
+    expect(fetcher.mock.calls.length).toBeGreaterThan(1);
+    await run;
+  });
   it("distinguishes missing matches and hydrates ready matches", async () => {
     fetcher.mockResolvedValueOnce(Response.json({ detail: { code: "MATCH_NOT_FOUND" } }, { status: 404 }));
     expect((await lookupMatch("steam", "absent")).missing).toBe(true);

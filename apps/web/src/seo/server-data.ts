@@ -50,29 +50,59 @@ async function seed<T>(client: QueryClient, key: QueryKey, call: () => Promise<{
   return result.data;
 }
 
-/** Seed the existing client queries; the existing load gate still decides when analysis is complete. */
+/** Players this server answered a lookup for recently; only they get speculative parallel reads (see playerSnapshot). */
+const KNOWN_TTL_MS = 10 * 60_000;
+const KNOWN_MAX = 2_000;
+const knownPlayers = new Map<string, number>();
+const knownKey = (platform: string, name: string) => `${platform}:${name.toLowerCase()}`;
+const isKnown = (key: string) => (knownPlayers.get(key) ?? 0) > Date.now();
+function remember(key: string) {
+  knownPlayers.delete(key);
+  knownPlayers.set(key, Date.now() + KNOWN_TTL_MS);
+  if (knownPlayers.size > KNOWN_MAX) knownPlayers.delete(knownPlayers.keys().next().value!);
+}
+
+/**
+ * Seed the existing client queries; the existing load gate still decides when analysis is complete.
+ *
+ * The identity check normally comes first and the reads after it. For a player this server resolved
+ * in the last minutes the reads start together with the check, which saves one API round trip. It is
+ * never done for an unfamiliar name: the API's single-flight does not share a failed lookup, so six
+ * parallel reads for a name that does not exist would each go to PUBG.
+ */
 export async function playerSnapshot(platform: string, name: string, requestedWeapon: string | null, detail: boolean) {
   const client = new QueryClient();
-  const identity = await lookupPlayer(platform, name);
-  if (!identity.data) return dehydrate(client);
-  client.setQueryData(keys.player(platform, name), identity.data);
   const product = await api();
   const path = { platform, player_name: name };
-  await Promise.all([
-    seed(client, keys.matches(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/matches", { params: { path } })),
-    seed(client, keys.weapons(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/weapons", { params: { path } })),
-    seed(client, keys.season(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}", { params: { path: { ...path, season_id: "current" } } })),
-    seed(client, keys.ranked(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}/ranked", { params: { path: { ...path, season_id: "current" } } })),
-    seed(client, keys.lifetime(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/lifetime", { params: { path } })),
-    ...(detail ? [
-      seed(client, keys.combat(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/combat", { params: { path } })),
-      seed(client, keys.mastery(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/mastery", { params: { path } })),
-    ] : []),
-  ]);
-  const weapons = client.getQueryData<WeaponAnalyticsCollection>(keys.weapons(platform, name));
-  const weapon = requestedWeapon && weapons?.weapons?.some((w) => w.weapon_item_id === requestedWeapon)
-    ? requestedWeapon : buildLoadout(weapons).combat[0]?.identity.id;
-  if (weapon) await seed(client, keys.attachments(platform, name, weapon), () => product.GET("/api/v1/players/{platform}/{player_name}/weapons/{weapon_item_id}/attachments", { params: { path: { ...path, weapon_item_id: weapon } } }));
+  const key = knownKey(platform, name);
+  const reads = async () => {
+    const weaponsThenParts = seed(client, keys.weapons(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/weapons", { params: { path } })).then(async (weapons) => {
+      const weapon = requestedWeapon && weapons?.weapons?.some((w) => w.weapon_item_id === requestedWeapon)
+        ? requestedWeapon : buildLoadout(weapons).combat[0]?.identity.id;
+      if (weapon) await seed(client, keys.attachments(platform, name, weapon), () => product.GET("/api/v1/players/{platform}/{player_name}/weapons/{weapon_item_id}/attachments", { params: { path: { ...path, weapon_item_id: weapon } } }));
+    });
+    await Promise.all([
+      weaponsThenParts,
+      seed(client, keys.matches(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/matches", { params: { path } })),
+      seed(client, keys.season(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}", { params: { path: { ...path, season_id: "current" } } })),
+      seed(client, keys.ranked(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}/ranked", { params: { path: { ...path, season_id: "current" } } })),
+      seed(client, keys.lifetime(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/lifetime", { params: { path } })),
+      ...(detail ? [
+        seed(client, keys.combat(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/combat", { params: { path } })),
+        seed(client, keys.mastery(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/mastery", { params: { path } })),
+      ] : []),
+    ]);
+  };
+  let identity;
+  if (isKnown(key)) {
+    [identity] = await Promise.all([lookupPlayer(platform, name), reads()]);
+  } else {
+    identity = await lookupPlayer(platform, name);
+    if (identity.data) await reads();
+  }
+  if (!identity.data) return dehydrate(new QueryClient());
+  remember(key);
+  client.setQueryData(keys.player(platform, name), identity.data);
   return dehydrate(client);
 }
 

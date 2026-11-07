@@ -27,8 +27,12 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 export default async function Page({ params, searchParams }: Props) {
   const { platform, playerName } = await params;
   const name = decodeURIComponent(playerName);
-  if ((await lookupPlayer(platform, name)).missing) notFound();
   const search = await searchParams;
-  const state = await playerSnapshot(platform, name, typeof search.weapon === "string" ? search.weapon : null, search.view === "detail");
+  // identity check and snapshot run together (the snapshot reuses the same request-cached lookup)
+  const [identity, state] = await Promise.all([
+    lookupPlayer(platform, name),
+    playerSnapshot(platform, name, typeof search.weapon === "string" ? search.weapon : null, search.view === "detail"),
+  ]);
+  if (identity.missing) notFound();
   return <HydrationBoundary state={state}><PlayerPage /></HydrationBoundary>;
 }
