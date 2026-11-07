@@ -205,14 +205,14 @@ export default function V2PlayerPage() {
   const playerName = decodeURIComponent(params?.playerName ?? "");
   const view: PlayerView = search.get("view") === "detail" ? "detail" : "scene";
 
-  const data = usePlayerData(platform, playerName, search.get("weapon"));
+  const data = usePlayerData(platform, playerName, search.get("weapon"), view === "detail");
   // per-match combat analysis (detail mode): local state, so picking a match never moves the page
   const [combatMatchId, setCombatMatchId] = useState<string | null>(null);
   const selectedCombatMatch = combatMatchId ?? data.matches.data?.matches?.[0]?.match_id ?? null;
   const accountId = data.player.data?.account_id ?? null;
   const matchCombat = useQuery({
     ...matchCombatQueryOptions(platform, selectedCombatMatch ?? "", accountId),
-    enabled: Boolean(selectedCombatMatch && accountId),
+    enabled: view === "detail" && Boolean(selectedCombatMatch && accountId),
   });
   const { requireLogin } = useLoginGate();
   const account = usePlayerAccount(platform, playerName, data.player.data?.account_id ?? undefined);

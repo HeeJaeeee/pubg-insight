@@ -358,21 +358,14 @@ export function lifetimeSummaryQueryOptions(
   });
 }
 
-
-/** Marks a request the person did not ask for (data kept warm for a view they may open): it never shows the security check. */
-export const BACKGROUND_HEADER = "x-pubg-background";
-const backgroundHeaders = (background: boolean) => (background ? { [BACKGROUND_HEADER]: "1" } : undefined);
-
-export async function fetchMatchCombat(platform: string, matchId: string, accountId: string | null, background = false): Promise<MatchCombat> {
+export async function fetchMatchCombat(platform: string, matchId: string, accountId: string | null): Promise<MatchCombat> {
   return requestWithBackoff(() => apiClient.GET("/api/v1/matches/{platform}/{match_id}/combat", {
-    headers: backgroundHeaders(background),
     params: { path: { platform, match_id: matchId }, query: accountId ? { account_id: accountId } : {} },
   }), "Failed to fetch match combat");
 }
 
-export async function fetchPlayerCombat(platform: string, playerName: string, background = false): Promise<PlayerCombat> {
+export async function fetchPlayerCombat(platform: string, playerName: string): Promise<PlayerCombat> {
   return requestWithBackoff(() => apiClient.GET("/api/v1/players/{platform}/{player_name}/combat", {
-    headers: backgroundHeaders(background),
     params: { path: { platform, player_name: playerName } },
   }), "Failed to fetch player combat");
 }
@@ -383,9 +376,8 @@ export async function fetchMatchReplay(platform: string, matchId: string, accoun
   }), "Failed to fetch match replay");
 }
 
-export async function fetchPlayerMastery(platform: string, playerName: string, background = false): Promise<PlayerMastery> {
+export async function fetchPlayerMastery(platform: string, playerName: string): Promise<PlayerMastery> {
   return requestWithBackoff(() => apiClient.GET("/api/v1/players/{platform}/{player_name}/mastery", {
-    headers: backgroundHeaders(background),
     params: { path: { platform, player_name: playerName } },
   }), "Failed to fetch mastery");
 }
@@ -405,10 +397,10 @@ export function matchReplayQueryOptions(platform: string, matchId: string, accou
   });
 }
 
-export function playerMasteryQueryOptions(platform: string, playerName: string, background = false) {
+export function playerMasteryQueryOptions(platform: string, playerName: string) {
   return queryOptions({
     queryKey: productQueryKeys.mastery(platform, playerName),
-    queryFn: () => fetchPlayerMastery(platform, playerName, background),
+    queryFn: () => fetchPlayerMastery(platform, playerName),
     ...PUBLIC_PRODUCT_QUERY_POLICY,
   });
 }
@@ -421,19 +413,19 @@ export function leaderboardQueryOptions(shard: string, gameMode: string) {
   });
 }
 
-export function matchCombatQueryOptions(platform: string, matchId: string, accountId: string | null, background = false) {
+export function matchCombatQueryOptions(platform: string, matchId: string, accountId: string | null) {
   return queryOptions({
     queryKey: productQueryKeys.matchCombat(platform, matchId, accountId),
-    queryFn: () => fetchMatchCombat(platform, matchId, accountId, background),
+    queryFn: () => fetchMatchCombat(platform, matchId, accountId),
     ...PUBLIC_PRODUCT_QUERY_POLICY,
     refetchInterval: (query) => getServingPollInterval(query.state.data?.state, true, query.state.dataUpdateCount),
   });
 }
 
-export function playerCombatQueryOptions(platform: string, playerName: string, background = false) {
+export function playerCombatQueryOptions(platform: string, playerName: string) {
   return queryOptions({
     queryKey: productQueryKeys.combat(platform, playerName),
-    queryFn: () => fetchPlayerCombat(platform, playerName, background),
+    queryFn: () => fetchPlayerCombat(platform, playerName),
     ...PUBLIC_PRODUCT_QUERY_POLICY,
     refetchInterval: (query) => getServingPollInterval(query.state.data?.state, true, query.state.dataUpdateCount),
   });

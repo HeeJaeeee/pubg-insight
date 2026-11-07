@@ -31,7 +31,7 @@ export default async function Page({ params, searchParams }: Props) {
   // identity check and snapshot run together (the snapshot reuses the same request-cached lookup)
   const [identity, state] = await Promise.all([
     lookupPlayer(platform, name),
-    playerSnapshot(platform, name, typeof search.weapon === "string" ? search.weapon : null),
+    playerSnapshot(platform, name, typeof search.weapon === "string" ? search.weapon : null, search.view === "detail"),
   ]);
   if (identity.missing) notFound();
   return <HydrationBoundary state={state}><PlayerPage /></HydrationBoundary>;
