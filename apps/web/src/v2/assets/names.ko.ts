@@ -101,6 +101,8 @@ export const WEAPON_NAME_KO: Readonly<Record<string, string>> = {
   Item_Weapon_BlueChipDetector_C: "블루칩 탐지기",
   // newer ids absent from api-assets; names verified in official pubg.com patch notes
   Item_Weapon_CoverStructDropHandFlare_C: "긴급 엄폐 신호탄", // Emergency Cover Flare (news 9690)
+  Item_Weapon_Boxed_Flamethrower_C: "화염방사기",
+  Item_Weapon_Boxed_GrenadeLauncher_C: "유탄발사기",
   Item_Weapon_Ziplinegun_C: "집라인 건", // news 8725
   Item_Weapon_Juju_C: "Mysterious Orb", // PUBG x 주술회전 starting-island item (news 10991); Korean name not published in text
   Item_Weapon_Apple_C: "사과",

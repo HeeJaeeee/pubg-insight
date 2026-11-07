@@ -164,6 +164,27 @@ const SAME_WEAPON_AS: Readonly<Record<string, string>> = {
   // User decision 2026-09-27: care-package flare ids are presented as the Flare Gun.
   Item_Weapon_PackageFlare_C: "Item_Weapon_FlareGun_C",
   Item_Weapon_PackageFlare_nonDest_C: "Item_Weapon_FlareGun_C",
+  Item_Weapon_PackageFlare_summerland_C: "Item_Weapon_FlareGun_C",
+  // Event skins of regular weapons (production ids, 2026-11-07).
+  Item_Weapon_Crossbow_Cupid_C: "Item_Weapon_Crossbow_C",
+  Item_Weapon_Lunchmeats_AK47_C: "Item_Weapon_AK47_C",
+};
+
+/** Zombie-mode variants ("ZU_Item_Weapon_M249_Reward_C", "ZU_Item_Weapon_Secondary_M9_C") are the base weapon. */
+function zombieBaseId(id: string): string | undefined {
+  if (!id.startsWith("ZU_")) return undefined;
+  return id.slice(3).replace(/_Reward_C$/, "_C").replace("Weapon_Secondary_", "Weapon_");
+}
+
+/** Telemetry attacks with no weapon item are fists (punch/kick); a few are mortar shells. */
+const FISTS: WeaponIdentity = {
+  id: "",
+  known: true,
+  name: "맨손",
+  nameEn: null,
+  category: "melee",
+  weaponClass: "MELEE",
+  classLabel: WEAPON_CLASS_LABEL.MELEE,
 };
 
 /**
@@ -177,7 +198,8 @@ export function isExcludedWeaponId(id: string): boolean {
 }
 
 export function resolveWeapon(id: string): WeaponIdentity {
-  const artId = SAME_WEAPON_AS[id] ?? id;
+  if (id === "") return FISTS;
+  const artId = SAME_WEAPON_AS[id] ?? zombieBaseId(id) ?? id;
   const aliased = artId !== id;
   // Aliased ids are presented exactly as their base weapon (name, art, class).
   const dictionaryName = aliased ? (ITEM_NAMES[artId] ?? ITEM_NAMES[id]) : ITEM_NAMES[id];
