@@ -5,6 +5,7 @@ import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
 import { TurnstileWidget } from "@/app/[locale]/(armory)/turnstile-widget";
 import styles from "@/ui/dialog.module.css";
+import { barlowCondensed, nanumSquareNeo } from "@/v2/foundation/fonts";
 import type { HumanCheck, HumanGrant } from "@/api/humanVerification";
 
 /** One dialog serves parallel product requests; each grant is restricted to its requested resource. */
@@ -108,7 +109,7 @@ export function HumanVerification() {
     {warm && <div aria-hidden style={{ position: "fixed", left: -1000, top: 0 }}>
       <TurnstileWidget required resetKey={warmReset} onToken={onWarmToken} action="pubg-acquire" siteKey={process.env.NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY ?? ""} />
     </div>}
-    <dialog ref={dialog} className={`${styles.dialog} v2-root`} data-quiet={loud ? undefined : ""} aria-labelledby="pubg-human-title"
+    <dialog ref={dialog} className={`${styles.dialog} v2-root ${nanumSquareNeo.variable} ${barlowCondensed.variable}`} data-quiet={loud ? undefined : ""} aria-labelledby="pubg-human-title"
       onKeyDown={(event) => { if (event.key === "Escape") finish(null); }}>
       <div className={styles.body}>
         <h2 id="pubg-human-title" className={styles.title}>{en ? "Security check" : "보안 확인"}</h2>

@@ -5,6 +5,7 @@ import { useRouter } from "@/i18n/navigation";
 import { useTranslations } from "@/i18n/useTranslations";
 import { V2_ROUTES } from "@/v2/data/paths";
 import styles from "@/ui/dialog.module.css";
+import { barlowCondensed, nanumSquareNeo } from "@/v2/foundation/fonts";
 
 export const LOGIN_PROMPT_EVENT = "pi-login-prompt";
 
@@ -26,7 +27,7 @@ export function LoginPrompt() {
 
   const close = () => { dialog.current?.close(); setNext(null); };
   return (
-    <dialog ref={dialog} className={`${styles.dialog} v2-root`} aria-labelledby="login-prompt-title"
+    <dialog ref={dialog} className={`${styles.dialog} v2-root ${nanumSquareNeo.variable} ${barlowCondensed.variable}`} aria-labelledby="login-prompt-title"
       onClose={() => setNext(null)} onClick={(event) => { if (event.target === dialog.current) close(); }}>
       <div className={styles.body}>
         <h2 id="login-prompt-title" className={styles.title}>{t("로그인하고 내 전적에 맞춰 분석하세요")}</h2>

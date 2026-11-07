@@ -10,6 +10,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
+      "next/font/local": path.resolve(__dirname, "tests/helpers/next-font-local.ts"),
     },
   },
 });

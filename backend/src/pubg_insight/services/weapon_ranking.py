@@ -26,42 +26,51 @@ _KEY = f"{KEY_PREFIX}:weapons:v1:ranking"
 _FAIL_KEY = f"{KEY_PREFIX}:weapons:v1:ranking:failed"
 _RUNNING_KEY = f"{KEY_PREFIX}:weapons:v1:ranking:running"  # cross-process single flight (the thread lock below is per process)
 
-_SQL = text(
+_OK_SQL = text(
     """
-WITH ok AS (
-  SELECT m.match_id FROM app.matches m
-  WHERE m.ingestion_status = 'complete' AND m.telemetry_version >= 2
-    AND m.match_type IN :types AND m.game_mode IN :modes
-),
-atk AS (
+SELECT m.match_id FROM app.matches m
+WHERE m.ingestion_status = 'complete' AND m.telemetry_version >= 2
+  AND m.match_type IN :types AND m.game_mode IN :modes
+ORDER BY m.match_id
+"""
+).bindparams(bindparam("types", expanding=True), bindparam("modes", expanding=True))
+
+# The aggregate for a chunk of matches. The match filter is repeated on the kill and damage joins on purpose: without it the
+# planner scans and sorts the whole 15 M-row damage table per chunk (measured 62 s and 2 GB of temp files against 11 s). Every group is keyed by match, so chunk results simply add up; the averages are
+# carried as sums and counts (placement sum, matches with a placement, top-10 count) and divided once after the merge.
+_CHUNK_SQL = text(
+    """
+WITH atk AS (
   SELECT DISTINCT w.match_id, w.player_account_id acc, w.weapon_item_id wid, w.attack_id
-  FROM app.weapon_use_evidence w JOIN ok USING (match_id)
-  WHERE w.player_account_id NOT LIKE 'ai.%' AND w.weapon_item_id <> ''
+  FROM app.weapon_use_evidence w
+  WHERE w.match_id IN :ids AND w.player_account_id NOT LIKE 'ai.%' AND w.weapon_item_id <> ''
 ),
 use AS (SELECT wid, match_id, acc, count(*) attacks FROM atk GROUP BY 1, 2, 3),
 k AS (
   SELECT a.wid, count(*) kills FROM atk a
   JOIN app.kill_evidence e ON e.match_id = a.match_id AND e.attack_id = a.attack_id AND e.killer_account_id = a.acc
-  WHERE NOT e.is_suicide GROUP BY 1
+  WHERE e.match_id IN :ids AND NOT e.is_suicide GROUP BY 1
 ),
 d AS (
   SELECT a.wid, sum(e.damage) damage FROM atk a
   JOIN app.damage_evidence e ON e.match_id = a.match_id AND e.attack_id = a.attack_id
    AND e.attacker_account_id = a.acc AND e.victim_account_id <> a.acc
+  WHERE e.match_id IN :ids
   GROUP BY 1
 ),
 u AS (
-  SELECT s.wid, count(*) uses, sum(s.attacks) attacks, avg(p.placement) avgp,
-         avg(CASE WHEN p.placement IS NOT NULL THEN (p.placement <= 10)::int END) top10
+  SELECT s.wid, count(*) uses, sum(s.attacks) attacks,
+         coalesce(sum(p.placement), 0) psum, count(p.placement) pn,
+         coalesce(sum(CASE WHEN p.placement IS NOT NULL THEN (p.placement <= 10)::int END), 0) top10n
   FROM use s LEFT JOIN app.match_participants p ON p.match_id = s.match_id AND p.account_id = s.acc
   GROUP BY 1
 )
-SELECT u.wid, u.uses, u.attacks, coalesce(k.kills, 0) kills, coalesce(d.damage, 0) damage, u.avgp, u.top10,
-       (SELECT count(*) FROM ok) matches
+SELECT u.wid, u.uses, u.attacks, coalesce(k.kills, 0) kills, coalesce(d.damage, 0) damage, u.psum, u.pn, u.top10n
 FROM u LEFT JOIN k USING (wid) LEFT JOIN d USING (wid)
-WHERE u.uses >= :min_uses ORDER BY u.uses DESC, u.wid
 """
-).bindparams(bindparam("types", expanding=True), bindparam("modes", expanding=True))
+).bindparams(bindparam("ids", expanding=True))
+
+CHUNK_MATCHES = 100  # about 0.4 M weapon rows per chunk: sorts and hashes stay in memory instead of spilling GBs to disk
 
 
 _running = threading.Lock()  # one refresh per API process; the aggregate takes minutes on the production table sizes
@@ -88,23 +97,33 @@ class WeaponRankingService:
         self._scope = session_scope_factory
 
     def compute(self, session: Session) -> WeaponRankingResponse:
-        rows = session.execute(_SQL, {"types": MATCH_TYPES, "modes": GAME_MODES, "min_uses": MIN_USES}).all()
+        # Bounded memory on the 1 GB database container: no parallel workers, a moderate work_mem for these statements.
+        session.execute(text("SET LOCAL work_mem = '48MB'"))
+        session.execute(text("SET LOCAL max_parallel_workers_per_gather = 0"))
+        match_ids = [r.match_id for r in session.execute(_OK_SQL, {"types": MATCH_TYPES, "modes": GAME_MODES}).all()]
+        totals: dict[str, list[float]] = {}  # wid -> uses, attacks, kills, damage, placement sum, placement count, top-10 count
+        for start in range(0, len(match_ids), CHUNK_MATCHES):
+            for r in session.execute(_CHUNK_SQL, {"ids": match_ids[start : start + CHUNK_MATCHES]}).all():
+                row = totals.setdefault(r.wid, [0.0] * 7)
+                for index, value in enumerate((r.uses, r.attacks, r.kills, r.damage, r.psum, r.pn, r.top10n)):
+                    row[index] += float(value)
+        ranked = sorted(((wid, v) for wid, v in totals.items() if v[0] >= MIN_USES), key=lambda item: (-item[1][0], item[0]))
         return WeaponRankingResponse(
             ready=True,
             computed_at=datetime.now(UTC).isoformat(),
-            matches=int(rows[0].matches) if rows else 0,
+            matches=len(match_ids),
             min_uses=MIN_USES,
             items=[
                 WeaponRankingItem(
-                    weapon_item_id=r.wid,
-                    uses=int(r.uses),
-                    attacks=int(r.attacks),
-                    kills=int(r.kills),
-                    damage=float(r.damage),
-                    average_placement=None if r.avgp is None else float(r.avgp),
-                    top10_rate=None if r.top10 is None else float(r.top10),
+                    weapon_item_id=wid,
+                    uses=int(v[0]),
+                    attacks=int(v[1]),
+                    kills=int(v[2]),
+                    damage=v[3],
+                    average_placement=None if v[5] == 0 else v[4] / v[5],
+                    top10_rate=None if v[5] == 0 else v[6] / v[5],
                 )
-                for r in rows
+                for wid, v in ranked
             ],
         )
 
@@ -118,7 +137,7 @@ class WeaponRankingService:
             self._cache.set(_RUNNING_KEY, {"running": True}, 25 * 60)  # expires on its own if the process dies mid-run
         try:
             with self._scope() as session:  # type: ignore[attr-defined]
-                session.execute(text("SET LOCAL statement_timeout = '20min'"))
+                session.execute(text("SET LOCAL statement_timeout = '20min'"))  # whole refresh; each chunk is a short statement
                 out = self.compute(session)
             if self._cache is not None:
                 self._cache.set(_KEY, out.model_dump(mode="json"), KEEP_SECONDS)

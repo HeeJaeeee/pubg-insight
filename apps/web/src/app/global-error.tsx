@@ -17,7 +17,11 @@ export default function GlobalError({ error, retry }: { error: Error & { digest?
   const t = (text: string, values?: Record<string, string>) => translate(messageKey(text), values);
   return (
     <html lang={locale}>
-      <body style={{ margin: 0, minHeight: "100dvh", display: "grid", placeItems: "center", background: "rgb(10 12 13)", color: "rgb(236 234 228)", fontFamily: "system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" }}>
+      <head>
+        <link rel="stylesheet" href="/fonts/maintenance/fonts.css" />
+        <link rel="stylesheet" href="/fonts/maintenance/pretendard.css" />
+      </head>
+      <body style={{ margin: 0, minHeight: "100dvh", display: "grid", placeItems: "center", background: "rgb(10 12 13)", color: "rgb(236 234 228)", fontFamily: "'Nanum Square Neo', 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" }}>
         <title>{t('오류 · PUBG Insight')}</title>
         <main style={{ maxWidth: 520, padding: 24, display: "grid", gap: 16 }}>
           <p style={{ margin: 0, fontSize: 13, letterSpacing: "0.12em" }}>
