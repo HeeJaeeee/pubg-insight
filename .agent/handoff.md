@@ -4,7 +4,7 @@ Production runs web `592cbd9` and backend `3192206` (api, 2 match `worker`, 1 `w
 
 Released 2026-11-07: preload, persist step timers, notice copy, Node heap stopgap. ADR 0010 and the sampled job-setup timers are released (3192206).
 
-NEXT EXACT STEP: read `job setup` lines to find the 1.5 s short-job overhead; back-fill of stored damage rows (about 16 GB) is a separate approval. Crawl audit finished: no leak or write; web OOM at 07:17 (heap growth undiagnosed).
+Back-fill done (damage_evidence 54.9M -> 15.7M rows, table file still 22 GB; VACUUM FULL needs approval and a window, table locked meanwhile). Weapon-ranking query spills 13 GB temp: needs a fix. NEXT EXACT STEP: read `job setup` lines to find the 1.5 s short-job overhead; back-fill of stored damage rows (about 16 GB) is a separate approval. Crawl audit finished: no leak or write; web OOM at 07:17 (heap growth undiagnosed).
 
 ---
 

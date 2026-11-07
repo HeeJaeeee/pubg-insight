@@ -2276,6 +2276,12 @@
           "status": "done"
         },
         {
+          "id": "tp-backfill-env-damage",
+          "title": "Owner-approved back-fill: 39.6M attacker-less damage rows -> 247k, verified per match; VACUUM FULL pending approval",
+          "status": "done",
+          "evidence": "docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md"
+        },
+        {
           "id": "tp-live-verify",
           "title": "Live browser check: new-nickname latency with pre-solve, security dialog and login prompt visuals, late-notice slide (Claude in Chrome was unavailable)",
           "status": "in_progress"

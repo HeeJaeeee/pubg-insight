@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-11-07T07:20:28.453407+00:00",
+  "created_at": "2026-11-07T08:07:16.733191+00:00",
   "current_task_id": "turnstile-prewarm-20261106",
   "current_step_id": "tp-live-verify",
-  "summary": "Backend 3192206 (ADR 0010) released and verified live",
+  "summary": "Env-damage back-fill done and verified; VACUUM FULL pending",
   "evidence": [],
   "manifest": {
     ".agent/task.yaml": "1e7813dda9a362fe9ddaca93e434e0dfd87bae51d994daef13849873d02cc399",
-    ".agent/workplan.json": "e84803d64235b3f9cc2def312372efbe4005c20dc2db3ad06f1c1a1bc3dbba97",
+    ".agent/workplan.json": "2cfcfb421ce6c87a9483eb75714b2a157413e44806f6bbc3e38a9be2e0f7dabc",
     ".dockerignore": "bde0192cb2ed55320103f6949eb2b8d511c50780217b7e7e362c80c624707b4d",
     ".editorconfig": "65027747507309f98db7f74e345ab2af025241878a4d10e850b56b7d779db140",
     ".env.example": "2690c1f4bfb003150d408f9fb2b4531ede884326f82c8d3cc38128e71fd25075",
@@ -11871,7 +11871,7 @@
     "docs/reports/2026-11-06-crawler-budget-protection.md": "d3ada063f5b32b9523f6da0328c9405368dcfcc85f5e2bde3490a6f2320e61ad",
     "docs/reports/2026-11-06-rate-limit-cpu-audit.md": "8a3c0b2abd7179675270b7f3b9bb89cc3e5ef96183e4a140d5519a0a64e8f39a",
     "docs/reports/2026-11-06-rate-limit-recovery-implementation.md": "faf1b9390eb99d728c9cfd0d10290965e3ff98f5be366bffa5e3f22275b95b60",
-    "docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md": "28e530b1ecb4cceef55f993bebf25ca4e22874916ea28959f15be7910e58b816",
+    "docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md": "eb837bc883c653f53d16d827e7ab80d41e7991f121eba519cada8e8b97febd77",
     "docs/superpowers/plans/2026-09-09-persistent-agent-continuation.md": "326d2c7150c59b25b865c090f7b32f83db8c9b7367324274944bc7683e8b4db9",
     "docs/superpowers/plans/2026-09-09-phase1-architecture-data-api-freeze.md": "be16a61fac9ef67f71e1c59eb3565d68721a59d54c70641b6b7cd82f5e3f11e1",
     "docs/superpowers/plans/2026-09-10-phase2-ui-motion-foundation.md": "236a0eb46bc6e9e534406b21e999db22507e7c200ea4fb87d1eab8d93d406ffa",
@@ -12010,5 +12010,5 @@
     "tools/projectctl.py": "5dc96b387c50c783025b3c3db9816545802b52d5422b0cdabd896137a64d6b96",
     "tools/week6_lab.db": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "manifest_digest": "cabb0c655e142bac14275191ec13ddabc0a3a99ecef1e86c22444fa2802e5a30"
+  "manifest_digest": "77b746f1d4f40795ee8ee85cc8407a43401acb8d9ce5d0a2f4ef9c4c42f9e9d7"
 }
