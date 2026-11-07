@@ -91,14 +91,14 @@ describe("seo policy", () => {
     }
     expect(seo.publicPageMetadata("/leaderboards", "en", q("shard=pc-na")).alternates?.canonical).toBe("https://pubginsight.com/en/leaderboards?shard=pc-na");
   });
-  it("overwrites spoofed metadata request headers and forwards only semantic query values", () => {
-    const res = proxy(new NextRequest("http://localhost:3100/en/players/steam/Foo?view=detail&token=secret&utm_source=x", {
+  it("overwrites spoofed metadata request headers and forwards only semantic query values", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3100/en/players/steam/Foo?view=detail&token=secret&utm_source=x", {
       headers: { "x-pi-pathname": "/account", "x-pi-search": "token=spoofed", cookie: "session=keep" },
     }));
     expect(res.headers.get("x-middleware-request-x-pi-pathname")).toBe("/en/players/steam/Foo");
     expect(res.headers.get("x-middleware-request-x-pi-search")).toBe("view=detail");
     expect(res.headers.get("x-middleware-request-cookie")).toContain("session=keep");
-    const utility = proxy(new NextRequest("http://localhost:3100/reset-password?token=secret&next=/account"));
+    const utility = await proxy(new NextRequest("http://localhost:3100/reset-password?token=secret&next=/account"));
     expect(utility.headers.get("x-middleware-request-x-pi-search")).toBe("");
   });
   it("has localized route-specific fallback copy without changing share cards", () => {
@@ -117,12 +117,12 @@ describe("seo policy", () => {
     const fallback = readFileSync("../../infra/apache/fallback/busy.html", "utf8");
     expect(fallback).not.toMatch(/noindex/i);
   });
-  it("adds the headers through the proxy and drops next-intl's http hreflang", () => {
-    const res = proxy(new NextRequest("http://localhost:3100/en/leaderboards"));
+  it("adds the headers through the proxy and drops next-intl's http hreflang", async () => {
+    const res = await proxy(new NextRequest("http://localhost:3100/en/leaderboards"));
     const link = res.headers.get("link") ?? "";
     expect(link).not.toContain("http://");
     expect(link).toContain('rel="canonical"');
-    expect(proxy(new NextRequest("http://localhost:3100/login?next=%2Fa")).headers.get("x-robots-tag")).toBe("noindex");
+    expect((await proxy(new NextRequest("http://localhost:3100/login?next=%2Fa"))).headers.get("x-robots-tag")).toBe("noindex");
   });
   it("serves robots.txt and a sitemap with hreflang alternates", () => {
     expect(robots().sitemap).toBe("https://pubginsight.com/sitemap.xml");

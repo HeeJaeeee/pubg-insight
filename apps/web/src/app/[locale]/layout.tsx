@@ -9,6 +9,7 @@ import "@/ui/global.css";
 
 import { MotionProvider } from "@/motion";
 import { UIProvider } from "@/ui/providers";
+import { MaintenanceStrip } from "@/maintenance/MaintenanceStrip";
 import { resolvePersistedThemeMode } from "@/ui/server-theme";
 import { THEME_INIT_SCRIPT } from "@/ui/theme";
 import { THEME_INIT_SCRIPT_V2 } from "@/v2/foundation/theme";
@@ -42,7 +43,9 @@ export default async function RootLayout({
 
   const [messages, t] = await Promise.all([getMessages(), getTranslations()]);
 
-  const initialMode = await resolvePersistedThemeMode(await headers());
+  const requestHeaders = await headers();
+  const maintenanceOn = requestHeaders.get("x-pi-maintenance") === "on"; // set by proxy.ts for administrators only
+  const initialMode = await resolvePersistedThemeMode(requestHeaders);
   const explicitTheme =
     initialMode === "light" || initialMode === "dark" ? initialMode : undefined;
 
@@ -58,6 +61,7 @@ export default async function RootLayout({
       <body>
         <a href="#main-content" className="skipLink">
           {t("본문으로 건너뛰기")}</a>
+        {maintenanceOn ? <MaintenanceStrip locale={locale} /> : null}
         <NextIntlProvider messages={messages} locale={locale}>
           <UIProvider initialMode={initialMode}>
             <MotionProvider>{children}</MotionProvider>

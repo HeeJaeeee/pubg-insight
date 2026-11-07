@@ -6,6 +6,7 @@ from typing import cast
 
 from fastapi import FastAPI, Request, Response, status
 from fastapi.openapi.utils import get_openapi
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from redis import Redis
 from redis.exceptions import RedisError
@@ -16,8 +17,11 @@ from pubg_insight.acquisition import HumanVerificationRequired
 from pubg_insight.api.account_routes import router as account_router
 from pubg_insight.api.comparison_routes import router as comparison_router
 from pubg_insight.api.contract import AnalysisProvenance, AttachmentAnalytics, WeaponAnalytics
+from pubg_insight.api.maintenance_routes import admin_router as maintenance_admin_router
+from pubg_insight.api.maintenance_routes import public_router as maintenance_public_router
 from pubg_insight.api.map_routes import router as map_router
 from pubg_insight.api.notice_routes import admin_router as notice_admin_router
+from pubg_insight.api.notice_routes import principal_is_admin
 from pubg_insight.api.notice_routes import public_router as notice_public_router
 from pubg_insight.api.patch_note_routes import admin_router as patch_note_admin_router
 from pubg_insight.api.patch_note_routes import public_router as patch_note_public_router
@@ -32,6 +36,7 @@ from pubg_insight.security import (
     classify_api_request,
     resolve_api_client_ip,
 )
+from pubg_insight.serving import maintenance
 from pubg_insight.services.product import PlayerPrivacyProtectedError
 from pubg_insight.settings import Settings, load_settings
 
@@ -193,6 +198,46 @@ async def apply_api_cache_policy(
     return response
 
 
+_MAINTENANCE_DEFAULT_MESSAGE = "Service maintenance is in progress"
+
+
+def _bearer_is_admin(authorization: str | None) -> bool:
+    """Same verifier and administrator rule as `require_admin`; any failure means "not an administrator"."""
+    from pubg_insight.api.dependencies import get_current_principal
+
+    if not authorization:
+        return False
+    try:
+        return principal_is_admin(get_current_principal(authorization))
+    except Exception:  # noqa: BLE001 - invalid, expired or unverifiable token
+        return False
+
+
+@app.middleware("http")
+async def maintenance_guard(
+    request: Request,
+    call_next: Callable[[Request], Awaitable[Response]],
+) -> Response:
+    """Outermost gate (ADR 0011): while maintenance is on only administrators may use /api/v1/*.
+
+    Registered last so it runs first; it opens no database session. Health checks and the public status read stay open.
+    """
+    path = request.url.path
+    if not path.startswith("/api/v1/") or (path == "/api/v1/maintenance" and request.method in {"GET", "HEAD"}):
+        return await call_next(request)
+    state = await run_in_threadpool(maintenance.current_state)
+    if state is None or not state.enabled:
+        return await call_next(request)
+    if await run_in_threadpool(_bearer_is_admin, request.headers.get("authorization")):
+        return await call_next(request)
+    remaining = maintenance.seconds_until(state.until)
+    return JSONResponse(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        headers={"Retry-After": str(max(30, min(remaining if remaining is not None else 300, 1800))), "Cache-Control": "no-store"},
+        content={"detail": {"code": "MAINTENANCE_MODE", "message": state.message or _MAINTENANCE_DEFAULT_MESSAGE, "until": state.until}},
+    )
+
+
 @app.exception_handler(PlayerPrivacyProtectedError)
 async def _player_privacy_protected(_request: Request, exc: PlayerPrivacyProtectedError) -> JSONResponse:
     """Every player route shares this answer: the account exists but PUBG hides it (not a 500, not a 404)."""
@@ -213,6 +258,8 @@ app.include_router(map_router)
 app.include_router(weapon_router)
 app.include_router(patch_note_public_router)
 app.include_router(patch_note_admin_router)
+app.include_router(maintenance_public_router)
+app.include_router(maintenance_admin_router)
 
 
 def custom_openapi() -> dict[str, object]:

@@ -2,11 +2,34 @@ import { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { canonicalSearchParams, seoHeaders } from './seo';
+import { isMaintenanceAdmin } from './maintenance/admin';
+import { readMaintenance } from './maintenance/flag';
+import { localeFor, renderMaintenanceHtml, retryAfterSeconds } from './maintenance/render';
 
 const handleLocale = createMiddleware(routing);
 
-export default function proxy(request: NextRequest) {
+// Administrators must be able to sign in while the site is in maintenance (ADR 0011).
+const LOGIN_PATH = /^\/(?:(?:en|ko)\/)?login\/?$/;
+
+export default async function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
+  requestHeaders.delete('x-pi-maintenance'); // set below for administrators only; never trusted from the client
+  const maintenance = await readMaintenance();
+  if (maintenance && !LOGIN_PATH.test(request.nextUrl.pathname)) {
+    if (!(await isMaintenanceAdmin(request.headers.get('cookie')))) {
+      const locale = localeFor(request.nextUrl.pathname, request.headers.get('accept-language'));
+      return new Response(renderMaintenanceHtml(locale, maintenance), {
+        status: 503,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'Retry-After': String(retryAfterSeconds(maintenance.until)),
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      });
+    }
+    requestHeaders.set('x-pi-maintenance', 'on');
+  }
   // Never trust client-provided metadata context; exclude auth tokens and unrelated query values.
   requestHeaders.set('x-pi-pathname', request.nextUrl.pathname);
   requestHeaders.set('x-pi-search', canonicalSearchParams(request.nextUrl.pathname, request.nextUrl.searchParams).toString());

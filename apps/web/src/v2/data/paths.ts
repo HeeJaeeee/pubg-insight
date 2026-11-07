@@ -47,6 +47,7 @@ export const V2_ROUTES = {
   terms: `${V2_BASE}/terms`,
   notices: `${V2_BASE}/notices`,
   adminNotices: `${V2_BASE}/admin/notices`,
+  adminMaintenance: `${V2_BASE}/admin/maintenance`,
   patchNotes: `${V2_BASE}/patch-notes`,
   adminPatchNotes: `${V2_BASE}/admin/patch-notes`,
   adminUsers: `${V2_BASE}/admin/users`,

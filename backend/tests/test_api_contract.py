@@ -45,6 +45,8 @@ EXPECTED_ENDPOINTS = {
     ("/api/v1/admin/patch-notes", "GET"),
     ("/api/v1/admin/notices", "GET"),
     ("/api/v1/admin/pubg-usage", "GET"),
+    ("/api/v1/maintenance", "GET"),
+    ("/api/v1/admin/maintenance", "GET"),
 }
 
 

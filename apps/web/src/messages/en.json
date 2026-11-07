@@ -1322,5 +1322,20 @@
   "복구용 백업에 남은 정보는 최대 5주 안에 삭제됩니다．": "Information retained in recovery backups is deleted within five weeks.",
   "로그인하고 내 전적에 맞춰 분석하세요": "Sign in for analysis built around your record",
   "즐겨찾기와 기본 플레이어, 경기 자동 보관, 내 무기 패치 알림, 랭크 변화 그래프, 이미지 저장까지 로그인하면 바로 쓸 수 있습니다": "Favorites and a default player, automatic match archive, patch alerts for your weapons, rank history and image saving are all available once you sign in",
-  "로그인하러 가기": "Go to sign in"
+  "로그인하러 가기": "Go to sign in",
+  "점검 모드": "Maintenance mode",
+  "점검 중이 아닙니다": "Not in maintenance",
+  "점검 중 - 관리자만 접속할 수 있습니다": "In maintenance: only administrators can use the site",
+  "{v0}분 뒤 자동 종료": "Ends automatically in {v0} minutes",
+  "점검 안내 문구": "Notice text",
+  "예상 종료 시각 (KST)": "Expected end (KST)",
+  "점검 시작": "Start maintenance",
+  "정말 시작합니다": "Confirm start",
+  "점검 종료": "End maintenance",
+  "변경 저장": "Save changes",
+  "점검을 시작했습니다": "Maintenance started",
+  "점검을 종료했습니다": "Maintenance ended",
+  "저장하지 못했습니다 잠시 후 다시 시도하세요": "Could not save, try again shortly",
+  "종료 시각은 지금 이후여야 합니다": "The end time must be in the future",
+  "상태를 불러오지 못했습니다": "Could not load the state"
 }

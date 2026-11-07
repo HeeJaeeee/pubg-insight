@@ -743,3 +743,27 @@ class RankHistoryResponse(BaseModel):
     player_name: str
     season_id: str | None = None
     points: list[RankHistoryPoint] = Field(default_factory=list)
+
+
+class MaintenanceStatusResponse(BaseModel):
+    """Public state of the service maintenance mode (administrators may still use the site)."""
+
+    enabled: bool
+    message: str | None = Field(default=None, max_length=300)
+    until: str | None = Field(default=None, description="Planned end, ISO-8601")
+
+
+class MaintenanceAdminResponse(MaintenanceStatusResponse):
+    set_by: str | None = None
+    set_at: str | None = None
+    expires_in_seconds: int | None = Field(default=None, description="Dead-man expiry: the mode ends by itself")
+
+
+class MaintenanceRequest(BaseModel):
+    """Turn maintenance on (or update it)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    message: str = Field(default="", max_length=300)
+    until: str | None = Field(default=None, description="Planned end, ISO-8601, in the future")
+    ttl_minutes: int | None = Field(default=None, ge=1, le=1440, description="Expiry; defaults to the end time or 6 h")

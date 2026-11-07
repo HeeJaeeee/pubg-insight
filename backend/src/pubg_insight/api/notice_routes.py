@@ -25,9 +25,14 @@ public_router = APIRouter(prefix="/api/v1/notices", tags=["notices"])
 admin_router = APIRouter(prefix="/api/v1/admin/notices", tags=["admin"])
 
 
-def require_admin(principal: Annotated[AuthPrincipal, Depends(get_current_principal)]) -> AuthPrincipal:
+def principal_is_admin(principal: AuthPrincipal) -> bool:
+    """Administrator rule shared by every admin gate: role admin and two-factor enabled."""
     claims = principal.claims
-    if claims.get("role") != "admin" or claims.get("twoFactorEnabled") is not True:
+    return claims.get("role") == "admin" and claims.get("twoFactorEnabled") is True
+
+
+def require_admin(principal: Annotated[AuthPrincipal, Depends(get_current_principal)]) -> AuthPrincipal:
+    if not principal_is_admin(principal):
         raise HTTPException(status_code=403, detail={"code": "ADMIN_REQUIRED", "message": "Administrator access required"})
     return principal
 

@@ -1,0 +1,10 @@
+[
+  {"name": "absent", "raw": null, "enabled": false},
+  {"name": "not json", "raw": "nope", "enabled": false},
+  {"name": "not an object", "raw": "[1]", "enabled": false},
+  {"name": "disabled", "raw": "{\"enabled\": false}", "enabled": false},
+  {"name": "enabled must be literally true", "raw": "{\"enabled\": \"true\"}", "enabled": false},
+  {"name": "minimal", "raw": "{\"enabled\": true}", "enabled": true, "message": "", "until": null},
+  {"name": "full", "raw": "{\"enabled\": true, \"message\": \"DB maintenance\", \"until\": \"2026-11-08T03:00:00Z\", \"set_by\": \"u1\", \"set_at\": \"2026-11-07T10:00:00Z\"}", "enabled": true, "message": "DB maintenance", "until": "2026-11-08T03:00:00Z"},
+  {"name": "wrong field types are dropped", "raw": "{\"enabled\": true, \"message\": 5, \"until\": 7}", "enabled": true, "message": "", "until": null}
+]

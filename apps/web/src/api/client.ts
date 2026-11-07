@@ -9,6 +9,7 @@
 import createClient from "openapi-fetch";
 import type { paths } from "../../../../contracts/generated/api.d.ts";
 import { fetchWithHumanVerification } from "@/api/humanVerification";
+import { getServiceToken } from "@/api/serviceToken";
 
 const getBaseUrl = (): string => {
   if (typeof window !== "undefined") {
@@ -41,9 +42,47 @@ export async function fetchWithTimeout(input: Request, timeoutMs = REQUEST_TIMEO
   }
 }
 
+let administratorBypass = false;
+
+/**
+ * Maintenance mode (ADR 0011) lets only administrators through `/api/v1`, and public product reads carry no
+ * credentials. On a `MAINTENANCE_MODE` 503 a signed-in browser retries once with its service token; after the first
+ * success later requests carry the token at once. A non-administrator's token is refused again, so nothing changes
+ * for them (and nothing is sent when no one is signed in).
+ */
+export async function fetchWithMaintenanceBypass(input: Request, transport: (input: Request) => Promise<Response>): Promise<Response> {
+  if (typeof window === "undefined" || input.headers.has("authorization")) return transport(input);
+  const withToken = async (request: Request): Promise<Response | null> => {
+    const token = await getServiceToken();
+    if (!token) return null;
+    const headers = new Headers(request.headers);
+    headers.set("authorization", `Bearer ${token}`);
+    return transport(new Request(request, { headers }));
+  };
+  const spare = input.clone();
+  if (administratorBypass) {
+    const first = await withToken(input);
+    if (first && !(await isMaintenanceRefusal(first))) return first;
+    administratorBypass = false;
+    return first ?? transport(spare);
+  }
+  const response = await transport(input);
+  if (!(await isMaintenanceRefusal(response))) return response;
+  const retried = await withToken(spare);
+  if (!retried) return response;
+  administratorBypass = !(await isMaintenanceRefusal(retried));
+  return retried;
+}
+
+async function isMaintenanceRefusal(response: Response): Promise<boolean> {
+  if (response.status !== 503) return false;
+  const body = await response.clone().json().catch(() => null);
+  return body?.detail?.code === "MAINTENANCE_MODE";
+}
+
 export const apiClient = createClient<paths>({
   baseUrl: getBaseUrl(),
-  fetch: (input) => fetchWithHumanVerification(input, fetchWithTimeout),
+  fetch: (input) => fetchWithHumanVerification(input, (request) => fetchWithMaintenanceBypass(request, fetchWithTimeout)),
   // The API marks public product GETs `max-age=60`, including pending/partial serving states.
   // The browser must not answer the 1.5–3 s ingestion polling from its HTTP cache, so every
   // request revalidates with the server; react-query is the client-side cache layer.

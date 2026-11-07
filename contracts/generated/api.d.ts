@@ -606,6 +606,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/maintenance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Maintenance */
+        get: operations["get_maintenance_api_v1_maintenance_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/maintenance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Get Maintenance */
+        get: operations["admin_get_maintenance_api_v1_admin_maintenance_get"];
+        /** Admin Set Maintenance */
+        put: operations["admin_set_maintenance_api_v1_admin_maintenance_put"];
+        post?: never;
+        /** Admin Clear Maintenance */
+        delete: operations["admin_clear_maintenance_api_v1_admin_maintenance_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -915,6 +951,63 @@ export interface components {
             season_id: string;
             /** Game Modes */
             game_modes?: components["schemas"]["SeasonGameModeSummary"][];
+        };
+        /** MaintenanceAdminResponse */
+        MaintenanceAdminResponse: {
+            /** Enabled */
+            enabled: boolean;
+            /** Message */
+            message?: string | null;
+            /**
+             * Until
+             * @description Planned end, ISO-8601
+             */
+            until?: string | null;
+            /** Set By */
+            set_by?: string | null;
+            /** Set At */
+            set_at?: string | null;
+            /**
+             * Expires In Seconds
+             * @description Dead-man expiry: the mode ends by itself
+             */
+            expires_in_seconds?: number | null;
+        };
+        /**
+         * MaintenanceRequest
+         * @description Turn maintenance on (or update it).
+         */
+        MaintenanceRequest: {
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /**
+             * Until
+             * @description Planned end, ISO-8601, in the future
+             */
+            until?: string | null;
+            /**
+             * Ttl Minutes
+             * @description Expiry; defaults to the end time or 6 h
+             */
+            ttl_minutes?: number | null;
+        };
+        /**
+         * MaintenanceStatusResponse
+         * @description Public state of the service maintenance mode (administrators may still use the site).
+         */
+        MaintenanceStatusResponse: {
+            /** Enabled */
+            enabled: boolean;
+            /** Message */
+            message?: string | null;
+            /**
+             * Until
+             * @description Planned end, ISO-8601
+             */
+            until?: string | null;
         };
         /**
          * MapCell
@@ -3281,6 +3374,123 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PatchNoteItem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_maintenance_api_v1_maintenance_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaintenanceStatusResponse"];
+                };
+            };
+        };
+    };
+    admin_get_maintenance_api_v1_admin_maintenance_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaintenanceAdminResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_set_maintenance_api_v1_admin_maintenance_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MaintenanceRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaintenanceAdminResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_clear_maintenance_api_v1_admin_maintenance_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MaintenanceAdminResponse"];
                 };
             };
             /** @description Validation Error */

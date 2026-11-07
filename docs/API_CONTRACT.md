@@ -34,6 +34,8 @@ The ownership and generated-contract rules remain binding. The Phase 7 table and
 | `/notices` | GET | Public published notices |
 | `/admin/notices` | GET, POST | Admin + enabled 2FA list/create |
 | `/admin/notices/{notice_id}` | PATCH, DELETE | Admin + enabled 2FA update/delete |
+| `/maintenance` | GET | Public maintenance state (always reachable) |
+| `/admin/maintenance` | GET, PUT, DELETE | Admin + enabled 2FA: read, turn on (message, end time, expiry), turn off. While on, every other `/api/v1` request needs an admin bearer token, else 503 `MAINTENANCE_MODE` (ADR 0011) |
 | `/admin/pubg-usage` | GET | Admin + enabled 2FA usage and effective budget |
 | `/admin/pubg-usage/limit` | PUT | Admin + enabled 2FA budget override/clear |
 | `/maps` | GET | Public bounded map sample inventory |
