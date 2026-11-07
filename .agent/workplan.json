@@ -2298,8 +2298,18 @@
         },
         {
           "id": "tp-ranking-fonts",
-          "title": "Weapon-ranking chunked aggregate (committed, backend release pending approval) and site fonts for dialogs/global-error/fallback page (web released 7e2f185; Apache fallback files pending host copy)",
-          "status": "in_progress"
+          "title": "Ranking chunking released f616fa3 (19 min refresh, 0 temp after); fonts released; fallback fonts copied; busy.html direct access blocked",
+          "status": "done"
+        },
+        {
+          "id": "tp-crawler-og",
+          "title": "Robots AI-crawler rules, nofollow, OG memory recycle (7f7f5dd); OG structural fix and Cloudflare rules open",
+          "status": "done"
+        },
+        {
+          "id": "tp-host-compose-sync",
+          "title": "Sync host compose worker preload (-c pubg_insight.jobs.preload) and recreate workers: needs explicit approval",
+          "status": "pending"
         },
         {
           "id": "tp-live-verify",
