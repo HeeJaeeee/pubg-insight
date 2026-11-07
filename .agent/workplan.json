@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-host-compose-sync",
+  "current_step_id": "tp-live-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2308,8 +2308,8 @@
         },
         {
           "id": "tp-host-compose-sync",
-          "title": "Sync host compose worker preload (-c pubg_insight.jobs.preload) and recreate workers: needs explicit approval",
-          "status": "pending"
+          "title": "Host compose worker preload synced and workers recreated (owner-approved); full jobs median 4.4 s",
+          "status": "done"
         },
         {
           "id": "tp-live-verify",
