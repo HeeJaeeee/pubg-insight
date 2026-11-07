@@ -39,13 +39,18 @@ function humanGrant(scope: string, speculative = false): Promise<HumanGrant | nu
 }
 
 /** Stable stored data stays public; only the browser can ask for permission to advance acquisition. */
+/** Resources a background request already tried to get a grant for: it asks once, never again until it succeeds. */
+const backgroundTried = new Set<string>();
+
 export async function fetchWithHumanVerification(input: Request, transport: (input: Request) => Promise<Response>): Promise<Response> {
   if (typeof window === "undefined") return transport(input);
   const scope = scopeFor(input);
   if (!scope) return transport(input);
+  const background = input.headers.has("x-pubg-background");
   const send = (grant?: HumanGrant) => {
     const headers = new Headers(input.headers);
     headers.delete("x-pubg-grant");
+    headers.delete("x-pubg-background");
     if (grant) headers.set("x-pubg-grant", grant.grant);
     return transport(new Request(input.clone(), { headers }));
   };
@@ -62,7 +67,12 @@ export async function fetchWithHumanVerification(input: Request, transport: (inp
   const newer = valid(grants.get(scope));
   if (newer && newer !== remembered) return send(newer);
   if (remembered) grants.delete(scope);
-  const grant = await humanGrant(scope);
+  // background: one quiet attempt per resource (never a dialog, never a retry loop)
+  if (background) {
+    if (backgroundTried.has(scope) && !pending.has(scope)) return response;
+    backgroundTried.add(scope);
+  }
+  const grant = await humanGrant(scope, background);
   if (!grant || input.signal.aborted) return response;
   return send(grant); // Exactly one retry, including when the server rejects a freshly issued grant.
 }

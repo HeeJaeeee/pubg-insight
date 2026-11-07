@@ -32,8 +32,8 @@ export function usePlayerData(platform: string, playerName: string, requestedWea
   const enabled = Boolean(playerName);
   // The detail view's data is fetched in the background as soon as the page opens (it never holds the
   // loading screen), so opening 세부 통계 later shows it at once.
-  const combat = useQuery({ ...playerCombatQueryOptions(platform, playerName), enabled });
-  const mastery = useQuery({ ...playerMasteryQueryOptions(platform, playerName), enabled });
+  const combat = useQuery({ ...playerCombatQueryOptions(platform, playerName, true), enabled });
+  const mastery = useQuery({ ...playerMasteryQueryOptions(platform, playerName, true), enabled });
   const player = useQuery({ ...playerQueryOptions(platform, playerName), enabled });
   const matches = useQuery({ ...recentMatchesQueryOptions(platform, playerName), enabled });
   const weapons = useQuery({ ...weaponAnalyticsQueryOptions(platform, playerName), enabled });
@@ -44,7 +44,7 @@ export function usePlayerData(platform: string, playerName: string, requestedWea
   // the detail view opens on the newest match's combat analysis (same query the page uses for its selection)
   const firstMatchId = matches.data?.matches?.[0]?.match_id ?? null;
   const firstMatchCombat = useQuery({
-    ...matchCombatQueryOptions(platform, firstMatchId ?? "", player.data?.account_id ?? null),
+    ...matchCombatQueryOptions(platform, firstMatchId ?? "", player.data?.account_id ?? null, true),
     enabled: Boolean(firstMatchId && player.data?.account_id),
   });
   const leadWeaponId = useMemo(() => buildLoadout(weapons.data).combat[0]?.identity.id ?? null, [weapons.data]);

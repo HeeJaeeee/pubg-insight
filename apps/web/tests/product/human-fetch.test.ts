@@ -83,3 +83,21 @@ it("a pointer-intent grant lets the page's first request skip the 428 round trip
     expect(checks).toHaveLength(1);
   } finally { window.removeEventListener("pubg-human-check", listener); }
 });
+
+it("a background request asks for a grant quietly, once, and never retries after a failure", async () => {
+  const { fetchWithHumanVerification } = await import("@/api/humanVerification");
+  const checks: CustomEvent[] = [];
+  const listener = (event: Event) => { checks.push(event as CustomEvent); (event as CustomEvent).detail.complete(null); };
+  window.addEventListener("pubg-human-check", listener);
+  try {
+    const transport = vi.fn(async (input: Request) => {
+      expect(input.headers.has("x-pubg-background")).toBe(false);
+      return new Response("{}", { status: 428 });
+    });
+    const request = () => new Request("https://pubginsight.com/api/v1/players/steam/Bg/mastery", { headers: { "x-pubg-background": "1" } });
+    expect((await fetchWithHumanVerification(request(), transport)).status).toBe(428);
+    expect((await fetchWithHumanVerification(request(), transport)).status).toBe(428);
+    expect(checks).toHaveLength(1);
+    expect(checks[0]!.detail.speculative).toBe(true);
+  } finally { window.removeEventListener("pubg-human-check", listener); }
+});
