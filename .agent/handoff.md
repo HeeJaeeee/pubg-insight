@@ -1,10 +1,8 @@
-# Current state 2026-11-07 (maintenance mode implemented d71e593, NOT released; needs explicit approval for backend+web release, enabling, VACUUM FULL window) (supersedes the 1c61afa statements below)
+# Current state 2026-11-07 18:20 KST
 
-Production runs web `592cbd9` and backend `3192206` (api, 2 match `worker`, 1 `worker-metered`; scale and release script updated). Full record, measurements, open decisions and cleanup candidates: `docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md`.
+Production: web `c0c3c33`, backend `bdfd198` (api, 2 match workers, metered worker), all healthy; maintenance mode (ADR 0011) is implemented and OFF; operator commands: `docker exec pubg-insight-api-1 /app/.venv/bin/python -m pubg_insight.serving.maintenance status|on --minutes N --message "..."|off`. Disk 75% (50 GB free) after back-fill and `VACUUM FULL` (database 32 GB). Details: `docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md` sections 9-12.
 
-Released 2026-11-07: preload, persist step timers, notice copy, Node heap stopgap. ADR 0010 and the sampled job-setup timers are released (3192206).
-
-Back-fill done (damage_evidence 54.9M -> 15.7M rows, table file still 22 GB; VACUUM FULL needs approval and a window, table locked meanwhile). Weapon-ranking query spills 13 GB temp: needs a fix. NEXT EXACT STEP: read `job setup` lines to find the 1.5 s short-job overhead; back-fill of stored damage rows (about 16 GB) is a separate approval. Crawl audit finished: no leak or write; web OOM at 07:17 (heap growth undiagnosed).
+Open: Cloudflare ECH is the likely cause of `ERR_ECH_FALLBACK_CERTIFICATE_INVALID` (owner must switch it off in the dashboard; check DoH for `ech=`); web heap growth undiagnosed; weapon-ranking query spills 13 GB temp; Redis password rotation recommended; crawler policy (robots, Cloudflare rules) offered not applied; short-job 1.5 s overhead (read `job setup` log lines).
 
 ---
 

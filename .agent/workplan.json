@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-maint-verify",
+  "current_step_id": "tp-live-verify",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2288,13 +2288,13 @@
         },
         {
           "id": "tp-maint-verify",
-          "title": "Release backend then web (explicit approval needed), live matrix incl. admin half, enable with short expiry",
-          "status": "in_progress"
+          "title": "Maintenance mode released (bdfd198 backend, c0c3c33 web), live matrix incl. admin half verified",
+          "status": "done"
         },
         {
           "id": "tp-vacuum-full",
-          "title": "VACUUM FULL app.damage_evidence under maintenance (workers stopped), then disable",
-          "status": "pending"
+          "title": "VACUUM FULL damage_evidence 22 GB -> 6.1 GB in 2 min; DB 48 -> 32 GB; maintenance off",
+          "status": "done"
         },
         {
           "id": "tp-live-verify",
