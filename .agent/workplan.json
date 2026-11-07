@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-live-verify",
+  "current_step_id": "tp-ranking-fonts",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2295,6 +2295,11 @@
           "id": "tp-vacuum-full",
           "title": "VACUUM FULL damage_evidence 22 GB -> 6.1 GB in 2 min; DB 48 -> 32 GB; maintenance off",
           "status": "done"
+        },
+        {
+          "id": "tp-ranking-fonts",
+          "title": "Weapon-ranking chunked aggregate (committed, backend release pending approval) and site fonts for dialogs/global-error/fallback page (web released 7e2f185; Apache fallback files pending host copy)",
+          "status": "in_progress"
         },
         {
           "id": "tp-live-verify",
