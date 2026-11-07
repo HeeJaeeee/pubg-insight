@@ -151,7 +151,7 @@ export function PlayerLoading({
                 ) : analysis!.etaSeconds === 0 ? (
                   <p>
                     {t("분석을")}<br />
-                    <strong className={styles.etaTime}>{t('마무리하는 중')}</strong>{t("입니다")}</p>
+                    <strong className={styles.etaTime}>{t('마무리하는 중')}</strong>{locale === "ko" ? t("입니다") : null}</p>
                 ) : (
                   <p>
                     {t("분석 완료까지")}<br />

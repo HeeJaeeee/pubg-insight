@@ -27,4 +27,13 @@ describe("FavoriteChips", () => {
     expect(onPick).toHaveBeenCalledWith({ platform: "steam", playerName: "Alpha" });
     expect((screen.getByRole("button", { name: "Beta" }) as HTMLButtonElement).disabled).toBe(true);
   });
+
+  it("taps a picked favorite again to unpick it", async () => {
+    const onUnpick = vi.fn();
+    wrap(<FavoriteChips onPick={vi.fn()} onUnpick={onUnpick} picked={[{ platform: "kakao", playerName: "beta" }]} />);
+    const beta = await waitFor(() => screen.getByRole("button", { name: "Beta" }));
+    expect((beta as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.click(beta);
+    expect(onUnpick).toHaveBeenCalledWith({ platform: "kakao", playerName: "Beta" });
+  });
 });

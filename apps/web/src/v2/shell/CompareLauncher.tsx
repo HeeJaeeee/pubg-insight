@@ -2,6 +2,10 @@
 import { useTranslations } from "@/i18n/useTranslations";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
+import { useQuery } from "@tanstack/react-query";
+
+import { historyQueryOptions } from "@/api/account";
+import { useAuthSession } from "@/api/authQuery";
 import { buttonClassName } from "@/v2/foundation/primitives";
 import { PlatformSelect } from "@/v2/shell/PlatformSelect";
 import { platformOption } from "@/v2/shell/platforms";
@@ -29,6 +33,13 @@ export function CompareLauncher({ self, compareHref }: CompareLauncherProps) {
   const [open, setOpen] = useState(false);
   const [platform, setPlatform] = useState<string>(() => platformOption(self.platform).value);
   const [name, setName] = useState("");
+  const [showRecent, setShowRecent] = useState(false);
+  const session = useAuthSession();
+  const history = useQuery(historyQueryOptions({ enabled: Boolean(session.data?.session) }));
+  const query = name.trim().toLowerCase();
+  const recent = (history.data?.items ?? [])
+    .filter((h) => h.player_name && h.player_name.toLowerCase() !== self.playerName.toLowerCase() && (!query || h.player_name.toLowerCase().includes(query)))
+    .slice(0, 6);
 
   useEffect(() => {
     if (open) input.current?.focus();
@@ -58,6 +69,9 @@ export function CompareLauncher({ self, compareHref }: CompareLauncherProps) {
           className={styles.form}
           onSubmit={submit}
           aria-label={t("{v0}와(과) 비교", { v0: self.playerName })}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setShowRecent(false);
+          }}
           onKeyDown={(e) => {
             if (e.key === "Escape" && !e.defaultPrevented) {
               setOpen(false);
@@ -75,13 +89,36 @@ export function CompareLauncher({ self, compareHref }: CompareLauncherProps) {
             id={`${id}-name`}
             className={styles.input}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              setShowRecent(true);
+            }}
+            onFocus={() => setShowRecent(true)}
             placeholder={t('비교할 닉네임')}
             autoComplete="off"
             spellCheck={false}
           />
           <button type="submit" className={styles.submit}>
             {t("비교")}</button>
+          {showRecent && recent.length > 0 ? (
+            <ul className={styles.recent} aria-label={t("최근 검색")}>
+              {recent.map((h) => (
+                <li key={`${h.platform}:${h.player_name}`}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setName(h.player_name!);
+                      setPlatform(platformOption(h.platform).value);
+                      setShowRecent(false);
+                      input.current?.focus();
+                    }}
+                  >
+                    {h.player_name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </form>
       ) : null}
     </div>

@@ -224,6 +224,10 @@ export function CompareScene({
           <FavoriteChips
             className={styles.favorites}
             onPick={(f) => onAdd(f.platform, f.playerName)}
+            onUnpick={(f) => {
+              const hit = players.find((p) => p.platform === f.platform && p.playerName.toLowerCase() === f.playerName.toLowerCase());
+              if (hit) onRemove(hit.key);
+            }}
             picked={players}
             full={players.length >= MAX}
           />

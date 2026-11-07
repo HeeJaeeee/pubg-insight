@@ -2312,6 +2312,16 @@
           "status": "done"
         },
         {
+          "id": "ux-fixes-20261107",
+          "title": "User 2026-11-07: preload Korean/Latin body fonts, recent-search dropdown in player-page compare field, favorites chip toggles off in compare, English 'Wrapping up is' fix",
+          "status": "done"
+        },
+        {
+          "id": "unknown-weapon-20261107",
+          "title": "Identify what the player-page 'unknown weapon' entries are (vehicle vs other item) from production weapon_use_evidence ids, then map them; blocked on read-only production query approval",
+          "status": "pending"
+        },
+        {
           "id": "tp-live-verify",
           "title": "Live browser check: new-nickname latency with pre-solve, security dialog and login prompt visuals, late-notice slide (Claude in Chrome was unavailable)",
           "status": "in_progress"

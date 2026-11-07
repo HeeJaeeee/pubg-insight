@@ -69,6 +69,40 @@
   box-shadow: none;
 }
 
+.recent {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--v2-steel-2);
+  box-shadow: 0 0 0 1px var(--v2-edge-strong), 0 24px 48px -12px var(--v2-shadow-deep);
+}
+.recent button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--v2-s4);
+  border: 0;
+  background: transparent;
+  color: var(--v2-ink-2);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.recent button:hover,
+.recent button:focus-visible {
+  outline: none;
+  background: var(--v2-steel-3);
+  box-shadow: inset 2px 0 0 var(--v2-signal);
+  color: var(--v2-ink);
+}
+
 @media (max-width: 720px) {
   /* mark only: the identity column is narrow on phones */
   .platform {

@@ -118,6 +118,8 @@ function CompareEntry({ compareHref }: { compareHref: (targets: CompareTarget[])
       if (empty >= 0) return rs.map((r, j) => (j === empty ? target : r));
       return rs.length < 4 ? [...rs, target] : rs;
     });
+  const unpick = (target: CompareTarget) =>
+    setRows((rs) => rs.map((r) => (r.platform === target.platform && r.playerName.trim().toLowerCase() === target.playerName.toLowerCase() ? { ...r, playerName: "" } : r)));
   const filledNames = rows.filter((r) => r.playerName.trim());
 
   const update = (i: number, patch: Partial<CompareTarget>) => setRows((rs) => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
@@ -141,7 +143,7 @@ function CompareEntry({ compareHref }: { compareHref: (targets: CompareTarget[])
             {t("플레이어 비교")}</h2>
         </div>
       </header>
-      <FavoriteChips className={styles.favorites} onPick={pick} picked={filledNames} full={rows.length >= 4 && filledNames.length >= 4} />
+      <FavoriteChips className={styles.favorites} onPick={pick} onUnpick={unpick} picked={filledNames} full={rows.length >= 4 && filledNames.length >= 4} />
       <form className={styles.compare} onSubmit={submit} aria-describedby={error ? `${id}-error` : undefined} noValidate>
         {rows.map((r, i) => (
           <div key={i} className={styles.row}>

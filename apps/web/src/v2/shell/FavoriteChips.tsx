@@ -14,7 +14,7 @@ export interface FavoriteTarget {
 const same = (a: FavoriteTarget, b: FavoriteTarget) => a.platform === b.platform && a.playerName.toLowerCase() === b.playerName.toLowerCase();
 
 /** One-tap picks from the member's favorites (renders nothing when signed out or empty). */
-export function FavoriteChips({ onPick, picked = [], full = false, className }: { onPick: (t: FavoriteTarget) => void; picked?: readonly FavoriteTarget[]; full?: boolean; className?: string }) {
+export function FavoriteChips({ onPick, onUnpick, picked = [], full = false, className }: { onPick: (t: FavoriteTarget) => void; onUnpick?: (t: FavoriteTarget) => void; picked?: readonly FavoriteTarget[]; full?: boolean; className?: string }) {
   const t = useTranslations();
   const session = useAuthSession();
   const favorites = useQuery(favoritesQueryOptions({ enabled: Boolean(session.data?.session) }));
@@ -27,7 +27,7 @@ export function FavoriteChips({ onPick, picked = [], full = false, className }: 
         const target = f;
         const used = picked.some((p) => same(p, target));
         return (
-          <button key={`${f.platform}:${f.playerName}`} type="button" className={styles.chip} disabled={used || full} aria-pressed={used} onClick={() => onPick(target)}>
+          <button key={`${f.platform}:${f.playerName}`} type="button" className={styles.chip} disabled={used ? !onUnpick : full} aria-pressed={used} onClick={() => (used ? onUnpick?.(target) : onPick(target))}>
             {f.playerName}
           </button>
         );
