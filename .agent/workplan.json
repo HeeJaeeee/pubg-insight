@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-ranking-fonts",
+  "current_step_id": "tp-host-compose-sync",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
