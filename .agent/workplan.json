@@ -2318,8 +2318,8 @@
         },
         {
           "id": "unknown-weapon-20261107",
-          "title": "Identify what the player-page 'unknown weapon' entries are (vehicle vs other item) from production weapon_use_evidence ids, then map them; blocked on read-only production query approval",
-          "status": "pending"
+          "title": "Unknown weapon resolved: empty id = fists, Crossbow_Cupid/ZU_/event ids aliased; released b4d9590",
+          "status": "done"
         },
         {
           "id": "tp-live-verify",
