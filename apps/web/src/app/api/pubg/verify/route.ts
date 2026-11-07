@@ -3,6 +3,7 @@ import { isIP } from "node:net";
 import { getAuthRedis } from "@/auth/redis";
 import { resolveClientIp } from "@/auth/request-policy";
 import { verifyTurnstileToken } from "@/auth/turnstile";
+import { maintenanceRefusal } from "@/maintenance/guard";
 
 export const runtime = "nodejs";
 const TTL = 600;
@@ -11,6 +12,8 @@ const COUNT = "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPI
 const reply = (status: number, code: string) => Response.json({ detail: { code } }, { status, headers: { "Cache-Control": "private, no-store" } });
 
 export async function POST(request: Request): Promise<Response> {
+  const refused = await maintenanceRefusal(request);
+  if (refused) return refused;
   const environment = (process.env.APP_ENV || "local") as "local" | "parity" | "production";
   const origin = new URL(process.env.BETTER_AUTH_URL || "http://localhost:3000").origin;
   if (request.headers.get("origin") !== origin) return reply(403, "UNTRUSTED_ORIGIN");

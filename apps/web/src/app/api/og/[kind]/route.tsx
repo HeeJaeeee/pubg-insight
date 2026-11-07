@@ -1,3 +1,4 @@
+import { maintenanceRefusal } from "@/maintenance/guard";
 import { compareCard } from "@/og/cards/compare";
 import { mapCard } from "@/og/cards/map";
 import { matchCard } from "@/og/cards/match";
@@ -12,6 +13,8 @@ export const runtime = "nodejs";
 const CARDS: Record<string, (request: Request) => Promise<Response>> = { parts: partsCard, map: mapCard, compare: compareCard, match: matchCard };
 
 export async function GET(request: Request, { params }: { params: Promise<{ kind: string }> }) {
+  const refused = await maintenanceRefusal(request);
+  if (refused) return refused;
   const card = CARDS[(await params).kind];
   return card ? card(request) : new Response("Not found", { status: 404 });
 }

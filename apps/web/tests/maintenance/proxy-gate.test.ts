@@ -42,11 +42,26 @@ describe("page proxy gate", () => {
     const response = await run("/compare", { headers: { "x-pi-maintenance": "on" } });
     expect(response.headers.get("x-middleware-request-x-pi-maintenance")).toBeNull();
   });
-  it("keeps the login page open so administrators can sign in", async () => {
+  it("hides the sign-in page too: it opens only with the administrators' key", async () => {
+    const { maintenanceLoginKey } = await import("@/maintenance/loginKey");
+    vi.stubEnv("BETTER_AUTH_SECRET", "test-secret-for-maintenance");
+    const key = maintenanceLoginKey("test-secret-for-maintenance");
     flag.read.mockResolvedValue(on);
     flag.admin.mockResolvedValue(false);
-    expect((await run("/login")).status).not.toBe(503);
-    expect((await run("/en/login")).status).not.toBe(503);
-    expect((await run("/signup")).status).toBe(503);
+    expect((await run("/login")).status).toBe(503);
+    expect((await run("/login?next=%2F")).status).toBe(503);
+    expect((await run("/en/login?next=%2F")).status).toBe(503);
+    expect((await run("/login?mk=wrong")).status).toBe(503);
+    expect((await run(`/signup?mk=${key}`)).status).toBe(503); // the key opens the sign-in form only
+    expect((await run(`/login?mk=${key}`)).status).not.toBe(503);
+    expect((await run(`/en/login?next=%2F&mk=${key}`)).status).not.toBe(503);
+    vi.unstubAllEnvs();
+  });
+  it("without an auth secret nothing opens the sign-in page", async () => {
+    vi.stubEnv("BETTER_AUTH_SECRET", "");
+    flag.read.mockResolvedValue(on);
+    flag.admin.mockResolvedValue(false);
+    expect((await run("/login?mk=")).status).toBe(503);
+    vi.unstubAllEnvs();
   });
 });

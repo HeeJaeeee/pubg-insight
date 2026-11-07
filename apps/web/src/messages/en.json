@@ -1357,5 +1357,8 @@
   "2시간": "2 hours",
   "연장": "Extend",
   "+1시간": "+1 hour",
-  "+{v0}분": "+{v0} min"
+  "+{v0}분": "+{v0} min",
+  "점검 중 관리자 로그인 주소": "Administrator sign-in address during maintenance",
+  "복사": "Copy",
+  "복사했습니다": "Copied"
 }

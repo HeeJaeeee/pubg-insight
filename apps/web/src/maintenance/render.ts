@@ -65,8 +65,8 @@ export function renderMaintenanceHtml(locale: MaintenanceLocale, state: Maintena
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0e10">
 <title>${copy.title} | PUBG Insight</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>/* plain dark fallback; the linked stylesheets below must win */body{margin:0;background:#0b0e10;color:#eceae4;font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
 <link rel="stylesheet" href="/fonts/maintenance/pretendard.css"><link rel="stylesheet" href="/fonts/maintenance/maintenance.css">
-<style>body{margin:0;background:#0b0e10;color:#eceae4;font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style>
 <noscript><meta http-equiv="refresh" content="120"></noscript></head>
 <body><div class="scene" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
 <header><span class="brand">${INSIGNIA}<span><span class="thin">PUBG</span> INSIGHT</span></span></header>

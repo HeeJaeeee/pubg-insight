@@ -1,3 +1,4 @@
+import { maintenanceRefusal } from "@/maintenance/guard";
 import { decodeBanNotice } from "@/auth/ban-notice";
 import { readAuthConfig } from "@/auth/config";
 
@@ -10,6 +11,8 @@ import { readAuthConfig } from "@/auth/config";
 const NO_STORE = { "Cache-Control": "no-store" };
 
 export async function POST(request: Request) {
+  const refused = await maintenanceRefusal(request);
+  if (refused) return refused;
   let secret: string;
   try {
     secret = readAuthConfig().secret;

@@ -33,6 +33,18 @@ export function MaintenanceAdmin() {
   const isAdmin = me?.role === "admin" && me.twoFactorEnabled === true;
   const state = useQuery({ queryKey: maintenanceQueryKey, queryFn: fetchMaintenance, enabled: isAdmin, refetchInterval: 15_000, retry: false });
   const on = state.data?.enabled === true;
+  const loginLink = useQuery({
+    queryKey: ["admin", "maintenance-login"],
+    queryFn: async () => {
+      const response = await fetch("/api/admin/maintenance-login", { credentials: "same-origin", cache: "no-store" });
+      if (!response.ok) throw new Error("login address unavailable");
+      return ((await response.json()) as { path: string }).path;
+    },
+    enabled: isAdmin && on,
+    staleTime: Infinity,
+    retry: false,
+  });
+  const [copied, setCopied] = useState(false);
 
   const [message, setMessage] = useState("");
   const [preset, setPreset] = useState<Preset>("30");
@@ -190,6 +202,21 @@ export function MaintenanceAdmin() {
                 ) : null}
               </dl>
               <p className={maint.shown}>{data?.message?.trim() || t("기본 안내 문구가 표시됩니다")}</p>
+              {loginLink.data ? (
+                <div className={maint.loginLink}>
+                  <span>{t("점검 중 관리자 로그인 주소")}</span>
+                  <code>{`${typeof window === "undefined" ? "" : window.location.origin}${loginLink.data}`}</code>
+                  <Button
+                    type="button"
+                    variant="quiet"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(`${window.location.origin}${loginLink.data}`).then(() => setCopied(true));
+                    }}
+                  >
+                    {copied ? t("복사했습니다") : t("복사")}
+                  </Button>
+                </div>
+              ) : null}
             </>
           ) : null}
         </div>

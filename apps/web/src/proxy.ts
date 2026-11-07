@@ -3,19 +3,22 @@ import createMiddleware from 'next-intl/middleware';
 import { routing } from './i18n/routing';
 import { canonicalSearchParams, seoHeaders } from './seo';
 import { isMaintenanceAdmin } from './maintenance/admin';
+import { maintenanceLoginKey, matchesLoginKey } from './maintenance/loginKey';
 import { readMaintenance } from './maintenance/flag';
 import { localeFor, renderMaintenanceHtml, retryAfterSeconds } from './maintenance/render';
 
 const handleLocale = createMiddleware(routing);
 
-// Administrators must be able to sign in while the site is in maintenance (ADR 0011).
+// While the site is in maintenance the sign-in page opens only with the administrators' key (`?mk=`, ADR 0011).
 const LOGIN_PATH = /^\/(?:(?:en|ko)\/)?login\/?$/;
 
 export default async function proxy(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.delete('x-pi-maintenance'); // set below for administrators only; never trusted from the client
   const maintenance = await readMaintenance();
-  if (maintenance && !LOGIN_PATH.test(request.nextUrl.pathname)) {
+  const loginKeyOk = LOGIN_PATH.test(request.nextUrl.pathname) && Boolean(process.env.BETTER_AUTH_SECRET)
+    && matchesLoginKey(request.nextUrl.searchParams.get('mk'), maintenanceLoginKey(process.env.BETTER_AUTH_SECRET as string));
+  if (maintenance && !loginKeyOk) {
     const forward: Record<string, string> = {};
     for (const name of ['x-real-ip', 'x-forwarded-for', 'user-agent']) {
       const value = request.headers.get(name);

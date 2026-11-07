@@ -5,6 +5,7 @@ import { readAuthConfig } from "@/auth/config";
 import { getAuthRedis } from "@/auth/redis";
 import { applyAuthRequestPolicy } from "@/auth/request-policy";
 import { getAuth } from "@/auth/server";
+import { maintenanceRefusal, MAINTENANCE_CLOSED_AUTH } from "@/maintenance/guard";
 import {
   evaluateAuthChallenge,
   recordAuthChallengeOutcome,
@@ -102,6 +103,10 @@ function deniedChallengeResponse(decision: AuthChallengeDecision): Response {
 
 export async function GET(request: Request) {
   const pathname = new URL(request.url).pathname;
+  if (MAINTENANCE_CLOSED_AUTH.test(pathname)) {
+    const refused = await maintenanceRefusal(request);
+    if (refused) return refused;
+  }
   if (pathname.includes("impersonate")) {
     return Response.json(
       { error: "IMPERSONATION_PROHIBITED", message: "Impersonation is strictly prohibited" },
@@ -136,6 +141,10 @@ async function applyPostSecurityDefaults(request: Request): Promise<Request> {
 
 export async function POST(request: Request) {
   const pathname = new URL(request.url).pathname;
+  if (MAINTENANCE_CLOSED_AUTH.test(pathname)) {
+    const refused = await maintenanceRefusal(request);
+    if (refused) return refused;
+  }
   if (pathname.includes("impersonate")) {
     return Response.json(
       { error: "IMPERSONATION_PROHIBITED", message: "Impersonation is strictly prohibited" },

@@ -63,6 +63,12 @@ describe("maintenance screen", () => {
     expect(html).toContain("예상 종료까지");
     expect(html).toContain("noindex");
   });
+  it("lets the stylesheets win over the plain fallback style (the fallback comes first)", () => {
+    const html = renderMaintenanceHtml("ko", state);
+    expect(html.indexOf("<style>")).toBeGreaterThan(-1);
+    expect(html.indexOf("<style>")).toBeLessThan(html.indexOf("/fonts/maintenance/maintenance.css"));
+    expect(html.indexOf("<style>")).toBeLessThan(html.indexOf("/fonts/maintenance/pretendard.css"));
+  });
   it("counts down and reloads by itself when the API says the service is back", () => {
     const html = renderMaintenanceHtml("ko", state);
     expect(html).toContain('src="/fonts/maintenance/maintenance.js"');

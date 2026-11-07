@@ -1,3 +1,4 @@
+import { maintenanceRefusal } from "@/maintenance/guard";
 import { readAuthConfig } from "@/auth/config";
 import { isPasswordCompromised } from "@/auth/password-breach";
 import { getAuth } from "@/auth/server";
@@ -33,6 +34,8 @@ function sameOrigin(request: Request, allowed: string[]): boolean {
 }
 
 export async function POST(request: Request) {
+  const refused = await maintenanceRefusal(request);
+  if (refused) return refused;
   let config: ReturnType<typeof readAuthConfig>;
   try {
     config = readAuthConfig();
