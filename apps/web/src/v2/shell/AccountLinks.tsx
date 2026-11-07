@@ -36,8 +36,8 @@ export function AccountLinks() {
   const next = !/\/(login|signup|reset-password|verified|welcome)$/.test(pathname) ? pathname : null;
   return (
     <>
-      <Link href={next ? `${V2_ROUTES.login}?next=${encodeURIComponent(next)}` : V2_ROUTES.login}>{t('로그인')}</Link>
-      <Link href={V2_ROUTES.signup}>{t('회원가입')}</Link>
+      <Link href={next ? `${V2_ROUTES.login}?next=${encodeURIComponent(next)}` : V2_ROUTES.login} rel="nofollow">{t('로그인')}</Link>
+      <Link href={V2_ROUTES.signup} rel="nofollow">{t('회원가입')}</Link>
     </>
   );
 }

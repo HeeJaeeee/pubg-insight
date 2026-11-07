@@ -213,12 +213,29 @@ export function ogKey(url: URL): string {
 
 // Link-unfurl bots (Discord) cache whatever image they last got; a transient API failure used to replace a good card
 // with the empty branded one. Keep the last data-backed PNG per card and serve it while the data is unavailable.
-const LAST_GOOD_MAX = 300;
-const lastGood = new Map<string, ArrayBuffer>();
+const LAST_GOOD_MAX = 120;
+const FRESH_MS = 10 * 60_000; // a data-backed card is reused this long instead of being rendered again
+const lastGood = new Map<string, { png: ArrayBuffer; at: number }>();
 function remember(key: string, png: ArrayBuffer) {
   lastGood.delete(key);
-  lastGood.set(key, png);
+  lastGood.set(key, { png, at: Date.now() });
   if (lastGood.size > LAST_GOOD_MAX) lastGood.delete(lastGood.keys().next().value as string);
+}
+
+/**
+ * Satori/resvg memory is native and is not handed back: 60 distinct cards took the web container from 0.27 to 1.26 GiB
+ * (limit 1.5 GiB) and it stayed there when idle. Past this resident size the server exits once the render queue is empty
+ * and the container restarts clean (a few seconds) instead of being OOM-killed at a random moment.
+ */
+export const RECYCLE_RSS_BYTES = 1024 * 1024 * 1024;
+export function shouldRecycle(rss: number, limit = RECYCLE_RSS_BYTES): boolean {
+  return rss > limit;
+}
+let recycling = false;
+function recycleIfLarge() {
+  if (recycling || process.env.NODE_ENV !== "production" || !shouldRecycle(process.memoryUsage().rss)) return;
+  recycling = true;
+  void queueTail.finally(() => setTimeout(() => process.exit(0), 1_500));
 }
 
 export async function ogResponse(element: ReactNode, { download, complete, key, transient }: OgOptions): Promise<Response> {
@@ -227,7 +244,8 @@ export async function ogResponse(element: ReactNode, { download, complete, key, 
     "X-Content-Type-Options": "nosniff",
   };
   if (download) headers["Content-Disposition"] = `attachment; filename="${download.replace(/[^A-Za-z0-9_.-]/g, "_")}.png"`;
-  const kept = !complete && key ? lastGood.get(key) : undefined;
+  const known = key ? lastGood.get(key) : undefined;
+  const kept = known && (!complete || Date.now() - known.at < FRESH_MS) ? known.png : undefined;
   if (kept) return new Response(kept, { headers: { "Content-Type": "image/png", ...headers } });
   // an unfurl bot keeps whatever 200 image it gets: an outage must not leave the branded stand-in on a real player's link
   if (transient) return new Response("temporarily unavailable", { status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "30" } });
@@ -235,6 +253,7 @@ export async function ogResponse(element: ReactNode, { download, complete, key, 
   // Render to bytes inside the queue so the resvg/satori peak happens one card at a time.
   const png = await renderQueue(() => new ImageResponse(element as React.ReactElement, { ...OG_SIZE, fonts: fontData }).arrayBuffer());
   if (complete && key) remember(key, png);
+  recycleIfLarge();
   return new Response(png, { headers: { "Content-Type": "image/png", ...headers } });
 }
 

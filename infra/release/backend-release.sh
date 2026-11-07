@@ -52,6 +52,9 @@ echo '===PRECHECK==='
 for service in worker worker-metered; do
   PUBG_INSIGHT_IMAGE_TAG="$NEW" sudo -E "${COMPOSE[@]}" config --services | grep -Fx "$service" > /dev/null
 done
+# The host Compose file is not shipped with the release: a worker command change (module preload, queues, scale) only
+# takes effect once the host file carries it. Refuse to release against a drifted host file instead of silently skipping it.
+PUBG_INSIGHT_IMAGE_TAG="$NEW" sudo -E "${COMPOSE[@]}" config | grep -q 'pubg_insight.jobs.preload' || { echo "host compose lacks the worker preload (-c pubg_insight.jobs.preload): sync it first" >&2; exit 3; }
 PG_ID="$(sudo docker inspect pubg-insight-postgres-1 --format '{{.Id}}|{{range .Mounts}}{{.Name}};{{end}}')"
 REDIS_ID="$(sudo docker inspect pubg-insight-redis-1 --format '{{.Id}}|{{range .Mounts}}{{.Name}};{{end}}')"
 WEB_ID="$(sudo docker inspect pubg-insight-web-1 --format '{{.Id}}')"
