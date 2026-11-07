@@ -302,7 +302,7 @@ export function DetailView({
                   <td>{m.time_survived == null ? "—" : t("{v0}분", { v0: Math.floor(m.time_survived / 60) })}</td>
                   <td>{m.state === "ready" ? t("분석 완료") : m.state === "partial" ? t("일부 분석") : m.state === "pending" ? t("수집 중") : t("갱신 대기")}</td>
                   <td>
-                    <Link href={matchHref(m.match_id)} className={styles.rowLink}>
+                    <Link href={matchHref(m.match_id)} prefetch={false} className={styles.rowLink}>
                       {t("경기 보기")}</Link>
                   </td>
                 </tr>

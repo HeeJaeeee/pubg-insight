@@ -32,6 +32,8 @@ export interface GateInput {
   lifetime: GateQuery;
   matches: GateQuery;
   weapons: GateQuery & { hasData: boolean };
+  /** 세부 통계 data (combat, mastery, newest match combat) has answered or failed; never blocks on failure. */
+  detail: boolean;
   /** Selected weapon's parts; "none" when the player has no gun to select. */
   attachments: "loading" | "failed" | "loaded" | "none";
   /** Server-side analysis of the recent matches; null when unknown yet. */
@@ -47,6 +49,9 @@ export interface GateResult {
   steps: GateStep[];
   failed: string[];
 }
+
+/** The 세부 통계 data is loaded with the opening sections, but only this long: a slow check must not hold the page. */
+export const DETAIL_MAX_WAIT_MS = 8_000;
 
 /** Longest the loading screen waits for server-side match analysis before opening the page. */
 export const ANALYSIS_MAX_WAIT_MS = 180_000;
@@ -73,6 +78,7 @@ export function evaluateLoadGate(input: GateInput): GateResult {
       done: partsDone,
       failed: input.attachments === "failed",
     },
+    { key: "detail", label: "세부 통계", done: input.detail },
   ];
   const failed = steps.filter((s) => s.failed).map((s) => s.label);
   if (failed.length > 0 && steps.every((s) => s.done)) return { status: "failed", steps, failed };

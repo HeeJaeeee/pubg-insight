@@ -2,7 +2,7 @@
 import { useTranslations } from "@/i18n/useTranslations";
 import { Link, usePathname, localePath } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 
 import { V2_ROUTES } from "@/v2/data/paths";
 import { ThemeToggle } from "@/v2/shell/ThemeToggle";
@@ -141,11 +141,21 @@ export interface ViewToggleProps {
 /** Global primary ⇄ detail mode switch (`?view=detail`). */
 export function ViewToggle({ view, sceneHref, detailHref }: ViewToggleProps) {
     const t = useTranslations();
+  // Both views render from data the page already holds, so the switch only rewrites the query string in
+  // place (Next keeps useSearchParams in sync) instead of waiting for a server render of the same page.
+  const inPlace = (target: "scene" | "detail") => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const url = new URL(window.location.href);
+    if (target === "detail") url.searchParams.set("view", "detail");
+    else url.searchParams.delete("view");
+    window.history.pushState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  };
   return (
     <nav className={styles.toggle} aria-label={t('보기 방식')} data-v2-tour="view-toggle">
-      <Link href={sceneHref} aria-current={view === "scene" ? "page" : undefined} data-active={view === "scene"} scroll={false}>
+      <Link href={sceneHref} onClick={inPlace("scene")} aria-current={view === "scene" ? "page" : undefined} data-active={view === "scene"} scroll={false}>
         {t("분석")}</Link>
-      <Link href={detailHref} aria-current={view === "detail" ? "page" : undefined} data-active={view === "detail"} scroll={false}>
+      <Link href={detailHref} onClick={inPlace("detail")} aria-current={view === "detail" ? "page" : undefined} data-active={view === "detail"} scroll={false}>
         {t('세부 통계')}</Link>
     </nav>
   );

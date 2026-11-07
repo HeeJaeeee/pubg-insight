@@ -6,8 +6,6 @@ import { usePathname } from "next/navigation";
 import { TurnstileWidget } from "@/app/[locale]/(armory)/turnstile-widget";
 import styles from "@/ui/dialog.module.css";
 import { barlowCondensed, nanumSquareNeo } from "@/v2/foundation/fonts";
-import { useQueryClient } from "@tanstack/react-query";
-import { playerQueryOptions } from "@/api/product";
 import { prewarmGrant, type HumanCheck, type HumanGrant } from "@/api/humanVerification";
 
 const PLAYER_LINK = /\/players\/(steam|kakao|psn|xbox)\/([^/?#]+)/;
@@ -17,7 +15,6 @@ export function HumanVerification() {
   const locale = useLocale();
   const en = locale === "en";
   const pathname = usePathname();
-  const queryClient = useQueryClient();
   const checks = useRef(new Set<HumanCheck>());
   const [queue, setQueue] = useState<HumanCheck[]>([]);
   const [error, setError] = useState(false);
@@ -57,8 +54,8 @@ export function HumanVerification() {
     const arm = (event: Event) => { if ((event.target as Element | null)?.closest?.("form[data-pubg-search], a[href*='/players/']")) setWarm(true); };
     const events = ["focusin", "pointerover", "touchstart"];
     for (const name of events) document.addEventListener(name, arm, { passive: true });
-    // After a short dwell (touch: at once) also get the grant and start the player lookup, so the first
-    // click on a not-yet-stored player skips the 428 round trip and the PUBG read starts early.
+    // After a short dwell (touch: at once) get the grant, so the first request skips the 428 round trip.
+    // No lookup is started here: nothing is read from PUBG until the page itself asks.
     let dwell: ReturnType<typeof setTimeout> | undefined;
     const intent = (event: Event) => {
       clearTimeout(dwell);
@@ -69,7 +66,7 @@ export function HumanVerification() {
       let name: string;
       try { name = decodeURIComponent(match[2]!); } catch { return; }
       dwell = setTimeout(() => {
-        void prewarmGrant(platform, name)?.then((grant) => { if (grant) void queryClient.prefetchQuery(playerQueryOptions(platform, name)); });
+        void prewarmGrant(platform, name);
       }, event.type === "touchstart" ? 0 : 120);
     };
     const cancel = () => clearTimeout(dwell);
@@ -83,7 +80,7 @@ export function HumanVerification() {
       document.removeEventListener("pointerout", cancel);
       clearTimeout(dwell);
     };
-  }, [queryClient]);
+  }, []);
   useEffect(() => () => {
     // a speculative check outlives the click that navigates: the page's own request joins it
     for (const check of checks.current) if (!check.speculative) check.complete(null);

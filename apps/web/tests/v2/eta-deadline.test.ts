@@ -26,6 +26,7 @@ describe("evaluateLoadGate parts step", () => {
     lifetime: { isFetched: true, isError: false },
     matches: { isFetched: true, isError: false },
     weapons: { isFetched: false, isError: false, hasData: false },
+    detail: true,
     attachments: "loading",
     analysis: { ready: 10, total: 10, inFlight: false },
     analysisWaitedOut: false,

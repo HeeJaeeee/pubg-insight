@@ -12,7 +12,7 @@ import { busyCause, isBusyError, matchCombatQueryOptions, playerSummaryInFlight,
 import { patchNotesQueryOptions } from "@/api/patchNotes";
 import { productQueryKeys } from "@/api/queryKeys";
 import { syncStatusOf } from "@/v2/data/syncStatus";
-import { ANALYSIS_MAX_WAIT_MS, ANALYSIS_STALL_MS, ETA_FORCE_AFTER_MS, estimateRemainingSeconds, evaluateLoadGate, fallbackRemainingSeconds, nextEtaDeadline, type EtaDeadline, type EtaSample } from "@/v2/data/loadGate";
+import { ANALYSIS_MAX_WAIT_MS, DETAIL_MAX_WAIT_MS, ANALYSIS_STALL_MS, ETA_FORCE_AFTER_MS, estimateRemainingSeconds, evaluateLoadGate, fallbackRemainingSeconds, nextEtaDeadline, type EtaDeadline, type EtaSample } from "@/v2/data/loadGate";
 import { comparePath, leaderboardPath, matchPath, ogImagePath, V2_ROUTES } from "@/v2/data/paths";
 import { usePlayerAccount, usePlayerData } from "@/v2/data/usePlayerData";
 import { Button } from "@/v2/foundation/primitives";
@@ -85,6 +85,7 @@ function useFirstLoadGate(data: ReturnType<typeof usePlayerData>, revealKey: str
     lifetime: soft(data.lifetime),
     matches: soft(data.matches),
     weapons: { ...soft(data.weapons), hasData: Boolean(data.weapons.data) },
+    detail: data.detailSettled || now - startedAt >= DETAIL_MAX_WAIT_MS,
     attachments: data.attachmentsStatus,
     analysis: summary ? { ready: analysisReady, total: analysisTotal, inFlight } : null,
     analysisWaitedOut: waitedOut,
@@ -205,14 +206,14 @@ export default function V2PlayerPage() {
   const playerName = decodeURIComponent(params?.playerName ?? "");
   const view: PlayerView = search.get("view") === "detail" ? "detail" : "scene";
 
-  const data = usePlayerData(platform, playerName, search.get("weapon"), view === "detail");
+  const data = usePlayerData(platform, playerName, search.get("weapon"));
   // per-match combat analysis (detail mode): local state, so picking a match never moves the page
   const [combatMatchId, setCombatMatchId] = useState<string | null>(null);
   const selectedCombatMatch = combatMatchId ?? data.matches.data?.matches?.[0]?.match_id ?? null;
   const accountId = data.player.data?.account_id ?? null;
   const matchCombat = useQuery({
     ...matchCombatQueryOptions(platform, selectedCombatMatch ?? "", accountId),
-    enabled: view === "detail" && Boolean(selectedCombatMatch && accountId),
+    enabled: Boolean(selectedCombatMatch && accountId),
   });
   const { requireLogin } = useLoginGate();
   const account = usePlayerAccount(platform, playerName, data.player.data?.account_id ?? undefined);

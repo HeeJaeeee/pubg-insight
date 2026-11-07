@@ -84,6 +84,7 @@ export function FormRibbon({ model, matchHref, scopeLabel = null, total, unknown
           <li key={p.matchId} className={styles.slot}>
             <Link
               href={matchHref(p.matchId)}
+              prefetch={false}
               className={styles.bar}
               data-v2-tour="bar"
               data-band={p.band}

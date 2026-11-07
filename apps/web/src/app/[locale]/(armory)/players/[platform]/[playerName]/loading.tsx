@@ -7,7 +7,7 @@ import { AccountLinks } from "@/v2/shell/AccountLinks";
 import { SiteHeader } from "@/v2/shell/SiteHeader";
 import { V2Search } from "@/v2/shell/V2Search";
 
-const STEPS = ["플레이어", "이번 시즌", "랭크", "통산 기록", "최근 경기", "경기 분석", "무기 분석", "파츠 분석"].map((label) => ({ label, done: false }));
+const STEPS = ["플레이어", "이번 시즌", "랭크", "통산 기록", "최근 경기", "경기 분석", "무기 분석", "파츠 분석", "세부 통계"].map((label) => ({ label, done: false }));
 
 /** Shown the moment a player link is clicked (and prefetched), while the server renders the page. */
 export default function PlayerRouteLoading() {
