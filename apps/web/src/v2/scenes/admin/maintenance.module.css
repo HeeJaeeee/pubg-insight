@@ -35,14 +35,14 @@
   font-weight: 700;
   line-height: 1.15;
 }
-.dot {
+.mark {
   width: 12px;
   height: 12px;
   flex: none;
   background: var(--v2-ink-3);
   box-shadow: 0 0 0 4px var(--v2-edge);
 }
-.state[data-on] .dot {
+.state[data-on] .mark {
   background: var(--v2-signal);
   box-shadow: 0 0 0 4px rgb(242 194 48 / 22%);
 }

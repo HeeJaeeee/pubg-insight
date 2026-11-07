@@ -65,9 +65,12 @@ describe("maintenance screen", () => {
   });
   it("counts down and reloads by itself when the API says the service is back", () => {
     const html = renderMaintenanceHtml("ko", state);
-    expect(html).toContain("/api/v1/maintenance");
-    expect(html).toContain("location.reload()");
-    expect(html).toContain("setInterval(tick,1000)");
+    expect(html).toContain('src="/fonts/maintenance/maintenance.js"');
+    expect(html).toContain('data-u-m="분"');
+    expect(html).toContain('data-soon="곧 다시 열립니다"');
+    const script = readFileSync(resolve(__dirname, "../../public/fonts/maintenance/maintenance.js"), "utf-8");
+    expect(script).toContain("/api/v1/maintenance");
+    expect(script).toContain("location.reload()");
   });
   it("has an English form and a default sentence, and no end plate when none is set", () => {
     const html = renderMaintenanceHtml("en", { message: "", until: null });

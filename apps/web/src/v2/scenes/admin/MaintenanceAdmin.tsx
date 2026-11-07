@@ -162,7 +162,7 @@ export function MaintenanceAdmin() {
       <div className={maint.layout}>
         <div className={maint.state} data-on={on || undefined} data-loading={state.isPending || undefined}>
           <p className={maint.stateName} role="status">
-            <span className={maint.dot} aria-hidden="true" />
+            <span className={maint.mark} aria-hidden="true" />
             {stateLabel}
           </p>
           {on && remaining != null ? (

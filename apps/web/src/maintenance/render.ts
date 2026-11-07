@@ -60,10 +60,8 @@ export function renderMaintenanceHtml(locale: MaintenanceLocale, state: Maintena
   const time = kstTime(state.until);
   const message = escapeHtml(state.message.trim() || copy.fallback);
   const until = time && state.until ? escapeHtml(state.until) : "";
-  const units = JSON.stringify(copy.units);
-  const soon = JSON.stringify(copy.soon);
   return `<!doctype html>
-<html lang="${locale}" data-until="${until}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${locale}" data-until="${until}" data-u-h="${copy.units.h}" data-u-m="${copy.units.m}" data-u-s="${copy.units.s}" data-soon="${escapeHtml(copy.soon)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b0e10">
 <title>${copy.title} | PUBG Insight</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -78,18 +76,6 @@ export function renderMaintenanceHtml(locale: MaintenanceLocale, state: Maintena
 <p class="message">${message}</p>
 ${time ? `<section class="eta" id="eta" aria-live="off"><small>${copy.remaining}</small><strong id="eta-t">--</strong><time datetime="${until}">${copy.clock(time)}</time></section>` : ""}
 </main>
-<script>
-(function(){
-var U=${units},S=${soon},end=Date.parse(document.documentElement.getAttribute("data-until")||""),t=document.getElementById("eta-t");
-function two(n){return n<10?"0"+n:""+n}
-function tick(){if(!t||isNaN(end))return;var s=Math.max(0,Math.round((end-Date.now())/1000));
-if(s===0){t.textContent=S;t.style.fontSize="clamp(28px,6vw,44px)";return}
-var h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;
-t.innerHTML=(h?h+"<span>"+U.h+"</span> "+two(m):m)+"<span>"+U.m+"</span> "+two(r)+"<span>"+U.s+"</span>"}
-tick();setInterval(tick,1000);
-function check(){fetch("/api/v1/maintenance",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.enabled===false)location.reload()}).catch(function(){})}
-setInterval(check,20000);
-})();
-</script>
+<script src="/fonts/maintenance/maintenance.js" defer></script>
 </body></html>`;
 }
