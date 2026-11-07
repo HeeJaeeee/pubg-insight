@@ -2,12 +2,15 @@
 import React from "react";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 vi.mock("next-intl", () => ({ useLocale: () => "en" }));
 const navigation = vi.hoisted(() => ({ path: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => navigation.path }));
 vi.mock("@/app/[locale]/(armory)/turnstile-widget", () => ({ TurnstileWidget: ({ onToken }: { onToken: (token: string) => void }) => <button onClick={() => onToken("cf-token")}>Verify</button> }));
 import { HumanVerification } from "@/ui/HumanVerification";
 import { fetchWithHumanVerification } from "@/api/humanVerification";
+
+const Wrapped = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>;
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -19,7 +22,7 @@ const input = (name: string) => new Request(`https://pubginsight.com/api/v1/play
 const denied = async () => new Response("{}", { status: 428 });
 
 it("removes an expired request from the dialog queue", async () => {
-  render(<HumanVerification />);
+  render(<Wrapped><HumanVerification /></Wrapped>);
   let result!: Promise<Response>;
   await act(async () => { result = fetchWithHumanVerification(input("Timeout"), denied); });
   expect(document.querySelector("dialog")?.open).toBe(true);
@@ -31,7 +34,7 @@ it("removes an expired request from the dialog queue", async () => {
 it("does not remove the next request when a canceled verification completes late", async () => {
   let complete!: (response: Response) => void;
   vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((resolve) => { complete = resolve; })));
-  render(<HumanVerification />);
+  render(<Wrapped><HumanVerification /></Wrapped>);
   await act(async () => {
     void fetchWithHumanVerification(input("Canceled"), denied);
     void fetchWithHumanVerification(input("Next"), denied);
@@ -43,12 +46,12 @@ it("does not remove the next request when a canceled verification completes late
 });
 
 it("cancels obsolete checks when navigating to another page", async () => {
-  const view = render(<HumanVerification />);
+  const view = render(<Wrapped><HumanVerification /></Wrapped>);
   let result!: Promise<Response>;
   await act(async () => { result = fetchWithHumanVerification(input("Navigation"), denied); });
   expect(document.querySelector("dialog")?.open).toBe(true);
   navigation.path = "/notices";
-  view.rerender(<HumanVerification />);
+  view.rerender(<Wrapped><HumanVerification /></Wrapped>);
   expect(document.querySelector("dialog")?.open).toBe(false);
   expect((await result).status).toBe(428);
 });
@@ -56,7 +59,7 @@ it("cancels obsolete checks when navigating to another page", async () => {
 it("spends a token solved while searching without waiting for a new challenge", async () => {
   const verify = vi.fn(async () => Response.json({ grant: "b".repeat(64), expires: Date.now() / 1000 + 600 }));
   vi.stubGlobal("fetch", verify);
-  render(<><form data-pubg-search><input aria-label="name" /></form><HumanVerification /></>);
+  render(<Wrapped><form data-pubg-search><input aria-label="name" /></form><HumanVerification /></Wrapped>);
   fireEvent.focusIn(screen.getByLabelText("name"));
   fireEvent.click(screen.getByText("Verify")); // hidden widget solved ahead of time
   let result!: Promise<Response>;
@@ -68,7 +71,7 @@ it("spends a token solved while searching without waiting for a new challenge", 
 });
 
 it("solves unseen and only shows the dialog when it fails or takes too long", async () => {
-  render(<HumanVerification />);
+  render(<Wrapped><HumanVerification /></Wrapped>);
   await act(async () => { void fetchWithHumanVerification(input("Quiet"), denied); });
   const dialog = document.querySelector("dialog")!;
   expect(dialog.open).toBe(true);
@@ -79,7 +82,7 @@ it("solves unseen and only shows the dialog when it fails or takes too long", as
 
 it("is also armed by pointing at a player link", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ grant: "c".repeat(64), expires: Date.now() / 1000 + 600 })));
-  render(<><a href="/players/steam/x">x</a><HumanVerification /></>);
+  render(<Wrapped><a href="/players/steam/x">x</a><HumanVerification /></Wrapped>);
   fireEvent.pointerOver(screen.getByText("x"));
   fireEvent.click(screen.getByText("Verify"));
   await act(async () => { void fetchWithHumanVerification(input("Hover"), denied); });

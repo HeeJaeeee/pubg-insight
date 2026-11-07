@@ -1,5 +1,6 @@
 export interface HumanGrant { grant: string; expires: number }
-export interface HumanCheck { scope: string; signal: AbortSignal; complete: (grant: HumanGrant | null) => void }
+/** `speculative`: started by pointer intent, never shown to the person; it gives up quietly instead of escalating. */
+export interface HumanCheck { scope: string; signal: AbortSignal; complete: (grant: HumanGrant | null) => void; speculative?: boolean }
 const grants = new Map<string, HumanGrant>();
 const pending = new Map<string, Promise<HumanGrant | null>>();
 
@@ -10,7 +11,7 @@ function scopeFor(input: Request): string | null {
   } catch { return null; }
 }
 
-function humanGrant(scope: string): Promise<HumanGrant | null> {
+function humanGrant(scope: string, speculative = false): Promise<HumanGrant | null> {
   const existing = pending.get(scope);
   if (existing) return existing;
   const promise = new Promise<HumanGrant | null>((resolve) => {
@@ -24,7 +25,7 @@ function humanGrant(scope: string): Promise<HumanGrant | null> {
       resolve(value);
       controller.abort();
     };
-    window.dispatchEvent(new CustomEvent<HumanCheck>("pubg-human-check", { detail: { scope, signal: controller.signal, complete } }));
+    window.dispatchEvent(new CustomEvent<HumanCheck>("pubg-human-check", { detail: { scope, signal: controller.signal, complete, speculative } }));
   }).then((grant) => {
     pending.delete(scope);
     if (grant && /^[0-9a-f]{64}$/.test(grant.grant) && grant.expires > Date.now() / 1000) {
@@ -64,4 +65,17 @@ export async function fetchWithHumanVerification(input: Request, transport: (inp
   const grant = await humanGrant(scope);
   if (!grant || input.signal.aborted) return response;
   return send(grant); // Exactly one retry, including when the server rejects a freshly issued grant.
+}
+
+/**
+ * Pointer or touch intent on a player link: ask for the grant before the page does, so the 428 round trip
+ * and the check are already done when the page's own requests start. Null when nothing needs doing now
+ * (a valid grant exists, or another check is already running: one speculative check at a time).
+ */
+export function prewarmGrant(platform: string, playerName: string): Promise<HumanGrant | null> | null {
+  if (typeof window === "undefined" || pending.size > 0) return null;
+  const scope = `/api/v1/players/${platform}/${playerName}`;
+  const held = grants.get(scope);
+  if (held && held.expires > Date.now() / 1000) return null;
+  return humanGrant(scope, true);
 }

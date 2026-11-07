@@ -6,13 +6,18 @@ import { usePathname } from "next/navigation";
 import { TurnstileWidget } from "@/app/[locale]/(armory)/turnstile-widget";
 import styles from "@/ui/dialog.module.css";
 import { barlowCondensed, nanumSquareNeo } from "@/v2/foundation/fonts";
-import type { HumanCheck, HumanGrant } from "@/api/humanVerification";
+import { useQueryClient } from "@tanstack/react-query";
+import { playerQueryOptions } from "@/api/product";
+import { prewarmGrant, type HumanCheck, type HumanGrant } from "@/api/humanVerification";
+
+const PLAYER_LINK = /\/players\/(steam|kakao|psn|xbox)\/([^/?#]+)/;
 
 /** One dialog serves parallel product requests; each grant is restricted to its requested resource. */
 export function HumanVerification() {
   const locale = useLocale();
   const en = locale === "en";
   const pathname = usePathname();
+  const queryClient = useQueryClient();
   const checks = useRef(new Set<HumanCheck>());
   const [queue, setQueue] = useState<HumanCheck[]>([]);
   const [error, setError] = useState(false);
@@ -52,10 +57,36 @@ export function HumanVerification() {
     const arm = (event: Event) => { if ((event.target as Element | null)?.closest?.("form[data-pubg-search], a[href*='/players/']")) setWarm(true); };
     const events = ["focusin", "pointerover", "touchstart"];
     for (const name of events) document.addEventListener(name, arm, { passive: true });
-    return () => { for (const name of events) document.removeEventListener(name, arm); };
-  }, []);
+    // After a short dwell (touch: at once) also get the grant and start the player lookup, so the first
+    // click on a not-yet-stored player skips the 428 round trip and the PUBG read starts early.
+    let dwell: ReturnType<typeof setTimeout> | undefined;
+    const intent = (event: Event) => {
+      clearTimeout(dwell);
+      const href = (event.target as Element | null)?.closest?.("a[href*='/players/']")?.getAttribute("href") ?? "";
+      const match = PLAYER_LINK.exec(href);
+      if (!match) return;
+      const platform = match[1]!;
+      let name: string;
+      try { name = decodeURIComponent(match[2]!); } catch { return; }
+      dwell = setTimeout(() => {
+        void prewarmGrant(platform, name)?.then((grant) => { if (grant) void queryClient.prefetchQuery(playerQueryOptions(platform, name)); });
+      }, event.type === "touchstart" ? 0 : 120);
+    };
+    const cancel = () => clearTimeout(dwell);
+    document.addEventListener("pointerover", intent, { passive: true });
+    document.addEventListener("touchstart", intent, { passive: true });
+    document.addEventListener("pointerout", cancel, { passive: true });
+    return () => {
+      for (const name of events) document.removeEventListener(name, arm);
+      document.removeEventListener("pointerover", intent);
+      document.removeEventListener("touchstart", intent);
+      document.removeEventListener("pointerout", cancel);
+      clearTimeout(dwell);
+    };
+  }, [queryClient]);
   useEffect(() => () => {
-    for (const check of checks.current) check.complete(null);
+    // a speculative check outlives the click that navigates: the page's own request joins it
+    for (const check of checks.current) if (!check.speculative) check.complete(null);
   }, [pathname]);
   const submit = useCallback(async (token: string, fromWarm: boolean) => {
     if (!active || active.signal.aborted || busy.current) return;
@@ -70,6 +101,7 @@ export function HumanVerification() {
     } catch {
       if (active.signal.aborted) return;
       busy.current = false;
+      if (active.speculative) { finish(null); return; }
       setLoud(true);
       if (fromWarm) setOpen(true); else setError(true);
     }
@@ -93,18 +125,19 @@ export function HumanVerification() {
     if (open && !dialog.current?.open) dialog.current?.show(); // not modal: a quiet solve must not block the page
     if (!open) dialog.current?.close();
     if (!open || loud) return;
-    const timer = setTimeout(() => setLoud(true), 10_000); // a solve this slow deserves a visible state
+    const timer = setTimeout(() => { if (active?.speculative) finish(null); else setLoud(true); }, 10_000); // a solve this slow deserves a visible state (a speculative one just gives up)
     return () => clearTimeout(timer);
-  }, [open, loud]);
+  }, [open, loud]); // eslint-disable-line react-hooks/exhaustive-deps
   const onWarmToken = useCallback((token: string | undefined) => {
     warmToken.current = token ? { token, at: Date.now() } : null;
     if (token && active && !busy.current) spendWarm();
   }, [active, spendWarm]);
-  const onInteractive = useCallback((needed: boolean) => { if (needed) setLoud(true); }, []);
+  const onInteractive = useCallback((needed: boolean) => { if (needed) { if (active?.speculative) finish(null); else setLoud(true); } }, [active, finish]);
   const onToken = useCallback((token: string | undefined) => {
     if (token) void submit(token, false);
+    else if (active?.speculative) finish(null);
     else { setLoud(true); setError(true); }
-  }, [submit]);
+  }, [submit, active, finish]);
   return <>
     {warm && <div aria-hidden style={{ position: "fixed", left: -1000, top: 0 }}>
       <TurnstileWidget required resetKey={warmReset} onToken={onWarmToken} action="pubg-acquire" siteKey={process.env.NEXT_PUBLIC_PUBG_ACQUISITION_TURNSTILE_SITE_KEY ?? ""} />

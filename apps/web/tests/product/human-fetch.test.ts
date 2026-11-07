@@ -62,3 +62,24 @@ it.each([200, 428])("requests verification for pending/denied reads and reuses n
     expect((await second).status).toBe(200);
   } finally { window.removeEventListener("pubg-human-check", listener); }
 });
+
+it("a pointer-intent grant lets the page's first request skip the 428 round trip", async () => {
+  const { fetchWithHumanVerification, prewarmGrant } = await import("@/api/humanVerification");
+  const checks: CustomEvent[] = [];
+  const listener = (event: Event) => {
+    const detail = (event as CustomEvent).detail;
+    checks.push(event as CustomEvent);
+    queueMicrotask(() => detail.complete({ grant: "b".repeat(64), expires: Date.now() / 1000 + 600 }));
+  };
+  window.addEventListener("pubg-human-check", listener);
+  try {
+    const grant = await prewarmGrant("steam", "B");
+    expect(grant?.grant).toBe("b".repeat(64));
+    expect(checks[0]!.detail.speculative).toBe(true);
+    expect(prewarmGrant("steam", "B")).toBeNull(); // a valid grant already exists
+    const transport = vi.fn(async (input: Request) => new Response("{}", { status: input.headers.has("x-pubg-grant") ? 200 : 428 }));
+    expect((await fetchWithHumanVerification(new Request("https://pubginsight.com/api/v1/players/steam/B/matches"), transport)).status).toBe(200);
+    expect(transport).toHaveBeenCalledTimes(1);
+    expect(checks).toHaveLength(1);
+  } finally { window.removeEventListener("pubg-human-check", listener); }
+});
