@@ -7,6 +7,7 @@ maintenance window ends by itself.
 
 Operator recovery without the web UI, on the host:
     docker exec pubg-insight-api-1 /app/.venv/bin/python -m pubg_insight.serving.maintenance status|off
+    docker exec pubg-insight-api-1 /app/.venv/bin/python -m pubg_insight.serving.maintenance on [--minutes N] [--message TEXT]
 """
 
 from __future__ import annotations
@@ -164,6 +165,22 @@ def remaining_ttl(client: Any | None = None) -> int | None:
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     command = args[0] if args else "status"
+    if command == "on":
+        minutes: int | None = None
+        message = ""
+        rest = args[1:]
+        while rest:
+            flag, rest = rest[0], rest[1:]
+            if flag == "--minutes" and rest:
+                minutes, rest = int(rest[0]), rest[1:]
+            elif flag == "--message" and rest:
+                message, rest = rest[0], rest[1:]
+            else:
+                print("usage: ... on [--minutes N] [--message TEXT]", file=sys.stderr)
+                return 2
+        _state, ttl = write_state(message, None, "operator", ttl_seconds=minutes * 60 if minutes else None)
+        print(f"maintenance: on expires_in={ttl}")
+        return 0
     if command == "off":
         clear_state()
         print("maintenance: off")
@@ -172,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
         state = read_state()
         print("maintenance: on" if state else "maintenance: off", f"expires_in={remaining_ttl()}" if state else "")
         return 0
-    print("usage: python -m pubg_insight.serving.maintenance status|off", file=sys.stderr)
+    print("usage: python -m pubg_insight.serving.maintenance status|on|off", file=sys.stderr)
     return 2
 
 

@@ -11,6 +11,7 @@ const refusal = () =>
 const request = (headers: Record<string, string> = {}) => new Request("https://pubginsight.com/api/v1/players/steam/x", { headers });
 
 beforeEach(() => token.get.mockReset());
+const unauthorized = () => new Response("{}", { status: 401 });
 
 describe("administrator retry on a maintenance refusal", () => {
   it("passes ordinary responses straight through without asking for a token", async () => {
@@ -52,5 +53,21 @@ describe("administrator retry on a maintenance refusal", () => {
     expect((await fetchWithMaintenanceBypass(request(), other)).status).toBe(503);
     expect(other).toHaveBeenCalledTimes(1);
     expect(token.get).not.toHaveBeenCalled();
+  });
+  it("refreshes an expired service token once when the guard answers 401", async () => {
+    token.get.mockImplementation(async (options?: { forceRefresh?: boolean }) => (options?.forceRefresh ? "fresh-jwt" : "stale-jwt"));
+    const transport = vi.fn(async (r: Request) => {
+      const auth = r.headers.get("authorization");
+      if (auth === "Bearer fresh-jwt") return new Response("{}", { status: 200 });
+      return auth === "Bearer stale-jwt" ? unauthorized() : refusal();
+    });
+    expect((await fetchWithMaintenanceBypass(request(), transport)).status).toBe(200);
+    expect(token.get).toHaveBeenLastCalledWith({ forceRefresh: true });
+  });
+  it("gives up after one refresh instead of looping", async () => {
+    token.get.mockResolvedValue("bad");
+    const transport = vi.fn(async (r: Request) => (r.headers.has("authorization") ? unauthorized() : refusal()));
+    expect((await fetchWithMaintenanceBypass(request(), transport)).status).toBe(503);
+    expect(transport).toHaveBeenCalledTimes(3); // plain, token, refreshed token
   });
 });

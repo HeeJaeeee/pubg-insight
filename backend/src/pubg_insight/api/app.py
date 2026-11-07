@@ -201,16 +201,21 @@ async def apply_api_cache_policy(
 _MAINTENANCE_DEFAULT_MESSAGE = "Service maintenance is in progress"
 
 
-def _bearer_is_admin(authorization: str | None) -> bool:
-    """Same verifier and administrator rule as `require_admin`; any failure means "not an administrator"."""
+def _bearer_verdict(authorization: str | None) -> str:
+    """"none" (no token), "admin", "user" (valid, not an administrator) or "invalid" (present but unverifiable or expired).
+
+    Same verifier and administrator rule as `require_admin`. Telling "invalid" from "user" matters: the browser
+    refreshes its short-lived service token only on a 401, never on a 503.
+    """
     from pubg_insight.api.dependencies import get_current_principal
 
     if not authorization:
-        return False
+        return "none"
     try:
-        return principal_is_admin(get_current_principal(authorization))
-    except Exception:  # noqa: BLE001 - invalid, expired or unverifiable token
-        return False
+        principal = get_current_principal(authorization)
+    except Exception:  # noqa: BLE001 - malformed, expired, unknown key or unreachable key set
+        return "invalid"
+    return "admin" if principal_is_admin(principal) else "user"
 
 
 @app.middleware("http")
@@ -228,8 +233,15 @@ async def maintenance_guard(
     state = await run_in_threadpool(maintenance.current_state)
     if state is None or not state.enabled:
         return await call_next(request)
-    if await run_in_threadpool(_bearer_is_admin, request.headers.get("authorization")):
+    verdict = await run_in_threadpool(_bearer_verdict, request.headers.get("authorization"))
+    if verdict == "admin":
         return await call_next(request)
+    if verdict == "invalid":
+        return JSONResponse(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            headers={"WWW-Authenticate": "Bearer", "Cache-Control": "no-store"},
+            content={"detail": {"code": "INVALID_TOKEN", "message": "The access token is invalid or expired"}},
+        )
     remaining = maintenance.seconds_until(state.until)
     return JSONResponse(
         status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

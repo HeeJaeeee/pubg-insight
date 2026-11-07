@@ -79,10 +79,11 @@ def test_write_then_clear_round_trip():
     assert maintenance.read_state(fake) is None
 
 
-def _client(monkeypatch, *, on: bool, admin: bool = False):
+def _client(monkeypatch, *, on: bool, admin: bool = False, verdict: str | None = None):
     state = maintenance.MaintenanceState(True, "Back soon", "2026-11-08T03:00:00Z", None, None) if on else None
     monkeypatch.setattr(maintenance, "current_state", lambda: state)
-    monkeypatch.setattr(app_module, "_bearer_is_admin", lambda authorization: admin)
+    if verdict is not None or admin:
+        monkeypatch.setattr(app_module, "_bearer_verdict", lambda authorization: verdict or "admin")
     return TestClient(app_module.app, raise_server_exceptions=False)
 
 
@@ -124,3 +125,23 @@ def test_admin_endpoints_need_admin_claims_and_write_redis(monkeypatch):
     assert client.put("/api/v1/admin/maintenance", json={"message": "x" * 301}).status_code == 422
     assert client.delete("/api/v1/admin/maintenance").json()["enabled"] is False
     assert maintenance.read_state(fake) is None
+
+
+def test_guard_separates_a_bad_token_from_a_non_administrator(monkeypatch):
+    # an expired or garbage bearer is a 401 (the browser refreshes its token on 401, never on 503); a valid non-admin stays 503
+    assert _client(monkeypatch, on=True).get("/api/v1/no-such-route", headers={"Authorization": "Bearer not.a.jwt"}).status_code == 401
+    assert _client(monkeypatch, on=True).get("/api/v1/no-such-route", headers={"Authorization": "Basic abc"}).status_code == 401
+    body = _client(monkeypatch, on=True).get("/api/v1/no-such-route", headers={"Authorization": "Bearer x.y.z"})
+    assert body.json()["detail"]["code"] == "INVALID_TOKEN" and body.headers["WWW-Authenticate"] == "Bearer"
+    assert _client(monkeypatch, on=True, verdict="user").get("/api/v1/no-such-route").status_code == 503
+    assert _client(monkeypatch, on=True, verdict="none").get("/api/v1/no-such-route").status_code == 503
+
+
+def test_operator_cli_turns_the_flag_on_and_off(monkeypatch, capsys):
+    fake = FakeRedis()
+    monkeypatch.setattr(maintenance, "_client", fake)
+    assert maintenance.main(["on", "--minutes", "10", "--message", "DB work"]) == 0
+    assert fake.data[maintenance.KEY][1] == 600 and maintenance.read_state(fake).message == "DB work"
+    assert maintenance.main(["status"]) == 0 and "maintenance: on" in capsys.readouterr().out
+    assert maintenance.main(["off"]) == 0 and maintenance.read_state(fake) is None
+    assert maintenance.main(["on", "--bogus"]) == 2

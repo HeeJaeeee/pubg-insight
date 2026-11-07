@@ -52,23 +52,28 @@ let administratorBypass = false;
  */
 export async function fetchWithMaintenanceBypass(input: Request, transport: (input: Request) => Promise<Response>): Promise<Response> {
   if (typeof window === "undefined" || input.headers.has("authorization")) return transport(input);
-  const withToken = async (request: Request): Promise<Response | null> => {
-    const token = await getServiceToken();
-    if (!token) return null;
-    const headers = new Headers(request.headers);
-    headers.set("authorization", `Bearer ${token}`);
-    return transport(new Request(request, { headers }));
+  const base = input.clone();
+  // The service token lives 15 minutes and the guard answers an expired token with 401: refresh once, then retry.
+  const withToken = async (): Promise<Response | null> => {
+    for (const forceRefresh of [false, true]) {
+      const token = await getServiceToken({ forceRefresh });
+      if (!token) return null;
+      const headers = new Headers(base.headers);
+      headers.set("authorization", `Bearer ${token}`);
+      const response = await transport(new Request(base.clone(), { headers }));
+      if (response.status !== 401) return response;
+    }
+    return null;
   };
-  const spare = input.clone();
   if (administratorBypass) {
-    const first = await withToken(input);
+    const first = await withToken();
     if (first && !(await isMaintenanceRefusal(first))) return first;
     administratorBypass = false;
-    return first ?? transport(spare);
+    return first ?? transport(base.clone());
   }
   const response = await transport(input);
   if (!(await isMaintenanceRefusal(response))) return response;
-  const retried = await withToken(spare);
+  const retried = await withToken();
   if (!retried) return response;
   administratorBypass = !(await isMaintenanceRefusal(retried));
   return retried;

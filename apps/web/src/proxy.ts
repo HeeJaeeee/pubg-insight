@@ -16,7 +16,12 @@ export default async function proxy(request: NextRequest) {
   requestHeaders.delete('x-pi-maintenance'); // set below for administrators only; never trusted from the client
   const maintenance = await readMaintenance();
   if (maintenance && !LOGIN_PATH.test(request.nextUrl.pathname)) {
-    if (!(await isMaintenanceAdmin(request.headers.get('cookie')))) {
+    const forward: Record<string, string> = {};
+    for (const name of ['x-real-ip', 'x-forwarded-for', 'user-agent']) {
+      const value = request.headers.get(name);
+      if (value) forward[name] = value;
+    }
+    if (!(await isMaintenanceAdmin(request.headers.get('cookie'), fetch, Date.now(), forward))) {
       const locale = localeFor(request.nextUrl.pathname, request.headers.get('accept-language'));
       return new Response(renderMaintenanceHtml(locale, maintenance), {
         status: 503,

@@ -82,7 +82,7 @@ describe("maintenance screen", () => {
 });
 
 describe("administrator check", () => {
-  const session = (body: unknown, ok = true) => vi.fn(async () => new Response(JSON.stringify(body), { status: ok ? 200 : 401 }));
+  const session = (body: unknown, ok = true) => vi.fn(async (_url?: string, _init?: unknown) => new Response(JSON.stringify(body), { status: ok ? 200 : 401 }));
   it("needs a session cookie before asking anything", async () => {
     const fetcher = session({ user: { role: "admin", twoFactorEnabled: true } });
     expect(await isMaintenanceAdmin(null, fetcher as unknown as typeof fetch)).toBe(false);
@@ -98,6 +98,12 @@ describe("administrator check", () => {
       resetAdminVerdicts();
       expect(await isMaintenanceAdmin("better-auth.session_token=b", session(body) as unknown as typeof fetch)).toBe(false);
     }
+  });
+  it("forwards the client address and agent to the session call", async () => {
+    const fetcher = session({ user: { role: "admin", twoFactorEnabled: true } });
+    await isMaintenanceAdmin("a_session_token=1", fetcher as unknown as typeof fetch, 1_000, { "x-real-ip": "203.0.113.9", "user-agent": "UA" });
+    const init = fetcher.mock.calls[0][1] as unknown as { headers: Record<string, string> };
+    expect(init.headers).toMatchObject({ "x-real-ip": "203.0.113.9", "user-agent": "UA", cookie: "a_session_token=1" });
   });
   it("fails closed for that request when the session call fails", async () => {
     expect(await isMaintenanceAdmin("a_session_token=1", session(null, false) as unknown as typeof fetch)).toBe(false);
