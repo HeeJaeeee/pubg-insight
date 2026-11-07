@@ -1,0 +1,160 @@
+# 2026-11-07 — Slow first analysis, crawl audit, web OOM and disk capacity
+
+Scope of this record: what was measured on production (read-only unless stated), what was changed, what is still unknown, and which decisions belong to the owner. Secrets and the owner's address are deliberately absent. Times are KST unless marked UTC.
+
+## 1. Summary
+
+| Question | Finding | Evidence level |
+|---|---|---|
+| Was a new-player search slow because of Cloudflare? | No. The wait was the Turnstile solve (2.3-4.9 s measured in Chrome), 428 round trip about 0.5 s, verify 70-120 ms, grant retry 0.3-0.7 s. | Measured live |
+| Why did first analysis take ~30 minutes? | A stack of causes, in order of measured weight: (1) root disk 100% (both match workers unhealthy, `pg_dump` and health probes failed with `no space left on device`); (2) per-job overhead of about 1.5 s (fork plus module import) paid by every job, including 15,585 header-backfill jobs and no-op jobs in 3.6 h; (3) CPU spent re-serializing telemetry three times; (4) PostgreSQL persist 2.6-4.2 s per match; (5) structure: each new player queues 32 full matches. | (1)(2)(4) measured on the host, (3) measured locally on synthetic data, (5) from code and counts |
+| Did the 24 h crawl leak data or change anything? | No leak, no write and no acquisition within the tested surface. See section 3. | Log analysis plus live probes; not a penetration test |
+| Did the crawl cause damage? | One availability incident: the Next.js web server exited with `JavaScript heap out of memory` at 07:17 (restart count 1, no kernel OOM). Cause of the heap growth is not yet found. | Measured |
+| Is capacity safe? | No. The database grows about 5.2 MB per fully analysed match (48 GB for 9,316 full matches). Free space of 22 GB is roughly 4,200 more matches, about 130 new players at 32 matches each. | Computed from counts |
+
+Verified facts, assumptions and open items are separated in each section. Anything marked **unverified** was not proven.
+
+## 2. First-analysis latency: root causes
+
+### 2.1 Measured
+
+* Live stage timings of a full match job after the telemetry fix (37-45 k events per match): match document 0.3-0.6 s, telemetry download plus parse 1.1-1.9 s, normalize 0.8-1.1 s, persist 2.6-4.2 s, job 8-9 s with both consumers busy.
+* In the 3.6 h after the last backend release the workers completed 15,585 `ingest_match_header_job` (median 1.85 s, 28,733 s in total, almost all worker capacity) and 168 `ingest_match_job`, of which 166 finished in under 3 s (already complete, no real work, median 1.56 s).
+* A header job needs one HTTP call and a no-op match job needs no HTTP call, yet both cost about 1.5 s. Importing the job modules takes 1.56-1.8 s on a desktop (`python -X importtime`), so the best explanation is that RQ forks a work horse per job and the horse imports the job modules every time. The import cost is **measured locally; the attribution to the production horses is inferred** from matching durations and is to be confirmed by the stage logs after release.
+* PostgreSQL: 48 GB; `damage_evidence` 22 GB (54.9 M rows), `weapon_use_evidence` 16 GB (37.2 M), `attachment_transitions` 6.7 GB (14.8 M). Only primary keys `(match_id, event_fingerprint)` exist on them. 9,316 matches are `complete`, 38,898 `header`. Per full match: about 5,900 damage, 4,000 weapon-use and 1,600 attachment rows, 11.5 k rows in total.
+* Settings: `shared_buffers` 160 MB (container `mem_limit` 1 GB), `work_mem` 4 MB, lifetime temp spill 43 GB over 307 files, cache hit 88.6% (the 12 GB OS page cache absorbs many "reads").
+* Indicative only: a rolled-back insert of 15 k rows into a populated `damage_evidence` match range took 2.8 s, 8 k rows into `weapon_use_evidence` 5.0 s; into an empty temporary table with the same primary key 15 k rows took 0.42 s. This was not the real insert path (it used an existing match prefix) and must not be quoted as a persist number. No more write experiments are to be run on production.
+
+### 2.2 Changes made
+
+| Change | Where | State |
+|---|---|---|
+| Match consumers 1 to 2 (`scale: 2`), release script expects two `worker` and one `worker-metered` | `infra/compose.production.yaml`, `infra/release/backend-release.sh`, host compose | Released |
+| No re-parse or re-serialize of telemetry events (about 5.5 s to 2.1 s CPU on synthetic data, results asserted identical) | `telemetry/events.py`, `pubg/normalizer.py`, `tests/test_telemetry_fast_path.py` | Released (`fc36fb2`) |
+| Per-stage job timers (`match stages <id> {...}` in the worker log) | `pubg/ingestion.py`, `jobs/ingestion.py` | Released (`fc36fb2`) |
+| Preload job modules in the worker parent (`rq worker -c pubg_insight.jobs.preload`) | `jobs/preload.py`, both compose files | **Committed, not released** |
+| Per-step persist timers (header, participants, one entry per evidence table with row count, flush, combat) in the same log line | `repositories/ingestion.py`, `pubg/ingestion.py` | **Committed, not released** |
+| Busy notice shortened to "접속자가 많아 평소보다 오래 걸리고 있습니다." | `PlayerLoading.tsx`, `messages/ko.json`, `messages/en.json` | Web release |
+
+### 2.3 Why the queue still builds with few users
+
+* Every new player enqueues 32 full match jobs (about 6.5-9 s each on the current code, 2 consumers): roughly 2 minutes for one player. Five players clicked from the leaderboard are about 10 minutes, because the queue is first in, first out.
+* Background producers (member archive sweep every 6 h, patch-note sync) enter the same queues but are small: the last archive run tracked 4 players. The large producer is header backfill (up to 1,000 older matches per player) in its own lane; workers drain `pubg-insight` before `pubg-insight-backfill`, so it delays a full job by at most one header job.
+* The remaining structural levers are decisions, not bugs (see section 6): the 32-match window, which participants' evidence is stored, and showing partial results earlier. They need an ADR because they change data definitions.
+
+## 3. Crawl audit (24 h to 2026-11-07 14:54)
+
+Source: Apache vhost access log for `pubginsight.com` (23,954 requests in the window), plus live anonymous probes. The log shows requests as Apache received them; Apache restores the client address from `CF-Connecting-IP` (`mod_remoteip` enabled, Cloudflare ranges trusted).
+
+### 3.1 Who
+
+| Actor | Requests | Notes |
+|---|---|---|
+| ClaudeBot from `216.73.216-217.*` (`whois`: AWS-ANTHROPIC) | 17,290 | 5,243 distinct player pages, `/login` and `/signup` (about 7,200, 42% of its load), `/robots.txt` (14), `/sitemap.xml` (14). 0 requests matching `.env`, `.git`, admin, config, backup or `wp-` patterns; 0 non-GET. Concentrated between 05:00 and 09:00. |
+| Impostors on Google Cloud (`34.118.184.239`, `34.48.104.11`) | 293 and 542 | Rotating user agents (ClaudeBot, Googlebot, KimiBot, YouBot, DuckAssistBot, Meta, browsers). Not Anthropic's range. These produced the `.env`, `.git/config`, `wp-admin`, `/graphql`, `.github/copilot-instructions.md` style probes. |
+| Other scanners | few | For example `216.36.112.159` cgi-bin traversal, rejected by Apache (`AH10244 invalid URI path`). |
+| The site owner | 108 admin requests with 200, 11 acquisition verifies | Authenticated admin use. |
+
+If the "Anthropic agent" the owner saw is the 17 k stream, it is the declared ClaudeBot crawler. The `.env`-style probing came from the Google-Cloud impostor addresses, not from the Anthropic range. **Unverified:** who operates the Google-Cloud scanners.
+
+### 3.2 Outcome
+
+* Sensitive-path probes: 605 requests, 590 answered 404, 12 redirects (308) and 3 (307); **none answered 2xx**. Anonymous re-test now: `/.env`, `/.env.example`, `/.git/config`, `/.git/HEAD`, `/backend/.env`, `/docker-compose.yml`, `/infra/compose.production.yaml`, `/apps/web/package.json`, `/openapi.json`, `/docs` all 404; JavaScript source maps 404.
+* Admin surface: all authenticated 200s came from the owner's address. Anonymous `/api/auth/admin/list-users` 401, `/api/v1/admin/*` 401, `/api/v1/me/*` 401. The anonymous `/admin/users` page returns 200, but it is only the client-gated shell: no e-mail address, token or secret in the HTML or in an `RSC: 1` fetch.
+* Writes by outsiders: none. Non-GET requests from non-owner addresses were four `POST` probes (`/`, `/graphql`) that returned 404; no sign-up, no verification grant (all 11 `/api/pubg/verify` calls were the owner's).
+* PUBG budget: player pages served stored data only, as designed in ADR 0009; no outsider obtained an acquisition grant.
+* Security headers present: CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS. `robots.txt` allows everything except `/api/`.
+
+### 3.3 Damage that did occur
+
+* **Web OOM (availability).** `pubg-insight-web-1` logged `FATAL ERROR: ... JavaScript heap out of memory` at 07:17:13 (heap about 770 MB after 5.9 h), `RestartCount=1`, `OOMKilled=false`, Apache proxy errors at the same second. Apache also logged 17 5xx for 07:00-08:00. Docker restarted the container; the outage was seconds. Right now (15:09) the replacement is at 764 MiB and is climbing, so another exit is likely. The growth is **not diagnosed**. Checked and ruled out as the cause: the Open Graph "last good" map is bounded to 300 entries.
+* Stopgap in the next web image: `NODE_OPTIONS=--max-old-space-size=1024` (container limit is 1536 MiB). This delays the exit, it does not fix the growth.
+* No kernel OOM, no API or database restart (restart counts 0). The API container logged 3 5xx lines between 06:30 and 08:00.
+
+### 3.4 Limits of this audit
+
+This covers the access log of two days, live anonymous probes and container state. It is not a penetration test. It did not review application logs for authentication events, nor the Cloudflare edge logs.
+
+### 3.5 Offered, not applied
+
+* `robots.txt`: `Disallow` for `/login`, `/signup` and their `/en` forms (42% of ClaudeBot's requests), and a `Crawl-delay`.
+* `rel="nofollow"` on login and sign-up links.
+* A Cloudflare rate-limit or AI-crawler rule for the three Anthropic ranges and the Google-Cloud impostors.
+
+## 4. Disk and capacity
+
+State at 2026-11-07 15:00: root `/dev/sda1` 193 GB, 172 GB used, 22 GB free (90%). The shared host also runs other projects.
+
+* **Incident.** At 02:10 the root file system was 100% (210 MB free): `pg_dump` for the pre-release backup failed (`exit=1`), health probes could not create `/tmp/runc-process*`, and both match workers were `unhealthy`. The operator pruned the Docker build cache; free space rose to 25 GB. A disk-full condition is a plausible contributor to the long analysis queue, but its share was **not quantified**.
+* **Growth.** `pubg-insight-postgres-data` is 51.7 GB (database 48 GB plus WAL; 123 GB of WAL written in total). It was 48.7 GB at 02:12 and 51.7 GB at 15:00 (includes the post-release backlog). A one-hour re-measure after the backlog drained is still needed to state a steady rate.
+* **Cost per match.** 48 GB / 9,316 full matches is 5.2 MB, so a 32-match player is about 165 MB. At 22 GB free, about 130 new players fill the disk even if nothing else grows.
+* The dominant cost is storing every participant's damage and weapon rows (11.5 k rows per match), which the product reads mostly for one player. Reducing it is a data-definition decision (section 6).
+
+### 4.1 Cleanup candidates
+
+Primary signal is the newest modification time inside each directory. Access times are unreliable here: most home directories show the same 2026-07-21/23 access dates, which looks like one bulk read. Nothing below was deleted by the agent.
+
+**Tier A — owned by this project (low risk).**
+
+| Item | Size | Evidence | Command or note |
+|---|---|---|---|
+| Old web images: 20 tags other than `2bb19a3` (running) and `2840bb4` (previous) | up to about 13 GB (layers are shared, so the real gain is smaller) | `docker system df`: 20.4 GB of 21.5 GB images reclaimable | `docker rmi pubg-insight-web:<tag>` for explicit tags only |
+| Old backend images `41d493e`, `68941c1`, `496bcf0`, `af90a8c`, `f6670de` (keep `fc36fb2` running and `1c61afa` rollback) | about 1.2 GB | created 2-5 days ago | `docker rmi pubg-insight-backend:<tag>` |
+| `pubg-insight-web-build:1c61afa`, `pubg-insight-backend-build:1c61afa` | 2.0 GB | build leftovers | `docker rmi` |
+| Exited trivy containers `p15p-trivy-backend`, `p15p-trivy-backend-json` | small | exited 6 weeks ago | `docker rm` |
+| Unused parity and test volumes (`pubg-insight-crawler-parity-*`, `infra_postgres_data`, `infra_redis_data`, anonymous 0-byte volumes) | about 0.2 GB | link count 0 | `docker volume rm` after listing |
+| `/tmp` release and QA directories, `pubg-insight-crawler-qa-*`, `pubg-font-*`, `seo-*`, `site-fixes-*`, `web-release-*`, `backend-release-*` | about 5.7 GB | all older than the running release | `rm -rf` of the named directories |
+| `/home/ubuntu/pubg-release-i18n-20260930`, `pubg-release-display-20260930` | 1.2 GB | modified 2026-09-30 | after confirming no rollback uses them |
+| `/opt/pubg-insight/migrations/release-3c2e955`, `release-6711ac8`, `web`, `web-linux` | about 1.7 GB | old release sources; **keep `release-ac6f47f`**, the runbook cites it for the Better Auth CLI | check the runbook first |
+
+Never run `docker image prune -a` or `docker system prune -a`: they remove the rollback images.
+
+**Tier B — other projects on the same host (owner decision).**
+
+| Path | Size | Newest modification | Note |
+|---|---|---|---|
+| `/home/ubuntu/앙야생` | 17 GB | 2026-02-12 | not the running game server's directory (`/opt/heefarm` is); archive candidate |
+| `/home/ubuntu/server` | 5.2 GB | 2025-01-11 | oldest data on the host |
+| `/home/ubuntu/야생` | 3.1 GB | 2025-11-13 | |
+| `/home/ubuntu/cross` | 3.0 GB | 2026-01-27 | |
+| `/home/ubuntu/inmaek`, `Farm`, `ability`, `점프맵`, `play`, `cobbleverse` | 2.6, 2.6, 0.4, 0.4, 2.1, 0.6 GB | 2025-05 to 2026-07 | |
+| `/srv/pukimun` | 3.0 GB | 2026-05-28 | |
+| `/opt/vanillatalk-upload` | 8.5 GB | 2026-09-29 | a systemd service uses it; check retention inside |
+| `/home/ubuntu/heefarm-backups` | 7.0 GB | today | needs a rotation policy, not deletion |
+| Caches: `~/.cache` 2.6 GB, `~/.npm` 1.4 GB, `/root/.cache` 1.6 GB, `~/snap` 2.4 GB, journal 268 MB | about 8 GB | | normally safe to clear |
+
+Running services and their working directories (do not touch): `/opt/heefarm` (game server, 10 GB heap), `/opt/heefarm/community-site`, `jhblog-src`, `/opt/vanillatalk-upload`, `/opt/persole`, `/opt/winkku`, `pubg-insight`.
+
+Reclaim if Tier A is done: roughly 12-20 GB. Tier A alone buys about 75-120 players of headroom; it does not solve the growth rate.
+
+## 5. Security notes
+
+* The `docker top` command run during the investigation printed the Redis password from the worker's command line into the local transcript. It was not sent anywhere, but the transcript should be treated as containing it. **Recommendation: rotate the Redis password** and avoid process-argument listing in future checks. The value is not recorded here.
+* Anonymous admin shell, source maps and dotfiles were re-tested clean (section 3.2).
+* The earlier suspicion of a wedged worker was ruled out (the work horse was alive and progressing); it is not a finding.
+
+## 6. Decisions for the owner
+
+1. **Evidence scope and retention** (largest lever for both speed and disk): store damage/weapon/attachment rows only for the analysed player and teammates, or prune evidence of matches older than N days. Changes data definitions, needs an ADR.
+2. **First-analysis window**: 32 matches queued per new player; analyse the newest 8-10 first and the rest lazily.
+3. **PostgreSQL tuning** (`mem_limit` 1 GB, `shared_buffers` 160 MB, `work_mem` 4 MB): needs a container recreate and a backup; benefit uncertain because the OS cache is already 12 GB. Decide after the per-step persist timers are read.
+4. **Crawler policy**: robots rules, rate limits, Cloudflare bot controls (section 3.5).
+5. **Disk**: approve Tier A cleanup, and decide what to do with Tier B.
+
+## 7. Releases and approvals
+
+| Release | State |
+|---|---|
+| Web `2840bb4`, `2bb19a3` | Done (prewarm, login prompt, dialog fixes) |
+| Backend `fc36fb2` | Done (2026-11-07 02:28): scale 2, telemetry fix, stage timers; new backup, no migration, smoke 200, admin 401 |
+| Next backend release (preload, persist timers, two-consumer script) | Needs explicit approval; requires at least 15 GB free disk for backup and image build |
+| Next web release (notice copy, Node heap stopgap) | Pre-authorized web-only release |
+
+To confirm after the next backend release: no-op match jobs should drop from about 1.5 s to well under 0.5 s, header jobs from about 1.85 s to about 0.3-0.5 s; the `match stages` line then names which evidence table dominates persist.
+
+## 8. Open items
+
+* Find the web heap growth (diagnosis plan: capture a heap snapshot while the server is large, or run `--heap-prof` locally under a crawl replay).
+* Re-measure database growth per hour once the backlog is drained.
+* Read the per-step persist timers and decide on tuning.
+* Live browser checks still pending from earlier work (warm-token latency, login prompt visuals, late-notice slide).

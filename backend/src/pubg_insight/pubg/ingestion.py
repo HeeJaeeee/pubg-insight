@@ -90,7 +90,7 @@ class IngestionService:
         self._enqueue_match_job = enqueue_match_job
         self._enqueue_header_job = enqueue_header_job
         # wall seconds per stage of the last full ingest_match (match / telemetry / normalize / persist)
-        self.stage_seconds: dict[str, float] = {}
+        self.stage_seconds: dict[str, Any] = {}
 
     def discover_player(self, platform: str, player_name: str) -> PlayerSnapshot:
         """Fetch the player document, merge its match ids into stored history, schedule ingestion.
@@ -207,6 +207,7 @@ class IngestionService:
                 "normalize": round(t3 - t2, 2), "persist": round(t4 - t3, 2),
                 "events": float(len(telemetry_events)),
             }
+            self.stage_seconds["persist_steps"] = dict(getattr(self._repository, "persist_seconds", {}))
             return bundle
         except Exception as exc:
             self._repository.rollback()

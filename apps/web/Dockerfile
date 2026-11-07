@@ -26,6 +26,9 @@ ARG VCS_REF
 LABEL org.opencontainers.image.revision=$VCS_REF
 
 ENV NODE_ENV=production
+# The server died with "JavaScript heap out of memory" at the ~770 MB default limit (2026-11-07 07:17 KST, restart count 1);
+# the 1536m container leaves room for native image/OG memory. A stopgap: the heap growth itself is still to be diagnosed.
+ENV NODE_OPTIONS=--max-old-space-size=1024
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
 WORKDIR /app

@@ -69,7 +69,7 @@ sudo() {
   case "$*" in
     *'compose up '*) printf '%s' "$PUBG_INSIGHT_IMAGE_TAG" > "$TAG"; return 0 ;;
     *'compose ps -q worker-metered'*) test -n "${PUBG_INSIGHT_IMAGE_TAG:-}" || return 17; [ "$MISSING" = 0 ] && echo metered-id; return 0 ;;
-    *'compose ps -q worker'*) test -n "${PUBG_INSIGHT_IMAGE_TAG:-}" || return 17; echo match-id; return 0 ;;
+    *'compose ps -q worker'*) test -n "${PUBG_INSIGHT_IMAGE_TAG:-}" || return 17; echo match-id; echo match-id-2; return 0 ;;
     *'inspect '*'.Config.Image'*) printf 'pubg-insight-backend:%s\\n' "$(cat "$TAG")"; return 0 ;;
     *) return 0 ;;
   esac
@@ -89,7 +89,7 @@ wait_healthy() { printf 'health %s\\n' "$1" >> "$CALLS"; return 0; }
     assert "api worker worker-metered" in log
     if not missing:
         assert log.count("api worker worker-metered") == 2
-        assert "health match-id" in log and "health metered-id" in log
+        assert "health match-id" in log and "health match-id-2" in log and "health metered-id" in log
 
 
 @pytest.mark.parametrize("unit,service,module", [("archive", "worker-metered", "pubg_insight.archive.sweep"), ("patchnotes", "worker", "pubg_insight.patchnotes.sync")])

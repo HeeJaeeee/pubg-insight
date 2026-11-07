@@ -73,7 +73,7 @@ services:
       context: ..
       dockerfile: backend/Dockerfile
     scale: 1
-    command: ["rq", "worker", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
+    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
     environment:
       APP_ENV: parity
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}
@@ -107,7 +107,7 @@ services:
       context: ..
       dockerfile: backend/Dockerfile
     scale: 1
-    command: ["rq", "worker", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight-metered"]
+    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight-metered"]
     environment:
       APP_ENV: parity
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "current_task_id": "turnstile-prewarm-20261106",
-  "current_step_id": "tp-live-verify",
+  "current_step_id": "tp-queue-root",
   "tasks": [
     {
       "id": "v2-i18n-recovery",
@@ -2243,6 +2243,32 @@
           "title": "User-approved 2026-11-07: profile first-analysis CPU, remove telemetry re-serialization, add stage timers, backend release (released fc36fb2 after freeing disk: root fs was 100%, builder cache pruned by user; live stages: match 0.3-0.6, telemetry 1.1-1.9, normalize 0.8-1.1, persist 2.6-4.2 s)",
           "status": "done",
           "evidence": "backend/tests/test_telemetry_fast_path.py"
+        },
+        {
+          "id": "tp-crawl-audit",
+          "title": "Audit 24h Anthropic-agent crawl (17k requests, sensitive paths): confirm no leak/damage, no vulnerability",
+          "status": "done"
+        },
+        {
+          "id": "tp-persist-profile",
+          "title": "Profile persist stage (PostgreSQL) of the match job (live stage timings + indicative DB test; per-step timers committed, awaiting backend release)",
+          "status": "done"
+        },
+        {
+          "id": "tp-queue-root",
+          "title": "Root fix for first-analysis queue build-up with few users (worker module preload committed; evidence scope/window are owner decisions)",
+          "status": "in_progress"
+        },
+        {
+          "id": "tp-copy-notice",
+          "title": "Shorten load-screen busy notice",
+          "status": "done"
+        },
+        {
+          "id": "tp-disk-candidates",
+          "title": "OCI disk cleanup candidates by last-access (read-only list), docs and repository record",
+          "status": "done",
+          "evidence": "docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md"
         },
         {
           "id": "tp-live-verify",

@@ -4,6 +4,7 @@ import hashlib
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from time import perf_counter
 from typing import Any
 
 from sqlalchemy import and_, delete, or_, select
@@ -132,6 +133,8 @@ class IngestionRepository:
 
     def __init__(self, session: Session) -> None:
         self._session = session
+        # wall seconds per step of the last persist_normalized_match (observability only)
+        self.persist_seconds: dict[str, float] = {}
 
     def commit(self) -> None:
         """Make rows visible to other processes now (single-flight followers read them)."""
@@ -555,6 +558,14 @@ class IngestionRepository:
         """Persist normalized match, participants, evidence, and issues idempotently in one transaction."""
         now = datetime.now(UTC)
         match_snap = bundle.match
+        self.persist_seconds = {}
+        started = perf_counter()
+
+        def mark(label: str) -> None:
+            nonlocal started
+            at = perf_counter()
+            self.persist_seconds[label] = round(self.persist_seconds.get(label, 0.0) + at - started, 2)
+            started = at
 
         # 1. Upsert match header
         stmt = select(MatchModel).where(MatchModel.match_id == match_snap.match_id)
@@ -589,9 +600,12 @@ class IngestionRepository:
                 )
             )
         self._session.flush()
+        mark("header")
 
         # 2. Upsert participants
         self._upsert_participants(match_snap.match_id, match_snap.participants)
+        self._session.flush()
+        mark("participants")
 
         # Evidence fingerprints remain frozen; one INSERT per bounded chunk, no existence SELECT.
         match_id = match_snap.match_id
@@ -679,16 +693,22 @@ class IngestionRepository:
         self._session.flush()
 
         # 8. Spatial combat telemetry (replaces any earlier parse of this match)
+        mark("evidence_flush")
         if bundle.combat is not None:
             self.apply_combat_telemetry(match_snap.match_id, bundle.combat)
+            mark("combat")
 
     def _insert_evidence(self, model: type[Base], rows: list[dict[str, Any]]) -> None:
         insert = sqlite_insert if self._session.get_bind().dialect.name == "sqlite" else pg_insert
+        began = perf_counter()
         for offset in range(0, len(rows), 500):
             stmt = insert(model).values(rows[offset : offset + 500])
             self._session.execute(
                 stmt.on_conflict_do_nothing(index_elements=list(model.__table__.primary_key))
             )
+        if rows:
+            name = f"{model.__tablename__}({len(rows)})"
+            self.persist_seconds[name] = round(self.persist_seconds.get(name, 0.0) + perf_counter() - began, 2)
 
     def _upsert_participants(self, match_id: str, participants: Sequence[ParticipantSnapshot]) -> None:
         existing = {

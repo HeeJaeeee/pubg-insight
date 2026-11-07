@@ -1,3 +1,13 @@
+# Current state 2026-11-07 (supersedes the 1c61afa statements below)
+
+Production runs web `2bb19a3` and backend `fc36fb2` (api, 2 match `worker`, 1 `worker-metered`; scale and release script updated). Full record, measurements, open decisions and cleanup candidates: `docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md`.
+
+Committed, NOT yet released: worker module preload (`jobs/preload.py`, `rq worker -c`), per-step persist timers, notice copy shortening, Node heap stopgap in `apps/web/Dockerfile`. Web release is pre-authorized; the backend release needs explicit approval and >= 15 GB free root disk (root was 100% at 02:10; 22 GB free now).
+
+NEXT EXACT STEP: web release of the committed web changes, then ask for backend release approval; after it, read the `match stages` log lines (persist steps) and decide on PostgreSQL tuning. Crawl audit finished: no leak or write; web OOM at 07:17 (heap growth undiagnosed).
+
+---
+
 # Crawler budget / rate-limit release COMPLETE — 2026-11-06 KST
 
 Web/API/both worker services run 1c61afa3a047fcd2cc1ad135802a6e5a2dd10073. Canonical backend+web release exited0 with new successful OCI daily backup, additive0011 valid/ready index, health/smokes/admin401 and unchanged production PG/Redis identities. Web rollback2a9b89c; backend rollback41d493e; retain both consumers on rollback. Dedicated noninteractive acquisition widget/keypair live; login key preserved. Production image tag persisted in root-only env.
