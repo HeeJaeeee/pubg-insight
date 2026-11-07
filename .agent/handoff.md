@@ -1,4 +1,4 @@
-# Current state 2026-11-07 (supersedes the 1c61afa statements below)
+# Current state 2026-11-07 (maintenance mode implemented d71e593, NOT released; needs explicit approval for backend+web release, enabling, VACUUM FULL window) (supersedes the 1c61afa statements below)
 
 Production runs web `592cbd9` and backend `3192206` (api, 2 match `worker`, 1 `worker-metered`; scale and release script updated). Full record, measurements, open decisions and cleanup candidates: `docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md`.
 

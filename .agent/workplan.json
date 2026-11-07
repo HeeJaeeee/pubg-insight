@@ -2283,12 +2283,12 @@
         },
         {
           "id": "tp-maint-impl",
-          "title": "Maintenance mode (ADR 0011): Redis flag, FastAPI guard, Next proxy gate, admin page, client bypass, tests",
+          "title": "Maintenance mode (ADR 0011): Redis flag, FastAPI guard, Next proxy gate, admin page, client bypass, tests (advisor plan review + implementation review applied: 401 on bad token with forced refresh, operator on command, forwarded headers; committed d71e593)",
           "status": "done"
         },
         {
           "id": "tp-maint-verify",
-          "title": "Advisor-reviewed verification, backend+web release, live matrix, then enable",
+          "title": "Release backend then web (explicit approval needed), live matrix incl. admin half, enable with short expiry",
           "status": "in_progress"
         },
         {
