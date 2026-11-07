@@ -63,6 +63,15 @@ function remember(key: string) {
 }
 
 /**
+ * Leaderboard names are real PUBG players, so a click on one is a known player: warm the hint.
+ * (Their lookup succeeds, so the API's single-flight shares it with the parallel reads.)
+ */
+function rememberLeaderboard(shard: string, board: { entries?: { player_name?: string | null }[] } | undefined) {
+  const platform = shard === "pc-kakao" ? "kakao" : shard.startsWith("psn-") ? "psn" : shard.startsWith("xbox-") ? "xbox" : "steam";
+  for (const e of board?.entries ?? []) if (e.player_name) remember(knownKey(platform, e.player_name));
+}
+
+/**
  * Seed the existing client queries; the existing load gate still decides when analysis is complete.
  *
  * The identity check normally comes first and the reads after it. For a player this server resolved
@@ -132,7 +141,7 @@ export async function publicSnapshot(page: "home" | "notices" | "patch-notes" | 
   await Promise.all([
     ...(page === "home" || page === "notices" ? [seed(client, noticeQueryKeys.public(), () => product.GET("/api/v1/notices"))] : []),
     ...(page === "home" || page === "patch-notes" ? [seed(client, patchNoteQueryKeys.public(), () => product.GET("/api/v1/patch-notes"))] : []),
-    ...(page === "home" || page === "leaderboards" ? [seed(client, keys.leaderboard(shard, "squad-fpp"), () => product.GET("/api/v1/leaderboards/{shard}/{game_mode}", { params: { path: { shard, game_mode: "squad-fpp" } } }))] : []),
+    ...(page === "home" || page === "leaderboards" ? [seed(client, keys.leaderboard(shard, "squad-fpp"), () => product.GET("/api/v1/leaderboards/{shard}/{game_mode}", { params: { path: { shard, game_mode: "squad-fpp" } } })).then((board) => rememberLeaderboard(shard, board))] : []),
     ...(page === "home" ? [seed(client, mapQueryKeys.list(), () => product.GET("/api/v1/maps"))] : []),
     ...(page === "weapons" ? [seed(client, ["weapons", "ranking"], () => product.GET("/api/v1/weapons/ranking"))] : []),
   ]);

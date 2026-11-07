@@ -69,6 +69,25 @@ describe("public server data", () => {
     expect(fetcher.mock.calls.length).toBeGreaterThan(1);
     await run;
   });
+  it("treats a name from the server-rendered leaderboard as known (reads start with the identity check)", async () => {
+    fetcher.mockImplementation(async (request: Request) => {
+      const path = new URL(request.url).pathname;
+      if (path.startsWith("/api/v1/leaderboards/")) return Response.json({ entries: [{ player_name: "RankOne" }] });
+      return Response.json({ state: "ready", items: [], matches: [], weapons: [], pending_match_count: 0 });
+    });
+    await publicSnapshot("leaderboards", "pc-as");
+    fetcher.mockClear();
+    let identityAnswered = false;
+    let readsBeforeIdentityAnswered = 0;
+    fetcher.mockImplementation(async (request: Request) => {
+      const path = new URL(request.url).pathname;
+      if (path === "/api/v1/players/steam/RankOne") { await new Promise((r) => setTimeout(r, 30)); identityAnswered = true; return Response.json(player); }
+      if (!identityAnswered) readsBeforeIdentityAnswered += 1;
+      return Response.json({ state: "ready", items: [], matches: [], weapons: [], pending_match_count: 0 });
+    });
+    await playerSnapshot("steam", "RankOne", null, false);
+    expect(readsBeforeIdentityAnswered).toBeGreaterThan(0);
+  });
   it("distinguishes missing matches and hydrates ready matches", async () => {
     fetcher.mockResolvedValueOnce(Response.json({ detail: { code: "MATCH_NOT_FOUND" } }, { status: 404 }));
     expect((await lookupMatch("steam", "absent")).missing).toBe(true);
