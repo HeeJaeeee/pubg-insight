@@ -3,3 +3,4 @@ apps/web/src/v2/assets/data/** -text
 
 # Shell scripts run on Linux hosts; CRLF breaks `set -o pipefail` (seen in web-release.sh, 2026-11-11).
 *.sh text eol=lf
+infra/ops/** text eol=lf

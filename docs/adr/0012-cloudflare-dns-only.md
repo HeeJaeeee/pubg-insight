@@ -15,6 +15,7 @@ Analytics replacing the proxy-based Cloudflare Traffic tab:
 * Cloudflare Web Analytics beacon (manual snippet, host-gated to `pubginsight.com` in `apps/web/src/app/[locale]/layout.tsx`; CSP allows `static.cloudflareinsights.com` and `cloudflareinsights.com`). Page views, visits, referrers, countries, Web Vitals.
 * Request-level traffic from the Apache access log: `infra/ops/pubg-traffic-report.sh` (GoAccess). Requests, status codes, bandwidth, top paths, bots, now with real client IPs.
 * Not replaced: Cloudflare WAF/DDoS and security-event analytics.
+* Admin panel of the same numbers (host timer, Redis, API, web): `docs/superpowers/specs/2026-11-11-admin-traffic-summary-design.md`.
 
 ## Consequences
 
