@@ -714,6 +714,40 @@ class PubgLimitOverrideRequest(BaseModel):
     limit_per_minute: int | None = Field(default=None, ge=1, le=100000)
 
 
+class TrafficPathCount(BaseModel):
+    path: str
+    count: int = Field(ge=0)
+
+
+class TrafficReferrerCount(BaseModel):
+    host: str
+    count: int = Field(ge=0)
+
+
+class TrafficWindow(BaseModel):
+    """One window (24h / 7d) of the Apache-log traffic summary."""
+
+    covered_since: int = Field(description="Earliest log line the window used (unix seconds)")
+    visitors_since: int = Field(description="Visitors are counted from here (real client addresses, unix seconds)")
+    requests: int = Field(ge=0)
+    visitors: int = Field(ge=0, description="Approximate: distinct client addresses")
+    bytes: int = Field(ge=0)
+    status: dict[str, int]
+    bots: int = Field(ge=0)
+    humans: int = Field(ge=0)
+    top_paths: list[TrafficPathCount]
+    top_referrers: list[TrafficReferrerCount]
+
+
+class TrafficSummaryResponse(BaseModel):
+    """Administrator view of site traffic, published by the host timer into Redis."""
+
+    available: bool = Field(description="False when no valid summary is stored")
+    stale: bool = Field(default=False, description="generated_at is older than 15 minutes")
+    generated_at: int | None = None
+    windows: dict[str, TrafficWindow] | None = None
+
+
 class ArchivedPlayerItem(BaseModel):
     platform: str
     account_id: str

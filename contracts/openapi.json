@@ -2103,6 +2103,55 @@
         }
       }
     },
+    "/api/v1/admin/traffic": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Admin Traffic",
+        "operationId": "admin_traffic_api_v1_admin_traffic_get",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrafficSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/maps": {
       "get": {
         "tags": [
@@ -6281,6 +6330,166 @@
         },
         "type": "object",
         "title": "SurvivalMasterySummary"
+      },
+      "TrafficPathCount": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "count"
+        ],
+        "title": "TrafficPathCount"
+      },
+      "TrafficReferrerCount": {
+        "properties": {
+          "host": {
+            "type": "string",
+            "title": "Host"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "host",
+          "count"
+        ],
+        "title": "TrafficReferrerCount"
+      },
+      "TrafficSummaryResponse": {
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "title": "Available",
+            "description": "False when no valid summary is stored"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale",
+            "description": "generated_at is older than 15 minutes",
+            "default": false
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "windows": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/TrafficWindow"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Windows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "available"
+        ],
+        "title": "TrafficSummaryResponse",
+        "description": "Administrator view of site traffic, published by the host timer into Redis."
+      },
+      "TrafficWindow": {
+        "properties": {
+          "covered_since": {
+            "type": "integer",
+            "title": "Covered Since",
+            "description": "Earliest log line the window used (unix seconds)"
+          },
+          "visitors_since": {
+            "type": "integer",
+            "title": "Visitors Since",
+            "description": "Visitors are counted from here (real client addresses, unix seconds)"
+          },
+          "requests": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Requests"
+          },
+          "visitors": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Visitors",
+            "description": "Approximate: distinct client addresses"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Bytes"
+          },
+          "status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Status"
+          },
+          "bots": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Bots"
+          },
+          "humans": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Humans"
+          },
+          "top_paths": {
+            "items": {
+              "$ref": "#/components/schemas/TrafficPathCount"
+            },
+            "type": "array",
+            "title": "Top Paths"
+          },
+          "top_referrers": {
+            "items": {
+              "$ref": "#/components/schemas/TrafficReferrerCount"
+            },
+            "type": "array",
+            "title": "Top Referrers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "covered_since",
+          "visitors_since",
+          "requests",
+          "visitors",
+          "bytes",
+          "status",
+          "bots",
+          "humans",
+          "top_paths",
+          "top_referrers"
+        ],
+        "title": "TrafficWindow",
+        "description": "One window (24h / 7d) of the Apache-log traffic summary."
       },
       "UpdatePreferencesRequest": {
         "properties": {

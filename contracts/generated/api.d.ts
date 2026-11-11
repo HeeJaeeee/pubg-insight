@@ -504,6 +504,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/traffic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Admin Traffic */
+        get: operations["admin_traffic_api_v1_admin_traffic_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/maps": {
         parameters: {
             query?: never;
@@ -1833,6 +1850,80 @@ export interface components {
             stats?: {
                 [key: string]: components["schemas"]["MasteryStat"];
             };
+        };
+        /** TrafficPathCount */
+        TrafficPathCount: {
+            /** Path */
+            path: string;
+            /** Count */
+            count: number;
+        };
+        /** TrafficReferrerCount */
+        TrafficReferrerCount: {
+            /** Host */
+            host: string;
+            /** Count */
+            count: number;
+        };
+        /**
+         * TrafficSummaryResponse
+         * @description Administrator view of site traffic, published by the host timer into Redis.
+         */
+        TrafficSummaryResponse: {
+            /**
+             * Available
+             * @description False when no valid summary is stored
+             */
+            available: boolean;
+            /**
+             * Stale
+             * @description generated_at is older than 15 minutes
+             * @default false
+             */
+            stale: boolean;
+            /** Generated At */
+            generated_at?: number | null;
+            /** Windows */
+            windows?: {
+                [key: string]: components["schemas"]["TrafficWindow"];
+            } | null;
+        };
+        /**
+         * TrafficWindow
+         * @description One window (24h / 7d) of the Apache-log traffic summary.
+         */
+        TrafficWindow: {
+            /**
+             * Covered Since
+             * @description Earliest log line the window used (unix seconds)
+             */
+            covered_since: number;
+            /**
+             * Visitors Since
+             * @description Visitors are counted from here (real client addresses, unix seconds)
+             */
+            visitors_since: number;
+            /** Requests */
+            requests: number;
+            /**
+             * Visitors
+             * @description Approximate: distinct client addresses
+             */
+            visitors: number;
+            /** Bytes */
+            bytes: number;
+            /** Status */
+            status: {
+                [key: string]: number;
+            };
+            /** Bots */
+            bots: number;
+            /** Humans */
+            humans: number;
+            /** Top Paths */
+            top_paths: components["schemas"]["TrafficPathCount"][];
+            /** Top Referrers */
+            top_referrers: components["schemas"]["TrafficReferrerCount"][];
         };
         /** UpdatePreferencesRequest */
         UpdatePreferencesRequest: {
@@ -3219,6 +3310,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PubgUsageResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    admin_traffic_api_v1_admin_traffic_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrafficSummaryResponse"];
                 };
             };
             /** @description Validation Error */
