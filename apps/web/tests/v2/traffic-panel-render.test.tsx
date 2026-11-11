@@ -48,12 +48,24 @@ describe("TrafficPanel states", () => {
     expect(text).toContain("5 MB");
     expect(text).toContain("/players/steam/:id");
     expect(text).toContain("www.google.com");
+    expect(text).toContain("Visitors (approx)");
+    expect(text).toContain("Updated");
+    expect(text).toContain("2xx 940");
+    expect(text).toContain("5xx 10");
+    expect(text).toContain("Humans 800");
+    expect(text).toContain("Bots 200");
     expect(text).not.toMatch(/[가-힣]/);
     queryClient.clear();
   });
 
   it("warns when the summary is stale", () => {
     const { container, queryClient } = renderWith({ available: true, stale: true, generated_at: 1_790_000_100, windows: { "24h": win, "7d": win } });
+    expect(container.textContent).toContain("The summary has not updated since");
+    queryClient.clear();
+  });
+
+  it("warns about stale data even when generated_at is missing", () => {
+    const { container, queryClient } = renderWith({ available: true, stale: true, windows: { "24h": win, "7d": win } });
     expect(container.textContent).toContain("The summary has not updated since");
     queryClient.clear();
   });

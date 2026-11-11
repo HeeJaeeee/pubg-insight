@@ -8,6 +8,7 @@ import { useTranslations } from "@/i18n/useTranslations";
 import admin from "@/v2/scenes/admin/admin.module.css";
 
 const WINDOW_KEYS = ["24h", "7d"] as const;
+const STATUS_KEYS = ["2xx", "3xx", "4xx", "5xx"] as const;
 const CLOUDFLARE_ANALYTICS_URL = "https://dash.cloudflare.com/";
 
 /** Derived figures for one window (pure, for tests). */
@@ -39,7 +40,10 @@ export function TrafficPanel() {
     <section className={admin.usage} aria-labelledby="v2-traffic-title">
       <div className={admin.usageHead}>
         <h2 id="v2-traffic-title">{t("트래픽")}</h2>
-        <small aria-live="off">{t("60초마다 새로 고침")}</small>
+        <small aria-live="off">
+          {data?.generated_at ? `${t("집계 {v0}", { v0: when(data.generated_at) })} · ` : ""}
+          {t("60초마다 새로 고침")}
+        </small>
       </div>
       {traffic.isError ? (
         <p className={admin.muted} role="alert">{t("트래픽 요약을 불러오지 못했습니다")}</p>
@@ -49,8 +53,8 @@ export function TrafficPanel() {
         <p className={admin.muted} role="status">{t("아직 집계된 트래픽이 없습니다")}</p>
       ) : (
         <>
-          {data.stale && data.generated_at ? (
-            <p className={admin.usageAlert} role="status">{t("집계가 {v0} 이후 멈췄습니다", { v0: when(data.generated_at) })}</p>
+          {data.stale ? (
+            <p className={admin.usageAlert} role="status">{t("집계가 {v0} 이후 멈췄습니다", { v0: data.generated_at ? when(data.generated_at) : "—" })}</p>
           ) : null}
           <div className={admin.tabs} role="group" aria-label={t("트래픽 기간")}>
             {WINDOW_KEYS.map((key) => (
@@ -66,7 +70,7 @@ export function TrafficPanel() {
               <small className={admin.statNote}>{t("{v0}부터", { v0: when(w.covered_since) })}</small>
             </div>
             <div>
-              <dt>{t("방문자")}</dt>
+              <dt>{t("방문자(추정)")}</dt>
               <dd className="v2-num">{n(w.visitors)}</dd>
               <small className={admin.statNote}>{t("{v0}부터", { v0: when(w.visitors_since) })}</small>
             </div>
@@ -77,10 +81,12 @@ export function TrafficPanel() {
             <div>
               <dt>{t("오류 응답")}</dt>
               <dd className="v2-num">{pct(f.errorRate)}</dd>
+              <small className={admin.statNote}>{STATUS_KEYS.map((k) => `${k} ${n(w.status[k] ?? 0)}`).join(" · ")}</small>
             </div>
             <div>
               <dt>{t("봇 비율")}</dt>
               <dd className="v2-num">{pct(f.botShare)}</dd>
+              <small className={admin.statNote}>{t("사람 {v0} · 봇 {v1}", { v0: n(w.humans), v1: n(w.bots) })}</small>
             </div>
           </dl>
           <h3>{t("많이 본 페이지")}</h3>

@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import ast
 import importlib.util
+import gzip
 import json
+import os
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -124,3 +126,35 @@ def test_stdlib_only() -> None:
     names = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
     names |= {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
     assert names <= set(sys.stdlib_module_names)
+
+
+def _line_ref(referrer: str) -> str:
+    return f'pubginsight.com:443 203.0.113.210 - - [12/Nov/2026:11:00:00 +0900] "GET / HTTP/1.1" 200 100 "{referrer}" "Mozilla/5.0"'
+
+
+def test_hostile_referrer_does_not_break_the_run() -> None:
+    w = _summary([_line_ref("http://[x"), _line_ref("https://nick:pw@evil.example:8443/a"), _line_ref("https://pubginsight.com:443/x")])["windows"]["24h"]
+    assert w["requests"] == 3
+    assert w["top_referrers"] == [{"host": "evil.example", "count": 1}]
+
+
+def test_entries_are_slotted_and_old_lines_are_not_kept() -> None:
+    ts = _load()
+    entry = ts.parse_line(_line_ref("-"))
+    assert entry is not None and not hasattr(entry, "__dict__")
+    old = _line("01/Nov/2026:12:00:00 +0900")
+    assert _summary([old])["windows"]["7d"]["requests"] == 0
+
+
+def test_gz_files_older_than_the_window_are_not_read(tmp_path) -> None:
+    ts = _load()
+    stale = tmp_path / "other_vhosts_access.log.9.gz"
+    with gzip.open(stale, "wt", encoding="utf-8") as fh:
+        fh.write(_line("01/Nov/2026:12:00:00 +0900") + "\n")
+    fresh = tmp_path / "other_vhosts_access.log.2.gz"
+    with gzip.open(fresh, "wt", encoding="utf-8") as fh:
+        fh.write(_line("11/Nov/2026:12:00:00 +0900") + "\n")
+    two_weeks_ago = NOW - 14 * 86_400
+    os.utime(stale, (two_weeks_ago, two_weeks_ago))
+    os.utime(fresh, (NOW, NOW))
+    assert len(list(ts.iter_log_lines(tmp_path, now=NOW))) == 1

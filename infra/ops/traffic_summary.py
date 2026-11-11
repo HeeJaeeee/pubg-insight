@@ -47,7 +47,7 @@ _LINE = re.compile(
 )
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class LogEntry:
     ts: int
     client: str
@@ -78,7 +78,10 @@ def parse_line(line: str) -> LogEntry | None:
         return None
     if any(address in net for net in SELF_NETWORKS if net.version == address.version):
         return None
-    referrer = urlsplit(m["ref"]).netloc.lower() if m["ref"] != "-" else ""
+    try:
+        referrer = (urlsplit(m["ref"]).hostname or "") if m["ref"] != "-" else ""
+    except ValueError:  # e.g. "http://[x": a hostile Referer must not break every later run
+        referrer = ""
     if referrer in SITE_HOSTS:
         referrer = ""
     ua = m["ua"].lower()
@@ -123,7 +126,8 @@ def _window(entries: list[LogEntry]) -> dict:
 
 
 def summarize(lines: Iterable[str], now: int) -> dict:
-    entries = [e for e in map(parse_line, lines) if e is not None and e.ts <= now]
+    oldest = now - max(WINDOWS.values())
+    entries = [e for e in map(parse_line, lines) if e is not None and oldest <= e.ts <= now]
     return {
         "generated_at": now,
         "windows": {
@@ -132,11 +136,15 @@ def summarize(lines: Iterable[str], now: int) -> dict:
     }
 
 
-def iter_log_lines(log_dir: Path) -> Iterator[str]:
+def iter_log_lines(log_dir: Path, now: float | None = None) -> Iterator[str]:
+    now = time.time() if now is None else now
     paths = [log_dir / LOG_NAME, log_dir / f"{LOG_NAME}.1", *sorted(log_dir.glob(f"{LOG_NAME}.*.gz"))]
     for path in paths:
         opener = gzip.open if path.suffix == ".gz" else open
         try:
+            # a rotated file last written before the window (plus a day of slack) holds only older lines
+            if path.suffix == ".gz" and path.stat().st_mtime < now - max(WINDOWS.values()) - 86_400:
+                continue
             with opener(path, "rt", encoding="utf-8", errors="replace") as handle:
                 yield from handle
         except (OSError, EOFError):
@@ -147,7 +155,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--log-dir", type=Path, default=Path("/var/log/apache2"))
     args = parser.parse_args(argv)
-    json.dump(summarize(iter_log_lines(args.log_dir), int(time.time())), sys.stdout)
+    now = int(time.time())
+    json.dump(summarize(iter_log_lines(args.log_dir, now), now), sys.stdout)
     sys.stdout.write("\n")
     return 0
 

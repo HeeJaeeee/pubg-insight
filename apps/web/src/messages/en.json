@@ -1379,5 +1379,8 @@
   "봇 비율": "Bot share",
   "많이 본 페이지": "Top pages",
   "유입 경로": "Referrers",
-  "Cloudflare 방문 통계 열기": "Open Cloudflare Web Analytics"
+  "Cloudflare 방문 통계 열기": "Open Cloudflare Web Analytics",
+  "집계 {v0}": "Updated {v0}",
+  "방문자(추정)": "Visitors (approx)",
+  "사람 {v0} · 봇 {v1}": "Humans {v0} · Bots {v1}"
 }
