@@ -1363,5 +1363,21 @@
   "+{v0}분": "+{v0} min",
   "점검 중 관리자 로그인 주소": "Administrator sign-in address during maintenance",
   "복사": "Copy",
-  "복사했습니다": "Copied"
+  "복사했습니다": "Copied",
+  "트래픽": "Traffic",
+  "60초마다 새로 고침": "Refreshes every 60 seconds",
+  "트래픽 요약을 불러오지 못했습니다": "Could not load the traffic summary",
+  "아직 집계된 트래픽이 없습니다": "No traffic summary yet",
+  "집계가 {v0} 이후 멈췄습니다": "The summary has not updated since {v0}",
+  "트래픽 기간": "Traffic period",
+  "24시간": "24 hours",
+  "요청": "Requests",
+  "{v0}부터": "Since {v0}",
+  "방문자": "Visitors",
+  "전송량": "Data sent",
+  "오류 응답": "Error responses",
+  "봇 비율": "Bot share",
+  "많이 본 페이지": "Top pages",
+  "유입 경로": "Referrers",
+  "Cloudflare 방문 통계 열기": "Open Cloudflare Web Analytics"
 }

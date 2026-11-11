@@ -10,6 +10,7 @@ import { Button } from "@/v2/foundation/primitives";
 import styles from "@/v2/scenes/notices/notices.module.css";
 import admin from "@/v2/scenes/admin/admin.module.css";
 import { PubgUsagePanel } from "@/v2/scenes/admin/PubgUsagePanel";
+import { TrafficPanel } from "@/v2/scenes/admin/TrafficPanel";
 import { useLocale } from "next-intl";
 
 type AdminUser = {
@@ -209,6 +210,8 @@ export function UserAdmin() {
       </dl>
 
       <PubgUsagePanel />
+
+      <TrafficPanel />
 
       <form
         className={admin.toolbar}
