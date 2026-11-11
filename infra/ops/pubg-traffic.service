@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish pubginsight.com traffic summary to Redis
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/pubg-insight/production.env
+ExecStart=/opt/pubg-insight/infra/ops/pubg-traffic-publish.sh
