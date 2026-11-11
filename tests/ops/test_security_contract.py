@@ -11,12 +11,14 @@ FROZEN_CSP = (
     "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'"
 )
 TURNSTILE_ORIGIN = "https://challenges.cloudflare.com"
+INSIGHTS_SCRIPT_ORIGIN = "https://static.cloudflareinsights.com"
+INSIGHTS_BEACON_ORIGIN = "https://cloudflareinsights.com"
 PRODUCTION_CSP = (
     "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; "
     "form-action 'self'; img-src 'self' data:; font-src 'self'; "
     "style-src 'self' 'unsafe-inline'; "
-    f"script-src 'self' 'unsafe-inline' {TURNSTILE_ORIGIN}; "
-    f"connect-src 'self' {TURNSTILE_ORIGIN}; frame-src {TURNSTILE_ORIGIN}"
+    f"script-src 'self' 'unsafe-inline' {TURNSTILE_ORIGIN} {INSIGHTS_SCRIPT_ORIGIN}; "
+    f"connect-src 'self' {TURNSTILE_ORIGIN} {INSIGHTS_BEACON_ORIGIN}; frame-src {TURNSTILE_ORIGIN}"
 )
 
 

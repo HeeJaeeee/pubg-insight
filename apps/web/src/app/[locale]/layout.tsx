@@ -67,6 +67,13 @@ export default async function RootLayout({
             <MotionProvider>{children}</MotionProvider>
           </UIProvider>
         </NextIntlProvider>
+        {requestHeaders.get("host") === "pubginsight.com" ? (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: "66871079a8c344048284828f783cbb85" })}
+          />
+        ) : null}
       </body>
     </html>
   );
