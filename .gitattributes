@@ -1,2 +1,5 @@
 # Hash-pinned upstream asset data must be checked out byte-for-byte (tests/v2/registry.test.ts verifies sha256).
 apps/web/src/v2/assets/data/** -text
+
+# Shell scripts run on Linux hosts; CRLF breaks `set -o pipefail` (seen in web-release.sh, 2026-11-11).
+*.sh text eol=lf
