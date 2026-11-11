@@ -1382,5 +1382,5 @@
   "Cloudflare 방문 통계 열기": "Open Cloudflare Web Analytics",
   "집계 {v0}": "Updated {v0}",
   "방문자(추정)": "Visitors (approx)",
-  "사람 {v0} · 봇 {v1}": "Humans {v0} · Bots {v1}"
+  "사람 {v0}, 봇 {v1}": "Humans {v0}, Bots {v1}"
 }

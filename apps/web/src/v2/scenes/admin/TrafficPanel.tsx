@@ -40,10 +40,8 @@ export function TrafficPanel() {
     <section className={admin.usage} aria-labelledby="v2-traffic-title">
       <div className={admin.usageHead}>
         <h2 id="v2-traffic-title">{t("트래픽")}</h2>
-        <small aria-live="off">
-          {data?.generated_at ? `${t("집계 {v0}", { v0: when(data.generated_at) })} · ` : ""}
-          {t("60초마다 새로 고침")}
-        </small>
+        {data?.generated_at ? <small>{t("집계 {v0}", { v0: when(data.generated_at) })}</small> : null}
+        <small aria-live="off">{t("60초마다 새로 고침")}</small>
       </div>
       {traffic.isError ? (
         <p className={admin.muted} role="alert">{t("트래픽 요약을 불러오지 못했습니다")}</p>
@@ -81,12 +79,12 @@ export function TrafficPanel() {
             <div>
               <dt>{t("오류 응답")}</dt>
               <dd className="v2-num">{pct(f.errorRate)}</dd>
-              <small className={admin.statNote}>{STATUS_KEYS.map((k) => `${k} ${n(w.status[k] ?? 0)}`).join(" · ")}</small>
+              <small className={admin.statNote}>{STATUS_KEYS.map((k) => `${k} ${n(w.status[k] ?? 0)}`).join(", ")}</small>
             </div>
             <div>
               <dt>{t("봇 비율")}</dt>
               <dd className="v2-num">{pct(f.botShare)}</dd>
-              <small className={admin.statNote}>{t("사람 {v0} · 봇 {v1}", { v0: n(w.humans), v1: n(w.bots) })}</small>
+              <small className={admin.statNote}>{t("사람 {v0}, 봇 {v1}", { v0: n(w.humans), v1: n(w.bots) })}</small>
             </div>
           </dl>
           <h3>{t("많이 본 페이지")}</h3>
