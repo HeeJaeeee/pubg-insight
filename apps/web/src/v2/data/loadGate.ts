@@ -77,12 +77,18 @@ export function partialRevealReady(ready: number, total: number, weaponsPending:
   return need > 0 && ready >= need && total - Math.max(0, weaponsPending) >= need;
 }
 
-/** A whole-analysis time estimate scaled down to the time until the page opens (newest matches first). */
-export function revealEtaSeconds(fullSeconds: number, ready: number, total: number): number {
+/**
+ * Time until the page opens, from an estimate for the whole analysis. Only the player's own work
+ * that opening early skips is taken off: the server estimate is the larger of the player's own work
+ * and the queue ahead of the player's last job, and a queue wait is not shortened by opening early,
+ * so scaling the whole estimate would run the countdown out while the page is still waiting.
+ * `perMatchSeconds` is the observed (or default) throughput across all workers.
+ */
+export function revealEtaSeconds(fullSeconds: number, ready: number, total: number, perMatchSeconds = DEFAULT_SECONDS_PER_MATCH): number {
   const need = revealTarget(total);
-  const left = Math.max(0, total - ready);
-  if (left === 0) return Math.max(0, fullSeconds);
-  return Math.max(1, Math.ceil((fullSeconds * Math.max(0, need - ready)) / left));
+  const skipped = Math.max(0, total - Math.max(ready, need)) * perMatchSeconds;
+  const own = Math.max(0, need - ready) * perMatchSeconds;
+  return Math.max(1, Math.ceil(Math.max(own, fullSeconds - skipped)));
 }
 
 export function evaluateLoadGate(input: GateInput): GateResult {
@@ -147,18 +153,22 @@ export interface EtaSample {
  * progress samples; falls back to DEFAULT_SECONDS_PER_MATCH until progress is seen.
  * Returns null when nothing remains.
  */
+export function observedSecondsPerMatch(samples: readonly EtaSample[]): number {
+  const last = samples[samples.length - 1];
+  const first = last ? samples.find((s) => s.ready < last.ready) : undefined;
+  if (last && first) {
+    const observed = (last.at - first.at) / 1000 / (last.ready - first.ready);
+    if (Number.isFinite(observed) && observed > 0) return observed;
+  }
+  return DEFAULT_SECONDS_PER_MATCH;
+}
+
 export function estimateRemainingSeconds(samples: readonly EtaSample[], total: number): number | null {
   const last = samples[samples.length - 1];
   if (!last) return null;
   const remaining = Math.max(0, total - last.ready);
   if (remaining === 0) return null;
-  const first = samples.find((s) => s.ready < last.ready);
-  let perMatch = DEFAULT_SECONDS_PER_MATCH;
-  if (first) {
-    const observed = (last.at - first.at) / 1000 / (last.ready - first.ready);
-    if (Number.isFinite(observed) && observed > 0) perMatch = observed;
-  }
-  return Math.max(1, Math.ceil(remaining * perMatch));
+  return Math.max(1, Math.ceil(remaining * observedSecondsPerMatch(samples)));
 }
 
 /**

@@ -2513,16 +2513,35 @@
     {
       "id": "partial-reveal-20261112",
       "title": "Player page partial reveal: open after the newest ~8 matches are analysed, keep filling (user 2026-11-12; reverses 'no incomplete statistics' gate rule)",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "pr-impl",
           "title": "Gate + polling + progress UI + tests + ADR",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "docs/adr/0013-partial-reveal.md; tsc clean; vitest 792 pass (only asset-cache-policy native-binding failure, pre-existing)"
         },
         {
           "id": "pr-release",
           "title": "Web release and live check",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-12-web-release-partial-reveal.log (3758ee5, prev a7a4a4a); smoke 200; live new-search check pending owner (in-app browser shows React #418 on every page, incl. unchanged /leaderboards, and fires no API queries)"
+        }
+      ]
+    },
+    {
+      "id": "partial-reveal-eta-20261112",
+      "title": "Fix reveal ETA: subtract only the own work saved by opening early, never scale a queue-dominated server ETA (user 2026-11-12, advisor cross-check)",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "pe-impl",
+          "title": "revealEtaSeconds + tests + ADR wording",
+          "status": "in_progress"
+        },
+        {
+          "id": "pe-release",
+          "title": "Web release",
           "status": "pending"
         }
       ]

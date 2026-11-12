@@ -12,7 +12,7 @@ import { busyCause, isBusyError, matchCombatQueryOptions, playerSummaryInFlight,
 import { patchNotesQueryOptions } from "@/api/patchNotes";
 import { productQueryKeys } from "@/api/queryKeys";
 import { syncStatusOf } from "@/v2/data/syncStatus";
-import { ANALYSIS_MAX_WAIT_MS, ANALYSIS_STALL_MS, ETA_FORCE_AFTER_MS, estimateRemainingSeconds, evaluateLoadGate, fallbackRemainingSeconds, nextEtaDeadline, partialRevealReady, revealEtaSeconds, revealTarget, type EtaDeadline, type EtaSample } from "@/v2/data/loadGate";
+import { ANALYSIS_MAX_WAIT_MS, ANALYSIS_STALL_MS, ETA_FORCE_AFTER_MS, estimateRemainingSeconds, evaluateLoadGate, fallbackRemainingSeconds, nextEtaDeadline, observedSecondsPerMatch, partialRevealReady, revealEtaSeconds, revealTarget, type EtaDeadline, type EtaSample } from "@/v2/data/loadGate";
 import { comparePath, leaderboardPath, matchPath, ogImagePath, V2_ROUTES } from "@/v2/data/paths";
 import { usePlayerAccount, usePlayerData } from "@/v2/data/usePlayerData";
 import { Button } from "@/v2/foundation/primitives";
@@ -122,11 +122,12 @@ function useFirstLoadGate(data: ReturnType<typeof usePlayerData>, revealKey: str
   const [stepProgressAt, setStepProgressAt] = useState(startedAt);
   useEffect(() => setStepProgressAt(Date.now()), [progress, weaponsPending]);
 
+  const perMatch = observedSecondsPerMatch(samples);
   const rawServerEta = inFlight ? (summary?.analysis_eta_seconds ?? null) : null;
-  const serverEta = rawServerEta == null ? null : revealEtaSeconds(rawServerEta, analysisReady, analysisTotal);
+  const serverEta = rawServerEta == null ? null : revealEtaSeconds(rawServerEta, analysisReady, analysisTotal, perMatch);
   const lastSample = samples[samples.length - 1];
   const rawClientEta = inFlight ? estimateRemainingSeconds(samples, analysisTotal) : null;
-  const clientEta = rawClientEta == null ? null : revealEtaSeconds(rawClientEta, analysisReady, analysisTotal);
+  const clientEta = rawClientEta == null ? null : revealEtaSeconds(rawClientEta, analysisReady, analysisTotal, perMatch);
   // Nothing estimated (e.g. waiting on weapon / parts analysis, or the first answer is slow):
   // a generous estimate from what is left, so a time is always on screen after ETA_FORCE_AFTER_MS.
   const fallbackEta = fallbackRemainingSeconds({

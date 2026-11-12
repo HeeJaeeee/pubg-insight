@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { estimateRemainingSeconds, evaluateLoadGate, formatEta, partialRevealReady, revealEtaSeconds, revealTarget, type GateInput } from "../../src/v2/data/loadGate";
+import { estimateRemainingSeconds, evaluateLoadGate, formatEta, observedSecondsPerMatch, partialRevealReady, revealEtaSeconds, revealTarget, type GateInput } from "../../src/v2/data/loadGate";
 
 const ok = { isFetched: true, isError: false };
 const loading = { isFetched: false, isError: false };
@@ -107,10 +107,22 @@ describe("partial reveal", () => {
     expect(evaluateLoadGate({ ...early, analysis: { ready: 7, total: 32, inFlight: true, partial: false } }).status).toBe("loading");
   });
 
-  it("scales a whole-analysis estimate to the time until the page opens", () => {
-    expect(revealEtaSeconds(80, 0, 32)).toBe(20);
-    expect(revealEtaSeconds(40, 16, 32)).toBe(1);
+  it("takes only the skipped own work off the estimate, never scaling a queue wait", () => {
+    // alone: 32 matches at 2.5 s across the workers, the estimate carries the server's safety margin
+    expect(revealEtaSeconds(110, 0, 32)).toBe(50);
+    // 200 s of queue ahead plus own work: only the 24 skipped matches (60 s) come off
+    expect(revealEtaSeconds(300, 0, 32)).toBe(240);
+    // never below the own work still needed for the first 8
+    expect(revealEtaSeconds(30, 0, 32)).toBe(20);
+    // fewer matches than the target: nothing is skipped
+    expect(revealEtaSeconds(10, 0, 5)).toBe(13);
     expect(revealEtaSeconds(30, 32, 32)).toBe(30);
-    expect(revealEtaSeconds(10, 0, 5)).toBe(10);
+  });
+
+  it("uses the observed throughput when progress has been seen", () => {
+    expect(observedSecondsPerMatch([])).toBe(2.5);
+    expect(observedSecondsPerMatch([{ at: 0, ready: 0 }, { at: 10_000, ready: 4 }])).toBe(2.5);
+    expect(observedSecondsPerMatch([{ at: 0, ready: 0 }, { at: 20_000, ready: 4 }])).toBe(5);
+    expect(revealEtaSeconds(200, 4, 32, 5)).toBe(80);
   });
 });
