@@ -2324,7 +2324,113 @@
         {
           "id": "tp-live-verify",
           "title": "Live browser check: new-nickname latency with pre-solve, security dialog and login prompt visuals, late-notice slide (Claude in Chrome was unavailable)",
-          "status": "in_progress"
+          "status": "in_progress",
+          "subtasks": [
+            {
+              "id": "tp-crawler-budget-trace-20261109",
+              "title": "User-requested read-only trace: crawler HTML/SSR through API grant guard to PUBG calls and enqueue; rerun existing regressions",
+              "status": "done",
+              "evidence": "docs/reports/2026-11-09-crawler-api-budget-trace.md; source matches supplied production tag commits; verify-data 6 PASS, web 28 PASS, non-HTTP acquisition 4 PASS; HTTP TestClient blocked in Windows socketpair before dispatch, live SSH/counters unavailable. Parent browser verification remains open."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slow-site-dns-only-20261111",
+      "title": "Slow site: Cloudflare proxy path is the bottleneck; serve DNS-only with Web Analytics beacon + GoAccess traffic report (user 2026-11-11)",
+      "status": "blocked",
+      "steps": [
+        {
+          "id": "ss-measure",
+          "title": "Measure origin vs Cloudflare path (Globalping KR/JP/US, browser waterfall, parallel asset load)",
+          "status": "done",
+          "evidence": "docs/adr/0012-cloudflare-dns-only.md"
+        },
+        {
+          "id": "ss-apache-csp",
+          "title": "Live Apache CSP allows Cloudflare Insights (backup pubginsight.conf.before-insights-csp-20261111T233436, configtest, reload)",
+          "status": "done",
+          "evidence": "infra/apache/pubg-insight.conf"
+        },
+        {
+          "id": "ss-beacon-release",
+          "title": "Web 415f40e released with host-gated beacon; rollback 0b0fe0a; smoke 7/7; browser rum POST 204, no CSP errors",
+          "status": "done",
+          "evidence": "apps/web/src/app/[locale]/layout.tsx"
+        },
+        {
+          "id": "ss-traffic-report",
+          "title": "GoAccess traffic report script (tested on host, output in /tmp)",
+          "status": "done",
+          "evidence": "infra/ops/pubg-traffic-report.sh"
+        },
+        {
+          "id": "ss-dns-switch",
+          "title": "Owner switches DNS records to grey cloud; verify DoH, real client IPs, speed, beacon",
+          "status": "pending"
+        },
+        {
+          "id": "ss-prefork-tune",
+          "title": "Raise prefork spare servers (needs approval, shared Apache)",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-12-apache-event-mpm-reboot.md"
+        },
+        {
+          "id": "ss-apache-update-event-mpm",
+          "title": "Apache 2.4.58-1ubuntu8.18 update, reboot-required, event MPM + php-fpm last (needs approval, user 2026-11-11)",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-12-apache-event-mpm-reboot.md"
+        }
+      ],
+      "blocker": "Owner-gated steps remain (DNS cache verification on a fresh client, Apache update/reboot/event MPM); the single in_progress slot belongs to turnstile-prewarm-20261106"
+    },
+    {
+      "id": "admin-traffic-summary-20261111",
+      "title": "Admin traffic summary panel (user 2026-11-12, plan docs/superpowers/plans/2026-11-11-admin-traffic-summary.md)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "at-aggregator",
+          "title": "Aggregator infra/ops/traffic_summary.py + tests",
+          "status": "done",
+          "evidence": "docs/superpowers/plans/2026-11-11-admin-traffic-summary.md"
+        },
+        {
+          "id": "at-publisher",
+          "title": "Publisher script + systemd units + tests",
+          "status": "done",
+          "evidence": "docs/superpowers/plans/2026-11-11-admin-traffic-summary.md"
+        },
+        {
+          "id": "at-api",
+          "title": "GET /api/v1/admin/traffic + contract + tests",
+          "status": "done",
+          "evidence": "docs/superpowers/plans/2026-11-11-admin-traffic-summary.md"
+        },
+        {
+          "id": "at-web",
+          "title": "TrafficPanel + client + i18n + tests",
+          "status": "done",
+          "evidence": "docs/superpowers/plans/2026-11-11-admin-traffic-summary.md"
+        },
+        {
+          "id": "at-release-backend",
+          "title": "Backend release (owner approval)",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-12-admin-traffic-rollout.md"
+        },
+        {
+          "id": "at-release-web",
+          "title": "Web release (owner approval)",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-12-admin-traffic-rollout.md"
+        },
+        {
+          "id": "at-host-timer",
+          "title": "Install host timer (owner approval)",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-12-admin-traffic-rollout.md"
         }
       ]
     }

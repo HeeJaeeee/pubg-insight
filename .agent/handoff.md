@@ -1,3 +1,29 @@
+# Host security upgrade, event MPM, reboot, Redis rotation done - 2026-11-12 KST
+
+apt upgraded, kernel 7.0.0-1013-oracle running, Apache on event MPM + php-fpm + HTTP/2 (pubginsight only), Minecraft and the systemd Discord bot restored, Redis password rotated, 7 containers healthy. Evidence: `.agent/evidence/2026-11-12-apache-event-mpm-reboot.md`. CVE-2026-98432 patched status is unconfirmed (kernel advisory, no Ubuntu mapping found).
+
+Open: owner rotates Discord bot token and RCON password (both printed during the session); Redis password no longer appears in any process argv or docker Cmd (compose edits in repo + host, evidence file); container Env still holds it (root-only); production.env PUBG_INSIGHT_IMAGE_TAG now 4c2b70c (stale 1c61afa broke workers once); `ss-dns-switch` still needs a fresh-client check.
+
+---
+
+# Admin traffic summary released - 2026-11-12 KST
+
+Slow-site investigation: the Cloudflare proxy path was the bottleneck; DNS-only done by the owner 2026-11-11 (ADR 0012), Web Analytics beacon live (token in layout.tsx), prefork spare servers raised, `*.sh`/`infra/ops/**` forced LF. Admin traffic panel released: backend and web 4c2b70c, host timer `pubg-traffic.timer` enabled. Evidence: `.agent/evidence/2026-11-12-admin-traffic-rollout.md`.
+
+Open: owner visual check of the panel on /admin/users; Apache 2.4.58-1ubuntu8.18 update + reboot-required + event MPM/php-fpm (owner wants these last, needs approval); Redis password is exposed in `ps` via `rq` worker URLs and in `docker inspect` of the redis container (rotate, move to env); this PC still resolved the old Cloudflare IP (verify on a fresh client); top_paths lists `/:id` for robots.txt/sitemap.xml (add words), minors deferred in the SDD ledger (.superpowers, ignored): empty-window 1970 label, 403 parity tests, per-poll Redis client.
+
+---
+
+# Read-only crawler budget trace — 2026-11-09 KST
+
+User-requested `tp-crawler-budget-trace-20261109` investigation complete; application code/config/deployment unchanged. See `docs/reports/2026-11-09-crawler-api-budget-trace.md`. SSR/OG forward only trusted IP, no grant; all HTTP ProductService instances default acquisition off and check an IP/resource/expiry-bound Redis grant. All upstream sites and enqueue paths are guarded. Ordinary grantless page crawling does not acquire PUBG data, but still costs database/analytics/render CPU. A client that solves Turnstile and obtains a grant can acquire; scheduled trusted jobs are independent.
+
+Fresh: verify-data 6 PASS, web acquisition/SSR/browser helper suites 28 PASS, backend non-HTTP acquisition 4 PASS. Full HTTP case blocked at Windows asyncio socketpair initialization before API dispatch (faulthandler evidence); not marked passing. Workspace-local ignored temp/cache resolved uv/Vitest filesystem errors. Source matches the user-supplied deployed backend `f616fa3` and web `0b0fe0a` tag commits (full src diffs empty), but no live SSH or before/after PUBG counters were available. No exact historical zero-call claim.
+
+Current task/step unchanged: `turnstile-prewarm-20261106` / `tp-live-verify`. NEXT EXACT STEP: resume its existing real-browser acceptance when available; the crawler source audit does not complete those UI checks. Preserve unrelated `tools/week6_lab.db`.
+
+---
+
 # Current state 2026-11-07 18:20 KST
 
 Production: web `c0c3c33`, backend `bdfd198` (api, 2 match workers, metered worker), all healthy; maintenance mode (ADR 0011) is implemented and OFF; operator commands: `docker exec pubg-insight-api-1 /app/.venv/bin/python -m pubg_insight.serving.maintenance status|on --minutes N --message "..."|off`. Disk 75% (50 GB free) after back-fill and `VACUUM FULL` (database 32 GB). Details: `docs/reports/2026-11-07-slow-first-analysis-crawl-audit-and-capacity.md` sections 9-12.
