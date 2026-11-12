@@ -112,11 +112,12 @@ services:
     # Match parsing is CPU-bound (~11-14 s per match on one core) and unmetered (/matches and telemetry are not rate limited),
     # so a second consumer doubles first-analysis throughput on this 4-core host. Metered requests stay in their own lane.
     scale: 2
-    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--url", "${REDIS_URL}", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
+    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
     environment:
       APP_ENV: production
       DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
       REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
+      RQ_REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
       PUBG_API_KEY: ${PUBG_API_KEY:-}
       PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
       PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
@@ -151,11 +152,12 @@ services:
     mem_limit: 2048m
     # Keep match parsing separate from metered requests sleeping on the shared API budget.
     scale: 1
-    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--url", "${REDIS_URL}", "--serializer", "json", "pubg-insight-metered"]
+    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--serializer", "json", "pubg-insight-metered"]
     environment:
       APP_ENV: production
       DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
       REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
+      RQ_REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
       PUBG_API_KEY: ${PUBG_API_KEY:-}
       PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
       PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}

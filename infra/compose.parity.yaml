@@ -73,11 +73,12 @@ services:
       context: ..
       dockerfile: backend/Dockerfile
     scale: 1
-    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
+    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--serializer", "json", "pubg-insight", "pubg-insight-backfill"]
     environment:
       APP_ENV: parity
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      RQ_REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
       PUBG_API_KEY: ${PUBG_API_KEY:-}
       PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
       PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
@@ -107,11 +108,12 @@ services:
       context: ..
       dockerfile: backend/Dockerfile
     scale: 1
-    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--url", "redis://:${REDIS_PASSWORD}@redis:6379/0", "--serializer", "json", "pubg-insight-metered"]
+    command: ["rq", "worker", "-c", "pubg_insight.jobs.preload", "--with-scheduler", "--serializer", "json", "pubg-insight-metered"]
     environment:
       APP_ENV: parity
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pubg_insight}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pubg_insight}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      RQ_REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
       PUBG_API_KEY: ${PUBG_API_KEY:-}
       PUBG_API_BASE_URL: ${PUBG_API_BASE_URL:-https://api.pubg.com}
       PUBG_TELEMETRY_ALLOWED_HOSTS: ${PUBG_TELEMETRY_ALLOWED_HOSTS:-telemetry-cdn.pubg.com}
