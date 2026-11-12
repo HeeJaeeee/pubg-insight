@@ -1,16 +1,12 @@
 "use client";
 import { useTranslations } from "@/i18n/useTranslations";
-import { Link } from "@/i18n/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { useAuthSession } from "@/api/authQuery";
 import { authClient } from "@/auth/client";
-import { V2_ROUTES } from "@/v2/data/paths";
 import { Button } from "@/v2/foundation/primitives";
 import styles from "@/v2/scenes/notices/notices.module.css";
 import admin from "@/v2/scenes/admin/admin.module.css";
-import { PubgUsagePanel } from "@/v2/scenes/admin/PubgUsagePanel";
-import { TrafficPanel } from "@/v2/scenes/admin/TrafficPanel";
 import { useLocale } from "next-intl";
 
 type AdminUser = {
@@ -149,23 +145,6 @@ export function UserAdmin() {
     if (isAdmin) void loadCounts();
   }, [isAdmin, loadCounts]);
 
-  if (session.isPending) return <p className={styles.note}>{t('확인하는 중…')}</p>;
-  if (!session.data?.session) {
-    return (
-      <section className={styles.page}>
-        <p className={styles.note}>
-          {t("관리자 계정으로")}{" "}<Link href={`${V2_ROUTES.login}?next=${encodeURIComponent(V2_ROUTES.adminUsers)}`}>{t('로그인')}</Link>{t("하세요.")}</p>
-      </section>
-    );
-  }
-  if (!isAdmin) {
-    return (
-      <section className={styles.page}>
-        <p className={styles.note} role="alert">
-          {t("관리자만 사용할 수 있습니다. 2단계 인증을 켠 관리자 계정이 필요합니다.")}</p>
-      </section>
-    );
-  }
 
   const refresh = async () => {
     await Promise.all([load(offset), loadCounts()]);
@@ -190,9 +169,6 @@ export function UserAdmin() {
       <header className={styles.head}>
         <h1 id="v2-user-admin-title" className={styles.title}>
           {t("회원 관리")}</h1>
-        <p className={styles.sub}>
-          {t("관리자 권한을 받은 회원은 2단계 인증을 켜야 관리 기능을 쓸 수 있습니다.")}{" "}<Link href={V2_ROUTES.adminNotices}>{t('공지사항 관리')}</Link>{" "}<Link href={V2_ROUTES.adminMaintenance}>{t("점검 관리")}</Link>
-        </p>
       </header>
 
       <dl className={admin.stats}>
@@ -208,10 +184,6 @@ export function UserAdmin() {
           </div>
         ))}
       </dl>
-
-      <PubgUsagePanel />
-
-      <TrafficPanel />
 
       <form
         className={admin.toolbar}

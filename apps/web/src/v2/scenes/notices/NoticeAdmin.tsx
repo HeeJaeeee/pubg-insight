@@ -69,23 +69,6 @@ export function NoticeAdmin() {
     onError: (err) => setMessage({ tone: "error", text: errorText(err) }),
   });
 
-  if (session.isPending) return <p className={styles.note}>{t('확인하는 중…')}</p>;
-  if (!session.data?.session) {
-    return (
-      <section className={styles.page}>
-        <p className={styles.note}>
-          {t("관리자 계정으로")}{" "}<Link href={`${V2_ROUTES.login}?next=${encodeURIComponent(V2_ROUTES.adminNotices)}`}>{t('로그인')}</Link>{t("하세요.")}</p>
-      </section>
-    );
-  }
-  if (!isAdmin) {
-    return (
-      <section className={styles.page}>
-        <p className={styles.note} role="alert">
-          {t("관리자만 사용할 수 있습니다. 2단계 인증이 켜진 관리자 계정이 필요합니다.")}</p>
-      </section>
-    );
-  }
 
   function edit(n: Notice) {
     setEditing(n.notice_id);

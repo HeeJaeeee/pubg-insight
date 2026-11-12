@@ -92,6 +92,7 @@ const UTILITY_COPY = {
   "/verified": { ko: ["이메일 인증", "PUBG Insight 계정의 이메일 인증 결과를 확인하세요."], en: ["Email Verification", "Check email verification for your PUBG Insight account."] },
   "/welcome": { ko: ["계정 설정", "PUBG Insight 계정 설정을 완료하세요."], en: ["Account Setup", "Complete your PUBG Insight account setup."] },
   "/account": { ko: ["내 계정", "PUBG Insight 프로필과 즐겨찾기, 로그인 기기를 관리하세요."], en: ["My Account", "Manage your PUBG Insight profile, favorites and signed-in devices."] },
+  "/admin": { ko: ["운영 현황", "PUBG Insight 관리자 운영 현황 페이지입니다."], en: ["Operations Overview", "PUBG Insight administrator operations overview."] },
   "/admin/users": { ko: ["회원 관리", "PUBG Insight 관리자 회원 관리 페이지입니다."], en: ["User Administration", "PUBG Insight administrator user management."] },
   "/admin/notices": { ko: ["공지사항 관리", "PUBG Insight 관리자 공지사항 관리 페이지입니다."], en: ["Notice Administration", "PUBG Insight administrator notice management."] },
   "/admin/patch-notes": { ko: ["패치노트 관리", "PUBG Insight 관리자 패치노트 검토 페이지입니다."], en: ["Patch Note Administration", "PUBG Insight administrator patch note review."] },

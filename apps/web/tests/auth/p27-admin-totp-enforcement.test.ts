@@ -23,8 +23,10 @@ describe("P27 admin TOTP request enforcement wiring", () => {
     expect(accountPage).toContain('me.role === "admin"');
   });
 
-  it("links every admin screen (notices, members, patch notes) from the Account menu", () => {
-    for (const route of ["adminNotices", "adminUsers", "adminPatchNotes"]) expect(accountPage).toContain(`V2_ROUTES.${route}`);
+  it("links the admin area from the Account menu and every admin screen from the admin menu", () => {
+    expect(accountPage).toContain("V2_ROUTES.admin}");
+    const shell = readFileSync("src/v2/scenes/admin/AdminShell.tsx", "utf8");
+    for (const route of ["admin", "adminUsers", "adminNotices", "adminPatchNotes", "adminMaintenance"]) expect(shell).toContain(`V2_ROUTES.${route}`);
   });
 
   it("keeps impersonation prohibited at the auth route boundary", () => {

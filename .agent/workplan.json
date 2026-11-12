@@ -2433,6 +2433,44 @@
           "evidence": ".agent/evidence/2026-11-12-admin-traffic-rollout.md"
         }
       ]
+    },
+    {
+      "id": "admin-ia-plan-20261112",
+      "title": "Plan: admin area information architecture restructure (user 2026-11-12, plan only, no implementation)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "ai-plan",
+          "title": "Plan recorded in docs/superpowers/plans",
+          "status": "done",
+          "evidence": "docs/superpowers/plans/2026-11-12-admin-ia-restructure.md"
+        }
+      ]
+    },
+    {
+      "id": "admin-ia-impl-20261112",
+      "title": "Admin IA phases 1+2: shared admin layout/nav/gate, /admin overview with usage+traffic panels (user 2026-11-12, plan docs/superpowers/plans/2026-11-12-admin-ia-restructure.md)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "ai-shell",
+          "title": "Admin layout, nav, single gate; slim pages",
+          "status": "done",
+          "evidence": "apps/web tsc clean; vitest 785 pass; only tests/product/asset-cache-policy.test.ts fails (native binding, pre-existing, fails on stashed tree too); not released"
+        },
+        {
+          "id": "ai-overview",
+          "title": "/admin overview page with PubgUsagePanel + TrafficPanel; routes, seo, i18n, account link",
+          "status": "done",
+          "evidence": "apps/web tsc clean; vitest 785 pass; only tests/product/asset-cache-policy.test.ts fails (native binding, pre-existing, fails on stashed tree too); not released"
+        },
+        {
+          "id": "ai-verify",
+          "title": "Typecheck, lint, tests",
+          "status": "done",
+          "evidence": "apps/web tsc clean; vitest 785 pass; only tests/product/asset-cache-policy.test.ts fails (native binding, pre-existing, fails on stashed tree too); not released"
+        }
+      ]
     }
   ]
 }

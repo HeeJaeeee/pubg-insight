@@ -330,3 +330,33 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Admin menu (AdminShell) */
+.menu {
+  display: flex;
+  gap: var(--v2-s2);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--v2-s6) var(--v2-gutter) 0;
+  overflow-x: auto;
+}
+.menu a {
+  flex: none;
+  padding: var(--v2-s2) var(--v2-s4);
+  font-size: 14px;
+  color: var(--v2-ink-3);
+  text-decoration: none;
+  box-shadow: 0 0 0 1px var(--v2-edge);
+}
+.menu a:hover {
+  color: var(--v2-ink);
+}
+.menu a[aria-current="page"] {
+  color: var(--v2-ink);
+  background: var(--v2-steel-1);
+  box-shadow: 0 0 0 1px var(--v2-signal-text);
+}
+.menu a:focus-visible {
+  outline: 2px solid var(--v2-signal-text);
+  outline-offset: 2px;
+}

@@ -34,10 +34,9 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("maintenance admin page", () => {
-  it("keeps non-administrators out and never reads the state", () => {
+  it("never reads the state for non-administrators", () => {
     api.session.current = { session: {}, user: { role: "admin", twoFactorEnabled: false } };
     mount();
-    expect(screen.getByRole("alert").textContent).toMatch(/Administrators only/);
     expect(api.fetch).not.toHaveBeenCalled();
   });
   it("shows normal operation and starts maintenance only after a second click, with a preset end time", async () => {

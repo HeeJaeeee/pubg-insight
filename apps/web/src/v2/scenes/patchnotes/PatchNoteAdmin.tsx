@@ -2,12 +2,10 @@
 import { useTranslations } from "@/i18n/useTranslations";
 import { useLocale } from "next-intl";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@/i18n/navigation";
 import { useState } from "react";
 
 import { useAuthSession } from "@/api/authQuery";
 import { adminPatchNotesQueryOptions, approvePatchNote, patchNoteQueryKeys } from "@/api/patchNotes";
-import { V2_ROUTES } from "@/v2/data/paths";
 import { Button } from "@/v2/foundation/primitives";
 import { noticeDate } from "@/v2/scenes/notices/NoticesScene";
 import base from "@/v2/scenes/notices/notices.module.css";
@@ -37,26 +35,6 @@ export function PatchNoteAdmin() {
     onError: () => setMessage(t("게시하지 못했습니다. 잠시 뒤 다시 시도하세요.")),
   });
 
-  if (session.isPending) return <p className={base.note}>{t("확인하는 중…")}</p>;
-  if (!session.data?.session) {
-    return (
-      <section className={base.page}>
-        <p className={base.note}>
-          {t("관리자 계정으로")} <Link href={`${V2_ROUTES.login}?next=${encodeURIComponent(V2_ROUTES.adminPatchNotes)}`}>{t("로그인")}</Link>
-          {t("하세요.")}
-        </p>
-      </section>
-    );
-  }
-  if (!isAdmin) {
-    return (
-      <section className={base.page}>
-        <p className={base.note} role="alert">
-          {t("관리자만 사용할 수 있습니다. 2단계 인증이 켜진 관리자 계정이 필요합니다.")}
-        </p>
-      </section>
-    );
-  }
 
   const items = list.data?.items ?? [];
   const waiting = items.filter((n) => n.status === "review");

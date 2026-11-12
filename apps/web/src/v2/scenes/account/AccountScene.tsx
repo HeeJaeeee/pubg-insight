@@ -325,16 +325,8 @@ export function AccountScene() {
             </li>
           </ol>
           {me.role === "admin" ? (
-            <>
-              <Link href={V2_ROUTES.adminNotices} className={styles.adminLink}>
-                {t('공지사항 관리')}</Link>
-              <Link href={V2_ROUTES.adminUsers} className={styles.adminLink}>
-                {t("회원 관리")}</Link>
-              <Link href={V2_ROUTES.adminPatchNotes} className={styles.adminLink}>
-                {t("패치노트 관리")}</Link>
-              <Link href={V2_ROUTES.adminMaintenance} className={styles.adminLink}>
-                {t("점검 관리")}</Link>
-            </>
+            <Link href={V2_ROUTES.admin} className={styles.adminLink}>
+                {t("관리자")}</Link>
           ) : null}
         </nav>
 

@@ -4,9 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { useAuthSession } from "@/api/authQuery";
 import { endMaintenance, fetchMaintenance, kstInputToIso, maintenanceQueryKey, startMaintenance, type MaintenanceRequest } from "@/api/maintenance";
-import { Link } from "@/i18n/navigation";
 import { useTranslations } from "@/i18n/useTranslations";
-import { V2_ROUTES } from "@/v2/data/paths";
 import { Button } from "@/v2/foundation/primitives";
 import styles from "@/v2/scenes/notices/notices.module.css";
 import maint from "@/v2/scenes/admin/maintenance.module.css";
@@ -88,26 +86,6 @@ export function MaintenanceAdmin() {
     onError: () => setNote({ tone: "error", text: t("저장하지 못했습니다 잠시 후 다시 시도하세요") }),
   });
 
-  if (session.isPending) return <p className={styles.note}>{t("확인하는 중…")}</p>;
-  if (!session.data?.session) {
-    return (
-      <section className={styles.page}>
-        <p className={styles.note}>
-          {t("관리자 계정으로")} <Link href={`${V2_ROUTES.login}?next=${encodeURIComponent(V2_ROUTES.adminMaintenance)}`}>{t("로그인")}</Link>
-          {t("하세요.")}
-        </p>
-      </section>
-    );
-  }
-  if (!isAdmin) {
-    return (
-      <section className={styles.page}>
-        <p className={styles.note} role="alert">
-          {t("관리자만 사용할 수 있습니다. 2단계 인증을 켠 관리자 계정이 필요합니다.")}
-        </p>
-      </section>
-    );
-  }
 
   const data = state.data;
   const untilMs = data?.until ? new Date(data.until).getTime() : null;

@@ -1382,5 +1382,11 @@
   "Cloudflare 방문 통계 열기": "Open Cloudflare Web Analytics",
   "집계 {v0}": "Updated {v0}",
   "방문자(추정)": "Visitors (approx)",
-  "사람 {v0}, 봇 {v1}": "Humans {v0}, Bots {v1}"
+  "사람 {v0}, 봇 {v1}": "Humans {v0}, Bots {v1}",
+  "개요": "Overview",
+  "회원": "Members",
+  "관리자 메뉴": "Admin menu",
+  "운영 현황": "Operations",
+  "정상 운영 중": "Operating normally",
+  "점검": "Maintenance"
 }

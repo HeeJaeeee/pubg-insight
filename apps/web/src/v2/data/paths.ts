@@ -46,6 +46,7 @@ export const V2_ROUTES = {
   privacy: `${V2_BASE}/privacy`,
   terms: `${V2_BASE}/terms`,
   notices: `${V2_BASE}/notices`,
+  admin: `${V2_BASE}/admin`,
   adminNotices: `${V2_BASE}/admin/notices`,
   adminMaintenance: `${V2_BASE}/admin/maintenance`,
   patchNotes: `${V2_BASE}/patch-notes`,
