@@ -949,7 +949,6 @@
   " 완료": " Complete",
   " 불러오는 중": " Loading",
   "접속자가 많아 평소보다 오래 걸리고 있습니다．": "High traffic is causing longer wait times.",
-  "현재 대기열이 많아 분석이 평소보다 오래 걸리고 있습니다": "The queue is making the analysis take longer than usual",
   "불러온 기록만 보기": "View Loaded Records Only",
   "분석이": "Analysis is",
   "{v0}경기 중 {v1}경기를 분석했습니다． ": "Analyzed {v1} of {v0} matches. ",
@@ -1388,5 +1387,7 @@
   "관리자 메뉴": "Admin menu",
   "운영 현황": "Operations",
   "정상 운영 중": "Operating normally",
-  "점검": "Maintenance"
+  "점검": "Maintenance",
+  "먼저 분석된 경기로 보여 주는 중이며, 끝나는 대로 갱신됩니다．": "Showing the matches analysed so far; this updates as the rest finish.",
+  "분석이 평소보다 오래 걸리고 있습니다": "The analysis is taking longer than usual"
 }

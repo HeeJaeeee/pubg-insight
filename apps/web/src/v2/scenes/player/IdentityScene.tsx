@@ -18,6 +18,7 @@ export interface IdentitySceneProps {
   model: IdentityModel;
   /** Collection status line; omitted (e.g. lab fixtures) shows nothing. */
   sync?: SyncTone | null;
+  analysisProgress?: { ready: number; total: number } | null;
   actions?: ReactNode;
   /** Controlled mode card (drives the recent-form graph); omit for local state. */
   selectedKey?: string | null;
@@ -64,11 +65,18 @@ function supportFor(card: ModeCard, heroLabel: string): SupportStat[] {
 }
 
 /** Text-only collection status (yellow: still arriving, green: complete, red: could not finish). */
-function SyncLine({ tone }: { tone: SyncTone }) {
+function SyncLine({ tone, progress }: { tone: SyncTone; progress?: { ready: number; total: number } | null }) {
     const t = useTranslations();
   return (
     <div className={styles.sync} data-tone={tone} role="status" aria-live="polite">
-      {tone === "loading" ? (
+      {tone === "loading" && progress ? (
+        <>
+          <p className={styles.syncHead}>
+            {t("경기 분석")}{" "}{progress.ready}/{progress.total}<span className={styles.syncSpinner} aria-hidden="true" />
+          </p>
+          <p>{t("먼저 분석된 경기로 보여 주는 중이며, 끝나는 대로 갱신됩니다.")}</p>
+        </>
+      ) : tone === "loading" ? (
         <>
           <p className={styles.syncHead}>
             {t("분석 완료.")}<span className={styles.syncSpinner} aria-hidden="true" />
@@ -87,7 +95,7 @@ function SyncLine({ tone }: { tone: SyncTone }) {
   );
 }
 
-export function IdentityScene({ playerName, platform, model, sync, actions, selectedKey: controlledKey, onSelectMode, rankFailed }: IdentitySceneProps) {
+export function IdentityScene({ playerName, platform, model, sync, analysisProgress, actions, selectedKey: controlledKey, onSelectMode, rankFailed }: IdentitySceneProps) {
     const locale = useLocale();
     const t = useTranslations();
   const scope = useRef<HTMLElement>(null);
@@ -138,7 +146,7 @@ export function IdentityScene({ playerName, platform, model, sync, actions, sele
         <div className={styles.meta} data-v2-enter>
           <PlatformBadge platform={platform} />
           <div className={`v2-reveal ${styles.syncSlot}`} data-shown={sync ? "" : undefined} aria-hidden={!sync}>
-            <div>{sync ? <SyncLine tone={sync} /> : null}</div>
+            <div>{sync ? <SyncLine tone={sync} progress={analysisProgress} /> : null}</div>
           </div>
         </div>
         <h1 id="v2-identity-name" className={styles.name} data-size={nameSize} data-v2-enter>

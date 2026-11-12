@@ -1,10 +1,11 @@
 /**
- * First-load gate for the player page (round 11: "no incomplete statistics").
+ * First-load gate for the player page (round 11: "no incomplete statistics"; relaxed for the match
+ * analysis by ADR 0013).
  *
- * The page is revealed only when every section it opens with has its final answer:
+ * The page is revealed when every section it opens with has its final answer:
  * profile, season, ranked, lifetime, recent matches, weapon analytics, the selected weapon's
- * parts — and the server has finished analysing the recent matches (nothing in flight), so the
- * first render is never a half-counted sample. A failed request (after the in-request 429/5xx
+ * parts — and the server has analysed the newest PARTIAL_REVEAL_MATCHES recent matches (or all of
+ * them when there are fewer); the rest keep arriving and update the opened page in place. A failed request (after the in-request 429/5xx
  * backoff) keeps the loading screen with a retry, instead of revealing a page with holes.
  */
 
@@ -34,8 +35,11 @@ export interface GateInput {
   weapons: GateQuery & { hasData: boolean };
   /** Selected weapon's parts; "none" when the player has no gun to select. */
   attachments: "loading" | "failed" | "loaded" | "none";
-  /** Server-side analysis of the recent matches; null when unknown yet. */
-  analysis: (AnalysisProgress & { inFlight: boolean }) | null;
+  /**
+   * Server-side analysis of the recent matches; null when unknown yet. `partial`: enough of the
+   * newest matches are analysed to open the page while the rest keep arriving (see partialRevealReady).
+   */
+  analysis: (AnalysisProgress & { inFlight: boolean; partial?: boolean }) | null;
   /** The analysis wait ran past ANALYSIS_MAX_WAIT_MS (the page then opens with live progress). */
   analysisWaitedOut: boolean;
 }
@@ -53,8 +57,36 @@ export const ANALYSIS_MAX_WAIT_MS = 180_000;
 
 const settled = (q: GateQuery) => q.isFetched || q.isError;
 
+/**
+ * Newest matches that must be analysed before the page opens; the rest keep arriving behind it
+ * (user decision 2026-11-12, replaces "open only when every recent match is analysed", ADR 0013).
+ */
+export const PARTIAL_REVEAL_MATCHES = 8;
+
+/** Matches the page waits for before it opens: the partial target, or all of them when there are fewer. */
+export function revealTarget(total: number): number {
+  return Math.min(PARTIAL_REVEAL_MATCHES, Math.max(0, total));
+}
+
+/**
+ * True when both the match list and the weapon analytics already cover the newest
+ * PARTIAL_REVEAL_MATCHES matches (analysis runs newest first, so the analysed ones are the newest).
+ */
+export function partialRevealReady(ready: number, total: number, weaponsPending: number): boolean {
+  const need = revealTarget(total);
+  return need > 0 && ready >= need && total - Math.max(0, weaponsPending) >= need;
+}
+
+/** A whole-analysis time estimate scaled down to the time until the page opens (newest matches first). */
+export function revealEtaSeconds(fullSeconds: number, ready: number, total: number): number {
+  const need = revealTarget(total);
+  const left = Math.max(0, total - ready);
+  if (left === 0) return Math.max(0, fullSeconds);
+  return Math.max(1, Math.ceil((fullSeconds * Math.max(0, need - ready)) / left));
+}
+
 export function evaluateLoadGate(input: GateInput): GateResult {
-  const analysisDone = input.analysis ? !input.analysis.inFlight || input.analysisWaitedOut : false;
+  const analysisDone = input.analysis ? !input.analysis.inFlight || Boolean(input.analysis.partial) || input.analysisWaitedOut : false;
   const weaponsDone = input.weapons.hasData || input.weapons.isError;
   // Parts depend on the weapon list and the match analysis: while either is still running, an
   // early "none"/"loaded" is provisional (the lead gun can change), so it must not show as done.

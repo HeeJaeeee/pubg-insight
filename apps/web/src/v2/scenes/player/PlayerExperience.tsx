@@ -55,6 +55,8 @@ export interface PlayerExperienceProps {
   modeHistory?: { request: (mode: RecentMatchesMode | null) => void; data: RecentMatches | null | undefined };
   /** Collection status shown under the player's name (see v2/data/syncStatus). */
   sync?: SyncTone | null;
+  /** The page opened before every recent match was analysed: how far the rest are. */
+  analysisProgress?: { ready: number; total: number } | null;
 }
 
 const MODE_GAME_MODES = new Set<string>(["solo", "solo-fpp", "duo", "duo-fpp", "squad", "squad-fpp"]);
@@ -108,6 +110,7 @@ export function PlayerExperience(props: PlayerExperienceProps) {
         platform={player.platform}
         model={identity}
         sync={props.sync ?? null}
+        analysisProgress={props.analysisProgress ?? null}
         actions={props.actions}
         selectedKey={activeCard?.key ?? null}
         onSelectMode={setModeKey}

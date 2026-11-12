@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { estimateRemainingSeconds, evaluateLoadGate, formatEta, type GateInput } from "../../src/v2/data/loadGate";
+import { estimateRemainingSeconds, evaluateLoadGate, formatEta, partialRevealReady, revealEtaSeconds, revealTarget, type GateInput } from "../../src/v2/data/loadGate";
 
 const ok = { isFetched: true, isError: false };
 const loading = { isFetched: false, isError: false };
@@ -80,5 +80,37 @@ describe("fallbackRemainingSeconds (round 17: a time is always shown after 5 s)"
     expect(again.deadline).toBe(15_000);
     const progressed = nextEtaDeadline(again, { seconds: 10, at: 12_000, ready: 8 });
     expect(progressed.deadline).toBe(22_000);
+  });
+});
+
+describe("partial reveal", () => {
+  it("targets the newest 8 matches, or all of them when there are fewer", () => {
+    expect(revealTarget(32)).toBe(8);
+    expect(revealTarget(5)).toBe(5);
+    expect(revealTarget(0)).toBe(0);
+  });
+
+  it("is ready only when both the match list and the weapon analytics cover the target", () => {
+    expect(partialRevealReady(7, 32, 25)).toBe(false);
+    expect(partialRevealReady(8, 32, 24)).toBe(true);
+    // matches counted, but the weapon analytics still wait on most of them
+    expect(partialRevealReady(8, 32, 30)).toBe(false);
+    expect(partialRevealReady(0, 0, 0)).toBe(false);
+  });
+
+  it("opens the gate while the rest of the matches are still being analysed", () => {
+    const early: GateInput = { ...base, analysis: { ready: 8, total: 32, inFlight: true, partial: true } };
+    expect(evaluateLoadGate(early).status).toBe("ready");
+    // every other section is still required
+    expect(evaluateLoadGate({ ...early, ranked: loading }).status).toBe("loading");
+    expect(evaluateLoadGate({ ...early, attachments: "loading" }).status).toBe("loading");
+    expect(evaluateLoadGate({ ...early, analysis: { ready: 7, total: 32, inFlight: true, partial: false } }).status).toBe("loading");
+  });
+
+  it("scales a whole-analysis estimate to the time until the page opens", () => {
+    expect(revealEtaSeconds(80, 0, 32)).toBe(20);
+    expect(revealEtaSeconds(40, 16, 32)).toBe(1);
+    expect(revealEtaSeconds(30, 32, 32)).toBe(30);
+    expect(revealEtaSeconds(10, 0, 5)).toBe(10);
   });
 });

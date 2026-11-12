@@ -12,7 +12,7 @@ import { busyCause, isBusyError, matchCombatQueryOptions, playerSummaryInFlight,
 import { patchNotesQueryOptions } from "@/api/patchNotes";
 import { productQueryKeys } from "@/api/queryKeys";
 import { syncStatusOf } from "@/v2/data/syncStatus";
-import { ANALYSIS_MAX_WAIT_MS, ANALYSIS_STALL_MS, ETA_FORCE_AFTER_MS, estimateRemainingSeconds, evaluateLoadGate, fallbackRemainingSeconds, nextEtaDeadline, type EtaDeadline, type EtaSample } from "@/v2/data/loadGate";
+import { ANALYSIS_MAX_WAIT_MS, ANALYSIS_STALL_MS, ETA_FORCE_AFTER_MS, estimateRemainingSeconds, evaluateLoadGate, fallbackRemainingSeconds, nextEtaDeadline, partialRevealReady, revealEtaSeconds, revealTarget, type EtaDeadline, type EtaSample } from "@/v2/data/loadGate";
 import { comparePath, leaderboardPath, matchPath, ogImagePath, V2_ROUTES } from "@/v2/data/paths";
 import { usePlayerAccount, usePlayerData } from "@/v2/data/usePlayerData";
 import { Button } from "@/v2/foundation/primitives";
@@ -28,8 +28,8 @@ import { V2Search } from "@/v2/shell/V2Search";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 /**
- * First-load gate (see v2/data/loadGate): the page opens only when every opening section has its
- * final answer and the server has finished analysing the recent matches — never half-counted.
+ * First-load gate (see v2/data/loadGate, ADR 0013): the page opens when every opening section has its
+ * final answer and the server has analysed the newest matches; the rest keep arriving in place.
  * While analysis runs, the loading screen shows progress and an estimated completion time. Once
  * shown, the page never falls back to the loading screen (refetches update in place).
  */
@@ -74,6 +74,9 @@ function useFirstLoadGate(data: ReturnType<typeof usePlayerData>, revealKey: str
   const weaponsPending = data.weapons.data?.pending_match_count ?? 0;
   const inFlight = Boolean(summary) && (summary!.state === "pending" || playerSummaryInFlight(summary) || weaponsPending > 0);
   const waitedOut = now - startedAt >= ANALYSIS_MAX_WAIT_MS;
+  // the page opens once the newest matches are analysed; the rest keep arriving behind it
+  const partial = partialRevealReady(analysisReady, analysisTotal, weaponsPending);
+  const target = revealTarget(analysisTotal);
 
   // A failed background poll keeps the last good answer: only a query with nothing to show counts as failed
   // (otherwise "일부 기록을 불러오지 못했습니다" flashes for one poll, then the next poll succeeds).
@@ -86,7 +89,7 @@ function useFirstLoadGate(data: ReturnType<typeof usePlayerData>, revealKey: str
     matches: soft(data.matches),
     weapons: { ...soft(data.weapons), hasData: Boolean(data.weapons.data) },
     attachments: data.attachmentsStatus,
-    analysis: summary ? { ready: analysisReady, total: analysisTotal, inFlight } : null,
+    analysis: summary ? { ready: analysisReady, total: analysisTotal, inFlight, partial } : null,
     analysisWaitedOut: waitedOut,
   });
 
@@ -119,14 +122,16 @@ function useFirstLoadGate(data: ReturnType<typeof usePlayerData>, revealKey: str
   const [stepProgressAt, setStepProgressAt] = useState(startedAt);
   useEffect(() => setStepProgressAt(Date.now()), [progress, weaponsPending]);
 
-  const serverEta = inFlight ? (summary?.analysis_eta_seconds ?? null) : null;
+  const rawServerEta = inFlight ? (summary?.analysis_eta_seconds ?? null) : null;
+  const serverEta = rawServerEta == null ? null : revealEtaSeconds(rawServerEta, analysisReady, analysisTotal);
   const lastSample = samples[samples.length - 1];
-  const clientEta = inFlight ? estimateRemainingSeconds(samples, analysisTotal) : null;
+  const rawClientEta = inFlight ? estimateRemainingSeconds(samples, analysisTotal) : null;
+  const clientEta = rawClientEta == null ? null : revealEtaSeconds(rawClientEta, analysisReady, analysisTotal);
   // Nothing estimated (e.g. waiting on weapon / parts analysis, or the first answer is slow):
   // a generous estimate from what is left, so a time is always on screen after ETA_FORCE_AFTER_MS.
   const fallbackEta = fallbackRemainingSeconds({
     remainingSteps: gate.steps.length - doneSteps,
-    analysisRemaining: Math.max(0, analysisTotal - analysisReady),
+    analysisRemaining: Math.max(0, target - analysisReady),
     weaponsPending,
   });
   const estimate =
@@ -149,11 +154,14 @@ function useFirstLoadGate(data: ReturnType<typeof usePlayerData>, revealKey: str
 
   const stalled = inFlight && !revealed && !reopen && now - progressAt >= ANALYSIS_STALL_MS;
 
+  const revealedNow = revealed || reopen || gate.status === "ready";
   return {
-    ready: revealed || reopen || gate.status === "ready",
+    ready: revealedNow,
     failed: gate.status === "failed" ? gate.failed : [],
     steps: gate.steps,
-    analysis: showEta ? { ready: analysisReady, total: analysisTotal, etaSeconds } : null,
+    analysis: showEta ? { ready: Math.min(analysisReady, target), total: target, etaSeconds } : null,
+    // after the page opened early: how far the rest of the recent matches are
+    analysisProgress: revealedNow && inFlight && analysisReady < analysisTotal ? { ready: analysisReady, total: analysisTotal } : null,
     stalled,
     keepWaiting: () => {
       setProgressAt(Date.now());
@@ -344,6 +352,7 @@ export default function V2PlayerPage() {
           mastery={data.mastery}
           modeHistory={{ request: setFormMode, data: formMode && !modeMatches.isError ? modeMatches.data : null }}
           sync={sync}
+          analysisProgress={gate.analysisProgress}
           combatMatch={{
             selectedId: selectedCombatMatch,
             onSelect: setCombatMatchId,

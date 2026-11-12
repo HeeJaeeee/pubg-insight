@@ -2494,15 +2494,34 @@
     {
       "id": "player-link-prefetch-off-20261112",
       "title": "Stop player-link prefetch exhausting the per-IP identity limit (user 2026-11-12, report docs/reports/2026-11-12-worker-capacity-assessment.md s11)",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "pf-impl",
           "title": "Default prefetch=false for /players/ links in shared Link wrapper + test",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "tsc clean; vitest 788 pass (only asset-cache-policy native-binding failure, pre-existing)"
         },
         {
           "id": "pf-release",
+          "title": "Web release and live check",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-12-web-release-prefetch.log (a7a4a4a, prev 7c2ffcb); live /leaderboards: 103 player links, 0 player prefetch requests"
+        }
+      ]
+    },
+    {
+      "id": "partial-reveal-20261112",
+      "title": "Player page partial reveal: open after the newest ~8 matches are analysed, keep filling (user 2026-11-12; reverses 'no incomplete statistics' gate rule)",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "pr-impl",
+          "title": "Gate + polling + progress UI + tests + ADR",
+          "status": "in_progress"
+        },
+        {
+          "id": "pr-release",
           "title": "Web release and live check",
           "status": "pending"
         }
