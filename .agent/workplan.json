@@ -2469,6 +2469,42 @@
           "title": "Typecheck, lint, tests",
           "status": "done",
           "evidence": "apps/web tsc clean; vitest 785 pass; only tests/product/asset-cache-policy.test.ts fails (native binding, pre-existing, fails on stashed tree too); not released"
+        },
+        {
+          "id": "ai-release-web",
+          "title": "Web release 7c2ffcb (prev 4c2b70c), pushed",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-12-web-release-7c2ffcb.log"
+        }
+      ]
+    },
+    {
+      "id": "worker-capacity-assessment-20261112",
+      "title": "Read-only assessment: queue/worker headroom under a visitor surge, current env + logic (user 2026-11-12, advisor reasoning)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "wc-explore",
+          "title": "Explore topology, limits, evidence; write report",
+          "status": "done",
+          "evidence": "docs/reports/2026-11-12-worker-capacity-assessment.md (live probe denied by classifier, not retried; figures are 2026-11-07 measured / derived)"
+        }
+      ]
+    },
+    {
+      "id": "player-link-prefetch-off-20261112",
+      "title": "Stop player-link prefetch exhausting the per-IP identity limit (user 2026-11-12, report docs/reports/2026-11-12-worker-capacity-assessment.md s11)",
+      "status": "in_progress",
+      "steps": [
+        {
+          "id": "pf-impl",
+          "title": "Default prefetch=false for /players/ links in shared Link wrapper + test",
+          "status": "in_progress"
+        },
+        {
+          "id": "pf-release",
+          "title": "Web release and live check",
+          "status": "pending"
         }
       ]
     }
