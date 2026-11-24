@@ -2532,17 +2532,44 @@
     {
       "id": "partial-reveal-eta-20261112",
       "title": "Fix reveal ETA: subtract only the own work saved by opening early, never scale a queue-dominated server ETA (user 2026-11-12, advisor cross-check)",
-      "status": "in_progress",
+      "status": "done",
       "steps": [
         {
           "id": "pe-impl",
           "title": "revealEtaSeconds + tests + ADR wording",
-          "status": "in_progress"
+          "status": "done",
+          "evidence": "tsc clean; vitest 793 pass (only asset-cache-policy native-binding failure, pre-existing); ADR 0013 wording corrected"
         },
         {
           "id": "pe-release",
           "title": "Web release",
-          "status": "pending"
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-12-web-release-eta.log (9534fb4, prev 3758ee5); smoke 200"
+        }
+      ]
+    },
+    {
+      "id": "player-load-stall-20261124",
+      "title": "Player search: weapon/parts steps go red; frozen loading screen without timer, then old data until manual refresh (user 2026-11-24)",
+      "status": "done",
+      "steps": [
+        {
+          "id": "pls-diagnose",
+          "title": "Reproduce live + trace SSR snapshot, stale refresh path, poll fan-out vs per-IP limits",
+          "status": "done",
+          "evidence": "Live 2026-11-24: first-search names -> summary 428 while /weapons and /matches 404 PLAYER_NOT_FOUND (client fired them in parallel; 404 final -> red steps). Stale AK_696G (state stale, 17 days) seeded by grant-less SSR with 5 min staleTime -> client never re-read -> no refresh queued. SSR read wait up to 3 s on timer-less route loading."
+        },
+        {
+          "id": "pls-impl",
+          "title": "Web fixes + tests",
+          "status": "done",
+          "evidence": "2b55602 + f7e3e59: sections enabled after summary; grant-less SSR stale/pending seeds marked outdated (player page only); stale summary watched 3 s x20, sections re-read once with grant and again when updated_at moves; SSR reads 2.5 s budget. tsc clean; vitest 797 pass (asset-cache-policy native-binding failure pre-existing)."
+        },
+        {
+          "id": "pls-release",
+          "title": "Web release",
+          "status": "done",
+          "evidence": ".agent/evidence/2026-11-24-web-release-player-load.log (f7e3e59, prev 9534fb4); smoke 200; live: first search sends only summary (no 404), stale player opens ~1 s then re-reads with grant (security check cannot complete in automated browser)"
         }
       ]
     }

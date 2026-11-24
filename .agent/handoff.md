@@ -1,3 +1,13 @@
+# Player search load stall / red weapon-parts steps fixed - 2026-11-24 KST
+
+Web f7e3e59 released (prev 9534fb4, smoke 200, evidence `.agent/evidence/2026-11-24-web-release-player-load.log`). Causes (live-verified): for a first search the summary waits for the security check (428) while `/weapons` and `/matches` were read in parallel and answered 404 PLAYER_NOT_FOUND (final, not retried) -> red steps; a stale player was seeded by grant-less SSR as fresh for 5 min, so the browser never re-read it and no refresh was queued -> old data until manual refresh; SSR section reads held the timer-less route loading screen. Fixes: sections enabled after the summary answers; grant-less stale/pending SSR seeds marked outdated (player page only, compare unchanged); stale summary re-read every 3 s (max 20), sections re-read with the grant once and again when updated_at moves; SSR reads capped at 2.5 s.
+
+Open: a stale player now always triggers the (normally silent) security check on open - that is the only way the refresh can be queued (ADR 0009). The page opens with stored data and updates in place (gate hold removed: partial reveal opens fully analysed players anyway). The live grant path could not be completed in the automated browser (Turnstile refuses automation); owner check in a real browser: open a stale player, confirm "최근 갱신" moves without pressing 전적 갱신. Unverified residual: per-IP poll fan-out vs `general` 120/min and `player-summary` 30/min (pending poll 1.5 s = 40/min) may still 429 during long analyses.
+
+Current task/step unchanged: `turnstile-prewarm-20261106` / `tp-live-verify`.
+
+---
+
 # Host security upgrade, event MPM, reboot, Redis rotation done - 2026-11-12 KST
 
 apt upgraded, kernel 7.0.0-1013-oracle running, Apache on event MPM + php-fpm + HTTP/2 (pubginsight only), Minecraft and the systemd Discord bot restored, Redis password rotated, 7 containers healthy. Evidence: `.agent/evidence/2026-11-12-apache-event-mpm-reboot.md`. CVE-2026-98432 patched status is unconfirmed (kernel advisory, no Ubuntu mapping found).
