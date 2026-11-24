@@ -72,7 +72,7 @@ function useFirstLoadGate(data: ReturnType<typeof usePlayerData>, revealKey: str
   const analysisTotal = summary?.discovered_match_count ?? 0;
   const analysisReady = summary ? summary.ready_match_count + summary.partial_match_count : 0;
   const weaponsPending = data.weapons.data?.pending_match_count ?? 0;
-  const inFlight = Boolean(summary) && (summary!.state === "pending" || playerSummaryInFlight(summary) || weaponsPending > 0);
+  const inFlight = Boolean(summary) && (summary!.state === "pending" || data.refreshing || playerSummaryInFlight(summary) || weaponsPending > 0);
   const waitedOut = now - startedAt >= ANALYSIS_MAX_WAIT_MS;
   // the page opens once the newest matches are analysed; the rest keep arriving behind it
   const partial = partialRevealReady(analysisReady, analysisTotal, weaponsPending);

@@ -14,6 +14,8 @@ import {
 import { useAuthSession } from "@/api/authQuery";
 import {
   attachmentAnalyticsQueryOptions,
+  getServingPollInterval,
+  playerSummaryInFlight,
   lifetimeSummaryQueryOptions,
   matchCombatQueryOptions,
   playerCombatQueryOptions,
@@ -24,17 +26,44 @@ import {
   seasonSummaryQueryOptions,
   weaponAnalyticsQueryOptions,
 } from "@/api/product";
-import { accountQueryKeys } from "@/api/queryKeys";
+import { accountQueryKeys, productQueryKeys } from "@/api/queryKeys";
 import { buildLoadout } from "@/v2/model/player";
+
+/** Re-read a stale summary this often, at most this many times (~1 min), while its refresh runs. */
+export const STALE_WATCH_POLL_MS = 3_000;
+export const STALE_WATCH_POLLS = 20;
 
 /** All product + account data for one player page, from the generated OpenAPI boundary. */
 export function usePlayerData(platform: string, playerName: string, requestedWeaponId: string | null) {
-  const enabled = Boolean(playerName);
+  const queryClient = useQueryClient();
+  const playerKey = productQueryKeys.player(platform, playerName);
+  const playerOptions = playerQueryOptions(platform, playerName);
+  const player = useQuery({
+    ...playerOptions,
+    enabled: Boolean(playerName),
+    // "stale" = the server queued a refresh for this browser's grant: re-read until updated_at moves
+    refetchInterval: (query) =>
+      query.state.data?.state === "stale" && query.state.dataUpdateCount < STALE_WATCH_POLLS ? STALE_WATCH_POLL_MS : getServingPollInterval(query.state.data?.state, playerSummaryInFlight(query.state.data), query.state.dataUpdateCount),
+  });
+  const refreshing = player.data?.state === "stale" && (queryClient.getQueryState(playerKey)?.dataUpdateCount ?? 0) < STALE_WATCH_POLLS;
+  // The refresh landed: every section was read from the old snapshot, so read them all again once.
+  const lastSummary = useRef<{ state?: string; updatedAt?: string | null } | null>(null);
+  useEffect(() => {
+    const summary = player.data;
+    if (!summary) return;
+    const before = lastSummary.current;
+    lastSummary.current = { state: summary.state, updatedAt: summary.updated_at };
+    if (before?.state === "stale" && before.updatedAt !== summary.updated_at) void queryClient.invalidateQueries({ queryKey: playerKey });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by the summary values
+  }, [player.data?.state, player.data?.updated_at]);
+
+  // Player sections exist only once the summary has answered: for a first search the summary waits for the
+  // security check and stores the player, and a section read before that is a final 404 (shown as failed).
+  const enabled = Boolean(playerName && player.data);
   // The detail view's data is fetched in the background as soon as the page opens (it never holds the
   // loading screen), so opening 세부 통계 later shows it at once.
   const combat = useQuery({ ...playerCombatQueryOptions(platform, playerName, true), enabled });
   const mastery = useQuery({ ...playerMasteryQueryOptions(platform, playerName, true), enabled });
-  const player = useQuery({ ...playerQueryOptions(platform, playerName), enabled });
   const matches = useQuery({ ...recentMatchesQueryOptions(platform, playerName), enabled });
   const weapons = useQuery({ ...weaponAnalyticsQueryOptions(platform, playerName), enabled });
   const season = useQuery({ ...seasonSummaryQueryOptions(platform, playerName, "current"), enabled });
@@ -65,6 +94,8 @@ export function usePlayerData(platform: string, playerName: string, requestedWea
 
   return {
     player,
+    /** A stale summary whose refresh is still being watched: the page waits for it instead of opening old data. */
+    refreshing,
     matches,
     weapons,
     season,

@@ -44,11 +44,26 @@ export const lookupMatch = cache(async (platform: string, matchId: string) => {
   return read(() => client.GET("/api/v1/matches/{platform}/{match_id}", { params: { path: { platform, match_id: matchId } } }));
 });
 
+/**
+ * The server holds no acquisition grant, so a pending/stale answer it reads cannot advance anything. It is
+ * seeded as already outdated: the browser re-reads it on mount (with its grant), which queues the refresh.
+ */
+function setSeed(client: QueryClient, key: QueryKey, data: unknown) {
+  const d = data as { state?: string; pending_match_count?: number } | null;
+  const outdated = d?.state === "pending" || d?.state === "stale" || (d?.pending_match_count ?? 0) > 0;
+  client.setQueryData(key, data, outdated ? { updatedAt: 0 } : undefined);
+}
+
 async function seed<T>(client: QueryClient, key: QueryKey, call: () => Promise<{ data?: T; response: Response }>) {
   const result = await read(call);
-  if (result.data !== undefined) client.setQueryData(key, result.data);
+  if (result.data !== undefined) setSeed(client, key, result.data);
   return result.data;
 }
+
+/** Longest the page's HTML waits for the section reads; whatever has not answered is left to the browser. */
+export const SNAPSHOT_READS_BUDGET_MS = 2_500;
+const withinBudget = (work: Promise<unknown>) =>
+  Promise.race([work, new Promise((resolve) => setTimeout(resolve, SNAPSHOT_READS_BUDGET_MS))]);
 
 /** Players this server answered a lookup for recently; only they get speculative parallel reads (see playerSnapshot). */
 const KNOWN_TTL_MS = 10 * 60_000;
@@ -102,14 +117,14 @@ export async function playerSnapshot(platform: string, name: string, requestedWe
   };
   let identity;
   if (isKnown(key)) {
-    [identity] = await Promise.all([lookupPlayer(platform, name), reads()]);
+    [identity] = await Promise.all([lookupPlayer(platform, name), withinBudget(reads())]);
   } else {
     identity = await lookupPlayer(platform, name);
-    if (identity.data) await reads();
+    if (identity.data) await withinBudget(reads());
   }
   if (!identity.data) return dehydrate(new QueryClient());
   remember(key);
-  client.setQueryData(keys.player(platform, name), identity.data);
+  setSeed(client, keys.player(platform, name), identity.data);
   return dehydrate(client);
 }
 

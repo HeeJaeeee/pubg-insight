@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QueryClient, hydrate } from "@tanstack/react-query";
 import { productQueryKeys } from "@/api/queryKeys";
-import { lookupPlayer, lookupMatch, playerSnapshot, matchSnapshot, publicSnapshot } from "@/seo/server-data";
+import { lookupPlayer, lookupMatch, playerSnapshot, matchSnapshot, publicSnapshot, SNAPSHOT_READS_BUDGET_MS } from "@/seo/server-data";
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-real-ip": "203.0.113.7" }) }));
 const player = { platform: "steam", player_name: "Tester", account_id: "account.test", state: "ready", discovered_match_count: 0, ready_match_count: 0, partial_match_count: 0 };
@@ -50,6 +50,41 @@ describe("public server data", () => {
     expect(client.getQueryData(productQueryKeys.weapons("steam", "Tester"))).toEqual({ state: "ready", pending_match_count: 0, weapons: [] });
     expect(client.getQueryData(productQueryKeys.matches("steam", "Tester"))).toBeTruthy();
     client.clear();
+  });
+  it("seeds a stale or pending answer as outdated so the browser re-reads it with its grant", async () => {
+    fetcher.mockImplementation(async (request: Request) => {
+      const path = new URL(request.url).pathname;
+      if (path === "/api/v1/players/steam/Tester") return Response.json({ ...player, state: "stale" });
+      if (path.endsWith("/weapons")) return Response.json({ state: "partial", pending_match_count: 3, weapons: [] });
+      return Response.json({ state: "ready", items: [], matches: [], game_modes: [] });
+    });
+    const client = new QueryClient();
+    hydrate(client, await playerSnapshot("steam", "Tester", null));
+    expect(client.getQueryState(productQueryKeys.player("steam", "Tester"))?.dataUpdatedAt).toBe(0);
+    expect(client.getQueryState(productQueryKeys.weapons("steam", "Tester"))?.dataUpdatedAt).toBe(0);
+    expect(client.getQueryState(productQueryKeys.matches("steam", "Tester"))?.dataUpdatedAt).toBeGreaterThan(0);
+    client.clear();
+  });
+  it("does not hold the page for a section read past the budget", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
+    try {
+      fetcher.mockImplementation(async (request: Request) => {
+        const path = new URL(request.url).pathname;
+        if (path === "/api/v1/players/steam/SlowOne") return Response.json(player);
+        if (path.endsWith("/weapons")) return new Promise<Response>(() => undefined);
+        return Response.json({ state: "ready", items: [], matches: [], game_modes: [] });
+      });
+      const run = playerSnapshot("steam", "SlowOne", null);
+      await vi.advanceTimersByTimeAsync(SNAPSHOT_READS_BUDGET_MS + 10);
+      const client = new QueryClient();
+      hydrate(client, await run);
+      expect(client.getQueryData(productQueryKeys.player("steam", "SlowOne"))).toEqual(player);
+      expect(client.getQueryData(productQueryKeys.weapons("steam", "SlowOne"))).toBeUndefined();
+      expect(client.getQueryData(productQueryKeys.matches("steam", "SlowOne"))).toBeTruthy();
+      client.clear();
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it("sends one API call for an unfamiliar missing name, never the parallel reads", async () => {
     fetcher.mockImplementation(async () => Response.json({ detail: { code: "PLAYER_NOT_FOUND" } }, { status: 404 }));
