@@ -48,15 +48,15 @@ export const lookupMatch = cache(async (platform: string, matchId: string) => {
  * The server holds no acquisition grant, so a pending/stale answer it reads cannot advance anything. It is
  * seeded as already outdated: the browser re-reads it on mount (with its grant), which queues the refresh.
  */
-function setSeed(client: QueryClient, key: QueryKey, data: unknown) {
+function setSeed(client: QueryClient, key: QueryKey, data: unknown, markOutdated = true) {
   const d = data as { state?: string; pending_match_count?: number } | null;
-  const outdated = d?.state === "pending" || d?.state === "stale" || (d?.pending_match_count ?? 0) > 0;
+  const outdated = markOutdated && (d?.state === "pending" || d?.state === "stale" || (d?.pending_match_count ?? 0) > 0);
   client.setQueryData(key, data, outdated ? { updatedAt: 0 } : undefined);
 }
 
-async function seed<T>(client: QueryClient, key: QueryKey, call: () => Promise<{ data?: T; response: Response }>) {
+async function seed<T>(client: QueryClient, key: QueryKey, call: () => Promise<{ data?: T; response: Response }>, markOutdated = true) {
   const result = await read(call);
-  if (result.data !== undefined) setSeed(client, key, result.data);
+  if (result.data !== undefined) setSeed(client, key, result.data, markOutdated);
   return result.data;
 }
 
@@ -94,25 +94,25 @@ function rememberLeaderboard(shard: string, board: { entries?: { player_name?: s
  * never done for an unfamiliar name: the API's single-flight does not share a failed lookup, so six
  * parallel reads for a name that does not exist would each go to PUBG.
  */
-export async function playerSnapshot(platform: string, name: string, requestedWeapon: string | null) {
+export async function playerSnapshot(platform: string, name: string, requestedWeapon: string | null, markOutdated = true) {
   const client = new QueryClient();
   const product = await api();
   const path = { platform, player_name: name };
   const key = knownKey(platform, name);
   const reads = async () => {
-    const weaponsThenParts = seed(client, keys.weapons(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/weapons", { params: { path } })).then(async (weapons) => {
+    const weaponsThenParts = seed(client, keys.weapons(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/weapons", { params: { path } }), markOutdated).then(async (weapons) => {
       const weapon = requestedWeapon && weapons?.weapons?.some((w) => w.weapon_item_id === requestedWeapon)
         ? requestedWeapon : buildLoadout(weapons).combat[0]?.identity.id;
-      if (weapon) await seed(client, keys.attachments(platform, name, weapon), () => product.GET("/api/v1/players/{platform}/{player_name}/weapons/{weapon_item_id}/attachments", { params: { path: { ...path, weapon_item_id: weapon } } }));
+      if (weapon) await seed(client, keys.attachments(platform, name, weapon), () => product.GET("/api/v1/players/{platform}/{player_name}/weapons/{weapon_item_id}/attachments", { params: { path: { ...path, weapon_item_id: weapon } } }), markOutdated);
     });
     await Promise.all([
       weaponsThenParts,
-      seed(client, keys.matches(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/matches", { params: { path } })),
-      seed(client, keys.season(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}", { params: { path: { ...path, season_id: "current" } } })),
-      seed(client, keys.ranked(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}/ranked", { params: { path: { ...path, season_id: "current" } } })),
-      seed(client, keys.lifetime(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/lifetime", { params: { path } })),
-      seed(client, keys.combat(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/combat", { params: { path } })),
-      seed(client, keys.mastery(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/mastery", { params: { path } })),
+      seed(client, keys.matches(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/matches", { params: { path } }), markOutdated),
+      seed(client, keys.season(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}", { params: { path: { ...path, season_id: "current" } } }), markOutdated),
+      seed(client, keys.ranked(platform, name, "current"), () => product.GET("/api/v1/players/{platform}/{player_name}/seasons/{season_id}/ranked", { params: { path: { ...path, season_id: "current" } } }), markOutdated),
+      seed(client, keys.lifetime(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/lifetime", { params: { path } }), markOutdated),
+      seed(client, keys.combat(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/combat", { params: { path } }), markOutdated),
+      seed(client, keys.mastery(platform, name), () => product.GET("/api/v1/players/{platform}/{player_name}/mastery", { params: { path } }), markOutdated),
     ]);
   };
   let identity;
@@ -124,7 +124,7 @@ export async function playerSnapshot(platform: string, name: string, requestedWe
   }
   if (!identity.data) return dehydrate(new QueryClient());
   remember(key);
-  setSeed(client, keys.player(platform, name), identity.data);
+  setSeed(client, keys.player(platform, name), identity.data, markOutdated);
   return dehydrate(client);
 }
 
@@ -144,7 +144,7 @@ export async function mapSnapshot(mapName: string) {
 }
 
 export async function compareSnapshot(targets: readonly { platform: string; playerName: string }[]) {
-  const states = await Promise.all(targets.map((target) => playerSnapshot(target.platform, target.playerName, null)));
+  const states = await Promise.all(targets.map((target) => playerSnapshot(target.platform, target.playerName, null, false)));
   return { mutations: [], queries: states.flatMap((state) => state.queries) };
 }
 

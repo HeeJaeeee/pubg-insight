@@ -45,17 +45,24 @@ export function usePlayerData(platform: string, playerName: string, requestedWea
     refetchInterval: (query) =>
       query.state.data?.state === "stale" && query.state.dataUpdateCount < STALE_WATCH_POLLS ? STALE_WATCH_POLL_MS : getServingPollInterval(query.state.data?.state, playerSummaryInFlight(query.state.data), query.state.dataUpdateCount),
   });
-  const refreshing = player.data?.state === "stale" && (queryClient.getQueryState(playerKey)?.dataUpdateCount ?? 0) < STALE_WATCH_POLLS;
-  // The refresh landed: every section was read from the old snapshot, so read them all again once.
+  const sections = { queryKey: playerKey, predicate: (q: { queryKey: readonly unknown[] }) => q.queryKey.length > playerKey.length };
+  // The browser's own stale answer (dataUpdatedAt > 0; the server seed is 0) means it now holds a grant:
+  // re-read the sections once so season/ranked/lifetime queue their refresh too (the server seed could not).
+  const kicked = useRef(false);
   const lastSummary = useRef<{ state?: string; updatedAt?: string | null } | null>(null);
   useEffect(() => {
     const summary = player.data;
     if (!summary) return;
+    if (summary.state === "stale" && player.dataUpdatedAt > 0 && !kicked.current) {
+      kicked.current = true;
+      void queryClient.invalidateQueries(sections);
+    }
+    // The refresh landed: every section was read from the old snapshot, so read them all again once.
     const before = lastSummary.current;
     lastSummary.current = { state: summary.state, updatedAt: summary.updated_at };
-    if (before?.state === "stale" && before.updatedAt !== summary.updated_at) void queryClient.invalidateQueries({ queryKey: playerKey });
+    if (before?.state === "stale" && before.updatedAt !== summary.updated_at) void queryClient.invalidateQueries(sections);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed by the summary values
-  }, [player.data?.state, player.data?.updated_at]);
+  }, [player.data?.state, player.data?.updated_at, player.dataUpdatedAt]);
 
   // Player sections exist only once the summary has answered: for a first search the summary waits for the
   // security check and stores the player, and a section read before that is a final 404 (shown as failed).
@@ -94,8 +101,6 @@ export function usePlayerData(platform: string, playerName: string, requestedWea
 
   return {
     player,
-    /** A stale summary whose refresh is still being watched: the page waits for it instead of opening old data. */
-    refreshing,
     matches,
     weapons,
     season,

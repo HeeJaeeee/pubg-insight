@@ -37,19 +37,20 @@ describe("player page data order", () => {
     client.clear();
   });
 
-  it("waits on a stale summary's refresh and re-reads every section once updated_at moves", async () => {
+  it("re-reads the sections with the grant after a stale answer, and again once updated_at moves", async () => {
     calls.length = 0;
     nextPlayer = { ...summary, player_name: "Old", state: "stale", ready_match_count: 1 };
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     const wrapper = ({ children }: { children: ReactNode }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+    const ranked = () => calls.filter((c) => c.endsWith("/ranked")).length;
+    const weapons = () => calls.filter((c) => c.endsWith("/weapons")).length;
     const { result } = renderHook(() => usePlayerData("steam", "Old", null), { wrapper });
     await waitFor(() => expect(result.current.player.data?.state).toBe("stale"));
-    expect(result.current.refreshing).toBe(true);
-    await waitFor(() => expect(calls.filter((c) => c.endsWith("/weapons"))).toHaveLength(1));
+    await waitFor(() => expect(ranked()).toBeGreaterThan(0));
+    const before = weapons();
     nextPlayer = { ...summary, player_name: "Old", state: "ready", ready_match_count: 1, updated_at: "2026-11-24T00:05:00Z" };
     await act(async () => { await result.current.player.refetch(); });
-    await waitFor(() => expect(calls.filter((c) => c.endsWith("/weapons"))).toHaveLength(2));
-    expect(result.current.refreshing).toBe(false);
+    await waitFor(() => expect(weapons()).toBeGreaterThan(before));
     client.clear();
     nextPlayer = null;
   });
